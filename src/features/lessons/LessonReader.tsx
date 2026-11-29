@@ -15,6 +15,7 @@ import {
   type BrilliantLessonStage,
 } from '../../shared/components/BrilliantLessonChrome'
 import { PathMascot } from './LessonToken'
+import { YhqInteractiveLab } from './YhqInteractiveLab'
 import { getModuleIcon } from './module-icons'
 import { canReadLesson } from './lesson-access'
 import './lesson-reader.css'
@@ -157,7 +158,12 @@ export default function LessonReader({ mod, lessonIdx, onClose, onDone, onPracti
                 ))}
               </div>
             ) : (
-              <p className="mt-5 text-[17px] leading-[1.7] text-pfg">{paragraphs[step]}</p>
+              <>
+                <p className="mt-5 text-[17px] leading-[1.7] text-pfg">{paragraphs[step]}</p>
+                {step === 0 && (
+                  <YhqInteractiveLab key={`lab-${mod.id}-${idx}`} moduleId={mod.id} lessonIdx={idx} ru={ru} />
+                )}
+              </>
             )}
           </div>
         </div>
