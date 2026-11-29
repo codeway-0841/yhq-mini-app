@@ -12,7 +12,6 @@ import { Button } from '../../shared/components/ui/button'
 import { BrilliantReaderHeader, BrilliantStagePill, type BrilliantLessonStage } from '../../shared/components/BrilliantLessonChrome'
 import { PathMascot } from '../lessons'
 import { MarkdownView } from './MarkdownView'
-import { RusInteractiveLab } from './RusInteractiveLab'
 import { buildLessonPages, extractDiscoveryChallenge, extractOutline, extractSectionBlocks, parseMarkdown, plainText, type DiscoveryChallenge, type MdBlock } from './markdown'
 import { nextSection } from './progress'
 import TopicCheck from './TopicCheck'
@@ -418,12 +417,7 @@ export function BlockReader({
                   )}
                 </div>
               ) : (
-                <>
-                  {safePageIndex === 0 && (
-                    <RusInteractiveLab key={`rus-lab-${block.id}-${sectionIndex}`} blockId={block.id} sectionIndex={sectionIndex} ru={isRu} />
-                  )}
-                  <MarkdownView blocks={currentStep.blocks} />
-                </>
+                <MarkdownView blocks={currentStep.blocks} />
               )}
             </section>
           </article>
