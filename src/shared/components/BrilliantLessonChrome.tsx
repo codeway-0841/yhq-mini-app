@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react'
-import { X, Zap } from 'lucide-react'
+import { useId, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, X, Zap } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { useAppStore } from '../store/useAppStore'
 import { useT } from '../i18n'
-import { ModalShell } from './ModalShell'
+import DialogOverlay from './DialogOverlay'
 import { Button } from './ui/button'
 
 export type BrilliantLessonStage = 'intro' | 'concept' | 'try' | 'synthesis'
@@ -172,30 +172,187 @@ export function BrilliantExitDialog({
 }) {
   const lang = useAppStore((s) => s.settings.language)
   const tt = useT(lang)
+  const titleId = useId()
   if (!open) return null
 
   return (
-    <ModalShell
-      title={tt('rusDarslikExitTitle')}
-      subtitle={tt('rusDarslikExitSubtitle')}
-      onClose={onStay}
-      zIndex={zIndex}
-      swipeToDismiss={false}
-      showHandle={false}
-      footer={
-        <div className="flex flex-col gap-2.5">
-          <Button type="button" variant="primary" block onClick={onStay}>
-            {tt('rusDarslikKeepLearning')}
-          </Button>
-          <Button type="button" variant="secondary" block onClick={onLeave}>
-            {tt('rusDarslikQuitLesson')}
-          </Button>
-        </div>
-      }
+    <DialogOverlay onClose={onStay} zIndex={zIndex} position="bottom">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-[520px] rounded-t-sheet bg-pcard px-6 pt-6 pb-[calc(1.25rem+var(--safe-bottom,0px))] text-pfg shadow-2xl"
+      >
+        {mascot ? (
+          <div className="mb-3 flex justify-center">{mascot}</div>
+        ) : null}
+        <h3 id={titleId} className="font-display text-[22px] font-extrabold tracking-tight text-pfg">
+          {tt('rusDarslikExitTitle')}
+        </h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-pmuted">
+          {tt('rusDarslikExitSubtitle')}
+        </p>
+        <Button
+          type="button"
+          variant="secondary"
+          size="lg"
+          block
+          className="mt-6 rounded-full"
+          onClick={onStay}
+        >
+          {tt('rusDarslikKeepLearning')}
+        </Button>
+        <button
+          type="button"
+          onClick={onLeave}
+          className="mt-3 flex h-11 w-full cursor-pointer items-center justify-center rounded-full text-[16px] font-bold text-[#e5645c] transition-opacity hover:opacity-80 active:opacity-60"
+        >
+          {tt('rusDarslikQuitLesson')}
+        </button>
+      </div>
+    </DialogOverlay>
+  )
+}
+
+/**
+ * Brilliant Android 1:1 to'liq ekranli "Why?" tushuntirish karuseli:
+ * - Sof no-shaffof fon (`bg-pcanvas`), o'ng tepada `⌄` yopish tugmasi
+ * - Markazda tushuntirish va to'g'ri javob slaydlari
+ * - Pastda `←` · pagination nuqtalari · doiraviy `→` / `✓` tugmasi
+ */
+export function BrilliantWhyModal({
+  open,
+  title,
+  prompt,
+  correctAnswerLabel,
+  correctAnswer,
+  explanation,
+  closeLabel,
+  doneLabel,
+  onClose,
+  zIndex = 85,
+}: {
+  open: boolean
+  title: string
+  prompt: string
+  correctAnswerLabel: string
+  correctAnswer: string
+  explanation: string
+  closeLabel: string
+  doneLabel: string
+  onClose: () => void
+  zIndex?: number
+}) {
+  const [slide, setSlide] = useState(0)
+  if (!open) return null
+
+  const cleanExplanation = explanation.trim()
+  const slides: Array<{ heading: string; body: string; answerLabel?: string; answer?: string }> =
+    cleanExplanation.length >= 160
+      ? [
+          { heading: title, body: cleanExplanation },
+          { heading: prompt, body: '', answerLabel: `${correctAnswerLabel}:`, answer: correctAnswer },
+        ]
+      : [
+          {
+            heading: prompt,
+            body: cleanExplanation,
+            answerLabel: `${correctAnswerLabel}:`,
+            answer: correctAnswer,
+          },
+        ]
+
+  const safeSlide = Math.min(slide, slides.length - 1)
+  const active = slides[safeSlide]
+  const isLast = safeSlide >= slides.length - 1
+
+  const handleClose = () => {
+    setSlide(0)
+    onClose()
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      style={{ zIndex }}
+      className="fixed inset-0 flex flex-col bg-pcanvas text-pfg"
     >
-      {mascot ? (
-        <div className="flex justify-center py-2">{mascot}</div>
-      ) : null}
-    </ModalShell>
+      <div className="safe-top mx-auto flex w-full max-w-[520px] items-center justify-end px-4 pt-3 pb-2">
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label={closeLabel}
+          className="grid size-11 cursor-pointer place-items-center rounded-full text-pmuted transition-colors hover:bg-psurface hover:text-pfg"
+        >
+          <ChevronDown size={26} strokeWidth={2.3} />
+        </button>
+      </div>
+
+      <div className="mx-auto flex w-full max-w-[520px] flex-1 flex-col justify-center px-6 pb-6">
+        {active.answer ? (
+          <div className="flex flex-col gap-5">
+            {active.body && (
+              <p className="text-[18px] font-medium leading-[1.6] text-pfg">
+                {active.body}
+              </p>
+            )}
+            <p className="text-[16px] font-bold leading-snug text-pmuted">{active.heading}</p>
+            <div className="rounded-3xl border-2 border-psuccess bg-[rgb(var(--p-success-rgb)/0.12)] p-5">
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.06em] text-psuccess">
+                {active.answerLabel}
+              </p>
+              <p className="mt-2 font-display text-[22px] font-extrabold leading-snug text-pfg">
+                {active.answer}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-pprimary">
+              {active.heading}
+            </p>
+            <p className="text-[19px] font-medium leading-[1.6] text-pfg">
+              {active.body}
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="mx-auto flex w-full max-w-[520px] items-center justify-between px-6 pt-3 pb-[calc(1.25rem+var(--safe-bottom,0px))]">
+        <button
+          type="button"
+          disabled={safeSlide === 0}
+          onClick={() => setSlide((s) => Math.max(0, s - 1))}
+          aria-label="Previous"
+          className="grid size-14 cursor-pointer place-items-center rounded-full text-pfg transition-opacity hover:bg-psurface disabled:cursor-default disabled:opacity-25"
+        >
+          <ArrowLeft size={22} strokeWidth={2.3} />
+        </button>
+
+        <div className="flex items-center gap-2" aria-hidden="true">
+          {slides.map((_, idx) => (
+            <span
+              key={idx}
+              className={cn(
+                'block size-2.5 rounded-full transition-colors',
+                idx === safeSlide ? 'bg-pfg' : 'bg-plineStrong',
+              )}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => (isLast ? handleClose() : setSlide((s) => Math.min(slides.length - 1, s + 1)))}
+          aria-label={isLast ? doneLabel : 'Next'}
+          className="grid size-14 cursor-pointer place-items-center rounded-full bg-[#383838] text-white shadow-[0_3px_0_0_#000000] transition-transform active:translate-y-[2px] active:shadow-none dark:bg-[#f2f2f2] dark:text-[#141414] dark:shadow-[0_3px_0_0_#b3b3b3]"
+        >
+          {isLast ? <Check size={23} strokeWidth={2.6} /> : <ArrowRight size={23} strokeWidth={2.4} />}
+        </button>
+      </div>
+    </div>
   )
 }

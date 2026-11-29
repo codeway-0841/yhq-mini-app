@@ -366,14 +366,14 @@ export function BlockReader({
                             else haptics.error()
                           }}
                           className={cn(
-                            'flex min-h-[50px] w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-left text-[15.5px] font-semibold transition-[transform,background-color,opacity]',
+                            'flex min-h-[54px] w-full cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[15.5px] font-semibold transition-[transform,background-color,border-color,opacity] active:translate-y-[2px]',
                             !answered
-                              ? 'bg-pcard text-pfg shadow-2xs hover:bg-[rgb(var(--p-primary-rgb)/0.08)]'
+                              ? 'border-pline bg-pcard text-pfg shadow-[0_2px_0_var(--p-line)] active:shadow-none hover:bg-[rgb(var(--p-primary-rgb)/0.06)]'
                               : isRight
-                                ? 'bg-[rgb(var(--p-success-rgb)/0.16)] text-pfg'
+                                ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.14)] text-pfg'
                                 : isPicked
-                                  ? 'bg-[rgb(var(--p-warning-rgb)/0.18)] text-pfg'
-                                  : 'bg-pcard text-pmuted opacity-55',
+                                  ? 'border-pwarning bg-[rgb(var(--p-warning-rgb)/0.16)] text-pfg'
+                                  : 'border-pline bg-pcard text-pmuted opacity-55',
                           )}
                         >
                           <span
@@ -425,16 +425,22 @@ export function BlockReader({
       </div>
 
       <div className="bg-pcanvas px-3.5 py-3 pb-[calc(0.75rem+var(--safe-bottom,0px))]">
-        <div className="mx-auto flex w-full max-w-[560px] items-center gap-2.5">
-          <button
-            type="button"
-            disabled={safePageIndex === 0 || failed || source === null}
-            onClick={previousPage}
-            aria-label={tt('rusDarslikPreviousStep')}
-            className="grid size-14 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pfg transition-[transform,opacity] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ChevronLeft size={21} strokeWidth={2.25} />
-          </button>
+        <div className="mx-auto flex w-full max-w-[560px] items-center gap-3">
+          {safePageIndex === 0 ? (
+            <div className="relative block size-14 shrink-0" aria-hidden="true">
+              <PathMascot variant="avatar" animation={speaking ? 'happy' : 'idle'} />
+            </div>
+          ) : (
+            <button
+              type="button"
+              disabled={failed || source === null}
+              onClick={previousPage}
+              aria-label={tt('rusDarslikPreviousStep')}
+              className="grid size-14 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pfg transition-[transform,opacity] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft size={21} strokeWidth={2.25} />
+            </button>
+          )}
 
           <Button
             type="button"

@@ -3,7 +3,6 @@ import {
   CheckCircle2, ChevronDown, ChevronLeft, Dumbbell, Flag, Lock, RefreshCw, RotateCcw, XCircle,
 } from 'lucide-react'
 import { Button } from '../../shared/components/ui/button'
-import ModalShell from '../../shared/components/ModalShell'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useDailyStore, isSubjectExtendedOnDate, selectDailyCharges, todayStr } from '../../shared/store/useDailyStore'
 import { useT, type Keys } from '../../shared/i18n'
@@ -26,6 +25,7 @@ import {
   resolveBrilliantLeagueId,
 } from '../profile'
 import { BrilliantEndstateShell } from '../../shared/components/BrilliantEndstateShell'
+import { BrilliantExitDialog, BrilliantWhyModal } from '../../shared/components/BrilliantLessonChrome'
 import {
   BrilliantConfettiBurstIcon,
   BrilliantMissedTargetIcon,
@@ -1341,48 +1341,30 @@ export default function LessonRunner({
           </div>
         </div>
 
-        {showExitConfirm && (
-          <ModalShell
-            title={tt('rusDarslikExitTitle')}
-            showHeader={false}
-            showHandle={false}
-            onClose={() => setShowExitConfirm(false)}
-            zIndex={85}
-          >
-            <div className="pt-2 pb-1">
-              <h3 className="font-display text-[22px] font-extrabold tracking-tight text-pfg">
-                {tt('rusDarslikExitTitle')}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-pmuted">
-                {tt('rusDarslikExitSubtitle')}
-              </p>
-              <Button
-                variant="secondary"
-                size="lg"
-                block
-                className="mt-6 rounded-full"
-                onClick={() => setShowExitConfirm(false)}
-              >
-                {tt('rusDarslikKeepLearning')}
-              </Button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowExitConfirm(false)
-                  onClose()
-                }}
-                className="mt-3 flex h-11 w-full cursor-pointer items-center justify-center rounded-full text-[16px] font-bold text-[#e5645c] transition-opacity hover:opacity-80 active:opacity-60"
-              >
-                {tt('rusDarslikQuitLesson')}
-              </button>
-            </div>
-          </ModalShell>
-        )}
+        <BrilliantExitDialog
+          open={showExitConfirm}
+          onStay={() => setShowExitConfirm(false)}
+          onLeave={() => {
+            setShowExitConfirm(false)
+            onClose()
+          }}
+          zIndex={85}
+        />
 
-        {showExplanation && feedback && <ModalShell title={tt('rusDarslikQuizExplanation')} onClose={() => setShowExplanation(false)} zIndex={80} footer={<Button variant="secondary" size="lg" block onClick={() => setShowExplanation(false)}>{tt('rusDarslikGotIt')}</Button>}>
-          <p className="py-5 text-[17px] leading-relaxed text-pfg">{feedback.explanation}</p>
-          <div className="rounded-2xl bg-pcard p-4 text-[15px] leading-relaxed text-pfg"><p className="font-bold">{current.prompt}</p><p className="mt-3">{tt('rusDarslikQuizCorrectAnswer')}: <strong>{feedback.correctAnswer}</strong></p></div>
-        </ModalShell>}
+        {feedback && (
+          <BrilliantWhyModal
+            open={showExplanation}
+            title={tt('rusDarslikQuizExplanation')}
+            prompt={current.prompt}
+            correctAnswerLabel={tt('rusDarslikQuizCorrectAnswer')}
+            correctAnswer={feedback.correctAnswer}
+            explanation={feedback.explanation}
+            closeLabel={tt('close')}
+            doneLabel={tt('rusDarslikGotIt')}
+            onClose={() => setShowExplanation(false)}
+            zIndex={80}
+          />
+        )}
       </div>
     )
   }
