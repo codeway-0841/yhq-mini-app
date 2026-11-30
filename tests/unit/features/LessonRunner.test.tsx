@@ -499,20 +499,40 @@ describe('LessonRunner — v2 Duolingo oqimi', () => {
     expect(within(res).getByText('Shu sur’atda davom eting')).toBeInTheDocument()
   })
 
-  it('phase1Completed bo‘lganda avval Bilim sinovi ekranini ochadi va to‘g‘ridan-to‘g‘ri 2-fazadan boshlaydi', async () => {
+  it('phase1Completed bo‘lganda Rive Bilim sinovi ekranini ochadi va faqat 3 ta nuqtali 2-fazadan boshlaydi', async () => {
     renderRunner({ phase1Completed: true })
 
     const intro = await screen.findByTestId('skill-check-interstitial')
     expect(within(intro).getByText('Bilim sinovi')).toBeInTheDocument()
-    expect(within(intro).getByText('5 ta savol · yordamsiz')).toBeInTheDocument()
+    expect(within(intro).queryByRole('button')).not.toBeInTheDocument()
+    expect(api.getDarslikCheck).toHaveBeenCalledWith('1:0', { skillCheckOnly: true })
 
-    fireEvent.click(within(intro).getByRole('button', { name: 'Boshlash' }))
-    const runner = await screen.findByTestId('lesson-runner')
+    // Yuklangach tap bilan darhol 1-savolga (q3 — 3 ta Skill Check savolidan birinchisiga) o‘tadi
+    await waitFor(() => {
+      fireEvent.click(intro)
+      expect(screen.getByTestId('lesson-runner')).toBeInTheDocument()
+    })
+
+    const runner = screen.getByTestId('lesson-runner')
     expect(runner).toHaveAttribute('data-stage', 'phase2')
+    expect(runner.querySelectorAll('.rus-lesson-dots i')).toHaveLength(3)
+    expect(within(runner).getByText('1/3')).toBeInTheDocument()
+    expect(within(runner).queryByText('Что мы произносим и слышим?')).not.toBeInTheDocument()
 
-    // 1-savolda xato bersak ham 2-faza (Skill Check): Qayta urinishsiz Noto‘g‘ri chiqadi
-    await answerMcq(runner, 'Буквы')
-    expect(within(runner).getByText('Noto‘g‘ri')).toBeInTheDocument()
-    expect(within(runner).queryByRole('button', { name: 'Qayta urinish' })).not.toBeInTheDocument()
+    // 3 ta Skill Check savolini (q3, q4, q5) yechib submit qiladi
+    await answerWordBank(runner)
+    await continueExercise(runner)
+    await answerMatch(runner)
+    await continueExercise(runner)
+    await answerMcq(runner, '5')
+    fireEvent.click(within(runner).getByRole('button', { name: 'Yakunlash' }))
+
+    await screen.findByTestId('lesson-result')
+    expect(api.submitDarslikCheck).toHaveBeenCalledWith(
+      '1:0',
+      { q3: EXPECTED.q3, q4: EXPECTED.q4, q5: EXPECTED.q5 },
+      undefined,
+      { skillCheckOnly: true },
+    )
   })
 })

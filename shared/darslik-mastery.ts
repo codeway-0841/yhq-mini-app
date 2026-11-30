@@ -14,6 +14,15 @@ export const DARSLIK_CHECK_VERSIONS = [DARSLIK_CHECK_VERSION, DARSLIK_LEGACY_CHE
 export const DARSLIK_LESSON_MIN_EXERCISES = 5
 export const DARSLIK_LESSON_MAX_EXERCISES = 7
 export const DARSLIK_LESSON_MIN_KINDS = 4
+export const DARSLIK_SKILL_CHECK_COUNT = 3
+
+/** Interaktiv 1-fazani tugatgan darslar uchun 2-faza (Skill Check) — faqat oxirgi 3 ta savol. */
+export function sliceDarslikSkillCheckQuestions<T>(questions: readonly T[]): T[] {
+  if (questions.length >= DARSLIK_LESSON_MIN_EXERCISES) {
+    return questions.slice(-DARSLIK_SKILL_CHECK_COUNT)
+  }
+  return [...questions]
+}
 
 export const darslikTopicId = (blockId: number, sectionIndex: number) => `${blockId}:${sectionIndex}`
 export const DARSLIK_TOPIC_IDS = Object.entries(outline).flatMap(([block, titles]) =>

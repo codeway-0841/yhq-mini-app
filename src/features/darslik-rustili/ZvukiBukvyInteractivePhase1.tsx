@@ -402,8 +402,8 @@ export function ZvukiBukvyInteractivePhase1({
 
           <p className="text-[15.5px] leading-relaxed text-pmuted">
             {isRu
-              ? 'Русский алфавит: 33 буквы (10 гласных, 21 согласная, Ь и Ъ). Переходим к практике!'
-              : 'Rus alifbosida 33 ta harf (10 unli, 21 undosh, Ь va Ъ). Endi rasmiy mashqqa o‘tamiz!'}
+              ? 'В русском алфавите 33 буквы: 10 гласных, 21 согласная, а также Ь и Ъ.'
+              : 'Rus alifbosida 33 ta harf bor: 10 unli, 21 undosh hamda Ь va Ъ.'}
           </p>
         </div>
       )}

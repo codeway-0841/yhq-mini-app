@@ -15,6 +15,7 @@ import {
   gradeDarslikExercise,
   isDarslikAnswerComplete,
   publicDarslikCheck,
+  sliceDarslikSkillCheckQuestions,
   type DarslikAnswerValue,
   type DarslikCheck,
 } from '../../../shared/darslik-mastery'
@@ -144,7 +145,11 @@ async function generateCheck(topicId: string, topic: { title: string; source: st
   return null
 }
 
-router.post('/darslik/:topicId/check', dbRateLimit({ maxPerMinute: 6, bucket: 'darslik-check', keyFn: req => (req as { userId?: string }).userId ?? req.ip }), validate({ params }), wrap(async (req, res) => {
+const CheckRequestBody = z.object({
+  skillCheckOnly: z.boolean().optional(),
+}).optional()
+
+router.post('/darslik/:topicId/check', dbRateLimit({ maxPerMinute: 6, bucket: 'darslik-check', keyFn: req => (req as { userId?: string }).userId ?? req.ip }), validate({ params, body: CheckRequestBody }), wrap(async (req, res) => {
   const topicId = req.params.topicId as string
   await requireTopicAccess((req as unknown as { userId: string }).userId, topicId)
 
@@ -158,7 +163,11 @@ router.post('/darslik/:topicId/check', dbRateLimit({ maxPerMinute: 6, bucket: 'd
   if (!check) throw new AppError(503, 'PRACTICE_UNAVAILABLE')
   const parsed = DarslikCheckSchema.safeParse(check)
   if (!parsed.success) throw new AppError(503, 'PRACTICE_UNAVAILABLE')
-  res.json(publicDarslikCheck(parsed.data, darslikCheckHash(parsed.data)))
+  const revision = darslikCheckHash(parsed.data)
+  const payload = req.body?.skillCheckOnly === true && parsed.data.format === 'lesson'
+    ? { ...parsed.data, questions: sliceDarslikSkillCheckQuestions(parsed.data.questions) }
+    : parsed.data
+  res.json(publicDarslikCheck(payload, revision))
 }))
 
 const AnswerBody = z.object({
@@ -199,7 +208,7 @@ router.post('/darslik/:topicId/answer', dbRateLimit({ maxPerMinute: 60, bucket: 
   })
 }))
 
-router.post('/darslik/:topicId/submit', dbRateLimit({ maxPerMinute: 20, bucket: 'darslik-submit', keyFn: req => (req as { userId?: string }).userId ?? req.ip }), validate({ params, body: z.object({ answers: DarslikAnswersSchema, revision: CheckRevision.optional() }) }), wrap(async (req, res) => {
+router.post('/darslik/:topicId/submit', dbRateLimit({ maxPerMinute: 20, bucket: 'darslik-submit', keyFn: req => (req as { userId?: string }).userId ?? req.ip }), validate({ params, body: z.object({ answers: DarslikAnswersSchema, revision: CheckRevision.optional(), skillCheckOnly: z.boolean().optional() }) }), wrap(async (req, res) => {
   const userId = (req as unknown as { userId: string }).userId
   const topicId = req.params.topicId as string
   const passedTopics = await requireTopicAccess(userId, topicId)
@@ -207,12 +216,15 @@ router.post('/darslik/:topicId/submit', dbRateLimit({ maxPerMinute: 20, bucket: 
   if (!stored) throw new AppError(409, 'PRACTICE_NOT_STARTED')
   assertCheckRevision(stored, req.body.revision)
   const { check } = stored
+  const targetCheck = req.body.skillCheckOnly === true && check.format === 'lesson'
+    ? { ...check, questions: sliceDarslikSkillCheckQuestions(check.questions) }
+    : check
   const answers = req.body.answers as Record<string, DarslikAnswerValue>
-  if (!check.questions.every(question => isDarslikAnswerComplete(question, answers[question.id]))) {
+  if (!targetCheck.questions.every(question => isDarslikAnswerComplete(question, answers[question.id]))) {
     throw new AppError(400, 'PRACTICE_INCOMPLETE')
   }
 
-  const result = gradeDarslikCheck(check, answers)
+  const result = gradeDarslikCheck(targetCheck, answers)
   const alreadyPassed = passedTopics.includes(topicId)
   let xpEarned = 0
   let lessonXpEarned = 0

@@ -13,6 +13,7 @@ import {
   BrilliantConfettiBurstIcon,
   BrilliantPracticeHeader,
 } from '../../shared/components/BrilliantPracticeChrome'
+import { preloadBrilliantEndstateAssets } from '../../shared/components/BrilliantEndstateRive'
 import { PathMascot } from '../lessons'
 
 export interface Phase1WhyInfo {
@@ -128,6 +129,10 @@ export function BrilliantPhase1Shell({
   const dockState = checked === 'correct' ? 'correct' : checked === 'wrong' ? 'wrong' : 'exercise'
 
   useEffect(() => {
+    preloadBrilliantEndstateAssets(['progress-intro'])
+  }, [])
+
+  useEffect(() => {
     if (showExit || showWhy) return
     const id = Symbol('brilliant-phase1-shell')
     return registerModal(id, () => setShowExit(true))
@@ -224,7 +229,7 @@ export function BrilliantPhase1Shell({
                 className="brilliant-practice-check flex-1 cursor-pointer text-[16.5px]"
               >
                 {isFinalStep
-                  ? (finalCtaLabel ?? (isRu ? 'К проверке знаний' : 'Bilim sinoviga o‘tish'))
+                  ? (finalCtaLabel ?? (isRu ? 'Продолжить' : 'Davom etish'))
                   : (isRu ? 'Продолжить' : 'Davom etish')}
               </button>
             </div>

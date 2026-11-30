@@ -25,6 +25,7 @@ import {
   resolveBrilliantLeagueId,
 } from '../profile'
 import { BrilliantEndstateShell } from '../../shared/components/BrilliantEndstateShell'
+import { BrilliantEndstateRive, preloadBrilliantEndstateAssets } from '../../shared/components/BrilliantEndstateRive'
 import { BrilliantExitDialog, BrilliantWhyModal } from '../../shared/components/BrilliantLessonChrome'
 import {
   BrilliantConfettiBurstIcon,
@@ -46,6 +47,7 @@ import { RUSSIAN_SUBJECT_ID } from '../../../shared/subjects'
 import {
   DARSLIK_LESSON_XP_MAX,
   isDarslikPublicAnswerComplete,
+  sliceDarslikSkillCheckQuestions,
   type DarslikAnswerFeedback,
   type DarslikAnswerValue,
   type DarslikAnswers,
@@ -219,16 +221,43 @@ export default function LessonRunner({
   const [speaking, setSpeaking] = useState(false)
   /** Admin darsni o'rtada regeneratsiya qildi — yangi versiya yuklandi. */
   const [checkUpdated, setCheckUpdated] = useState(false)
-  const [skillCheckIntroOpen, setSkillCheckIntroOpen] = useState(Boolean(phase1Completed && !isPractice))
+  const isSkillCheckOnly = Boolean(phase1Completed && !isPractice)
+  const [skillCheckIntroOpen, setSkillCheckIntroOpen] = useState(isSkillCheckOnly)
+  const [skillCheckTimerDone, setSkillCheckTimerDone] = useState(false)
+
+  useEffect(() => {
+    if (!isSkillCheckOnly) return
+    preloadBrilliantEndstateAssets(['progress-intro'])
+  }, [isSkillCheckOnly])
+
+  useEffect(() => {
+    if (!skillCheckIntroOpen) {
+      setSkillCheckTimerDone(false)
+      return
+    }
+    playSound('start-lesson')
+    const id = window.setTimeout(() => setSkillCheckTimerDone(true), 2100)
+    return () => window.clearTimeout(id)
+  }, [skillCheckIntroOpen])
+
+  useEffect(() => {
+    if (skillCheckIntroOpen && skillCheckTimerDone && !loading && check) {
+      setSkillCheckIntroOpen(false)
+    }
+  }, [skillCheckIntroOpen, skillCheckTimerDone, loading, check])
+
+  useEffect(() => {
+    if (loadError && skillCheckIntroOpen) setSkillCheckIntroOpen(false)
+  }, [loadError, skillCheckIntroOpen])
 
   const lesson = check?.format === 'lesson'
   const total = check?.questions.length ?? 0
   const { phase1Count, phase2Count } = useMemo(() => {
-    if (phase1Completed && lesson && !isPractice) {
+    if (isSkillCheckOnly && lesson) {
       return { phase1Count: 0, phase2Count: total }
     }
     return splitLessonPhases(total, Boolean(lesson) && !isPractice)
-  }, [isPractice, lesson, phase1Completed, total])
+  }, [isPractice, isSkillCheckOnly, lesson, total])
   const isPhase2 = Boolean(lesson && phase2Count > 0 && index >= phase1Count)
   const isCheckpointStep = Boolean(lesson && (isPractice || isPhase2))
   const dotIdx = isPhase2 ? index - phase1Count : -1
@@ -312,17 +341,24 @@ export default function LessonRunner({
         .catch(() => {})
     }
 
-    api.getDarslikCheck(topicId)
+    const checkReq = isSkillCheckOnly
+      ? api.getDarslikCheck(topicId, { skillCheckOnly: true })
+      : api.getDarslikCheck(topicId)
+
+    checkReq
       .then((loaded) => {
         if (cancelled) return
-        setCheck(loaded)
+        const normalized = isSkillCheckOnly && loaded.format === 'lesson'
+          ? { ...loaded, questions: sliceDarslikSkillCheckQuestions(loaded.questions) }
+          : loaded
+        setCheck(normalized)
         onReadyRef.current?.()
         if (!startedTracked.current) {
           startedTracked.current = true
           track('lesson_start', {
             topic_id: topicId,
-            format: loaded.format === 'lesson' ? 'lesson' : 'legacy',
-            total: loaded.questions.length,
+            format: normalized.format === 'lesson' ? 'lesson' : 'legacy',
+            total: normalized.questions.length,
           })
         }
       })
@@ -335,7 +371,7 @@ export default function LessonRunner({
       .finally(() => { if (!cancelled) setLoading(false) })
 
     return () => { cancelled = true }
-  }, [topicId, reload, userId])
+  }, [topicId, reload, userId, isSkillCheckOnly])
 
   // Yangi mashqda scroll tepaga va sarlavhaga fokus (klaviatura/screen reader).
   useEffect(() => {
@@ -362,9 +398,11 @@ export default function LessonRunner({
     setSubmitting(true)
     setSubmitError(false)
     try {
-      const graded = check.revision
-        ? await api.submitDarslikCheck(topicId, answers, check.revision)
-        : await api.submitDarslikCheck(topicId, answers)
+      const graded = isSkillCheckOnly
+        ? await api.submitDarslikCheck(topicId, answers, check.revision, { skillCheckOnly: true })
+        : check.revision
+          ? await api.submitDarslikCheck(topicId, answers, check.revision)
+          : await api.submitDarslikCheck(topicId, answers)
       setResult(graded)
       setEndstateIdx(0)
       setStreakGlow(false)
@@ -453,7 +491,7 @@ export default function LessonRunner({
     } finally {
       setSubmitting(false)
     }
-  }, [answers, check, earnedLessonXp, isPractice, lesson, onPassed, submitting, topicId])
+  }, [answers, check, earnedLessonXp, isPractice, isSkillCheckOnly, lesson, onPassed, submitting, topicId])
 
   const checkAnswer = useCallback(async () => {
     const value = current ? answers[current.id] : undefined
@@ -698,6 +736,41 @@ export default function LessonRunner({
       </div>
     </div>
   )
+
+  if (skillCheckIntroOpen && !isPractice && !loadError) {
+    const isRu = lang === 'ru'
+    const dark = typeof document !== 'undefined' && document.body.dataset.theme === 'dark'
+    const blockNum = Number(topicId.split(':')[0])
+    const colorVariant = Number.isFinite(blockNum) && blockNum > 0 ? (blockNum - 1) % 6 : 0
+    return (
+      <div
+        className="fixed inset-0 z-[65] flex flex-col items-center justify-center bg-pcanvas px-6 text-center text-pfg"
+        data-testid="skill-check-interstitial"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="skill-check-title"
+        onClick={() => {
+          if (!loading && check) setSkillCheckIntroOpen(false)
+        }}
+      >
+        <div className="size-[240px]">
+          <BrilliantEndstateRive
+            kind="progress-intro"
+            label={isRu ? 'Проверка знаний' : 'Bilim sinovi'}
+            variant={colorVariant}
+            dark={dark}
+            className="size-full"
+          />
+        </div>
+        <h2
+          id="skill-check-title"
+          className="mt-2 font-display text-[26px] font-extrabold leading-tight tracking-tight text-pfg"
+        >
+          {isRu ? 'Проверка знаний' : 'Bilim sinovi'}
+        </h2>
+      </div>
+    )
+  }
 
   if (loading) {
     return (
@@ -1032,80 +1105,6 @@ export default function LessonRunner({
   }
 
   if (lesson) {
-    if (skillCheckIntroOpen && !isPractice) {
-      const isRu = lang === 'ru'
-      return (
-        <div
-          className="brilliant-practice-runner fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg"
-          data-testid="skill-check-interstitial"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="skill-check-title"
-        >
-          {header}
-
-          <div className="mx-auto flex w-full max-w-[460px] flex-1 flex-col items-center justify-center px-6 text-center">
-            <div className="relative mb-7 grid size-32 place-items-center" aria-hidden="true">
-              <div className="absolute inset-0 rounded-full bg-[rgb(var(--p-success-rgb)/0.12)]" />
-              <div className="absolute inset-3.5 rounded-full border-2 border-[rgb(var(--p-success-rgb)/0.35)] bg-pcard shadow-sm" />
-              <svg viewBox="0 0 80 80" className="relative size-20">
-                <circle cx="40" cy="40" r="24" fill="none" stroke="#21c65b" strokeWidth="5" opacity="0.28" />
-                <circle cx="40" cy="40" r="14" fill="none" stroke="#21c65b" strokeWidth="5" />
-                <circle cx="40" cy="40" r="6" fill="#21c65b" />
-                <circle cx="24" cy="18" r="3.5" fill="#f5c417" />
-                <circle cx="60" cy="22" r="3" fill="#3557ff" />
-                <circle cx="58" cy="60" r="3.5" fill="#21c65b" />
-              </svg>
-            </div>
-
-            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[rgb(var(--p-success-rgb)/0.14)] px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-wider text-psuccess">
-              {isRu ? `${total} заданий · без подсказок` : `${total} ta savol · yordamsiz`}
-            </span>
-
-            <h2
-              id="skill-check-title"
-              className="font-display text-[30px] font-extrabold leading-tight tracking-tight text-pfg"
-            >
-              {isRu ? 'Проверка знаний' : 'Bilim sinovi'}
-            </h2>
-
-            <p className="mt-3 max-w-[320px] text-[16px] leading-relaxed text-pmuted">
-              {isRu
-                ? 'Теперь проверим, что вы усвоили в этом уроке — самостоятельно!'
-                : 'Endi ushbu darsda o‘rganganlaringizni mustaqil sinab ko‘ramiz!'}
-            </p>
-          </div>
-
-          <div className="brilliant-practice-dock px-4 py-4 pb-[calc(1.125rem+var(--safe-bottom,0px))]" data-state="exercise">
-            <div className="mx-auto w-full max-w-[460px]">
-              <Button
-                size="lg"
-                block
-                sheen={false}
-                className="brilliant-practice-check w-full"
-                onClick={() => {
-                  playSound('start-lesson')
-                  haptics.impact('medium')
-                  setSkillCheckIntroOpen(false)
-                }}
-              >
-                {isRu ? 'Начать' : 'Boshlash'}
-              </Button>
-            </div>
-          </div>
-
-          <BrilliantExitDialog
-            open={showExitConfirm}
-            onStay={() => setShowExitConfirm(false)}
-            onLeave={() => {
-              setShowExitConfirm(false)
-              onClose()
-            }}
-          />
-        </div>
-      )
-    }
-
     if (!current) return null
     const isLast = index + 1 >= check.questions.length
     const isPhase1WrongDock = Boolean(!isCheckpointStep && phase === 'feedback' && feedback && !feedback.correct && !revealed)

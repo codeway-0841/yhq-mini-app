@@ -402,18 +402,33 @@ export function dbToQuestion(q: DbQuestion, lang: 'uz' | 'ru'): Question {
 
 export const api = {
   getDarslikProgress: () => request<{ passed: string[] }>('GET', '/darslik/progress'),
-  getDarslikCheck: (topicId: string) => request<DarslikPublicCheck>('POST', `/darslik/${encodeURIComponent(topicId)}/check`, {}, 55_000),
+  getDarslikCheck: (topicId: string, opts?: { skillCheckOnly?: boolean }) =>
+    request<DarslikPublicCheck>(
+      'POST',
+      `/darslik/${encodeURIComponent(topicId)}/check`,
+      opts?.skillCheckOnly ? { skillCheckOnly: true } : {},
+      55_000,
+    ),
   checkDarslikExercise: (topicId: string, exerciseId: string, answer: DarslikAnswerValue, revision?: string) =>
     request<DarslikAnswerFeedback>(
       'POST',
       `/darslik/${encodeURIComponent(topicId)}/answer`,
       revision ? { exerciseId, answer, revision } : { exerciseId, answer },
     ),
-  submitDarslikCheck: (topicId: string, answers: DarslikAnswers, revision?: string) =>
+  submitDarslikCheck: (
+    topicId: string,
+    answers: DarslikAnswers,
+    revision?: string,
+    opts?: { skillCheckOnly?: boolean },
+  ) =>
     request<DarslikCheckResult>(
       'POST',
       `/darslik/${encodeURIComponent(topicId)}/submit`,
-      revision ? { answers, revision } : { answers },
+      {
+        answers,
+        ...(revision ? { revision } : {}),
+        ...(opts?.skillCheckOnly ? { skillCheckOnly: true } : {}),
+      },
     ),
   /**
    * Serverless backend'ni "uyg'otish" — fire-and-forget (javob MUHIM EMAS).
