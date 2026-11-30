@@ -110,10 +110,10 @@ export default function LessonExercise({
                     : isSelected && outcome === 'revealed'
                     ? 'border-2 border-psuccess bg-psurface text-pfg'
                     : isSelected
-                    ? 'border-2 border-pprimary bg-[rgb(var(--p-primary-rgb)/0.1)] text-pfg shadow-[0_2px_0_var(--p-primary)]'
+                    ? 'border-2 border-pprimary bg-[rgb(var(--p-primary-rgb)/0.12)] text-pfg shadow-[0_3px_0_var(--p-primary)]'
                     : outcome
-                    ? 'bg-pcard text-pfg opacity-55 shadow-none'
-                    : 'bg-pcard text-pfg shadow-[0_2px_0_0_rgb(0_0_0/0.06)] dark:shadow-[0_2px_0_0_rgb(0_0_0/0.35)] hover:bg-psurface',
+                    ? 'border-2 border-pline bg-pcard text-pfg opacity-55 shadow-none'
+                    : 'border-2 border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] hover:bg-psurface active:translate-y-[2px] active:shadow-none',
                 )}
               >
                 <span
@@ -153,12 +153,103 @@ export default function LessonExercise({
   if (exercise.kind === 'input') {
     const text = typeof value === 'string' ? value : ''
     const isNumericPrompt = /(?:запиши\s+число|сколько\s+(?:звуков|букв|слогов)|число\s+звуков|raqam\s+yoz)/i.test(exercise.prompt)
+
+    if (isNumericPrompt) {
+      const appendDigit = (digit: string) => {
+        if (locked || text.length >= 6) return
+        playSound('assessment-click-option-1')
+        haptics.impact('light')
+        onChange(text + digit)
+      }
+      const backspace = () => {
+        if (locked || !text) return
+        playSound('skip')
+        haptics.impact('light')
+        onChange(text.slice(0, -1))
+      }
+      const clearAll = () => {
+        if (locked || !text) return
+        playSound('skip')
+        haptics.impact('light')
+        onChange('')
+      }
+      return (
+        <div className="flex flex-col gap-4" data-testid="numeric-keypad">
+          <div className="mx-auto w-full max-w-[260px]">
+            <input
+              type="text"
+              inputMode="none"
+              disabled={locked}
+              value={text}
+              onChange={(event) => onChange(event.target.value)}
+              placeholder={tt('rusDarslikCheckInputPlaceholder')}
+              aria-label={exercise.prompt}
+              autoComplete="off"
+              spellCheck={false}
+              className={cn(
+                'h-16 w-full rounded-2xl border-2 bg-pcard px-4 text-center font-display text-[28px] font-black tracking-wide text-pfg outline-none transition-colors placeholder:font-sans placeholder:text-[15px] placeholder:font-medium placeholder:text-psubtle',
+                outcome === 'correct' || outcome === 'revealed'
+                  ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.14)] text-psuccess'
+                  : outcome === 'wrong'
+                    ? 'border-[#eab308] bg-[rgb(234_179_8/0.14)]'
+                    : outcome === 'phase2_wrong'
+                      ? 'border-[rgb(var(--p-danger-rgb)/0.6)] bg-psurface'
+                      : text
+                        ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.1)]'
+                        : 'border-pline',
+              )}
+            />
+          </div>
+
+          {!locked && (
+            <div className="grid grid-cols-3 gap-2.5 rounded-3xl bg-psurface p-3">
+              {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
+                <button
+                  key={digit}
+                  type="button"
+                  onClick={() => appendDigit(digit)}
+                  className="h-14 cursor-pointer rounded-2xl border-2 border-pline bg-pcard font-display text-[22px] font-extrabold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none"
+                >
+                  {digit}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={clearAll}
+                disabled={!text}
+                aria-label={tt('rusDarslikLessonClear')}
+                className="flex h-14 cursor-pointer items-center justify-center rounded-2xl border-2 border-pline bg-pcard text-[14px] font-extrabold text-pmuted shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none disabled:opacity-40"
+              >
+                <Eraser size={18} strokeWidth={2.3} />
+              </button>
+              <button
+                type="button"
+                onClick={() => appendDigit('0')}
+                className="h-14 cursor-pointer rounded-2xl border-2 border-pline bg-pcard font-display text-[22px] font-extrabold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none"
+              >
+                0
+              </button>
+              <button
+                type="button"
+                onClick={backspace}
+                disabled={!text}
+                aria-label="Backspace"
+                className="flex h-14 cursor-pointer items-center justify-center rounded-2xl border-2 border-pline bg-pcard text-[18px] font-extrabold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none disabled:opacity-40"
+              >
+                ⌫
+              </button>
+            </div>
+          )}
+        </div>
+      )
+    }
+
     return (
       <div className="flex flex-col gap-2.5 rounded-3xl bg-pcard p-3.5 shadow-xs">
         <div className="relative">
           <input
             type="text"
-            inputMode={isNumericPrompt ? 'numeric' : 'text'}
+            inputMode="text"
             disabled={locked}
             value={text}
             onChange={(event) => onChange(event.target.value)}
@@ -174,7 +265,7 @@ export default function LessonExercise({
             className="w-full rounded-2xl bg-psurface px-4 py-3.5 text-[16px] font-semibold text-pfg outline-none ring-2 ring-transparent transition-[background-color,box-shadow] duration-150 placeholder:font-normal placeholder:text-psubtle focus:bg-pcanvas focus:ring-pprimary disabled:opacity-70"
           />
         </div>
-        {!locked && !isNumericPrompt && (
+        {!locked && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5" aria-hidden="true">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-psubtle">
@@ -255,7 +346,7 @@ export default function LessonExercise({
           ))}
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 pt-1">
+        <div className="flex min-h-[96px] flex-wrap content-center justify-center gap-2 rounded-3xl bg-psurface p-3.5">
           {exercise.tokens.map((token, index) => {
             const limit = exercise.tokens.filter(item => item === token).length
             const isUsed = (used.get(token) ?? 0) >= limit
@@ -270,10 +361,10 @@ export default function LessonExercise({
                   onChange([...chosen, token])
                 }}
                 className={cn(
-                  'rounded-xl px-3.5 py-2.5 text-[14px] font-bold transition-[transform,background-color,opacity]',
+                  'rounded-xl border-2 px-3.5 py-2 text-[14px] font-bold transition-[transform,background-color,opacity]',
                   isUsed
-                    ? 'cursor-default bg-psurface text-psubtle opacity-40'
-                    : 'cursor-pointer bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] hover:bg-psurface active:translate-y-[2px] active:shadow-none',
+                    ? 'cursor-default border-transparent bg-pcard text-psubtle opacity-35'
+                    : 'cursor-pointer border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] hover:bg-psurface active:translate-y-[2px] active:shadow-none',
                 )}
               >
                 {token}

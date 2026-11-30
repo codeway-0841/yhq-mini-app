@@ -22,6 +22,10 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
     const onStartPractice = vi.fn()
     render(<ZvukiBukvyInteractivePhase1 onClose={onClose} onStartPractice={onStartPractice} />)
 
+    // Step 0: 1:1 Brilliant Intro screen
+    expect(screen.getByText(/Tovushlar va harflar/i)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
     // Enter wrong counts (2, 2 instead of 3, 3 for ДОМ)
     fireEvent.click(screen.getByRole('button', { name: '2' }))
     fireEvent.click(screen.getByRole('button', { name: '2' }))

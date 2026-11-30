@@ -226,9 +226,9 @@ export default function LessonRunner({
   const [skillCheckTimerDone, setSkillCheckTimerDone] = useState(false)
 
   useEffect(() => {
-    if (!isSkillCheckOnly) return
+    if (isPractice) return
     preloadBrilliantEndstateAssets(['progress-intro'])
-  }, [isSkillCheckOnly])
+  }, [isPractice])
 
   useEffect(() => {
     if (!skillCheckIntroOpen) {
@@ -555,14 +555,19 @@ export default function LessonRunner({
       return
     }
     stopSpeaking()
-    setIndex((value) => value + 1)
+    const nextIdx = index + 1
+    const enteringPhase2 = Boolean(lesson && !isPractice && !isSkillCheckOnly && phase2Count > 0 && nextIdx === phase1Count)
+    setIndex(nextIdx)
     setPhase('exercise')
     setFeedback(null)
     setLastCheckXp(0)
     setRevealed(false)
     setShowExplanation(false)
     setAnswerError(false)
-  }, [check, index, submit])
+    if (enteringPhase2) {
+      setSkillCheckIntroOpen(true)
+    }
+  }, [check, index, isPractice, isSkillCheckOnly, lesson, phase1Count, phase2Count, submit])
 
   const retry = useCallback(() => {
     stopSpeaking()
@@ -737,7 +742,7 @@ export default function LessonRunner({
     </div>
   )
 
-  if (skillCheckIntroOpen && !isPractice && !loadError) {
+  const skillCheckOverlay = skillCheckIntroOpen && !isPractice && !loadError ? (() => {
     const isRu = lang === 'ru'
     const dark = typeof document !== 'undefined' && document.body.dataset.theme === 'dark'
     const blockNum = Number(topicId.split(':')[0])
@@ -770,9 +775,10 @@ export default function LessonRunner({
         </h2>
       </div>
     )
-  }
+  })() : null
 
   if (loading) {
+    if (skillCheckOverlay) return skillCheckOverlay
     return (
       <div className="fixed inset-0 z-[60] flex items-center justify-center bg-pcanvas">
         <span className="size-8 animate-spin rounded-full border-3 border-pprimary border-t-transparent" />
@@ -1148,8 +1154,8 @@ export default function LessonRunner({
       >
         {header}
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-[calc(7.5rem+var(--safe-bottom,0px))]">
-          <div className="mx-auto w-full max-w-[460px]">
+        <div ref={scrollRef} className="flex flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-3 pb-[calc(7.5rem+var(--safe-bottom,0px))]">
+          <div className="mx-auto flex w-full max-w-[460px] flex-1 flex-col">
             {checkUpdated && (
               <p
                 role="status"
@@ -1160,13 +1166,13 @@ export default function LessonRunner({
               </p>
             )}
 
-            <div key={current.id} className="brilliant-practice-question-enter">
+            <div key={current.id} className="brilliant-practice-question-enter flex flex-1 flex-col">
               <h3
                 id="lesson-runner-title"
                 ref={headingRef}
                 tabIndex={-1}
                 className={cn(
-                  'mb-6 mt-5 leading-snug text-pfg focus-visible:outline-none',
+                  'mb-6 mt-2 leading-snug text-pfg focus-visible:outline-none',
                   isCheckpointStep
                     ? 'text-[22px] font-bold tracking-tight sm:text-[24px]'
                     : 'text-[19px] font-semibold sm:text-[21px]',
@@ -1175,7 +1181,7 @@ export default function LessonRunner({
                 {current.prompt}
               </h3>
 
-              <div>
+              <div className="flex flex-1 flex-col justify-center">
                 <LessonExercise
                   key={current.id}
                   exercise={current}
@@ -1449,6 +1455,7 @@ export default function LessonRunner({
             zIndex={80}
           />
         )}
+        {skillCheckOverlay}
       </div>
     )
   }

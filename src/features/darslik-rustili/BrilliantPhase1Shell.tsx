@@ -124,8 +124,10 @@ export function BrilliantPhase1Shell({
   const lang = useAppStore((s) => s.settings.language)
   const tt = useT(lang)
   const isRu = lang === 'ru'
-  const completedSteps = stepIndex + (isInfoStep || checked === 'correct' ? 1 : 0)
-  const progressPct = Math.max(6, Math.min(100, Math.round((completedSteps / Math.max(1, totalSteps)) * 100)))
+  const completedSteps = stepIndex + (checked === 'correct' ? 1 : stepIndex > 0 && isInfoStep ? 1 : 0)
+  const progressPct = stepIndex === 0 && !checked
+    ? 4
+    : Math.max(8, Math.min(100, Math.round((completedSteps / Math.max(1, totalSteps)) * 100)))
   const dockState = checked === 'correct' ? 'correct' : checked === 'wrong' ? 'wrong' : 'exercise'
 
   useEffect(() => {

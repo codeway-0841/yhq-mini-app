@@ -12,8 +12,8 @@ interface ZvukiBukvyInteractivePhase1Props {
   onStartPractice: () => void
 }
 
-type StepId = 'dom' | 'yozh' | 'reveal' | 'den' | 'solnce' | 'summary'
-const STEPS: readonly StepId[] = ['dom', 'yozh', 'reveal', 'den', 'solnce', 'summary']
+type StepId = 'intro' | 'dom' | 'yozh' | 'reveal' | 'den' | 'solnce' | 'summary'
+const STEPS: readonly StepId[] = ['intro', 'dom', 'yozh', 'reveal', 'den', 'solnce', 'summary']
 const NUMBER_BANK = [2, 3, 4, 5] as const
 
 function LiveWordScale({
@@ -124,6 +124,7 @@ export function ZvukiBukvyInteractivePhase1({
   const isRu = lang === 'ru'
 
   const [stepIdx, setStepIdx] = useState(0)
+  const [introAlt, setIntroAlt] = useState(false)
   const [slotA, setSlotA] = useState<number | null>(null)
   const [slotB, setSlotB] = useState<number | null>(null)
   const [silentIdx, setSilentIdx] = useState<number | null>(null)
@@ -132,6 +133,12 @@ export function ZvukiBukvyInteractivePhase1({
   const [showWhy, setShowWhy] = useState(false)
 
   const step = STEPS[stepIdx]
+
+  useEffect(() => {
+    if (step !== 'intro') return
+    const id = window.setInterval(() => setIntroAlt((v) => !v), 1700)
+    return () => window.clearInterval(id)
+  }, [step])
 
   useEffect(() => {
     if (step === 'dom') speak('дом', 'ru')
@@ -230,7 +237,7 @@ export function ZvukiBukvyInteractivePhase1({
     <BrilliantPhase1Shell
       stepIndex={stepIdx}
       totalSteps={STEPS.length}
-      isInfoStep={step === 'reveal' || step === 'summary'}
+      isInfoStep={step === 'intro' || step === 'reveal' || step === 'summary'}
       isFinalStep={step === 'summary'}
       canCheck={canCheck}
       checked={checked}
@@ -244,6 +251,26 @@ export function ZvukiBukvyInteractivePhase1({
       onAdvance={advance}
       onClose={onClose}
     >
+      {step === 'intro' && (
+        <div className="flex flex-col gap-5">
+          <LiveWordScale
+            word={introAlt ? 'ЁЖ' : 'ДОМ'}
+            lettersCount={introAlt ? 2 : 3}
+            soundsCount={3}
+            status="idle"
+            isRu={isRu}
+          />
+          <h1 className="font-display text-[30px] font-extrabold leading-tight tracking-tight text-pfg">
+            {isRu ? 'Звуки и буквы' : 'Tovushlar va harflar'}
+          </h1>
+          <p className="text-[18px] leading-[1.55] text-pmuted">
+            {isRu
+              ? 'Почему в слове «ЁЖ» всего 2 буквы, но целых 3 звука? Сейчас проверим на весах.'
+              : 'Nega «ЁЖ» so‘zida atigi 2 ta harf, lekin 3 ta tovush bor? Hozir tarozida sinab ko‘ramiz.'}
+          </p>
+        </div>
+      )}
+
       {isScaleStep && (
         <div className="flex flex-col gap-4">
           <p className="text-[19px] font-extrabold leading-snug text-pfg">

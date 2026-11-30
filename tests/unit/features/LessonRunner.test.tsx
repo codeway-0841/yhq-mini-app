@@ -128,7 +128,14 @@ function renderRunner(overrides: Partial<{
 
 async function continueExercise(runner: HTMLElement) {
   fireEvent.click(within(runner).getByRole('button', { name: 'Davom etish' }))
-  await waitFor(() => expect(within(runner).queryByTestId('lesson-feedback')).not.toBeInTheDocument())
+  const intro = screen.queryByTestId('skill-check-interstitial')
+  if (intro) {
+    fireEvent.click(intro)
+  }
+  await waitFor(() => {
+    const active = screen.getByTestId('lesson-runner')
+    expect(within(active).queryByTestId('lesson-feedback')).not.toBeInTheDocument()
+  })
 }
 
 async function answerMcq(runner: HTMLElement, option: string) {
@@ -502,18 +509,16 @@ describe('LessonRunner — v2 Duolingo oqimi', () => {
   it('phase1Completed bo‘lganda Rive Bilim sinovi ekranini ochadi va faqat 3 ta nuqtali 2-fazadan boshlaydi', async () => {
     renderRunner({ phase1Completed: true })
 
-    const intro = await screen.findByTestId('skill-check-interstitial')
+    const runner = await screen.findByTestId('lesson-runner')
+    const intro = screen.getByTestId('skill-check-interstitial')
     expect(within(intro).getByText('Bilim sinovi')).toBeInTheDocument()
     expect(within(intro).queryByRole('button')).not.toBeInTheDocument()
     expect(api.getDarslikCheck).toHaveBeenCalledWith('1:0', { skillCheckOnly: true })
 
     // Yuklangach tap bilan darhol 1-savolga (q3 — 3 ta Skill Check savolidan birinchisiga) o‘tadi
-    await waitFor(() => {
-      fireEvent.click(intro)
-      expect(screen.getByTestId('lesson-runner')).toBeInTheDocument()
-    })
+    fireEvent.click(intro)
+    await waitFor(() => expect(screen.queryByTestId('skill-check-interstitial')).not.toBeInTheDocument())
 
-    const runner = screen.getByTestId('lesson-runner')
     expect(runner).toHaveAttribute('data-stage', 'phase2')
     expect(runner.querySelectorAll('.rus-lesson-dots i')).toHaveLength(3)
     expect(within(runner).getByText('1/3')).toBeInTheDocument()
