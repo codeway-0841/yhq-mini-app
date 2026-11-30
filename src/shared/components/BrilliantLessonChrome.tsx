@@ -182,7 +182,7 @@ export function BrilliantExitDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[520px] rounded-t-sheet bg-pcard px-6 pt-6 pb-[calc(1.25rem+var(--safe-bottom,0px))] text-pfg shadow-2xl"
+        className="w-full max-w-[520px] rounded-t-sheet border-0 bg-pcard px-6 pt-6 pb-[calc(1.25rem+var(--safe-bottom,0px))] text-pfg shadow-2xl"
       >
         {mascot ? (
           <div className="mb-3 flex justify-center">{mascot}</div>

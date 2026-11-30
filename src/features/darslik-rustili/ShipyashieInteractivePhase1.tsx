@@ -101,7 +101,7 @@ export function ShipyashieInteractivePhase1({
   const toggleItem = (id: string, say?: string) => {
     if (checked) return
     if (say) speak(say, 'ru')
-    playSound('click')
+    playSound('assessment-click-option-1')
     haptics.impact('light')
     if (step === 'discover') {
       setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
@@ -122,7 +122,7 @@ export function ShipyashieInteractivePhase1({
       ok = selected[0] === 'Ё'
     }
     setChecked(ok ? 'correct' : 'wrong')
-    playSound(ok ? 'success' : 'error')
+    playSound(ok ? 'correct' : 'incorrect')
     if (ok) haptics.success()
     else haptics.error()
   }

@@ -100,6 +100,7 @@ function resultFor(passed: boolean): DarslikCheckResult {
 
 function renderRunner(overrides: Partial<{
   mode: 'lesson' | 'practice'
+  phase1Completed: boolean
   onClose: () => void
   onPassed: () => void
   onNext: () => void
@@ -114,6 +115,7 @@ function renderRunner(overrides: Partial<{
       topicId="1:0"
       title="ЗВУКИ И БУКВЫ"
       mode={overrides.mode}
+      phase1Completed={overrides.phase1Completed}
       onClose={onClose}
       onPassed={onPassed}
       onNext={onNext}
@@ -495,5 +497,22 @@ describe('LessonRunner — v2 Duolingo oqimi', () => {
     const res = await screen.findByTestId('lesson-result')
     expect(within(res).getByText('Ajoyib!')).toBeInTheDocument()
     expect(within(res).getByText('Shu sur’atda davom eting')).toBeInTheDocument()
+  })
+
+  it('phase1Completed bo‘lganda avval Bilim sinovi ekranini ochadi va to‘g‘ridan-to‘g‘ri 2-fazadan boshlaydi', async () => {
+    renderRunner({ phase1Completed: true })
+
+    const intro = await screen.findByTestId('skill-check-interstitial')
+    expect(within(intro).getByText('Bilim sinovi')).toBeInTheDocument()
+    expect(within(intro).getByText('5 ta savol · yordamsiz')).toBeInTheDocument()
+
+    fireEvent.click(within(intro).getByRole('button', { name: 'Boshlash' }))
+    const runner = await screen.findByTestId('lesson-runner')
+    expect(runner).toHaveAttribute('data-stage', 'phase2')
+
+    // 1-savolda xato bersak ham 2-faza (Skill Check): Qayta urinishsiz Noto‘g‘ri chiqadi
+    await answerMcq(runner, 'Буквы')
+    expect(within(runner).getByText('Noto‘g‘ri')).toBeInTheDocument()
+    expect(within(runner).queryByRole('button', { name: 'Qayta urinish' })).not.toBeInTheDocument()
   })
 })

@@ -62,7 +62,7 @@ export function GlasnyeInteractivePhase1({ onClose, onStartPractice }: Phase1Les
     if (checked) return
     setLastSound(isVowel ? 'vowel' : 'consonant')
     speak(ch, 'ru')
-    playSound('click')
+    playSound('assessment-click-option-1')
     haptics.impact('light')
     setPicked((prev) => (prev.includes(ch) ? prev.filter((x) => x !== ch) : [...prev, ch]))
   }
@@ -77,7 +77,7 @@ export function GlasnyeInteractivePhase1({ onClose, onStartPractice }: Phase1Les
       ok = picked.length === 3 && ['А', 'И', 'О'].every((c) => picked.includes(c))
     }
     setChecked(ok ? 'correct' : 'wrong')
-    playSound(ok ? 'success' : 'error')
+    playSound(ok ? 'correct' : 'incorrect')
     if (ok) haptics.success()
     else haptics.error()
   }
@@ -195,7 +195,7 @@ export function GlasnyeInteractivePhase1({ onClose, onStartPractice }: Phase1Les
                 <button
                   key={val}
                   type="button"
-                  onClick={() => { if (!checked) { playSound('click'); haptics.impact('light'); setPicked([val]) } }}
+                  onClick={() => { if (!checked) { playSound('assessment-click-option-1'); haptics.impact('light'); setPicked([val]) } }}
                   className={cn(
                     'h-16 cursor-pointer rounded-2xl border-2 font-display text-[24px] font-black transition-transform',
                     checked === 'correct' && val === '6'
@@ -328,7 +328,7 @@ export function TvyordyeMyagkieInteractivePhase1({ onClose, onStartPractice }: P
   const toggle = (ch: string) => {
     if (checked) return
     speak(ch, 'ru')
-    playSound('click')
+    playSound('assessment-click-option-1')
     haptics.impact('light')
     setPicked((prev) => (prev.includes(ch) ? prev.filter((x) => x !== ch) : [...prev, ch]))
   }
@@ -338,7 +338,7 @@ export function TvyordyeMyagkieInteractivePhase1({ onClose, onStartPractice }: P
     if (step === 'soft_vowels') ok = picked.length === 3 && ['Е', 'Ё', 'Я'].every((c) => picked.includes(c))
     else if (step === 'always_hard') ok = picked.length === 3 && ['Ж', 'Ш', 'Ц'].every((c) => picked.includes(c))
     setChecked(ok ? 'correct' : 'wrong')
-    playSound(ok ? 'success' : 'error')
+    playSound(ok ? 'correct' : 'incorrect')
     if (ok) haptics.success()
     else haptics.error()
   }
@@ -394,7 +394,7 @@ export function TvyordyeMyagkieInteractivePhase1({ onClose, onStartPractice }: P
               const next = !softDemo
               setSoftDemo(next)
               speak(next ? 'мять' : 'мат', 'ru')
-              playSound('click')
+              playSound('assessment-click-option-1')
               haptics.impact(next ? 'light' : 'medium')
             }}
             className="cursor-pointer"
@@ -535,7 +535,7 @@ export function ZvonkieGlukhieInteractivePhase1({ onClose, onStartPractice }: Ph
     else if (step === 'devoice') ok = picked[0] === 'т'
     else if (step === 'voice_up') ok = picked[0] === 'п'
     setChecked(ok ? 'correct' : 'wrong')
-    playSound(ok ? 'success' : 'error')
+    playSound(ok ? 'correct' : 'incorrect')
     if (ok) haptics.success()
     else haptics.error()
   }
@@ -617,7 +617,7 @@ export function ZvonkieGlukhieInteractivePhase1({ onClose, onStartPractice }: Ph
                   onClick={() => {
                     if (checked) return
                     speak(ch, 'ru')
-                    playSound('click')
+                    playSound('assessment-click-option-1')
                     haptics.impact(voiced ? 'medium' : 'light')
                     setPicked((p) => (p.includes(ch) ? p.filter((x) => x !== ch) : [...p, ch]))
                   }}
@@ -662,7 +662,7 @@ export function ZvonkieGlukhieInteractivePhase1({ onClose, onStartPractice }: Ph
                 <button
                   key={s}
                   type="button"
-                  onClick={() => { if (!checked) { speak(s, 'ru'); playSound('click'); haptics.impact('light'); setPicked([s]) } }}
+                  onClick={() => { if (!checked) { speak(s, 'ru'); playSound('assessment-click-option-1'); haptics.impact('light'); setPicked([s]) } }}
                   className={cn(
                     'h-16 cursor-pointer rounded-2xl border-2 font-display text-[25px] font-black transition-transform',
                     on ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.16)] text-pprimary -translate-y-1' : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] active:translate-y-[2px] active:shadow-none',
@@ -751,7 +751,7 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
     if (step === 'wave') ok = picked.length === 2 && picked.includes('М') && picked.includes('Р')
     else if (step === 'limon') ok = picked.length === 3 && ['0', '2', '4'].every((id) => picked.includes(id))
     setChecked(ok ? 'correct' : 'wrong')
-    playSound(ok ? 'success' : 'error')
+    playSound(ok ? 'correct' : 'incorrect')
     if (ok) haptics.success()
     else haptics.error()
   }
@@ -830,7 +830,7 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
                     if (checked) return
                     setLastPad(p.ch)
                     speak(p.ch, 'ru')
-                    playSound('click')
+                    playSound('assessment-click-option-1')
                     haptics.impact('light')
                     setPicked((prev) => (prev.includes(p.ch) ? prev.filter((x) => x !== p.ch) : [...prev, p.ch]))
                   }}
@@ -861,7 +861,7 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
               <button
                 key={ch}
                 type="button"
-                onClick={() => { speak(ch, 'ru'); playSound('click'); haptics.impact('light') }}
+                onClick={() => { speak(ch, 'ru'); playSound('assessment-click-option-1'); haptics.impact('light') }}
                 className="grid size-14 cursor-pointer place-items-center rounded-full border-2 border-[#29cc57] bg-[rgb(var(--p-success-rgb)/0.16)] font-display text-[22px] font-black text-[#29cc57] active:scale-95"
               >
                 {ch}
@@ -889,7 +889,7 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
                   onClick={() => {
                     if (checked) return
                     speak(item.ch, 'ru')
-                    playSound('click')
+                    playSound('assessment-click-option-1')
                     haptics.impact('light')
                     setPicked((prev) => (prev.includes(item.id) ? prev.filter((x) => x !== item.id) : [...prev, item.id]))
                   }}

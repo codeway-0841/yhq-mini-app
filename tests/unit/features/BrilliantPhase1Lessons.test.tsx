@@ -29,6 +29,7 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
 
     expect(screen.getByText(/Yana bir oz\./i)).toBeTruthy()
     expect(screen.getByRole('button', { name: /Qayta urinish/i })).toBeTruthy()
+    expect(document.querySelector('.brilliant-practice-dock')).toHaveAttribute('data-state', 'wrong')
     expect(onStartPractice).not.toHaveBeenCalled()
   })
 
@@ -54,8 +55,8 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
     fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Step 4: Synthesis → hand off to real TopicCheck
-    fireEvent.click(screen.getByRole('button', { name: /Mashqni boshlash/i }))
+    // Step 4: Synthesis → hand off to Skill Check in real TopicCheck
+    fireEvent.click(screen.getByRole('button', { name: /Bilim sinoviga o‘tish/i }))
     expect(onStartPractice).toHaveBeenCalledTimes(1)
   })
 })

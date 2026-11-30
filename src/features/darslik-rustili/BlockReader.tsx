@@ -102,11 +102,15 @@ export function BlockReader({
   const [speaking, setSpeaking] = useState(false)
   const bodyRef = useRef<HTMLDivElement | null>(null)
 
-  // Android hardware back / Telegram BackButton — o'quvchini yopadi.
+  const hasInteractivePhase1 = block.id === 1 && sectionIndex >= 0 && sectionIndex <= 5
+
+  // Android hardware back / Telegram BackButton — faqat oddiy o'quvchi ochiqligida yopadi.
+  // Interaktiv Phase-1 va TopicCheck o'zlarining Exit dialoglari bilan boshqaradi.
   useEffect(() => {
+    if (hasInteractivePhase1 || quizOpen) return
     const id = Symbol('rus-darslik-reader')
     return registerModal(id, onClose)
-  }, [onClose])
+  }, [hasInteractivePhase1, onClose, quizOpen])
 
   useEffect(() => subscribeSpeaking(() => setSpeaking(isSpeaking())), [])
   useEffect(() => () => stopSpeaking(), [])
@@ -230,7 +234,7 @@ export function BlockReader({
     speak(speechText, 'ru')
   }
 
-  if (block.id === 1 && sectionIndex >= 0 && sectionIndex <= 5) {
+  if (hasInteractivePhase1) {
     const renderPhase1 = () => {
       switch (sectionIndex) {
         case 0: return <ZvukiBukvyInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
@@ -250,6 +254,7 @@ export function BlockReader({
             key={block.id + ':' + sectionIndex}
             topicId={darslikTopicId(block.id, sectionIndex)}
             title={sectionTitle}
+            phase1Completed
             onClose={onClose}
             onPassed={() => onQuizPass(sectionIndex)}
             onNext={onNextTopic}

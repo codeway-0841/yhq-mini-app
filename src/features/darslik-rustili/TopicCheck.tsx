@@ -4,6 +4,8 @@ interface TopicCheckProps {
   topicId: string
   title: string
   mode?: 'lesson' | 'practice'
+  /** Phase 1 interaktiv dars BlockReader'da yakunlandi — to'g'ridan-to'g'ri Bilim sinovi (Phase 2) ochiladi */
+  phase1Completed?: boolean
   onClose: () => void
   /** Server testdan o'tilganda (bir marta) */
   onPassed: () => void

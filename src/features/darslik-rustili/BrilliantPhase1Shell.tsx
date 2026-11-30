@@ -123,12 +123,25 @@ export function BrilliantPhase1Shell({
   const lang = useAppStore((s) => s.settings.language)
   const tt = useT(lang)
   const isRu = lang === 'ru'
-  const progressPct = Math.round(((stepIndex + 1) / Math.max(1, totalSteps)) * 100)
+  const completedSteps = stepIndex + (isInfoStep || checked === 'correct' ? 1 : 0)
+  const progressPct = Math.max(6, Math.min(100, Math.round((completedSteps / Math.max(1, totalSteps)) * 100)))
+  const dockState = checked === 'correct' ? 'correct' : checked === 'wrong' ? 'wrong' : 'exercise'
 
   useEffect(() => {
+    if (showExit || showWhy) return
     const id = Symbol('brilliant-phase1-shell')
     return registerModal(id, () => setShowExit(true))
-  }, [setShowExit])
+  }, [showExit, showWhy, setShowExit])
+
+  const handleAdvance = () => {
+    playSound(isFinalStep ? 'start-lesson' : 'continue')
+    onAdvance()
+  }
+
+  const handleRetry = () => {
+    playSound('skip')
+    onRetry()
+  }
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
@@ -142,22 +155,25 @@ export function BrilliantPhase1Shell({
         language={lang}
         progressPct={progressPct}
         dots={[{}, {}, {}]}
-        streakHot={stepIndex >= Math.max(1, totalSteps - 2)}
+        streakHot={Boolean(isFinalStep || stepIndex >= Math.max(1, totalSteps - 1))}
       />
 
       <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center overflow-y-auto px-5 py-4">
         {children}
       </main>
 
-      {/* 1:1 Brilliant Bottom Dock: Normal / Emerald Correct! / Warm Amber Not quite. */}
+      {/* 1:1 Brilliant Bottom Dock: Exercise / Emerald Correct! / Warm Amber Not quite. (Light + Dark) */}
       <div
-        data-state={checked === 'correct' ? 'correct' : 'exercise'}
-        className={cn(
-          'brilliant-practice-dock px-4 pt-4 pb-[calc(1rem+var(--safe-bottom,0px))]',
-          checked === 'wrong' && 'bg-[#3b2e07] border-t-0',
-        )}
+        data-state={dockState}
+        className="brilliant-practice-dock px-4 pt-4 pb-[calc(1rem+var(--safe-bottom,0px))]"
       >
-        <div className="mx-auto w-full max-w-[460px]">
+        <div className="relative mx-auto w-full max-w-[460px]">
+          {checked === 'wrong' && (
+            <div className="brilliant-practice-koji-overhang -rotate-6" aria-hidden="true">
+              <PathMascot variant="avatar" animation="oops" />
+            </div>
+          )}
+
           {checked === 'correct' && (
             <div className="brilliant-practice-feedback-pop mb-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -169,12 +185,12 @@ export function BrilliantPhase1Shell({
                   +{xpReward} XP
                 </span>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <Flag size={16} className="text-pmuted opacity-75" aria-hidden="true" />
                 <button
                   type="button"
                   onClick={() => { playSound('hint'); setShowWhy(true) }}
-                  className="cursor-pointer rounded-full bg-[rgb(var(--p-success-rgb)/0.22)] px-4 py-1.5 text-[14px] font-extrabold text-pfg"
+                  className="brilliant-practice-chip cursor-pointer px-4 text-[14px]"
                 >
                   {tt('rusDarslikWhy')}
                 </button>
@@ -183,14 +199,14 @@ export function BrilliantPhase1Shell({
           )}
 
           {checked === 'wrong' && (
-            <div className="brilliant-practice-feedback-pop mb-4 flex items-center justify-between gap-3">
-              <p className="text-[20px] font-extrabold leading-tight text-white">
+            <div className="brilliant-practice-feedback-pop mb-4 flex items-center justify-between gap-3 pt-3">
+              <p className="brilliant-practice-wrong-sub text-[20px] font-extrabold leading-tight">
                 {isRu ? 'Почти!' : 'Yana bir oz.'}
               </p>
               <button
                 type="button"
                 onClick={() => { playSound('hint'); setShowWhy(true) }}
-                className="cursor-pointer rounded-full bg-[#5a4712] px-4 py-1.5 text-[14px] font-extrabold text-white"
+                className="brilliant-practice-secondary min-h-[38px] cursor-pointer px-4 text-[14px]"
               >
                 {isRu ? 'Подсказка' : 'Yordam'}
               </button>
@@ -204,11 +220,11 @@ export function BrilliantPhase1Shell({
               </div>
               <button
                 type="button"
-                onClick={onAdvance}
+                onClick={handleAdvance}
                 className="brilliant-practice-check flex-1 cursor-pointer text-[16.5px]"
               >
                 {isFinalStep
-                  ? (finalCtaLabel ?? tt('rusDarslikStartPractice'))
+                  ? (finalCtaLabel ?? (isRu ? 'К проверке знаний' : 'Bilim sinoviga o‘tish'))
                   : (isRu ? 'Продолжить' : 'Davom etish')}
               </button>
             </div>
@@ -228,13 +244,10 @@ export function BrilliantPhase1Shell({
             </div>
           ) : checked === 'wrong' ? (
             <div className="flex items-center gap-3">
-              <div className="relative block size-14 shrink-0 -rotate-12 transition-transform" aria-hidden="true">
-                <PathMascot variant="avatar" animation="idle" />
-              </div>
               <button
                 type="button"
-                onClick={onRetry}
-                className="h-14 flex-1 cursor-pointer rounded-full bg-[#f6b31f] font-display text-[16.5px] font-extrabold text-[#141414] shadow-[0_4px_0_#b9810c] active:translate-y-[2px] active:shadow-none"
+                onClick={handleRetry}
+                className="brilliant-practice-action flex-1 cursor-pointer font-display text-[16.5px] font-extrabold"
               >
                 {isRu ? 'Попробовать снова' : 'Qayta urinish'}
               </button>
@@ -246,7 +259,7 @@ export function BrilliantPhase1Shell({
               </div>
               <button
                 type="button"
-                onClick={onAdvance}
+                onClick={handleAdvance}
                 className="brilliant-practice-action flex-1 cursor-pointer text-[16.5px]"
               >
                 {isRu ? 'Продолжить' : 'Davom etish'}

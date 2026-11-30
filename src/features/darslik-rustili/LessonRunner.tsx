@@ -78,6 +78,8 @@ interface LessonRunnerProps {
   topicId: string
   title: string
   mode?: 'lesson' | 'practice'
+  /** Phase 1 interaktiv dars allaqachon tugagan — to'g'ridan-to'g'ri Bilim sinovi (Phase 2) ochiladi */
+  phase1Completed?: boolean
   onClose: () => void
   /** Server testdan o'tilganda (bir marta) */
   onPassed: () => void
@@ -150,6 +152,7 @@ export default function LessonRunner({
   topicId,
   title,
   mode = 'lesson',
+  phase1Completed = false,
   onClose,
   onPassed,
   onNext,
@@ -216,10 +219,16 @@ export default function LessonRunner({
   const [speaking, setSpeaking] = useState(false)
   /** Admin darsni o'rtada regeneratsiya qildi — yangi versiya yuklandi. */
   const [checkUpdated, setCheckUpdated] = useState(false)
+  const [skillCheckIntroOpen, setSkillCheckIntroOpen] = useState(Boolean(phase1Completed && !isPractice))
 
   const lesson = check?.format === 'lesson'
   const total = check?.questions.length ?? 0
-  const { phase1Count, phase2Count } = useMemo(() => splitLessonPhases(total, Boolean(lesson) && !isPractice), [isPractice, lesson, total])
+  const { phase1Count, phase2Count } = useMemo(() => {
+    if (phase1Completed && lesson && !isPractice) {
+      return { phase1Count: 0, phase2Count: total }
+    }
+    return splitLessonPhases(total, Boolean(lesson) && !isPractice)
+  }, [isPractice, lesson, phase1Completed, total])
   const isPhase2 = Boolean(lesson && phase2Count > 0 && index >= phase1Count)
   const isCheckpointStep = Boolean(lesson && (isPractice || isPhase2))
   const dotIdx = isPhase2 ? index - phase1Count : -1
@@ -257,7 +266,8 @@ export default function LessonRunner({
 
   useEffect(() => {
     setCheckUpdated(false)
-  }, [topicId])
+    setSkillCheckIntroOpen(Boolean(phase1Completed && !isPractice))
+  }, [topicId, phase1Completed, isPractice])
 
   useEffect(() => {
     let cancelled = false
@@ -534,6 +544,7 @@ export default function LessonRunner({
     setResult(null)
     setAnswerError(false)
     setSubmitError(false)
+    setSkillCheckIntroOpen(false)
     setCombo(0)
     setEarnedLessonXp(0)
     setLastCheckXp(0)
@@ -577,7 +588,7 @@ export default function LessonRunner({
       })
     : (phase2Count > 0 ? Array.from({ length: phase2Count }, (_, d) => d) : [0, 1, 2]).map((dot) => ({
         status: phase2Count > 0 ? stepOutcomes[phase1Count + dot] : (combo >= dot + 1 ? 'correct' : undefined),
-        current: phase2Count > 0 && isPhase2 && dotIdx === dot,
+        current: !skillCheckIntroOpen && phase2Count > 0 && isPhase2 && dotIdx === dot,
       }))
 
   const header = lesson && check && !result ? (
@@ -1021,6 +1032,80 @@ export default function LessonRunner({
   }
 
   if (lesson) {
+    if (skillCheckIntroOpen && !isPractice) {
+      const isRu = lang === 'ru'
+      return (
+        <div
+          className="brilliant-practice-runner fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg"
+          data-testid="skill-check-interstitial"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="skill-check-title"
+        >
+          {header}
+
+          <div className="mx-auto flex w-full max-w-[460px] flex-1 flex-col items-center justify-center px-6 text-center">
+            <div className="relative mb-7 grid size-32 place-items-center" aria-hidden="true">
+              <div className="absolute inset-0 rounded-full bg-[rgb(var(--p-success-rgb)/0.12)]" />
+              <div className="absolute inset-3.5 rounded-full border-2 border-[rgb(var(--p-success-rgb)/0.35)] bg-pcard shadow-sm" />
+              <svg viewBox="0 0 80 80" className="relative size-20">
+                <circle cx="40" cy="40" r="24" fill="none" stroke="#21c65b" strokeWidth="5" opacity="0.28" />
+                <circle cx="40" cy="40" r="14" fill="none" stroke="#21c65b" strokeWidth="5" />
+                <circle cx="40" cy="40" r="6" fill="#21c65b" />
+                <circle cx="24" cy="18" r="3.5" fill="#f5c417" />
+                <circle cx="60" cy="22" r="3" fill="#3557ff" />
+                <circle cx="58" cy="60" r="3.5" fill="#21c65b" />
+              </svg>
+            </div>
+
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[rgb(var(--p-success-rgb)/0.14)] px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-wider text-psuccess">
+              {isRu ? `${total} заданий · без подсказок` : `${total} ta savol · yordamsiz`}
+            </span>
+
+            <h2
+              id="skill-check-title"
+              className="font-display text-[30px] font-extrabold leading-tight tracking-tight text-pfg"
+            >
+              {isRu ? 'Проверка знаний' : 'Bilim sinovi'}
+            </h2>
+
+            <p className="mt-3 max-w-[320px] text-[16px] leading-relaxed text-pmuted">
+              {isRu
+                ? 'Теперь проверим, что вы усвоили в этом уроке — самостоятельно!'
+                : 'Endi ushbu darsda o‘rganganlaringizni mustaqil sinab ko‘ramiz!'}
+            </p>
+          </div>
+
+          <div className="brilliant-practice-dock px-4 py-4 pb-[calc(1.125rem+var(--safe-bottom,0px))]" data-state="exercise">
+            <div className="mx-auto w-full max-w-[460px]">
+              <Button
+                size="lg"
+                block
+                sheen={false}
+                className="brilliant-practice-check w-full"
+                onClick={() => {
+                  playSound('start-lesson')
+                  haptics.impact('medium')
+                  setSkillCheckIntroOpen(false)
+                }}
+              >
+                {isRu ? 'Начать' : 'Boshlash'}
+              </Button>
+            </div>
+          </div>
+
+          <BrilliantExitDialog
+            open={showExitConfirm}
+            onStay={() => setShowExitConfirm(false)}
+            onLeave={() => {
+              setShowExitConfirm(false)
+              onClose()
+            }}
+          />
+        </div>
+      )
+    }
+
     if (!current) return null
     const isLast = index + 1 >= check.questions.length
     const isPhase1WrongDock = Boolean(!isCheckpointStep && phase === 'feedback' && feedback && !feedback.correct && !revealed)

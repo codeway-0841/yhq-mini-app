@@ -144,7 +144,7 @@ export function ZvukiBukvyInteractivePhase1({
   const pickNumber = (n: number) => {
     if (checked) return
     haptics.impact('light')
-    playSound('click')
+    playSound('assessment-click-option-1')
     if (slotA === null) setSlotA(n)
     else if (slotB === null) setSlotB(n)
     else {
@@ -170,7 +170,7 @@ export function ZvukiBukvyInteractivePhase1({
     else if (step === 'den') ok = slotA === 4 && slotB === 3
     else if (step === 'solnce') ok = silentIdx === 2
     setChecked(ok ? 'correct' : 'wrong')
-    playSound(ok ? 'success' : 'error')
+    playSound(ok ? 'correct' : 'incorrect')
     if (ok) haptics.success()
     else haptics.error()
   }
@@ -357,7 +357,7 @@ export function ZvukiBukvyInteractivePhase1({
                     if (checked) return
                     setSilentIdx(idx)
                     speak('солнце', 'ru')
-                    playSound('click')
+                    playSound('assessment-click-option-1')
                     haptics.impact('light')
                   }}
                   className={cn(
