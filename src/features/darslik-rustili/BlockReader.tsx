@@ -16,6 +16,7 @@ import { buildLessonPages, extractDiscoveryChallenge, extractOutline, extractSec
 import { nextSection } from './progress'
 import TopicCheck from './TopicCheck'
 import { hasLessonMotionVisual, LessonMotionVisual } from './LessonMotionVisual'
+import { ShipyashieInteractivePhase1 } from './ShipyashieInteractivePhase1'
 import { darslikTopicId } from '../../../shared/darslik-mastery'
 
 interface BlockReaderProps {
@@ -220,6 +221,31 @@ export function BlockReader({
       return
     }
     speak(speechText, 'ru')
+  }
+
+  if (block.id === 1 && sectionIndex === 5) {
+    return (
+      <>
+        {!quizOpen && (
+          <ShipyashieInteractivePhase1
+            onClose={onClose}
+            onStartPractice={openPractice}
+          />
+        )}
+        {quizOpen && (
+          <TopicCheck
+            key={block.id + ':' + sectionIndex}
+            topicId={darslikTopicId(block.id, sectionIndex)}
+            title={sectionTitle}
+            onClose={onClose}
+            onPassed={() => onQuizPass(sectionIndex)}
+            onNext={onNextTopic}
+            hasNext={hasNext}
+            onLocked={onLockedSection}
+          />
+        )}
+      </>
+    )
   }
 
   return (
