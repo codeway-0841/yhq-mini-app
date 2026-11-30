@@ -46,7 +46,7 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
     fireEvent.click(screen.getByRole('button', { name: 'М' }))
     fireEvent.click(screen.getByRole('button', { name: 'Р' }))
     fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
-    expect(screen.getByText(/\+10 XP/i)).toBeTruthy()
+    expect(screen.getByText(/\+15 XP/i)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
     // Step 2: 5 sonor orbs reveal

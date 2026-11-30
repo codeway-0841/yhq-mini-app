@@ -287,55 +287,77 @@ export function ZvukiBukvyInteractivePhase1({
             isRu={isRu}
           />
 
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => { if (!checked) setSlotA(null) }}
-              className={cn(
-                'flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 px-3 font-bold transition-colors',
-                checked === 'correct'
-                  ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.14)] text-psuccess'
-                  : checked === 'wrong'
-                    ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.14)] text-[#f6b31f]'
-                    : slotA !== null
-                      ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.12)] text-pfg'
-                      : 'border-dashed border-pline bg-psurface text-pmuted',
-              )}
-            >
-              <span className="text-[13px]">{isRu ? 'Букв:' : 'Harf:'}</span>
-              <span className="font-display text-[22px] font-black tabular-nums">{slotA ?? '?'}</span>
-            </button>
+          <div className="relative rounded-2xl border-2 border-pline bg-pcanvas p-4">
+            {checked === 'correct' && (
+              <span
+                aria-hidden="true"
+                className=" absolute -top-2.5 -right-2.5 grid size-6 place-items-center rounded-md bg-[#21c65b] text-[#141414]"
+              >
+                <span className="text-[13px] font-black">✓</span>
+              </span>
+            )}
+            {checked === 'wrong' && (
+              <button
+                type="button"
+                onClick={resetInputs}
+                aria-label={isRu ? 'Сбросить' : 'Tozalash'}
+                className="absolute -top-2.5 -right-2.5 grid size-6 cursor-pointer place-items-center rounded-md bg-[#eab308] text-[#141414]"
+              >
+                <span className="text-[13px] font-black">✕</span>
+              </button>
+            )}
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => { if (!checked) setSlotA(null) }}
+                className={cn(
+                  'flex h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-3 font-bold transition-colors',
+                  checked === 'correct'
+                    ? 'border-[#21c65b] bg-[rgb(var(--p-success-rgb)/0.14)] text-psuccess'
+                    : checked === 'wrong'
+                      ? 'border-plineStrong bg-psurface text-pfg'
+                      : slotA !== null
+                        ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.12)] text-pfg'
+                        : 'border-pline bg-psurface text-pmuted',
+                )}
+              >
+                <span className="text-[13px]">{isRu ? 'Букв:' : 'Harf:'}</span>
+                <span className="font-display text-[22px] font-black tabular-nums">{slotA ?? '?'}</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => { if (!checked) setSlotB(null) }}
-              className={cn(
-                'flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 px-3 font-bold transition-colors',
-                checked === 'correct'
-                  ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.14)] text-psuccess'
-                  : checked === 'wrong'
-                    ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.14)] text-[#f6b31f]'
-                    : slotB !== null
-                      ? 'border-[#29cc57] bg-[rgb(var(--p-success-rgb)/0.12)] text-pfg'
-                      : 'border-dashed border-pline bg-psurface text-pmuted',
-              )}
-            >
-              <span className="text-[13px]">{isRu ? 'Звуков:' : 'Tovush:'}</span>
-              <span className="font-display text-[22px] font-black tabular-nums">{slotB ?? '?'}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => { if (!checked) setSlotB(null) }}
+                className={cn(
+                  'flex h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-3 font-bold transition-colors',
+                  checked === 'correct'
+                    ? 'border-[#21c65b] bg-[rgb(var(--p-success-rgb)/0.14)] text-psuccess'
+                    : checked === 'wrong'
+                      ? 'border-plineStrong bg-psurface text-pfg'
+                      : slotB !== null
+                        ? 'border-[#29cc57] bg-[rgb(var(--p-success-rgb)/0.12)] text-pfg'
+                        : 'border-pline bg-psurface text-pmuted',
+                )}
+              >
+                <span className="text-[13px]">{isRu ? 'Звуков:' : 'Tovush:'}</span>
+                <span className="font-display text-[22px] font-black tabular-nums">{slotB ?? '?'}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-2.5">
-            {NUMBER_BANK.map((n) => (
-              <button
-                key={n}
-                type="button"
-                onClick={() => pickNumber(n)}
-                className="h-14 cursor-pointer rounded-2xl border-2 border-pline bg-pcard font-display text-[22px] font-extrabold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none"
-              >
-                {n}
-              </button>
-            ))}
+          <div className="rounded-2xl bg-psurface p-3.5">
+            <div className="grid grid-cols-4 gap-2.5">
+              {NUMBER_BANK.map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => pickNumber(n)}
+                  className="h-14 cursor-pointer rounded-xl border-2 border-plineStrong bg-pcard font-display text-[21px] font-extrabold text-pfg shadow-[0_4px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none"
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
           </div>
 
           {(slotA !== null || slotB !== null) && !checked && (

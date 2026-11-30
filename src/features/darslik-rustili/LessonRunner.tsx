@@ -17,7 +17,7 @@ import { useAchievementCelebrationStore } from '../../shared/store/useAchievemen
 import { playSound } from '../../shared/lib/sounds'
 import { haptics } from '../../platform/haptics'
 import { speak, stopSpeaking, isSpeaking, subscribeSpeaking } from '../../shared/lib/speech'
-import { PathMascot } from '../lessons'
+import { PathMascot, getBrilliantTheme, resolveBrilliantRiveColor } from '../lessons'
 import {
   BRILLIANT_LEAGUES,
   LeagueShield,
@@ -388,6 +388,45 @@ export default function LessonRunner({
     setSubmitError(false)
   }, [current])
 
+  const skipAnswerFor = useCallback((exercise: DarslikPublicExercise): DarslikAnswerValue => {
+    if (exercise.kind === 'mcq' || exercise.kind === 'listening') return '-1'
+    if (exercise.kind === 'word_bank') return ['—']
+    if (exercise.kind === 'match') return Array.from({ length: exercise.left.length }, () => '—')
+    return '—'
+  }, [])
+
+  const skipExercise = useCallback(async () => {
+    if (!current || !check || checking || phase !== 'exercise') return
+    playSound('skip')
+    haptics.impact('light')
+    const skippedVal = skipAnswerFor(current)
+    setAnswers((previous) => ({ ...previous, [current.id]: skippedVal }))
+    setChecking(true)
+    setAnswerError(false)
+    try {
+      const graded = check.revision
+        ? await api.checkDarslikExercise(topicId, current.id, skippedVal, check.revision)
+        : await api.checkDarslikExercise(topicId, current.id, skippedVal)
+      setFeedback(graded)
+      setPhase('feedback')
+      setStepOutcomes((previous) => ({ ...previous, [index]: 'wrong' }))
+      setLastCheckXp(0)
+      setCombo(0)
+    } catch {
+      setFeedback({
+        correct: false,
+        explanation: '',
+        correctAnswer: '—',
+        xpEarned: 0,
+      })
+      setPhase('feedback')
+      setStepOutcomes((previous) => ({ ...previous, [index]: 'wrong' }))
+      setCombo(0)
+    } finally {
+      setChecking(false)
+    }
+  }, [check, checking, current, index, phase, skipAnswerFor, topicId])
+
   const submit = useCallback(async () => {
     if (!check || submitting) return
     const complete = check.questions.every(question => isDarslikPublicAnswerComplete(question, answers[question.id]))
@@ -643,8 +682,8 @@ export default function LessonRunner({
       onClose={requestClose}
       closeLabel={tt('rusDarslikQuizClose')}
       language={lang}
-      hideProgressBar={isPractice}
-      centeredDots={isPractice}
+      hideProgressBar={isCheckpointStep}
+      centeredDots={isCheckpointStep}
       dots={headerDots}
       dotsClassName={cn('rus-lesson-dots', isPractice && 'rus-practice-dots')}
       progressClassName="rus-lesson-progress"
@@ -746,7 +785,8 @@ export default function LessonRunner({
     const isRu = lang === 'ru'
     const dark = typeof document !== 'undefined' && document.body.dataset.theme === 'dark'
     const blockNum = Number(topicId.split(':')[0])
-    const colorVariant = Number.isFinite(blockNum) && blockNum > 0 ? (blockNum - 1) % 6 : 0
+    const blockTheme = getBrilliantTheme((((Number.isFinite(blockNum) && blockNum > 0 ? blockNum : 1) - 1) % 8) + 1)
+    const colorVariant = resolveBrilliantRiveColor(blockTheme.accent)
     return (
       <div
         className="fixed inset-0 z-[65] flex flex-col items-center justify-center bg-pcanvas px-6 text-center text-pfg"
@@ -829,7 +869,8 @@ export default function LessonRunner({
     const accuracyPct = Math.round((result.correct / Math.max(1, result.total)) * 100)
     const dark = typeof document !== 'undefined' && document.body.dataset.theme === 'dark'
     const blockNum = Number(topicId.split(':')[0])
-    const colorVariant = Number.isFinite(blockNum) && blockNum > 0 ? (blockNum - 1) % 6 : 0
+    const blockTheme = getBrilliantTheme((((Number.isFinite(blockNum) && blockNum > 0 ? blockNum : 1) - 1) % 8) + 1)
+    const colorVariant = resolveBrilliantRiveColor(blockTheme.accent)
     const isRu = lang === 'ru'
 
     const heading = result.passed
@@ -997,6 +1038,7 @@ export default function LessonRunner({
           ) : (
             <BrilliantCompletionStage
               mode={lesson && isPractice ? 'practice' : lesson ? 'lesson' : 'practice'}
+              compact={Boolean(lesson && result.passed && result.correct < result.total)}
               heading={heading}
               subtitle={lesson ? (isPractice && result.passed ? tt('rusDarslikPracticeSubtitle') : undefined) : title}
               xpLabel={isRu ? 'Всего XP' : 'Jami XP'}
@@ -1006,7 +1048,7 @@ export default function LessonRunner({
               isLevel={false}
               skillCheckMastered={false}
               practiceTrigger={result.passed ? (accuracyPct === 100 ? 'play100' : 'play50Plus') : 'playFailure'}
-              showXp={Boolean(lesson && result.passed && totalLessonXp > 0)}
+              showXp={Boolean(lesson && result.passed && totalLessonXp > 0 && result.correct === result.total)}
               earnedXp={totalLessonXp}
               xpStyle={lesson ? 'total' : 'delta'}
               animateXpCount={false}
@@ -1025,6 +1067,42 @@ export default function LessonRunner({
                 )
               }
             >
+            {lesson && result.passed && result.correct < result.total && (
+              <div className="mt-2 grid w-full max-w-[340px] grid-cols-2 gap-3.5" data-testid="lesson-dual-stats">
+                <div
+                  className="flex flex-col items-center justify-between rounded-3xl border-2 border-pline px-4 py-5"
+                  style={{ background: 'linear-gradient(180deg, rgb(var(--p-success-rgb) / 0.03) 0%, rgb(var(--p-success-rgb) / 0.16) 100%)' }}
+                >
+                  <div className="my-2 inline-flex items-center gap-1.5">
+                    <span className="font-display text-[36px] font-black leading-none text-pfg tabular-nums">
+                      {totalLessonXp}
+                    </span>
+                    <span className="text-[20px] text-[#21c65b]" aria-hidden="true">✦</span>
+                  </div>
+                  <span className="mt-2 text-[11.5px] font-extrabold uppercase tracking-wider text-pmuted">
+                    {isRu ? 'Всего XP' : 'Jami XP'}
+                  </span>
+                </div>
+
+                <div
+                  className="flex flex-col items-center justify-between rounded-3xl border-2 border-pline px-4 py-5"
+                  style={{ background: 'linear-gradient(180deg, rgb(var(--p-primary-rgb) / 0.03) 0%, rgb(var(--p-primary-rgb) / 0.16) 100%)' }}
+                >
+                  <div className="my-2 inline-flex items-baseline gap-0.5">
+                    <span className="font-display text-[36px] font-black leading-none text-pfg tabular-nums">
+                      {result.correct}
+                    </span>
+                    <span className="font-display text-[22px] font-extrabold leading-none text-[#8fa3ff] tabular-nums">
+                      /{result.total}
+                    </span>
+                  </div>
+                  <span className="mt-2 text-[11.5px] font-extrabold uppercase tracking-wider text-pmuted">
+                    {isRu ? 'Счёт' : 'Natija'}
+                  </span>
+                </div>
+              </div>
+            )}
+
             {!lesson && (
               <>
                 <div className="flex w-full max-w-[340px] items-stretch justify-center gap-2 pt-1">
@@ -1239,12 +1317,6 @@ export default function LessonRunner({
           }
         >
           <div className="relative mx-auto w-full max-w-[460px]">
-            {isPhase1WrongDock && (
-              <div className="brilliant-practice-koji-overhang" aria-hidden="true">
-                <PathMascot variant="avatar" animation="oops" />
-              </div>
-            )}
-
             {phase === 'feedback' && feedback && (
               <div
                 ref={feedbackRef}
@@ -1253,16 +1325,13 @@ export default function LessonRunner({
                 data-revealed={revealed ? 'true' : 'false'}
                 role="status"
                 aria-live="polite"
-                className={cn(
-                  'brilliant-practice-feedback-pop mb-4 flex items-start justify-between gap-3',
-                  isPhase1WrongDock && 'pt-3',
-                )}
+                className="brilliant-practice-feedback-pop mb-4 flex items-start justify-between gap-3"
               >
                 {isPhase1WrongDock ? (
                   <>
                     <div className="min-w-0 flex-1">
                       <span className="sr-only">{tt('rusDarslikLessonWrong')}</span>
-                      <p className="text-[15.5px] font-semibold leading-snug text-pfg">
+                      <p className="brilliant-practice-wrong-sub text-[18px] font-extrabold leading-snug">
                         {deriveMicroHint(current, feedback, tt)}
                       </p>
                     </div>
@@ -1272,7 +1341,7 @@ export default function LessonRunner({
                   <>
                     <div className="flex min-w-0 flex-1 items-center gap-2.5">
                       <BrilliantMissedTargetIcon />
-                      <p className="text-[19px] font-extrabold leading-tight text-pfg">{tt('rusDarslikIncorrect')}</p>
+                      <p className="text-[20px] font-extrabold leading-tight text-pfg">{tt('rusDarslikIncorrect')}</p>
                       <span className="sr-only">{tt('rusDarslikLessonWrong')}</span>
                     </div>
                     {reportButton}
@@ -1285,39 +1354,40 @@ export default function LessonRunner({
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
                       {reportButton}
-                      <Button
-                        variant="secondary"
+                      <button
+                        type="button"
                         onClick={() => { playSound('hint'); setShowExplanation(true) }}
-                        className="brilliant-practice-secondary shrink-0 rounded-full px-5"
+                        className="brilliant-practice-secondary h-11 shrink-0 cursor-pointer rounded-full px-5 text-[15px]"
                       >
                         {tt('rusDarslikWhy')}
-                      </Button>
+                      </button>
                     </div>
                   </>
                 ) : (
                   <>
                     <div className="flex min-w-0 flex-1 items-center gap-2.5 flex-wrap">
                       {isCheckpointStep && <BrilliantConfettiBurstIcon />}
-                      <p className="text-[20px] font-extrabold leading-tight text-pfg">{tt('rusDarslikLessonCorrect')}</p>
+                      <p className="brilliant-practice-correct-title text-[21px] font-extrabold leading-tight">{tt('rusDarslikLessonCorrect')}</p>
                       {lastCheckXp > 0 && (
                         <span
                           data-testid="lesson-check-xp"
-                          className="text-[14px] font-extrabold text-[#21c65b] tabular-nums"
+                          className="brilliant-practice-correct-xp text-[15px] font-extrabold tabular-nums"
                         >
                           +{lastCheckXp} XP
                         </span>
                       )}
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      {reportButton}
-                      {!isCheckpointStep && (
-                        <Button
-                          variant="secondary"
+                      {isCheckpointStep ? (
+                        reportButton
+                      ) : (
+                        <button
+                          type="button"
                           onClick={() => { playSound('hint'); setShowExplanation(true) }}
-                          className="brilliant-practice-secondary shrink-0 rounded-full px-5"
+                          className="brilliant-practice-chip h-11 shrink-0 cursor-pointer px-5 text-[15px]"
                         >
                           {tt('rusDarslikWhy')}
-                        </Button>
+                        </button>
                       )}
                     </div>
                   </>
@@ -1327,36 +1397,44 @@ export default function LessonRunner({
 
             {phase === 'exercise' ? (
               <div className="flex items-center gap-3">
-                {!isCheckpointStep && (
+                {isCheckpointStep ? (
+                  <button
+                    type="button"
+                    disabled={checking}
+                    onClick={() => { void skipExercise() }}
+                    className="h-[52px] shrink-0 cursor-pointer rounded-full border-2 border-pline bg-pcanvas px-6 text-[16px] font-bold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none disabled:opacity-45"
+                  >
+                    {lang === 'ru' ? 'Пропустить' : 'O‘tkazish'}
+                  </button>
+                ) : (
                   <div className="relative block size-14 shrink-0" aria-hidden="true">
                     <PathMascot variant="avatar" animation="idle" />
                   </div>
                 )}
-                <Button
-                  size="lg"
-                  block
-                  sheen={false}
-                  className="brilliant-practice-check flex-1"
+                <button
+                  type="button"
+                  className="brilliant-practice-check flex-1 cursor-pointer px-5 text-[16.5px]"
                   onClick={() => { void checkAnswer() }}
                   disabled={!currentAnswered || checking}
                 >
                   {checking ? tt('rusDarslikCheckSubmitting') : tt('rusDarslikCheckSubmit')}
-                </Button>
+                </button>
               </div>
             ) : isPhase1WrongDock ? (
               <div className="flex items-center gap-3">
-                <Button
-                  variant="secondary"
-                  size="lg"
+                <div className="relative block size-14 shrink-0 -rotate-12 transition-transform" aria-hidden="true">
+                  <PathMascot variant="avatar" animation="oops" />
+                </div>
+                <button
+                  type="button"
                   onClick={() => { playSound('hint'); setRevealed(true) }}
-                  className="brilliant-practice-secondary min-w-0 flex-[0.44] rounded-full"
+                  className="brilliant-practice-secondary min-w-0 flex-[0.42] cursor-pointer px-4 text-[15px]"
                 >
                   {tt('rusDarslikSeeAnswer')}
-                </Button>
-                <Button
-                  size="lg"
-                  sheen={false}
-                  className="brilliant-practice-action min-w-0 flex-[0.56]"
+                </button>
+                <button
+                  type="button"
+                  className="brilliant-practice-action min-w-0 flex-[0.58] cursor-pointer px-4 text-[16px]"
                   onClick={() => {
                     playSound('skip')
                     setAnswers(previous => ({ ...previous, [current.id]: answerOrEmpty(current) }))
@@ -1365,49 +1443,43 @@ export default function LessonRunner({
                   }}
                 >
                   {tt('rusDarslikTryAgain')}
-                </Button>
+                </button>
               </div>
             ) : isPhase2WrongDock ? (
               <div className="flex items-center gap-3">
-                <Button
-                  variant="secondary"
-                  size="lg"
+                <button
+                  type="button"
                   onClick={() => { playSound('hint'); setShowExplanation(true) }}
-                  className="brilliant-practice-secondary min-w-0 flex-[0.36] rounded-full"
+                  className="brilliant-practice-secondary shrink-0 cursor-pointer whitespace-nowrap px-6 text-[16px]"
                 >
                   {tt('rusDarslikWhy')}
-                </Button>
-                <Button
-                  size="lg"
-                  block
-                  sheen={false}
+                </button>
+                <button
+                  type="button"
                   onClick={() => { playSound('continue'); continueLesson() }}
                   disabled={submitting}
-                  className="brilliant-practice-action min-w-0 flex-[0.64]"
+                  className="brilliant-practice-action min-w-0 flex-1 cursor-pointer px-5 text-[16.5px]"
                 >
                   {continueLabel}
-                </Button>
+                </button>
               </div>
             ) : isCheckpointStep && feedback?.correct && !revealed ? (
               <div className="flex items-center gap-3">
-                <Button
-                  variant="secondary"
-                  size="lg"
+                <button
+                  type="button"
                   onClick={() => { playSound('hint'); setShowExplanation(true) }}
-                  className="brilliant-practice-secondary min-w-0 flex-[0.34] rounded-full"
+                  className="brilliant-practice-chip h-[52px] shrink-0 cursor-pointer whitespace-nowrap px-6 text-[16px]"
                 >
                   {tt('rusDarslikWhy')}
-                </Button>
-                <Button
-                  size="lg"
-                  block
-                  sheen={false}
+                </button>
+                <button
+                  type="button"
                   onClick={() => { playSound('continue'); continueLesson() }}
                   disabled={submitting}
-                  className="brilliant-practice-action min-w-0 flex-[0.66]"
+                  className="brilliant-practice-action min-w-0 flex-1 cursor-pointer px-5 text-[16.5px]"
                 >
                   {continueLabel}
-                </Button>
+                </button>
               </div>
             ) : (
               <div className="flex items-center gap-3">
@@ -1416,16 +1488,14 @@ export default function LessonRunner({
                     <PathMascot variant="avatar" animation={feedback?.correct ? 'happy' : 'idle'} />
                   </div>
                 )}
-                <Button
-                  size="lg"
-                  block
-                  sheen={false}
+                <button
+                  type="button"
                   onClick={() => { playSound('continue'); continueLesson() }}
                   disabled={submitting}
-                  className="brilliant-practice-action flex-1"
+                  className="brilliant-practice-action flex-1 cursor-pointer px-5 text-[16.5px]"
                 >
                   {continueLabel}
-                </Button>
+                </button>
               </div>
             )}
           </div>

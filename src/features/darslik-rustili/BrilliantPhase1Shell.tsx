@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
-import { Check, ArrowRight, Flag } from 'lucide-react'
+import { Check, ArrowRight } from 'lucide-react'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useT } from '../../shared/i18n'
 import { cn } from '../../shared/lib/cn'
@@ -9,10 +9,7 @@ import {
   BrilliantExitDialog,
   BrilliantWhyModal,
 } from '../../shared/components/BrilliantLessonChrome'
-import {
-  BrilliantConfettiBurstIcon,
-  BrilliantPracticeHeader,
-} from '../../shared/components/BrilliantPracticeChrome'
+import { BrilliantPracticeHeader } from '../../shared/components/BrilliantPracticeChrome'
 import { preloadBrilliantEndstateAssets } from '../../shared/components/BrilliantEndstateRive'
 import { PathMascot } from '../lessons'
 
@@ -108,7 +105,7 @@ export function BrilliantPhase1Shell({
   isFinalStep = false,
   canCheck,
   checked,
-  xpReward = 10,
+  xpReward = 15,
   showExit,
   setShowExit,
   showWhy,
@@ -169,51 +166,41 @@ export function BrilliantPhase1Shell({
         {children}
       </main>
 
-      {/* 1:1 Brilliant Bottom Dock: Exercise / Emerald Correct! / Warm Amber Not quite. (Light + Dark) */}
+      {/* 1:1 Brilliant Bottom Dock: Exercise / Emerald Correct! (br_poly_06) / Warm Amber Not quite. (br_poly_wrong) */}
       <div
         data-state={dockState}
-        className="brilliant-practice-dock px-4 pt-4 pb-[calc(1rem+var(--safe-bottom,0px))]"
+        className="brilliant-practice-dock px-5 pt-4 pb-[calc(1rem+var(--safe-bottom,0px))]"
       >
-        <div className="relative mx-auto w-full max-w-[460px]">
-          {checked === 'wrong' && (
-            <div className="brilliant-practice-koji-overhang -rotate-6" aria-hidden="true">
-              <PathMascot variant="avatar" animation="oops" />
-            </div>
-          )}
-
+        <div className="mx-auto w-full max-w-[460px]">
           {checked === 'correct' && (
             <div className="brilliant-practice-feedback-pop mb-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <BrilliantConfettiBurstIcon />
-                <p className="brilliant-practice-correct-title text-[20px] font-extrabold leading-tight">
+              <div className="flex items-baseline gap-3">
+                <p className="brilliant-practice-correct-title text-[22px] font-extrabold leading-tight">
                   {tt('rusDarslikLessonCorrect')}
                 </p>
                 <span className="brilliant-practice-correct-xp text-[15px] font-extrabold tabular-nums">
                   +{xpReward} XP
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <Flag size={16} className="text-pmuted opacity-75" aria-hidden="true" />
-                <button
-                  type="button"
-                  onClick={() => { playSound('hint'); setShowWhy(true) }}
-                  className="brilliant-practice-chip cursor-pointer px-4 text-[14px]"
-                >
-                  {tt('rusDarslikWhy')}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => { playSound('hint'); setShowWhy(true) }}
+                className="brilliant-practice-chip h-11 cursor-pointer px-6 text-[15px]"
+              >
+                {tt('rusDarslikWhy')}
+              </button>
             </div>
           )}
 
           {checked === 'wrong' && (
-            <div className="brilliant-practice-feedback-pop mb-4 flex items-center justify-between gap-3 pt-3">
-              <p className="brilliant-practice-wrong-sub text-[20px] font-extrabold leading-tight">
+            <div className="brilliant-practice-feedback-pop mb-4 flex items-center justify-between gap-3">
+              <p className="brilliant-practice-wrong-sub text-[22px] font-extrabold leading-tight">
                 {isRu ? 'Почти!' : 'Yana bir oz.'}
               </p>
               <button
                 type="button"
                 onClick={() => { playSound('hint'); setShowWhy(true) }}
-                className="brilliant-practice-secondary min-h-[38px] cursor-pointer px-4 text-[14px]"
+                className="brilliant-practice-secondary min-h-[44px] cursor-pointer px-5 text-[15px]"
               >
                 {isRu ? 'Подсказка' : 'Yordam'}
               </button>
@@ -221,7 +208,7 @@ export function BrilliantPhase1Shell({
           )}
 
           {isInfoStep ? (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <div className="relative block size-14 shrink-0" aria-hidden="true">
                 <PathMascot variant="avatar" animation={isFinalStep ? 'happy' : 'idle'} />
               </div>
@@ -236,7 +223,7 @@ export function BrilliantPhase1Shell({
               </button>
             </div>
           ) : !checked ? (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <div className="relative block size-14 shrink-0" aria-hidden="true">
                 <PathMascot variant="avatar" animation="idle" />
               </div>
@@ -250,17 +237,20 @@ export function BrilliantPhase1Shell({
               </button>
             </div>
           ) : checked === 'wrong' ? (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
+              <div className="relative block size-14 shrink-0 -rotate-12 transition-transform" aria-hidden="true">
+                <PathMascot variant="avatar" animation="oops" />
+              </div>
               <button
                 type="button"
                 onClick={handleRetry}
-                className="brilliant-practice-action flex-1 cursor-pointer font-display text-[16.5px] font-extrabold"
+                className="brilliant-practice-action flex-1 cursor-pointer text-[16.5px]"
               >
                 {isRu ? 'Попробовать снова' : 'Qayta urinish'}
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <div className="relative block size-14 shrink-0" aria-hidden="true">
                 <PathMascot variant="avatar" animation="happy" />
               </div>

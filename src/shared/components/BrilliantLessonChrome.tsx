@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Check, ChevronDown, X, Zap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Flag, X, Zap } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { useAppStore } from '../store/useAppStore'
 import { useT } from '../i18n'
@@ -187,9 +187,12 @@ export function BrilliantExitDialog({
         {mascot ? (
           <div className="mb-3 flex justify-center">{mascot}</div>
         ) : null}
-        <h3 id={titleId} className="font-display text-[22px] font-extrabold tracking-tight text-pfg">
-          {tt('rusDarslikExitTitle')}
-        </h3>
+        <div className="flex items-start justify-between gap-3">
+          <h3 id={titleId} className="font-display text-[22px] font-extrabold tracking-tight text-pfg">
+            {tt('rusDarslikExitTitle')}
+          </h3>
+          <Flag size={18} strokeWidth={2.2} className="mt-1 shrink-0 text-pmuted opacity-85" aria-hidden="true" />
+        </div>
         <p className="mt-2 text-[15px] leading-relaxed text-pmuted">
           {tt('rusDarslikExitSubtitle')}
         </p>

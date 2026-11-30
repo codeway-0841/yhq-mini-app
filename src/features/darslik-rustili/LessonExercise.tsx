@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Eraser, Link2, Volume2, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Delete, Eraser, Link2, Volume2, X } from 'lucide-react'
 import { cn } from '../../shared/lib/cn'
 import { useT } from '../../shared/i18n'
 import { useAppStore } from '../../shared/store/useAppStore'
@@ -161,6 +161,12 @@ export default function LessonExercise({
         haptics.impact('light')
         onChange(text + digit)
       }
+      const toggleSign = () => {
+        if (locked) return
+        playSound('assessment-click-option-1')
+        haptics.impact('light')
+        onChange(text.startsWith('-') ? text.slice(1) : `-${text}`)
+      }
       const backspace = () => {
         if (locked || !text) return
         playSound('skip')
@@ -175,69 +181,94 @@ export default function LessonExercise({
       }
       return (
         <div className="flex flex-col gap-4" data-testid="numeric-keypad">
-          <div className="mx-auto w-full max-w-[260px]">
-            <input
-              type="text"
-              inputMode="none"
-              disabled={locked}
-              value={text}
-              onChange={(event) => onChange(event.target.value)}
-              placeholder={tt('rusDarslikCheckInputPlaceholder')}
-              aria-label={exercise.prompt}
-              autoComplete="off"
-              spellCheck={false}
-              className={cn(
-                'h-16 w-full rounded-2xl border-2 bg-pcard px-4 text-center font-display text-[28px] font-black tracking-wide text-pfg outline-none transition-colors placeholder:font-sans placeholder:text-[15px] placeholder:font-medium placeholder:text-psubtle',
-                outcome === 'correct' || outcome === 'revealed'
-                  ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.14)] text-psuccess'
-                  : outcome === 'wrong'
-                    ? 'border-[#eab308] bg-[rgb(234_179_8/0.14)]'
-                    : outcome === 'phase2_wrong'
-                      ? 'border-[rgb(var(--p-danger-rgb)/0.6)] bg-psurface'
-                      : text
-                        ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.1)]'
-                        : 'border-pline',
-              )}
-            />
+          <div className="rounded-3xl border-2 border-pline bg-pcard p-5">
+            <div className="mx-auto w-full max-w-[180px]">
+              <input
+                type="text"
+                inputMode="none"
+                disabled={locked}
+                value={text}
+                onChange={(event) => onChange(event.target.value)}
+                placeholder={tt('rusDarslikCheckInputPlaceholder')}
+                aria-label={exercise.prompt}
+                autoComplete="off"
+                spellCheck={false}
+                className={cn(
+                  'h-14 w-full rounded-xl border-2 bg-pcanvas px-3 text-center font-display text-[26px] font-extrabold tracking-wide text-pfg outline-none transition-colors placeholder:font-sans placeholder:text-[13px] placeholder:font-medium placeholder:text-psubtle',
+                  outcome === 'correct' || outcome === 'revealed'
+                    ? 'border-psuccess text-psuccess'
+                    : outcome === 'wrong'
+                      ? 'border-[#eab308]'
+                      : outcome === 'phase2_wrong'
+                        ? 'border-[rgb(var(--p-danger-rgb)/0.7)]'
+                        : 'border-[#5570ff]',
+                )}
+              />
+            </div>
           </div>
 
           {!locked && (
-            <div className="grid grid-cols-3 gap-2.5 rounded-3xl bg-psurface p-3">
-              {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
+            <div className="rounded-3xl bg-[#e6edff] p-3 dark:bg-[#101e4a]">
+              <div className="mb-2.5 flex items-center justify-between border-b border-[#c5d4ff] pb-2.5 dark:border-[#263875]">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    disabled={!text}
+                    aria-label={tt('rusDarslikLessonClear')}
+                    className="grid h-10 w-12 cursor-pointer place-items-center rounded-xl bg-[#ccd9ff] text-[#142252] shadow-[0_3px_0_#9cb3f5] active:translate-y-[2px] active:shadow-none disabled:opacity-45 dark:bg-[#3c4b7c] dark:text-white dark:shadow-[0_3px_0_#09112e]"
+                  >
+                    <ChevronLeft size={19} strokeWidth={2.5} />
+                  </button>
+                  <button
+                    type="button"
+                    disabled
+                    aria-hidden="true"
+                    className="grid h-10 w-12 place-items-center rounded-xl bg-[#ccd9ff] text-[#142252] opacity-45 dark:bg-[#3c4b7c] dark:text-white"
+                  >
+                    <ChevronRight size={19} strokeWidth={2.5} />
+                  </button>
+                </div>
                 <button
-                  key={digit}
                   type="button"
-                  onClick={() => appendDigit(digit)}
-                  className="h-14 cursor-pointer rounded-2xl border-2 border-pline bg-pcard font-display text-[22px] font-extrabold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none"
+                  onClick={backspace}
+                  disabled={!text}
+                  aria-label="Backspace"
+                  className="grid h-10 w-14 cursor-pointer place-items-center rounded-xl bg-[#ccd9ff] text-[#142252] shadow-[0_3px_0_#9cb3f5] active:translate-y-[2px] active:shadow-none disabled:opacity-45 dark:bg-[#3c4b7c] dark:text-white dark:shadow-[0_3px_0_#09112e]"
                 >
-                  {digit}
+                  <Delete size={19} strokeWidth={2.3} />
                 </button>
-              ))}
-              <button
-                type="button"
-                onClick={clearAll}
-                disabled={!text}
-                aria-label={tt('rusDarslikLessonClear')}
-                className="flex h-14 cursor-pointer items-center justify-center rounded-2xl border-2 border-pline bg-pcard text-[14px] font-extrabold text-pmuted shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none disabled:opacity-40"
-              >
-                <Eraser size={18} strokeWidth={2.3} />
-              </button>
-              <button
-                type="button"
-                onClick={() => appendDigit('0')}
-                className="h-14 cursor-pointer rounded-2xl border-2 border-pline bg-pcard font-display text-[22px] font-extrabold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none"
-              >
-                0
-              </button>
-              <button
-                type="button"
-                onClick={backspace}
-                disabled={!text}
-                aria-label="Backspace"
-                className="flex h-14 cursor-pointer items-center justify-center rounded-2xl border-2 border-pline bg-pcard text-[18px] font-extrabold text-pfg shadow-[0_3px_0_var(--p-line)] transition-transform active:translate-y-[2px] active:shadow-none disabled:opacity-40"
-              >
-                ⌫
-              </button>
+              </div>
+
+              <div className="grid grid-cols-6 gap-2">
+                {['1', '2', '3', '4', '5'].map((digit) => (
+                  <button
+                    key={digit}
+                    type="button"
+                    onClick={() => appendDigit(digit)}
+                    className="h-12 cursor-pointer rounded-xl bg-[#d6e1ff] font-display text-[20px] font-bold text-[#142252] shadow-[0_3px_0_#9cb3f5] transition-transform active:translate-y-[2px] active:shadow-none dark:bg-[#5c688a] dark:text-white dark:shadow-[0_3px_0_#09112e]"
+                  >
+                    {digit}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={toggleSign}
+                  className="row-span-2 cursor-pointer rounded-xl bg-[#b8cbff] font-display text-[17px] font-extrabold text-[#142252] shadow-[0_3px_0_#8fa9f0] transition-transform active:translate-y-[2px] active:shadow-none dark:bg-[#6d82cc] dark:text-white dark:shadow-[0_3px_0_#09112e]"
+                >
+                  (−)
+                </button>
+                {['6', '7', '8', '9', '0'].map((digit) => (
+                  <button
+                    key={digit}
+                    type="button"
+                    onClick={() => appendDigit(digit)}
+                    className="h-12 cursor-pointer rounded-xl bg-[#d6e1ff] font-display text-[20px] font-bold text-[#142252] shadow-[0_3px_0_#9cb3f5] transition-transform active:translate-y-[2px] active:shadow-none dark:bg-[#5c688a] dark:text-white dark:shadow-[0_3px_0_#09112e]"
+                  >
+                    {digit}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </div>

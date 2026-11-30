@@ -520,7 +520,9 @@ describe('LessonRunner — v2 Duolingo oqimi', () => {
     await waitFor(() => expect(screen.queryByTestId('skill-check-interstitial')).not.toBeInTheDocument())
 
     expect(runner).toHaveAttribute('data-stage', 'phase2')
+    expect(runner.querySelector('.rus-lesson-progress')).toBeNull()
     expect(runner.querySelectorAll('.rus-lesson-dots i')).toHaveLength(3)
+    expect(within(runner).getByRole('button', { name: 'O‘tkazish' })).toBeInTheDocument()
     expect(within(runner).getByText('1/3')).toBeInTheDocument()
     expect(within(runner).queryByText('Что мы произносим и слышим?')).not.toBeInTheDocument()
 
