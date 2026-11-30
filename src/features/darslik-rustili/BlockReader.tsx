@@ -15,6 +15,7 @@ import { MarkdownView } from './MarkdownView'
 import { buildLessonPages, extractDiscoveryChallenge, extractOutline, extractSectionBlocks, parseMarkdown, plainText, type DiscoveryChallenge, type MdBlock } from './markdown'
 import { nextSection } from './progress'
 import TopicCheck from './TopicCheck'
+import { LessonMotionVisual } from './LessonMotionVisual'
 import { darslikTopicId } from '../../../shared/darslik-mastery'
 
 interface BlockReaderProps {
@@ -417,7 +418,12 @@ export function BlockReader({
                   )}
                 </div>
               ) : (
-                <MarkdownView blocks={currentStep.blocks} />
+                <>
+                  {safePageIndex === 0 && (
+                    <LessonMotionVisual blockId={block.id} sectionIndex={sectionIndex} isRu={isRu} />
+                  )}
+                  <MarkdownView blocks={currentStep.blocks} />
+                </>
               )}
             </section>
           </article>
@@ -425,22 +431,16 @@ export function BlockReader({
       </div>
 
       <div className="bg-pcanvas px-3.5 py-3 pb-[calc(0.75rem+var(--safe-bottom,0px))]">
-        <div className="mx-auto flex w-full max-w-[560px] items-center gap-3">
-          {safePageIndex === 0 ? (
-            <div className="relative block size-14 shrink-0" aria-hidden="true">
-              <PathMascot variant="avatar" animation={speaking ? 'happy' : 'idle'} />
-            </div>
-          ) : (
-            <button
-              type="button"
-              disabled={failed || source === null}
-              onClick={previousPage}
-              aria-label={tt('rusDarslikPreviousStep')}
-              className="grid size-14 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pfg transition-[transform,opacity] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <ChevronLeft size={21} strokeWidth={2.25} />
-            </button>
-          )}
+        <div className="mx-auto flex w-full max-w-[560px] items-center gap-2.5">
+          <button
+            type="button"
+            disabled={safePageIndex === 0 || failed || source === null}
+            onClick={previousPage}
+            aria-label={tt('rusDarslikPreviousStep')}
+            className="grid size-14 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pfg transition-[transform,opacity] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronLeft size={21} strokeWidth={2.25} />
+          </button>
 
           <Button
             type="button"

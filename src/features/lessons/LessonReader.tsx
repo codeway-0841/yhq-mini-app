@@ -163,7 +163,7 @@ export default function LessonReader({ mod, lessonIdx, onClose, onDone, onPracti
         </div>
 
         <div className="lesson-reader-footer">
-          {step > 0 ? (
+          {step > 0 && (
             <button
               type="button"
               className="lesson-reader-previous bg-psurface text-pfg"
@@ -172,10 +172,6 @@ export default function LessonReader({ mod, lessonIdx, onClose, onDone, onPracti
             >
               <ChevronLeft size={21} />
             </button>
-          ) : (
-            <div className="relative block size-12 shrink-0" aria-hidden="true">
-              <PathMascot animation={speaking ? 'happy' : 'idle'} variant="avatar" />
-            </div>
           )}
           <Button
             type="button"
