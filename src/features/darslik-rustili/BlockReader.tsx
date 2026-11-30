@@ -15,7 +15,6 @@ import { MarkdownView } from './MarkdownView'
 import { buildLessonPages, extractDiscoveryChallenge, extractOutline, extractSectionBlocks, parseMarkdown, plainText, type DiscoveryChallenge, type MdBlock } from './markdown'
 import { nextSection } from './progress'
 import TopicCheck from './TopicCheck'
-import { SonornyeInteractiveLesson } from './SonornyeInteractiveLesson'
 import { darslikTopicId } from '../../../shared/darslik-mastery'
 
 interface BlockReaderProps {
@@ -215,18 +214,6 @@ export function BlockReader({
       return
     }
     speak(speechText, 'ru')
-  }
-
-  if (block.id === 1 && sectionIndex === 4 && !initialQuizOpen) {
-    return (
-      <SonornyeInteractiveLesson
-        onClose={onClose}
-        onComplete={() => {
-          onMarkRead(sectionIndex)
-          onQuizPass(sectionIndex)
-        }}
-      />
-    )
   }
 
   return (
