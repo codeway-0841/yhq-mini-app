@@ -18,6 +18,12 @@ import TopicCheck from './TopicCheck'
 import { hasLessonMotionVisual, LessonMotionVisual } from './LessonMotionVisual'
 import { ShipyashieInteractivePhase1 } from './ShipyashieInteractivePhase1'
 import { ZvukiBukvyInteractivePhase1 } from './ZvukiBukvyInteractivePhase1'
+import {
+  GlasnyeInteractivePhase1,
+  SonornyeInteractivePhase1,
+  TvyordyeMyagkieInteractivePhase1,
+  ZvonkieGlukhieInteractivePhase1,
+} from './Block1Phase1Lessons'
 import { darslikTopicId } from '../../../shared/darslik-mastery'
 
 interface BlockReaderProps {
@@ -224,14 +230,21 @@ export function BlockReader({
     speak(speechText, 'ru')
   }
 
-  if (block.id === 1 && (sectionIndex === 0 || sectionIndex === 5)) {
+  if (block.id === 1 && sectionIndex >= 0 && sectionIndex <= 5) {
+    const renderPhase1 = () => {
+      switch (sectionIndex) {
+        case 0: return <ZvukiBukvyInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
+        case 1: return <GlasnyeInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
+        case 2: return <TvyordyeMyagkieInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
+        case 3: return <ZvonkieGlukhieInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
+        case 4: return <SonornyeInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
+        case 5: return <ShipyashieInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
+        default: return null
+      }
+    }
     return (
       <>
-        {!quizOpen && (
-          sectionIndex === 0
-            ? <ZvukiBukvyInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
-            : <ShipyashieInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
-        )}
+        {!quizOpen && renderPhase1()}
         {quizOpen && (
           <TopicCheck
             key={block.id + ':' + sectionIndex}

@@ -1,22 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Flag, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { useAppStore } from '../../shared/store/useAppStore'
-import { useT } from '../../shared/i18n'
 import { cn } from '../../shared/lib/cn'
 import { speak, stopSpeaking } from '../../shared/lib/speech'
 import { playSound } from '../../shared/lib/sounds'
 import { haptics } from '../../platform/haptics'
-import { registerModal } from '../../shared/lib/navigation'
-import {
-  BrilliantExitDialog,
-  BrilliantWhyModal,
-} from '../../shared/components/BrilliantLessonChrome'
-import {
-  BrilliantConfettiBurstIcon,
-  BrilliantMissedTargetIcon,
-  BrilliantPracticeHeader,
-} from '../../shared/components/BrilliantPracticeChrome'
-import { PathMascot } from '../lessons'
+import { BrilliantPhase1Shell, type Phase1WhyInfo } from './BrilliantPhase1Shell'
 
 interface ShipyashieInteractivePhase1Props {
   onClose: () => void
@@ -42,7 +31,6 @@ const CLASSIFY_OPTIONS = [
   { id: 'c', uz: 'Щ — hushtakli, Ц — shipillovchi', ru: 'Щ — свистящий, Ц — шипящий', ok: false },
 ] as const
 
-/** Step 1: Auto-playing 3D Hero Illustration (Hiss Cloud vs Whistle Jet) */
 function HeroSoundStage({ isRu }: { isRu: boolean }) {
   const [tick, setTick] = useState(0)
   useEffect(() => {
@@ -68,7 +56,6 @@ function HeroSoundStage({ isRu }: { isRu: boolean }) {
         </linearGradient>
       </defs>
 
-      {/* Left 3D Emitter: Шипящие (Amber layered arcs) */}
       <g>
         <rect x="18" y="24" width="150" height="172" rx="28" fill="#231d12" stroke="#f6b31f" strokeWidth="2.5" />
         <path d="M58 78 Q93 52 128 78" fill="none" stroke="#f6b31f" strokeWidth="4" strokeLinecap="round" opacity="0.45" />
@@ -80,7 +67,6 @@ function HeroSoundStage({ isRu }: { isRu: boolean }) {
         </text>
       </g>
 
-      {/* Right 3D Emitter: Свистящие (Blue crisp rings) */}
       <g>
         <rect x="192" y="24" width="150" height="172" rx="28" fill="#131a2e" stroke="#4d6eff" strokeWidth="2.5" />
         <circle cx="267" cy="78" r="22" fill="none" stroke="#4d6eff" strokeWidth="3" strokeDasharray="5 5" opacity="0.65" />
@@ -100,7 +86,6 @@ export function ShipyashieInteractivePhase1({
   onStartPractice,
 }: ShipyashieInteractivePhase1Props) {
   const lang = useAppStore((s) => s.settings.language)
-  const tt = useT(lang)
   const isRu = lang === 'ru'
 
   const [stepIdx, setStepIdx] = useState(0)
@@ -110,18 +95,13 @@ export function ShipyashieInteractivePhase1({
   const [showWhy, setShowWhy] = useState(false)
 
   const step = STEPS[stepIdx]
-  const progressPct = Math.round(((stepIdx + 1) / STEPS.length) * 100)
-
-  useEffect(() => {
-    const id = Symbol('shipyashie-phase1')
-    return registerModal(id, () => setShowExit(true))
-  }, [])
 
   useEffect(() => () => stopSpeaking(), [])
 
   const toggleItem = (id: string, say?: string) => {
     if (checked) return
     if (say) speak(say, 'ru')
+    playSound('click')
     haptics.impact('light')
     if (step === 'discover') {
       setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
@@ -147,6 +127,11 @@ export function ShipyashieInteractivePhase1({
     else haptics.error()
   }
 
+  const retry = () => {
+    setChecked(null)
+    setSelected([])
+  }
+
   const advance = () => {
     stopSpeaking()
     if (step === 'summary') {
@@ -159,10 +144,7 @@ export function ShipyashieInteractivePhase1({
     setStepIdx((i) => Math.min(STEPS.length - 1, i + 1))
   }
 
-  const isInfoStep = step === 'intro' || step === 'summary'
-  const dockState = checked === 'correct' ? 'correct' : checked === 'wrong' ? 'phase2-wrong' : 'exercise'
-
-  const whyInfo = (() => {
+  const whyInfo: Phase1WhyInfo = (() => {
     if (step === 'discover') {
       return {
         prompt: isRu ? 'Выберите 4 шипящих согласных' : '4 ta shipillovchi undoshni tanlang',
@@ -191,328 +173,231 @@ export function ShipyashieInteractivePhase1({
   })()
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
-      <BrilliantPracticeHeader
-        currentIndex={0}
-        total={5}
-        answeredCount={0}
-        outcomes={{}}
-        onClose={() => setShowExit(true)}
-        closeLabel={tt('darslikClose')}
-        language={lang}
-        progressPct={progressPct}
-        dots={[{}, {}, {}]}
-        streakHot={stepIdx >= 3}
-      />
-
-      <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center overflow-y-auto px-5 py-4">
-        {/* STEP 1: HERO AUTO-PLAYING INTRO */}
-        {step === 'intro' && (
-          <div className="flex flex-col gap-6">
-            <HeroSoundStage isRu={isRu} />
-            <div>
-              <h1 className="font-display text-[30px] font-extrabold leading-tight tracking-tight text-pfg">
-                Шипящие и свистящие
-              </h1>
-              <p className="mt-3 text-[17.5px] leading-[1.55] text-pmuted">
-                {isRu
-                  ? 'Одни согласные звучат как мягкое «ш-ш», другие — как острый свист «с-с». Разберём их на слух.'
-                  : 'Ba’zi undoshlar «sh-sh» deb shipillaydi, boshqalari «s-s» deb hushtak chaladi. Ularni ovozidan farqlaymiz.'}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* STEP 2: DIRECT-TAP DISCOVERY */}
-        {step === 'discover' && (
-          <div className="flex flex-col gap-6">
-            <p className="text-[20px] font-extrabold leading-snug text-pfg">
+    <BrilliantPhase1Shell
+      stepIndex={stepIdx}
+      totalSteps={STEPS.length}
+      isInfoStep={step === 'intro' || step === 'summary'}
+      isFinalStep={step === 'summary'}
+      canCheck={selected.length > 0}
+      checked={checked}
+      showExit={showExit}
+      setShowExit={setShowExit}
+      showWhy={showWhy}
+      setShowWhy={setShowWhy}
+      whyInfo={whyInfo}
+      onCheck={checkAnswer}
+      onRetry={retry}
+      onAdvance={advance}
+      onClose={onClose}
+    >
+      {step === 'intro' && (
+        <div className="flex flex-col gap-6">
+          <HeroSoundStage isRu={isRu} />
+          <div>
+            <h1 className="font-display text-[30px] font-extrabold leading-tight tracking-tight text-pfg">
+              Шипящие и свистящие
+            </h1>
+            <p className="mt-3 text-[17.5px] leading-[1.55] text-pmuted">
               {isRu
-                ? 'Нажмите на 4 шипящих согласных («ш-ш»).'
-                : '«Sh-sh» deb shipillaydigan 4 ta harfni bosing.'}
+                ? 'Одни согласные звучат как мягкое «ш-ш», другие — как острый свист «с-с». Разберём их на слух.'
+                : 'Ba’zi undoshlar «sh-sh» deb shipillaydi, boshqalari «s-s» deb hushtak chaladi. Ularni ovozidan farqlaymiz.'}
             </p>
+          </div>
+        </div>
+      )}
 
-            <div className="grid grid-cols-4 gap-3">
-              {DECK.map((item) => {
-                const picked = selected.includes(item.ch)
-                const showOk = checked && item.hiss
-                const showBad = checked && picked && !item.hiss
-                return (
-                  <button
-                    key={item.ch}
-                    type="button"
-                    onClick={() => toggleItem(item.ch, item.ch)}
-                    className={cn(
-                      'h-16 cursor-pointer rounded-2xl border-2 font-display text-[24px] font-extrabold transition-[transform,border-color,background-color] duration-100 select-none',
-                      showOk
-                        ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.16)] text-psuccess'
-                        : showBad
-                          ? 'border-pdanger bg-[rgb(var(--p-danger-rgb)/0.14)] text-pdanger'
-                          : picked
-                            ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.18)] text-[#f6b31f] -translate-y-1 shadow-[0_4px_0_rgba(246,179,31,0.45)]'
-                            : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] active:translate-y-[2px] active:shadow-none',
-                    )}
-                  >
-                    {item.ch}
-                  </button>
-                )
-              })}
-            </div>
+      {step === 'discover' && (
+        <div className="flex flex-col gap-6">
+          <p className="text-[20px] font-extrabold leading-snug text-pfg">
+            {isRu ? 'Нажмите на 4 шипящих согласных («ш-ш»).' : '«Sh-sh» deb shipillaydigan 4 ta harfni bosing.'}
+          </p>
 
-            {selected.length > 0 && !checked && (
-              <div className="flex justify-end">
+          <div className="grid grid-cols-4 gap-3">
+            {DECK.map((item) => {
+              const picked = selected.includes(item.ch)
+              const showOk = checked === 'correct' && item.hiss
+              const showWarn = checked === 'wrong' && picked && !item.hiss
+              return (
                 <button
+                  key={item.ch}
                   type="button"
-                  onClick={() => setSelected([])}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-bold text-pmuted hover:text-pfg"
+                  onClick={() => toggleItem(item.ch, item.ch)}
+                  className={cn(
+                    'h-16 cursor-pointer rounded-2xl border-2 font-display text-[24px] font-extrabold transition-[transform,border-color,background-color] duration-100 select-none',
+                    showOk
+                      ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.16)] text-psuccess'
+                      : showWarn
+                        ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.18)] text-[#f6b31f]'
+                        : picked
+                          ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.18)] text-[#f6b31f] -translate-y-1 shadow-[0_4px_0_rgba(246,179,31,0.45)]'
+                          : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] active:translate-y-[2px] active:shadow-none',
+                  )}
                 >
-                  <RotateCcw size={14} />
-                  {isRu ? 'Сначала' : 'Qaytadan'}
+                  {item.ch}
                 </button>
-              </div>
-            )}
+              )
+            })}
           </div>
-        )}
 
-        {/* STEP 3: LIVE CONTRAST CLASSIFICATION */}
-        {step === 'classify' && (
-          <div className="flex flex-col gap-6">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.12)] py-3">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#f6b31f]">
-                  {isRu ? 'Шипящие' : 'Shipillovchi'}
-                </span>
-                <span className="font-display text-[20px] font-black tracking-widest text-pfg">Ж Ш Ч Щ</span>
-              </div>
-              <div className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-pprimary bg-[rgb(var(--p-primary-rgb)/0.12)] py-3">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-pprimary">
-                  {isRu ? 'Свистящие' : 'Hushtakli'}
-                </span>
-                <span className="font-display text-[20px] font-black tracking-widest text-pfg">З С Ц</span>
-              </div>
-            </div>
-
-            <p className="text-[19px] font-extrabold leading-snug text-pfg">
-              {isRu
-                ? 'К каким группам относятся первые звуки слов «ЩУКА» и «ЦАПЛЯ»?'
-                : '«ЩУКА» va «ЦАПЛЯ» so‘zlarining birinchi harflari qaysi guruhga kiradi?'}
-            </p>
-
-            <div className="flex flex-col gap-3">
-              {CLASSIFY_OPTIONS.map((opt) => {
-                const picked = selected[0] === opt.id
-                const showOk = checked && opt.ok
-                const showBad = checked && picked && !opt.ok
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => toggleItem(opt.id)}
-                    className={cn(
-                      'flex min-h-[56px] w-full cursor-pointer items-center justify-center rounded-2xl border-2 px-4 py-3 text-center text-[16px] font-bold transition-[transform,border-color,background-color]',
-                      showOk
-                        ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.16)] text-psuccess'
-                        : showBad
-                          ? 'border-pdanger bg-[rgb(var(--p-danger-rgb)/0.14)] text-pdanger'
-                          : picked
-                            ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.14)] text-pfg'
-                            : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] active:translate-y-[2px] active:shadow-none',
-                    )}
-                  >
-                    {isRu ? opt.ru : opt.uz}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* STEP 4: LIVE SPELLING LOCK (Ш[?]ПОТ) */}
-        {step === 'lock' && (
-          <div className="flex flex-col items-center gap-6">
-            <p className="w-full text-[19px] font-extrabold leading-snug text-pfg">
-              {isRu
-                ? 'После шипящего в корне под ударением: какую букву вставим?'
-                : 'Shipillovchidan keyin qaysi harf qo‘yiladi?'}
-            </p>
-
-            <div className="flex items-center justify-center gap-2 py-2">
-              {['Ш', selected[0] ?? '?', 'П', 'О', 'Т'].map((ch, idx) => {
-                const isSlot = idx === 1
-                return (
-                  <span
-                    key={idx}
-                    className={cn(
-                      'grid h-16 w-14 place-items-center rounded-2xl border-2 font-display text-[26px] font-black transition-all',
-                      isSlot
-                        ? checked === 'correct'
-                          ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.18)] text-psuccess scale-110'
-                          : checked === 'wrong'
-                            ? 'border-pdanger bg-[rgb(var(--p-danger-rgb)/0.16)] text-pdanger'
-                            : selected[0]
-                              ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.18)] text-[#f6b31f] scale-105'
-                              : 'border-dashed border-pprimary bg-psurface text-pprimary'
-                        : 'border-pline bg-pcard text-pfg',
-                    )}
-                  >
-                    {ch}
-                  </span>
-                )
-              })}
-            </div>
-
-            <span className="rounded-full bg-psurface px-3.5 py-1 text-[13px] font-bold text-pmuted">
-              {isRu ? 'Подсказка: шептать (е ↔ ё)' : 'Ishora: шептать (е ↔ ё)'}
-            </span>
-
-            <div className="grid w-full max-w-[260px] grid-cols-2 gap-4">
-              {(['Ё', 'О'] as const).map((letter) => {
-                const picked = selected[0] === letter
-                return (
-                  <button
-                    key={letter}
-                    type="button"
-                    onClick={() => toggleItem(letter, letter === 'Ё' ? 'шёпот' : 'шорох')}
-                    className={cn(
-                      'h-16 cursor-pointer rounded-2xl border-2 font-display text-[26px] font-black transition-[transform,border-color,background-color]',
-                      picked
-                        ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.18)] text-[#f6b31f] -translate-y-1 shadow-[0_4px_0_rgba(246,179,31,0.4)]'
-                        : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] active:translate-y-[2px] active:shadow-none',
-                    )}
-                  >
-                    {letter}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* STEP 5: SYNTHESIS → REAL KIVVI PRACTICE & ENDSTATE HANDOFF */}
-        {step === 'summary' && (
-          <div className="flex flex-col gap-5">
-            <h2 className="font-display text-[26px] font-extrabold leading-tight text-pfg">
-              {isRu ? 'Главное запомнено!' : 'Asosiy qoida tayyor!'}
-            </h2>
-
-            <div className="flex flex-col gap-3">
-              <div className="rounded-2xl border-2 border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.1)] p-4">
-                <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#f6b31f]">
-                  {isRu ? 'Шипящие (4)' : 'Shipillovchi (4)'}
-                </p>
-                <p className="mt-1 font-display text-[22px] font-black tracking-widest text-pfg">Ж · Ш · Ч · Щ</p>
-                <p className="mt-1.5 text-[13.5px] font-medium text-pmuted">
-                  {isRu ? 'шёпот, жёлтый · но: шорох, шов' : 'шёпот, жёлтый · istisno: шорох, шов'}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border-2 border-pprimary bg-[rgb(var(--p-primary-rgb)/0.1)] p-4">
-                <p className="text-[12px] font-extrabold uppercase tracking-wider text-pprimary">
-                  {isRu ? 'Свистящие (3)' : 'Hushtakli (3)'}
-                </p>
-                <p className="mt-1 font-display text-[22px] font-black tracking-widest text-pfg">З · С · Ц</p>
-              </div>
-            </div>
-
-            <p className="text-[15.5px] leading-relaxed text-pmuted">
-              {isRu
-                ? 'Теперь закрепим тему в официальной практике и получим XP.'
-                : 'Endi mavzuni rasmiy mashqda mustahkamlab, XP va seriya olamiz.'}
-            </p>
-          </div>
-        )}
-      </main>
-
-      {/* 1:1 Brilliant Bottom Dock */}
-      <div
-        data-state={dockState}
-        className="brilliant-practice-dock px-4 pt-4 pb-[calc(1rem+var(--safe-bottom,0px))]"
-      >
-        <div className="mx-auto w-full max-w-[460px]">
-          {checked && (
-            <div className="brilliant-practice-feedback-pop mb-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                {checked === 'correct' ? <BrilliantConfettiBurstIcon /> : <BrilliantMissedTargetIcon />}
-                <p className={cn('text-[20px] font-extrabold leading-tight', checked === 'correct' ? 'brilliant-practice-correct-title' : 'text-pfg')}>
-                  {checked === 'correct' ? tt('rusDarslikLessonCorrect') : tt('rusDarslikIncorrect')}
-                </p>
-              </div>
-              <Flag size={18} className="text-pmuted opacity-75" aria-hidden="true" />
-            </div>
-          )}
-
-          {isInfoStep ? (
-            <div className="flex items-center gap-3">
-              <div className="relative block size-14 shrink-0" aria-hidden="true">
-                <PathMascot variant="avatar" animation={step === 'summary' ? 'happy' : 'idle'} />
-              </div>
+          {selected.length > 0 && !checked && (
+            <div className="flex justify-end">
               <button
                 type="button"
-                onClick={advance}
-                className="brilliant-practice-check flex-1 cursor-pointer text-[16.5px]"
+                onClick={() => setSelected([])}
+                className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-bold text-pmuted hover:text-pfg"
               >
-                {step === 'summary'
-                  ? tt('rusDarslikStartPractice')
-                  : (isRu ? 'Продолжить' : 'Davom etish')}
-              </button>
-            </div>
-          ) : !checked ? (
-            <div className="flex items-center gap-3">
-              <div className="relative block size-14 shrink-0" aria-hidden="true">
-                <PathMascot variant="avatar" animation="idle" />
-              </div>
-              <button
-                type="button"
-                disabled={selected.length === 0}
-                onClick={checkAnswer}
-                className="brilliant-practice-check flex-1 cursor-pointer text-[16.5px]"
-              >
-                {isRu ? 'Проверить' : 'Tekshirish'}
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => { playSound('hint'); setShowWhy(true) }}
-                className="brilliant-practice-secondary min-w-0 flex-[0.35] cursor-pointer text-[15.5px]"
-              >
-                {tt('rusDarslikWhy')}
-              </button>
-              <button
-                type="button"
-                onClick={advance}
-                className="brilliant-practice-action min-w-0 flex-[0.65] cursor-pointer text-[16px]"
-              >
-                {isRu ? 'Продолжить' : 'Davom etish'}
+                <RotateCcw size={14} />
+                {isRu ? 'Сначала' : 'Qaytadan'}
               </button>
             </div>
           )}
         </div>
-      </div>
+      )}
 
-      <BrilliantExitDialog
-        open={showExit}
-        onStay={() => setShowExit(false)}
-        onLeave={() => {
-          setShowExit(false)
-          onClose()
-        }}
-        zIndex={90}
-      />
+      {step === 'classify' && (
+        <div className="flex flex-col gap-6">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.12)] py-3">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#f6b31f]">
+                {isRu ? 'Шипящие' : 'Shipillovchi'}
+              </span>
+              <span className="font-display text-[20px] font-black tracking-widest text-pfg">Ж Ш Ч Щ</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-pprimary bg-[rgb(var(--p-primary-rgb)/0.12)] py-3">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-pprimary">
+                {isRu ? 'Свистящие' : 'Hushtakli'}
+              </span>
+              <span className="font-display text-[20px] font-black tracking-widest text-pfg">З С Ц</span>
+            </div>
+          </div>
 
-      <BrilliantWhyModal
-        open={showWhy}
-        title={tt('rusDarslikQuizExplanation')}
-        prompt={whyInfo.prompt}
-        correctAnswerLabel={tt('rusDarslikQuizCorrectAnswer')}
-        correctAnswer={whyInfo.answer}
-        explanation={whyInfo.explanation}
-        closeLabel={tt('close')}
-        doneLabel={tt('rusDarslikGotIt')}
-        onClose={() => setShowWhy(false)}
-        zIndex={85}
-      />
-    </div>
+          <p className="text-[19px] font-extrabold leading-snug text-pfg">
+            {isRu
+              ? 'К каким группам относятся первые звуки слов «ЩУКА» и «ЦАПЛЯ»?'
+              : '«ЩУКА» va «ЦАПЛЯ» so‘zlarining birinchi harflari qaysi guruhga kiradi?'}
+          </p>
+
+          <div className="flex flex-col gap-3">
+            {CLASSIFY_OPTIONS.map((opt) => {
+              const picked = selected[0] === opt.id
+              const showOk = checked === 'correct' && opt.ok
+              const showWarn = checked === 'wrong' && picked && !opt.ok
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => toggleItem(opt.id)}
+                  className={cn(
+                    'flex min-h-[56px] w-full cursor-pointer items-center justify-center rounded-2xl border-2 px-4 py-3 text-center text-[16px] font-bold transition-[transform,border-color,background-color]',
+                    showOk
+                      ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.16)] text-psuccess'
+                      : showWarn
+                        ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.16)] text-[#f6b31f]'
+                        : picked
+                          ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.14)] text-pfg'
+                          : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] active:translate-y-[2px] active:shadow-none',
+                  )}
+                >
+                  {isRu ? opt.ru : opt.uz}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {step === 'lock' && (
+        <div className="flex flex-col items-center gap-6">
+          <p className="w-full text-[19px] font-extrabold leading-snug text-pfg">
+            {isRu
+              ? 'После шипящего в корне под ударением: какую букву вставим?'
+              : 'Shipillovchidan keyin qaysi harf qo‘yiladi?'}
+          </p>
+
+          <div className="flex items-center justify-center gap-2 py-2">
+            {['Ш', selected[0] ?? '?', 'П', 'О', 'Т'].map((ch, idx) => {
+              const isSlot = idx === 1
+              return (
+                <span
+                  key={idx}
+                  className={cn(
+                    'grid h-16 w-14 place-items-center rounded-2xl border-2 font-display text-[26px] font-black transition-all',
+                    isSlot
+                      ? checked === 'correct'
+                        ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.18)] text-psuccess scale-110'
+                        : checked === 'wrong'
+                          ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.16)] text-[#f6b31f]'
+                          : selected[0]
+                            ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.18)] text-[#f6b31f] scale-105'
+                            : 'border-dashed border-pprimary bg-psurface text-pprimary'
+                      : 'border-pline bg-pcard text-pfg',
+                  )}
+                >
+                  {ch}
+                </span>
+              )
+            })}
+          </div>
+
+          <span className="rounded-full bg-psurface px-3.5 py-1 text-[13px] font-bold text-pmuted">
+            {isRu ? 'Подсказка: шептать (е ↔ ё)' : 'Ishora: шептать (е ↔ ё)'}
+          </span>
+
+          <div className="grid w-full max-w-[260px] grid-cols-2 gap-4">
+            {(['Ё', 'О'] as const).map((letter) => {
+              const picked = selected[0] === letter
+              return (
+                <button
+                  key={letter}
+                  type="button"
+                  onClick={() => toggleItem(letter, letter === 'Ё' ? 'шёпот' : 'шорох')}
+                  className={cn(
+                    'h-16 cursor-pointer rounded-2xl border-2 font-display text-[26px] font-black transition-[transform,border-color,background-color]',
+                    picked
+                      ? 'border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.18)] text-[#f6b31f] -translate-y-1 shadow-[0_4px_0_rgba(246,179,31,0.4)]'
+                      : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] active:translate-y-[2px] active:shadow-none',
+                  )}
+                >
+                  {letter}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {step === 'summary' && (
+        <div className="flex flex-col gap-5">
+          <h2 className="font-display text-[26px] font-extrabold leading-tight text-pfg">
+            {isRu ? 'Главное запомнено!' : 'Asosiy qoida tayyor!'}
+          </h2>
+
+          <div className="flex flex-col gap-3">
+            <div className="rounded-2xl border-2 border-[#f6b31f] bg-[rgb(var(--p-warning-rgb)/0.1)] p-4">
+              <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#f6b31f]">
+                {isRu ? 'Шипящие (4)' : 'Shipillovchi (4)'}
+              </p>
+              <p className="mt-1 font-display text-[22px] font-black tracking-widest text-pfg">Ж · Ш · Ч · Щ</p>
+              <p className="mt-1.5 text-[13.5px] font-medium text-pmuted">
+                {isRu ? 'шёпот, жёлтый · но: шорох, шов' : 'шёпот, жёлтый · istisno: шорох, шов'}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border-2 border-pprimary bg-[rgb(var(--p-primary-rgb)/0.1)] p-4">
+              <p className="text-[12px] font-extrabold uppercase tracking-wider text-pprimary">
+                {isRu ? 'Свистящие (3)' : 'Hushtakli (3)'}
+              </p>
+              <p className="mt-1 font-display text-[22px] font-black tracking-widest text-pfg">З · С · Ц</p>
+            </div>
+          </div>
+
+          <p className="text-[15.5px] leading-relaxed text-pmuted">
+            {isRu
+              ? 'Теперь закрепим тему в официальной практике и получим XP.'
+              : 'Endi mavzuni rasmiy mashqda mustahkamlab, XP va seriya olamiz.'}
+          </p>
+        </div>
+      )}
+    </BrilliantPhase1Shell>
   )
 }
