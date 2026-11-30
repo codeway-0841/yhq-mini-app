@@ -5,7 +5,18 @@
 
 import { and, eq, isNull, sql } from 'drizzle-orm'
 import { db, executeRows, type DB } from '../../db/connection'
-import { users } from '../../schema'
+import {
+  users,
+  sessions,
+  authIdentities,
+  userDevices,
+  progress,
+  userSettings,
+  savedQuestions,
+  payments,
+  liveRooms,
+  auditLogs,
+} from '../../schema'
 import { REFERRAL_REWARD_DAYS, REFERRAL_MAX_REWARDED } from './referral.constants'
 
 export interface CreateOrUpdateUserInput {
@@ -319,5 +330,64 @@ export const usersRepository = {
       isNull(users.trialGrantedAt),
     )).returning({ id: users.id })
     return rows.length > 0
+  },
+
+  /**
+   * Google Play Account Deletion: hisob va shaxsiy ma'lumotlarni o'chirish.
+   * `payments` yoki `live_rooms` da `onDelete: 'restrict'` bog'lanishi bo'lsa,
+   * barcha sessiya/auth/PII tozalanadi (anonymized); aks holda `users` qatori
+   * to'liq o'chirilib (hard_deleted) barcha cascade jadvallar tozalanadi.
+   */
+  async deleteAccount(userId: string): Promise<{ mode: 'hard_deleted' | 'anonymized'; oldAvatarKey: string | null } | null> {
+    const [existing] = await db
+      .select({ id: users.id, avatarKey: users.avatarKey })
+      .from(users)
+      .where(eq(users.id, userId))
+    if (!existing) return null
+
+    const [[paymentRef], [liveRoomRef]] = await Promise.all([
+      db.select({ id: payments.id }).from(payments).where(eq(payments.userId, userId)).limit(1),
+      db.select({ id: liveRooms.id }).from(liveRooms).where(eq(liveRooms.teacherId, userId)).limit(1),
+    ])
+
+    const mode: 'hard_deleted' | 'anonymized' = (paymentRef || liveRoomRef) ? 'anonymized' : 'hard_deleted'
+
+    await db.transaction(async (tx) => {
+      await tx.insert(auditLogs).values({
+        userId,
+        action: 'account_deleted',
+        resourceType: 'user',
+        resourceId: userId,
+        changes: { mode },
+      })
+
+      if (mode === 'hard_deleted') {
+        await tx.delete(users).where(eq(users.id, userId))
+      } else {
+        await tx.delete(sessions).where(eq(sessions.userId, userId))
+        await tx.delete(authIdentities).where(eq(authIdentities.userId, userId))
+        await tx.delete(userDevices).where(eq(userDevices.userId, userId))
+        await tx.delete(savedQuestions).where(eq(savedQuestions.userId, userId))
+        await tx.delete(progress).where(eq(progress.userId, userId))
+        await tx.delete(userSettings).where(eq(userSettings.userId, userId))
+        await tx.update(users).set({
+          firstName: 'Deleted User',
+          lastName: '',
+          username: '',
+          photoUrl: '',
+          phone: null,
+          email: null,
+          emailVerifiedAt: null,
+          smsOptIn: false,
+          smsOptedInAt: null,
+          avatarWebp: null,
+          avatarKey: null,
+          avatarFrame: null,
+          updatedAt: new Date(),
+        }).where(eq(users.id, userId))
+      }
+    })
+
+    return { mode, oldAvatarKey: existing.avatarKey ?? null }
   },
 }

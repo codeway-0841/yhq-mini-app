@@ -8,7 +8,7 @@ import {
   RotateCcw, MessageCircle,
   Radio, Star, Share2, Download, ChevronRight, Check, Pencil,
   CloudUpload, Ticket, Award, X, SlidersHorizontal, ShoppingBag,
-  Settings,
+  Settings, ShieldCheck, Trash2,
 } from 'lucide-react'
 import AppearanceModal from '../../shared/components/AppearanceModal'
 import { CoinIcon } from '../../shared/components/CoinIcon'
@@ -21,6 +21,10 @@ import { api, avatarSrcFor, type AchievementStats } from '../../shared/api'
 import { useT } from '../../shared/i18n'
 import { flushOutbox, getOutboxCount, onOutboxChange } from '../../shared/lib/outbox'
 import { openTelegramLink, shareUrl, promptAddToHomeScreen } from '../../platform/telegram'
+import { openExternalLink } from '../../platform/open-link'
+import { clearSessionToken } from '../../shared/lib/session'
+import { resetAccountToLoggedOut } from '../../shared/store/account'
+import ModalShell from '../../shared/components/ModalShell'
 import PickerSheet from '../../shared/components/PickerSheet'
 import { Button } from '../../shared/components/ui/button'
 import { useToast } from '../../shared/components/ToastContainer'
@@ -49,6 +53,7 @@ import { cn } from '../../shared/lib/cn'
 
 /** Bot havolasi — barcha profil linklari shu bazadan quriladi */
 const BOT_URL = `https://t.me/${config.botUsername}`
+const PRIVACY_URL = 'https://yhq-mini-app.vercel.app/privacy.html'
 
 // ── Main Profil ─────────────────────────────────────────────────────────
 export default function Profil() {
@@ -121,6 +126,9 @@ export default function Profil() {
   const [showGroupSheet, setShowGroupSheet]   = useState(false)
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false)
   const [subInitialPlan, setSubInitialPlan]   = useState<PlanKey | undefined>(undefined)
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [deleteBusy, setDeleteBusy]           = useState(false)
+  const [deleteError, setDeleteError]         = useState<string | null>(null)
 
   const { current: xpCurrent, needed: xpNeeded } = levelProgress(xp)
   const xpToNext = xpNeeded - xpCurrent
@@ -165,6 +173,23 @@ export default function Profil() {
 
   const handleReset = () => {
     if (window.confirm(tt('resetProgressConfirm'))) resetProgress()
+  }
+
+  const handleDeleteAccount = async () => {
+    if (!user?.id || user.id === '0' || deleteBusy) return
+    setDeleteBusy(true)
+    setDeleteError(null)
+    try {
+      await api.deleteAccount(user.id)
+      clearSessionToken()
+      resetAccountToLoggedOut()
+      setShowDeleteModal(false)
+      navigate('/login', { replace: true })
+    } catch {
+      setDeleteError(tt('deleteAccountFailed'))
+    } finally {
+      setDeleteBusy(false)
+    }
   }
 
   const isPremiumUser = tariff === 'premium' || Boolean(user?.premiumUntil)
@@ -372,6 +397,17 @@ export default function Profil() {
             <Item icon={RotateCcw} label={tt('resetProgress')}
               onPress={handleReset} />
 
+            {user?.id && user.id !== '0' && (
+              <Item
+                icon={Trash2}
+                label={tt('deleteAccount')}
+                onPress={() => {
+                  setDeleteError(null)
+                  setShowDeleteModal(true)
+                }}
+              />
+            )}
+
             <Item icon={SlidersHorizontal} label={tt('appearanceTitle')}
               right={<span className="text-[12px] text-pmuted flex items-center gap-1">{settings.theme === 'dark' ? (settings.language === 'ru' ? 'Тёмная' : 'Dark') : (settings.language === 'ru' ? 'Светлая' : 'Light')} <ChevronRight size={13} /></span>}
               onPress={() => setShowAppearance(true)} />
@@ -425,6 +461,9 @@ export default function Profil() {
               onPress={() => showToast(promptAddToHomeScreen()
                 ? tt('installAppPrompt')
                 : tt('installAppUnsupported'))} />
+
+            <Item icon={ShieldCheck} label={tt('privacyPolicy')}
+              onPress={() => openExternalLink(PRIVACY_URL)} />
           </Section>
         </>
       ) : (
@@ -676,6 +715,49 @@ export default function Profil() {
           initialPlanKey={subInitialPlan}
           onClose={() => setShowSubscriptionModal(false)}
         />
+      )}
+
+      {/* Hisobni o'chirish tasdiqlash modali */}
+      {showDeleteModal && (
+        <ModalShell
+          title={tt('deleteAccountTitle')}
+          onClose={() => { if (!deleteBusy) setShowDeleteModal(false) }}
+          labelId="delete-account-title"
+          closeLabel={tt('cancel')}
+        >
+          <div className="px-5 pb-2 space-y-4">
+            <p className="text-[13.5px] leading-relaxed text-pmuted">
+              {tt('deleteAccountBody')}
+            </p>
+            {deleteError && (
+              <p role="alert" className="rounded-xl bg-[rgb(var(--p-danger-rgb)/0.1)] px-3.5 py-2.5 text-[12.5px] font-semibold text-pdanger">
+                {deleteError}
+              </p>
+            )}
+            <div className="flex flex-col gap-2.5 pt-1">
+              <Button
+                type="button"
+                variant="secondary"
+                block
+                size="lg"
+                loading={deleteBusy}
+                onClick={handleDeleteAccount}
+              >
+                {tt('deleteAccountConfirmBtn')}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                block
+                size="default"
+                disabled={deleteBusy}
+                onClick={() => setShowDeleteModal(false)}
+              >
+                {tt('cancel')}
+              </Button>
+            </div>
+          </div>
+        </ModalShell>
       )}
 
 

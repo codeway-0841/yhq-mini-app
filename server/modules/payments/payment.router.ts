@@ -19,6 +19,7 @@ import {
   type ClickCompleteInput,
 } from './click.service'
 import { handlePaymeRpc, buildPaymePaymentUrl, verifyPaymeAuth } from './payme.service'
+import { GooglePlayVerifySchema, verifyAndCompleteGooglePlayPurchase } from './google-play.service'
 import { promoRepository } from '../promo/promo.repository'
 
 export const paymentRouter = Router()
@@ -308,6 +309,21 @@ paymentRouter.post(
       return
     }
     const result = await handlePaymeRpc(req.body ?? {})
+    res.json(result)
+  }),
+)
+
+// ── Google Play Billing v8 — server-side purchase verification ───────────────
+// Authenticated endpoint: verifies purchaseToken with Google Play Developer API v3
+// and atomically activates Premium (idempotent via purchaseToken SHA-256).
+paymentRouter.post(
+  '/google-play/verify',
+  requireAuth,
+  orderLimiter,
+  validate({ body: GooglePlayVerifySchema }),
+  wrap(async (req: any, res) => {
+    const result = await verifyAndCompleteGooglePlayPurchase(req.userId, req.body)
+    res.set('Cache-Control', 'private, no-store')
     res.json(result)
   }),
 )

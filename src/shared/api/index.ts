@@ -517,6 +517,10 @@ export const api = {
   logout: () =>
     request<{ ok: true }>('POST', '/auth/logout', {}).catch(() => ({ ok: true as const })),
 
+  /** In-app account deletion (Google Play User Data talabi). */
+  deleteAccount: (userId: string) =>
+    request<{ ok: true; mode: 'hard_deleted' | 'anonymized' }>('DELETE', `/users/${uid(userId)}`, { confirm: 'DELETE' }),
+
   /** Joriy akkauntga telefon raqam ulash (parol = proof of ownership). */
   linkPhone: (data: { phone: string; password: string; firstName?: string; otp?: string }) =>
     request<unknown>('POST', '/auth/phone/link', data).then(parseLinkResponse),
@@ -1212,6 +1216,12 @@ export const api = {
   checkPromoDiscount: (code: string) =>
     request<{ ok: boolean; type: string; code: string; discountPercent: number }>(
       'POST', '/promo/check', { code },
+    ),
+
+  /** Google Play Billing v8 — server-side purchase token verification & entitlement activation. */
+  verifyGooglePlayPurchase: (data: { productId: string; purchaseToken: string; productType?: 'inapp' | 'subs' }) =>
+    request<{ ok: true; status: 'activated' | 'duplicate'; plan: string; consume: boolean }>(
+      'POST', '/payments/google-play/verify', data, 20_000,
     ),
 
   checkPaymentOrder: (orderId: string) =>

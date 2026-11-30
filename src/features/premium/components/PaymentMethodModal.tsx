@@ -4,6 +4,8 @@ import { type PremiumPlan, formatUzs } from '../../../../shared/premium-plans'
 import { api } from '../../../shared/api'
 import { useAppStore } from '../../../shared/store/useAppStore'
 import { openTelegramLink } from '../../../platform/telegram'
+import { isNativeApp } from '../../../platform/native'
+import { useT } from '../../../shared/i18n'
 import { config } from '../../../shared/config'
 import { playSound } from '../../../shared/lib/sounds'
 import { track } from '../../../shared/lib/analytics'
@@ -30,6 +32,8 @@ export default function PaymentMethodModal({
   const [isWaitingPayment, setIsWaitingPayment] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const nativeApp = isNativeApp()
+  const tt = useT(lang)
 
   const userId = useAppStore((s) => s.user?.id)
   const syncFromServer = useAppStore((s) => s.syncFromServer)
@@ -128,7 +132,24 @@ export default function PaymentMethodModal({
         closeLabel={lang === 'ru' ? 'Закрыть' : 'Yopish'}
         backdropClassName="bg-black/70"
       >
-        {isSuccess ? (
+        {nativeApp ? (
+          <div className="relative z-10 px-5 pb-2 text-center space-y-4">
+            <p className="text-[15px] font-semibold text-pfg">
+              {tt('nativeBillingNoticeTitle')}
+            </p>
+            <p className="text-[13px] leading-relaxed text-pmuted">
+              {tt('nativeBillingNoticeBody')}
+            </p>
+            <Button
+              variant="secondary"
+              block
+              size="lg"
+              onClick={onClose}
+            >
+              {lang === 'ru' ? 'Понятно' : 'Tushunarli'}
+            </Button>
+          </div>
+        ) : isSuccess ? (
           <div className="relative z-10 px-5 pb-2 text-center">
             <div className="mx-auto size-40 sm:size-44 flex items-center justify-center">
               <BrilliantEndstateRive

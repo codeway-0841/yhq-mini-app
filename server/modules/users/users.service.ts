@@ -117,6 +117,10 @@ export const PhoneSchema = z.object({
  *  JPEG — WebP codec'i yo'q eski WebView'lar uchun client fallback.
  *  Base64 ~1.37x: ~68KB hajm uchun 100k belgi yetarli. */
 export const AVATAR_DATA_URL_RE = /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/
+export const DeleteAccountSchema = z.object({
+  confirm: z.literal('DELETE'),
+})
+
 export const AvatarUploadSchema = z.object({
   image: z.string().regex(AVATAR_DATA_URL_RE, 'WebP/JPEG data URL formatida bo\'lishi kerak').max(100_000),
 })
@@ -251,6 +255,16 @@ export const usersService = {
     }
     if (!(await usersRepository.findById(userId))) throw new AppError(404, 'User not found')
     return { granted: false, reason: 'already_used', days: 0 }
+  },
+
+  /** Foydalanuvchi hisobini o'chirish (in-app account deletion). */
+  async deleteAccount(userId: string): Promise<{ ok: true; mode: 'hard_deleted' | 'anonymized' }> {
+    const res = await usersRepository.deleteAccount(userId)
+    if (!res) throw new AppError(404, 'User not found')
+    if (res.oldAvatarKey) {
+      await storageService.releaseImage(res.oldAvatarKey).catch(() => {})
+    }
+    return { ok: true, mode: res.mode }
   },
 }
 

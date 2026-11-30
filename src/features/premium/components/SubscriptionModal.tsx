@@ -22,6 +22,7 @@ import { playSound } from '../../../shared/lib/sounds'
 import { haptics } from '../../../platform/haptics'
 import { track } from '../../../shared/lib/analytics'
 import { openTelegramLink } from '../../../platform/telegram'
+import { usePlayBilling } from '../hooks/usePlayBilling'
 import { config } from '../../../shared/config'
 import Confetti from '../../../shared/components/Confetti'
 import { BrilliantEndstateRive } from '../../../shared/components/BrilliantEndstateRive'
@@ -69,6 +70,8 @@ export default function SubscriptionModal({
   const lang = useAppStore((s) => s.settings.language)
   const tt = useT(lang)
   const user = useAppStore((s) => s.user)
+  const playBilling = usePlayBilling(lang, onSuccess)
+  const nativeApp = playBilling.nativeApp
   const userId = user?.id
   const syncFromServer = useAppStore((s) => s.syncFromServer)
 
@@ -239,7 +242,7 @@ export default function SubscriptionModal({
         <div data-drag-handle className="pt-3.5 pb-3 flex justify-center shrink-0 cursor-grab active:cursor-grabbing touch-none select-none relative z-10">
           <div data-drag-handle className="w-10 h-1 rounded-full bg-gray-300 dark:bg-white/20" />
         </div>
-        {step === 'choose_plan' && (
+        {!nativeApp && step === 'choose_plan' && (
           <>
             <h2 id="subscription-modal-title" className="sr-only">
               {lang === 'ru' ? 'Обновление тарифа' : 'Tarifni yangilash'}
@@ -251,7 +254,26 @@ export default function SubscriptionModal({
         )}
 
         {/* ── STEP 1: TARIFNI TANLANG ── */}
-        {step === 'choose_plan' && (
+        {nativeApp && !playBilling.hasPlayProducts ? (
+          <div className="p-5 pb-6 text-center space-y-4">
+            <h2 id="subscription-modal-title" className="text-[17px] font-bold text-pfg">
+              {tt('nativeBillingNoticeTitle')}
+            </h2>
+            <p className="text-[13.5px] leading-relaxed text-pmuted">
+              {tt('nativeBillingNoticeBody')}
+            </p>
+            <Button
+              type="button"
+              variant="secondary"
+              block
+              size="lg"
+              onClick={onClose}
+              className="h-12 font-bold"
+            >
+              {lang === 'ru' ? 'Понятно' : 'Tushunarli'}
+            </Button>
+          </div>
+        ) : step === 'choose_plan' && (
           <div className="flex flex-col flex-1 overflow-hidden">
 
             {/* Plans List (Claude.ai bosilganda ochiladigan akordeon kartalari) */}
@@ -301,7 +323,9 @@ export default function SubscriptionModal({
                         </div>
                         <div className="mt-1.5 flex items-baseline justify-end">
                           <span className="text-[18px] font-extrabold text-pfg tabular-nums tracking-tight">
-                            {formatUzs(plan.priceUzs, lang)}
+                            {nativeApp && playBilling.products[plan.googlePlayProductId]?.formattedPrice
+                              ? playBilling.products[plan.googlePlayProductId]?.formattedPrice
+                              : formatUzs(plan.priceUzs, lang)}
                           </span>
                         </div>
                         {plan.originalPriceUzs > plan.priceUzs && (
@@ -334,28 +358,42 @@ export default function SubscriptionModal({
               })}
             </div>
 
-            {/* Pastki Harakat Tugmasi: Davom etish (Theme-adaptive CTA) */}
-            <div className="p-4 sm:p-5 border-t border-pline bg-psurface shrink-0">
+            {/* Pastki Harakat Tugmasi: Davom etish / Google Play */}
+            <div className="p-4 sm:p-5 border-t border-pline bg-psurface shrink-0 space-y-2.5">
+              {playBilling.error && (
+                <p role="alert" className="rounded-xl bg-[rgb(var(--p-danger-rgb)/0.1)] px-3.5 py-2 text-center text-[12px] font-semibold text-pdanger">
+                  {playBilling.error}
+                </p>
+              )}
               <Button
                 type="button"
                 variant="secondary"
                 block
                 size="lg"
+                loading={playBilling.buyingPlanKey !== null}
                 onClick={() => {
                   playSound('toggle')
                   haptics.impact('medium')
-                  setStep('payment_method')
+                  if (nativeApp) {
+                    void playBilling.buyWithGooglePlay(selectedPlan).then((ok) => {
+                      if (ok) onClose()
+                    })
+                  } else {
+                    setStep('payment_method')
+                  }
                 }}
                 className="h-14 font-black text-[16px] tracking-wide"
               >
-                {tt('continueAction')}
+                {nativeApp
+                  ? (lang === 'ru' ? 'Оплатить через Google Play' : "Google Play orqali to'lash")
+                  : tt('continueAction')}
               </Button>
             </div>
           </div>
         )}
 
         {/* ── STEP 2: TO'LOV USULINI TANLANG ── */}
-        {step === 'payment_method' && (
+        {!nativeApp && step === 'payment_method' && (
           <div className="flex flex-col flex-1 overflow-hidden">
             {/* Header with Back button & Help link */}
             <div className="relative z-10 flex items-center gap-2.5 px-4 pb-3 border-b border-pline shrink-0">

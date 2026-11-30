@@ -22,6 +22,8 @@ import Confetti from '../../shared/components/Confetti'
 import { BrilliantEndstateRive } from '../../shared/components/BrilliantEndstateRive'
 import PromoCodeModal from '../../shared/components/PromoCodeModal'
 import PaymentMethodModal from './components/PaymentMethodModal'
+import { usePlayBilling } from './hooks/usePlayBilling'
+import { useT } from '../../shared/i18n'
 import { Button } from '../../shared/components/ui/button'
 
 const BENEFITS = [
@@ -43,6 +45,9 @@ export default function PremiumPage() {
   const [trialError, setTrialError] = useState<string | null>(null)
   const [showPromoModal, setShowPromoModal] = useState(false)
   const [selectedPlanForPayment, setSelectedPlanForPayment] = useState<PremiumPlan | null>(null)
+  const playBilling = usePlayBilling(lang)
+  const nativeApp = playBilling.nativeApp
+  const tt = useT(lang)
   const user = useAppStore((s) => s.user)
   const userId = user?.id
   const syncFromServer = useAppStore((s) => s.syncFromServer)
@@ -194,50 +199,77 @@ export default function PremiumPage() {
       {/* Tarif rejalari */}
       {!isPremium && (
         <>
-          <p className="px-5 mt-6 mb-2.5 text-[10px] font-semibold text-psubtle uppercase tracking-[0.14em]">
-            {lang === 'ru' ? 'Выберите тариф' : 'Tarifni tanlang'}
-          </p>
-          <div className="mx-5 flex flex-col gap-2.5 lg:grid lg:grid-cols-3 lg:items-stretch">
-            {PREMIUM_PLANS.map((plan) => {
-              const highlight = plan.key === HIGHLIGHT_PLAN
-              return (
-                <button key={plan.key} onClick={() => setSelectedPlanForPayment(plan)}
-                  className={`rounded-2xl bg-pcard relative w-full p-4 text-left active:scale-[0.98] transition-all shadow-xs hover:bg-psurface ${
-                    highlight ? 'ring-2 ring-pprimary' : ''
-                  }`}>
-                  {highlight && (
-                    <span className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full bg-pwash px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-pprimary shadow-xs">
-                      {lang === 'ru' ? 'Самый популярный' : 'Eng mashhur'}
-                    </span>
-                  )}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-[15px] font-semibold text-pfg">
-                        {lang === 'ru' ? plan.tierNameRu : plan.tierNameUz}
-                      </p>
-                      <p className="text-[11.5px] text-psubtle mt-0.5">
-                        {lang === 'ru' ? plan.periodRu : plan.periodUz}
-                      </p>
-                    </div>
-                    <div className="text-right flex-none">
-                      <p className="text-[14px] font-semibold text-pfg tabular-nums">
-                        {formatUzs(plan.priceUzs, lang)}
-                      </p>
-                      <p className="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-pmuted tabular-nums">
-                        <Star size={10} strokeWidth={1.75} className="text-pgold" fill="currentColor" />
-                        {plan.stars} Stars
-                      </p>
-                    </div>
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-          <p className="text-center text-[11px] text-psubtle mt-3 px-5">
-            {lang === 'ru'
-              ? "Оплата через Click (Uzcard / Humo) или Telegram Stars"
-              : "To'lov Click (Uzcard / Humo) yoki Telegram Stars orqali"}
-          </p>
+          {nativeApp && !playBilling.hasPlayProducts ? (
+            <div className="mx-5 mt-6 rounded-2xl bg-pcard p-4 text-center shadow-xs">
+              <p className="text-[14.5px] font-semibold text-pfg">
+                {tt('nativeBillingNoticeTitle')}
+              </p>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-pmuted">
+                {tt('nativeBillingNoticeBody')}
+              </p>
+            </div>
+          ) : (
+            <>
+              <p className="px-5 mt-6 mb-2.5 text-[10px] font-semibold text-psubtle uppercase tracking-[0.14em]">
+                {lang === 'ru' ? 'Выберите тариф' : 'Tarifni tanlang'}
+              </p>
+              <div className="mx-5 flex flex-col gap-2.5 lg:grid lg:grid-cols-3 lg:items-stretch">
+                {PREMIUM_PLANS.map((plan) => {
+                  const highlight = plan.key === HIGHLIGHT_PLAN
+                  const playProduct = nativeApp ? playBilling.products[plan.googlePlayProductId] : undefined
+                  const isBuying = playBilling.buyingPlanKey === plan.key
+                  return (
+                    <button
+                      key={plan.key}
+                      disabled={nativeApp && playBilling.buyingPlanKey !== null}
+                      onClick={() => nativeApp ? void playBilling.buyWithGooglePlay(plan) : setSelectedPlanForPayment(plan)}
+                      className={`rounded-2xl bg-pcard relative w-full p-4 text-left active:scale-[0.98] transition-all shadow-xs hover:bg-psurface ${
+                        highlight ? 'ring-2 ring-pprimary' : ''
+                      } ${isBuying ? 'opacity-70' : ''}`}>
+                      {highlight && (
+                        <span className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full bg-pwash px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-pprimary shadow-xs">
+                          {lang === 'ru' ? 'Самый популярный' : 'Eng mashhur'}
+                        </span>
+                      )}
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[15px] font-semibold text-pfg">
+                            {lang === 'ru' ? plan.tierNameRu : plan.tierNameUz}
+                          </p>
+                          <p className="text-[11.5px] text-psubtle mt-0.5">
+                            {lang === 'ru' ? plan.periodRu : plan.periodUz}
+                          </p>
+                        </div>
+                        <div className="text-right flex-none">
+                          <p className="text-[14px] font-semibold text-pfg tabular-nums">
+                            {playProduct?.formattedPrice ?? formatUzs(plan.priceUzs, lang)}
+                          </p>
+                          {!nativeApp && (
+                            <p className="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-pmuted tabular-nums">
+                              <Star size={10} strokeWidth={1.75} className="text-pgold" fill="currentColor" />
+                              {plan.stars} Stars
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+              {playBilling.error && (
+                <p role="alert" className="mx-5 mt-3 rounded-xl bg-[rgb(var(--p-danger-rgb)/0.1)] px-3.5 py-2.5 text-center text-[12px] font-semibold text-pdanger">
+                  {playBilling.error}
+                </p>
+              )}
+              <p className="text-center text-[11px] text-psubtle mt-3 px-5">
+                {nativeApp
+                  ? (lang === 'ru' ? 'Безопасная оплата через Google Play' : "Google Play orqali xavfsiz to'lov")
+                  : (lang === 'ru'
+                    ? "Оплата через Click (Uzcard / Humo) или Telegram Stars"
+                    : "To'lov Click (Uzcard / Humo) yoki Telegram Stars orqali")}
+              </p>
+            </>
+          )}
 
           <div className="text-center mt-4">
             <button

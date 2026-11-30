@@ -11,7 +11,7 @@ import { requireSelf }                               from '../../middleware/auth
 import { dbRateLimit }                               from '../../middleware/db-rate-limiter'
 import { identityKey } from '../../middleware/rate-limiter'
 import { parseUserId }                               from '../../utils/parse'
-import { usersService, InitInputSchema, PhoneSchema, AvatarUploadSchema, AVATAR_DATA_URL_RE, toApiUser, toApiProgress, toApiSettings } from './users.service'
+import { usersService, InitInputSchema, PhoneSchema, AvatarUploadSchema, DeleteAccountSchema, AVATAR_DATA_URL_RE, toApiUser, toApiProgress, toApiSettings } from './users.service'
 import { issueSession } from '../auth/session-issuer'
 import { referralsRepository }                       from './users.repository'
 import { REFERRAL_REWARD_DAYS, REFERRAL_MAX_REWARDED } from './referral.constants'
@@ -152,6 +152,28 @@ router.post(
     if (!uid) throw new AppError(400, 'Invalid userId')
 
     const result = await usersService.startTrial(uid)
+    res.json(result)
+  }),
+)
+
+const deleteAccountLimiter = dbRateLimit({
+  maxPerMinute: 3,
+  bucket: 'account:delete',
+  keyFn: identityKey,
+})
+
+// DELETE /api/users/:userId — hisob va shaxsiy ma'lumotlarni o'chirish
+// (FAQAT o'zi — requireSelf yuqorida router.use('/users/:userId', ...) bilan).
+router.delete(
+  '/users/:userId',
+  deleteAccountLimiter,
+  validate({ body: DeleteAccountSchema }),
+  wrap(async (req, res) => {
+    const uid = parseUserId(req.params['userId'])
+    if (!uid) throw new AppError(400, 'Invalid userId')
+
+    const result = await usersService.deleteAccount(uid)
+    res.set('Cache-Control', 'private, no-store')
     res.json(result)
   }),
 )

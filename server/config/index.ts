@@ -137,6 +137,10 @@ const envSchema = z.object({
   LIVE_TOKEN_SECRET: z.string().optional()
     .transform((v) => (v && v.trim().length > 0 ? v.trim() : undefined))
     .pipe(z.string().min(32).optional()),
+
+  /** Google Play Billing v8 server-side verification (Android Publisher API) */
+  GOOGLE_PLAY_PACKAGE_NAME:         z.string().optional(),
+  GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: z.string().optional(),
 }).refine((data) => {
   // SMS enabled bo'lsa credentials MAJBURIY — fail-fast startup validation
   if (data.SMS_ENABLED === 'true') {
@@ -341,6 +345,13 @@ export const config = {
   payme: {
     merchantId: env.PAYME_MERCHANT_ID ?? '',
     secretKey:  env.PAYME_SECRET_KEY ?? '',
+  },
+
+  /** Google Play Billing v8 (Android Publisher API v3) */
+  googlePlay: {
+    packageName:        env.GOOGLE_PLAY_PACKAGE_NAME?.trim() || 'uz.kivvi.app',
+    serviceAccountJson: env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON?.trim() || '',
+    isConfigured:       Boolean(env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON?.trim()),
   },
 
   /** VIP Telegram Group Chat IDs */

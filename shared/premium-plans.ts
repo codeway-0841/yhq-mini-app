@@ -17,6 +17,8 @@ export type PlanKey = 'month' | 'year' | 'lifetime'
 
 export interface PremiumPlan {
   key:              PlanKey
+  /** Google Play Console product ID (Play Billing v8) */
+  googlePlayProductId: string
   /** Telegram Stars narxi */
   stars:            number
   /** O'zbek so'midagi narx (UZS) */
@@ -45,6 +47,7 @@ export interface PremiumPlan {
 export const PREMIUM_PLANS: PremiumPlan[] = [
   {
     key: 'month',
+    googlePlayProductId: 'kivvi_plus_30d',
     stars: 99,
     priceUzs: 29_000,
     days: 30,
@@ -71,6 +74,7 @@ export const PREMIUM_PLANS: PremiumPlan[] = [
   },
   {
     key: 'year',
+    googlePlayProductId: 'kivvi_pro_30d',
     stars: 250,
     priceUzs: 79_000,
     days: 30,
@@ -99,6 +103,7 @@ export const PREMIUM_PLANS: PremiumPlan[] = [
   },
   {
     key: 'lifetime',
+    googlePlayProductId: 'kivvi_premium_30d',
     stars: 500,
     priceUzs: 149_000,
     days: 30,
@@ -132,6 +137,10 @@ export const HIGHLIGHT_PLAN: PlanKey = 'year'
 
 export function getPlan(key: string): PremiumPlan | null {
   return PREMIUM_PLANS.find((p) => p.key === key) ?? null
+}
+
+export function getPlanByGooglePlayProductId(productId: string): PremiumPlan | null {
+  return PREMIUM_PLANS.find((p) => p.googlePlayProductId === productId) ?? null
 }
 
 /** So'm narxini chiroyli formatlash: 29000 -> "29 000 so'm" */
