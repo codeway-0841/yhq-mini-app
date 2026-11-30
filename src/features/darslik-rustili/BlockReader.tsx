@@ -17,6 +17,7 @@ import { nextSection } from './progress'
 import TopicCheck from './TopicCheck'
 import { hasLessonMotionVisual, LessonMotionVisual } from './LessonMotionVisual'
 import { ShipyashieInteractivePhase1 } from './ShipyashieInteractivePhase1'
+import { ZvukiBukvyInteractivePhase1 } from './ZvukiBukvyInteractivePhase1'
 import { darslikTopicId } from '../../../shared/darslik-mastery'
 
 interface BlockReaderProps {
@@ -223,14 +224,13 @@ export function BlockReader({
     speak(speechText, 'ru')
   }
 
-  if (block.id === 1 && sectionIndex === 5) {
+  if (block.id === 1 && (sectionIndex === 0 || sectionIndex === 5)) {
     return (
       <>
         {!quizOpen && (
-          <ShipyashieInteractivePhase1
-            onClose={onClose}
-            onStartPractice={openPractice}
-          />
+          sectionIndex === 0
+            ? <ZvukiBukvyInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
+            : <ShipyashieInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
         )}
         {quizOpen && (
           <TopicCheck
