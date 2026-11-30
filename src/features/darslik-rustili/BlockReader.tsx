@@ -15,7 +15,7 @@ import { MarkdownView } from './MarkdownView'
 import { buildLessonPages, extractDiscoveryChallenge, extractOutline, extractSectionBlocks, parseMarkdown, plainText, type DiscoveryChallenge, type MdBlock } from './markdown'
 import { nextSection } from './progress'
 import TopicCheck from './TopicCheck'
-import { LessonMotionVisual } from './LessonMotionVisual'
+import { hasLessonMotionVisual, LessonMotionVisual } from './LessonMotionVisual'
 import { darslikTopicId } from '../../../shared/darslik-mastery'
 
 interface BlockReaderProps {
@@ -209,6 +209,11 @@ export function BlockReader({
     scrollToTop()
   }
 
+  const hasVisual = hasLessonMotionVisual(block.id, sectionIndex)
+  const displayTitle = sectionTitle === sectionTitle.toUpperCase() && sectionTitle.length > 5
+    ? sectionTitle.charAt(0) + sectionTitle.slice(1).toLowerCase()
+    : sectionTitle
+
   const handleSpeakCard = () => {
     if (speaking) {
       stopSpeaking()
@@ -302,7 +307,7 @@ export function BlockReader({
           </div>
         ) : (
           <article className="mx-auto w-full max-w-[560px] pb-6" aria-labelledby="rus-lesson-topic-title">
-            {safePageIndex === 0 && (
+            {safePageIndex === 0 && !hasVisual && (
               <div className="flex flex-col items-center justify-center py-6 sm:py-8" aria-hidden="true">
                 <div className="grid size-24 place-items-center rounded-full bg-psurface shadow-xs">
                   <span className="relative block size-16">
@@ -312,22 +317,24 @@ export function BlockReader({
               </div>
             )}
 
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2">
-                <BrilliantStagePill stage={currentStep.stage} />
-                <span className="truncate text-[11.5px] font-bold text-pmuted">
-                  {blockLabel} · {position}
+            {!hasVisual && (
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <BrilliantStagePill stage={currentStep.stage} />
+                  <span className="truncate text-[11.5px] font-bold text-pmuted">
+                    {blockLabel} · {position}
+                  </span>
+                </div>
+                <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-pmuted">
+                  {tt('rusDarslikTheoryStep')
+                    .replace('{current}', String(safePageIndex + 1))
+                    .replace('{total}', String(pageCount))}
                 </span>
               </div>
-              <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-pmuted">
-                {tt('rusDarslikTheoryStep')
-                  .replace('{current}', String(safePageIndex + 1))
-                  .replace('{total}', String(pageCount))}
-              </span>
-            </div>
+            )}
 
-            <div className="mb-5 flex items-start gap-3">
-              <h1 id="rus-lesson-topic-title" className="min-w-0 flex-1 font-display text-[26px] font-extrabold leading-tight tracking-tight text-pfg sm:text-[30px]">{sectionTitle}</h1>
+            <div className="mb-4 flex items-start gap-3">
+              <h1 id="rus-lesson-topic-title" className="min-w-0 flex-1 font-display text-[26px] font-extrabold leading-tight tracking-tight text-pfg sm:text-[30px]">{displayTitle}</h1>
               <button type="button" onClick={handleSpeakCard} aria-label={tt('rusDarslikListenExample')} className={cn('grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pfg transition-colors hover:opacity-85', speaking && 'text-pprimary')}><Volume2 size={20} className={cn(speaking && 'animate-pulse')} /></button>
             </div>
 
@@ -419,8 +426,13 @@ export function BlockReader({
                 </div>
               ) : (
                 <>
-                  {safePageIndex === 0 && (
-                    <LessonMotionVisual blockId={block.id} sectionIndex={sectionIndex} isRu={isRu} />
+                  {hasVisual && (safePageIndex === 0 || (block.id === 1 && (sectionIndex === 4 || sectionIndex === 5))) && (
+                    <LessonMotionVisual
+                      blockId={block.id}
+                      sectionIndex={sectionIndex}
+                      stepIndex={safePageIndex}
+                      isRu={isRu}
+                    />
                   )}
                   <MarkdownView blocks={currentStep.blocks} />
                 </>
@@ -432,15 +444,21 @@ export function BlockReader({
 
       <div className="bg-pcanvas px-3.5 py-3 pb-[calc(0.75rem+var(--safe-bottom,0px))]">
         <div className="mx-auto flex w-full max-w-[560px] items-center gap-2.5">
-          <button
-            type="button"
-            disabled={safePageIndex === 0 || failed || source === null}
-            onClick={previousPage}
-            aria-label={tt('rusDarslikPreviousStep')}
-            className="grid size-14 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pfg transition-[transform,opacity] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ChevronLeft size={21} strokeWidth={2.25} />
-          </button>
+          {safePageIndex === 0 && hasVisual ? (
+            <div className="relative block size-14 shrink-0" aria-hidden="true">
+              <PathMascot variant="avatar" animation={speaking ? 'happy' : 'idle'} />
+            </div>
+          ) : (
+            <button
+              type="button"
+              disabled={safePageIndex === 0 || failed || source === null}
+              onClick={previousPage}
+              aria-label={tt('rusDarslikPreviousStep')}
+              className="grid size-14 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pfg transition-[transform,opacity] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft size={21} strokeWidth={2.25} />
+            </button>
+          )}
 
           <Button
             type="button"
