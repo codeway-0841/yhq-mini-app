@@ -692,6 +692,7 @@ export default function LessonRunner({
       progressMax={total}
       progressPct={Math.max(4, phase1ProgressPct)}
       streakHot={(isCheckpointStep && (!isPractice || index > 0 || phase === 'feedback')) || combo >= 2}
+      inFixedOverlay
       srStatus={(
         <>
           <span className="sr-only">{Math.min(index + 1, total)}/{total}</span>
@@ -1232,7 +1233,7 @@ export default function LessonRunner({
       >
         {header}
 
-        <div ref={scrollRef} className="flex flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-3 pb-[calc(7.5rem+var(--safe-bottom,0px))]">
+        <div ref={scrollRef} className="flex flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-3 pb-6">
           <div className="mx-auto flex w-full max-w-[460px] flex-1 flex-col">
             {checkUpdated && (
               <p

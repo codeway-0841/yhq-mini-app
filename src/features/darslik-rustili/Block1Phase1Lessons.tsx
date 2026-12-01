@@ -135,7 +135,7 @@ export function GlasnyeInteractivePhase1({ onClose, onStartPractice }: Phase1Les
           </p>
 
           <svg viewBox="0 0 340 132" className="mx-auto h-[132px] w-full max-w-[340px]" aria-hidden="true">
-            <rect x="14" y="24" width="312" height="86" rx="42" fill="#171a21" stroke="var(--p-line)" strokeWidth="2.5" />
+            <rect x="14" y="24" width="312" height="86" rx="42" fill="var(--p-surface)" stroke="var(--p-line)" strokeWidth="2.5" />
             <rect x="206" y="6" width="108" height="24" rx="12" fill={isVowelVis ? '#e86ed0' : '#f6b31f'} />
             <text x="260" y="22" textAnchor="middle" fill="#141414" fontSize="11.5" fontWeight="900">
               {isVowelVis ? (isRu ? '0% преград' : '0% to‘siq') : (isRu ? 'Преграда!' : 'To‘siq!')}
@@ -240,7 +240,7 @@ export function GlasnyeInteractivePhase1({ onClose, onStartPractice }: Phase1Les
             <BrilliantClueRow satisfied={sortedVowels.length === 3 && picked.length === 3} text={isRu ? 'В камере ровно 3 гласных (А, И, О).' : 'Kamerada aniq 3 ta unli (А, И, О) bor.'} />
           </div>
 
-          <div className="flex min-h-[82px] items-center justify-center gap-3 rounded-3xl border-2 border-[#e86ed0] bg-[rgb(var(--p-primary-rgb)/0.08)] px-4 py-3">
+          <div className="flex min-h-[82px] flex-wrap items-center justify-center gap-2.5 rounded-3xl border-2 border-[#e86ed0] bg-[rgb(var(--p-primary-rgb)/0.08)] px-3 py-3">
             {picked.length === 0 ? (
               <span className="text-[13.5px] font-bold text-pmuted">{isRu ? 'Нажимайте гласные ниже' : 'Pastdan unlilarni bosing'}</span>
             ) : (
@@ -249,7 +249,7 @@ export function GlasnyeInteractivePhase1({ onClose, onStartPractice }: Phase1Les
                   key={ch}
                   type="button"
                   onClick={() => toggle(ch, true)}
-                  className="grid size-14 cursor-pointer place-items-center rounded-2xl border-2 border-[#e86ed0] bg-pcard font-display text-[22px] font-black text-[#e86ed0]"
+                  className="grid size-12 cursor-pointer place-items-center rounded-2xl border-2 border-[#e86ed0] bg-pcard font-display text-[20px] font-black text-[#e86ed0]"
                 >
                   {ch}
                 </button>
@@ -399,13 +399,13 @@ export function TvyordyeMyagkieInteractivePhase1({ onClose, onStartPractice }: P
             }}
             className="cursor-pointer"
           >
-            <svg viewBox="0 0 320 160" className="h-[158px] w-[320px]" aria-hidden="true">
+            <svg viewBox="0 0 320 160" className="h-[158px] w-full max-w-[320px] text-pfg" aria-hidden="true">
               {softDemo ? (
                 <path d="M40 94 Q160 62 280 94 Q292 130 264 140 Q160 154 56 140 Q28 130 40 94 Z" fill="#123d22" stroke="#29cc57" strokeWidth="3.5" />
               ) : (
                 <polygon points="54,88 266,88 286,142 34,142" fill="#2c3556" stroke="#6584ff" strokeWidth="3.5" strokeLinejoin="round" />
               )}
-              <text x="160" y={softDemo ? 70 : 66} textAnchor="middle" fill="#ffffff" fontSize="40" fontWeight="900">
+              <text x="160" y={softDemo ? 70 : 66} textAnchor="middle" fill="currentColor" fontSize="40" fontWeight="900">
                 {softDemo ? 'МЯТЬ' : 'МАТ'}
               </text>
               <text x="160" y="122" textAnchor="middle" fill={softDemo ? '#7dff9f' : '#9bb0ff'} fontSize="16" fontWeight="800">
@@ -415,7 +415,7 @@ export function TvyordyeMyagkieInteractivePhase1({ onClose, onStartPractice }: P
           </button>
           <div className="w-full">
             <h1 className="font-display text-[28px] font-extrabold leading-tight text-pfg">
-              Твёрдые и мягкие
+              {isRu ? 'Твёрдые и мягкие' : 'Qattiq va yumshoq undoshlar'}
             </h1>
             <p className="mt-2.5 text-[17px] leading-[1.5] text-pmuted">
               {isRu ? 'Нажмите на слово выше, чтобы сравнить твёрдый [м] и мягкий [м’].' : 'Qattiq [м] va yumshoq [м’] farqini eshitish uchun yuqoridagi so‘zni bosing.'}
@@ -802,13 +802,15 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
       {step === 'wave' && (
         <div className="flex flex-col gap-5">
           <div>
-            <h1 className="font-display text-[28px] font-extrabold leading-tight text-pfg">Сонорные согласные</h1>
+            <h1 className="font-display text-[28px] font-extrabold leading-tight text-pfg">
+              {isRu ? 'Сонорные согласные' : 'Sonor undoshlar'}
+            </h1>
             <p className="mt-2 text-[17px] leading-[1.5] text-pmuted">
               {isRu ? 'Нажмите 2 буквы, где голос преобладает над шумом.' : 'Ovoz shovqindan kuchli chiqadigan 2 ta harfni bosing.'}
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border-2 border-pline bg-[#111317] p-3.5">
+          <div className="overflow-hidden rounded-3xl border-2 border-pline bg-psurface p-3.5">
             <div className="mb-1 flex items-center justify-between text-[12px] font-extrabold">
               <span className={activePad.sonor ? 'text-[#29cc57]' : 'text-pmuted'}>{activePad.ch} · {activePad.voice}%</span>
               <span className="text-pmuted">{activePad.sonor ? (isRu ? 'Голос' : 'Ovoz') : (isRu ? 'Шум' : 'Shovqin')}</span>
@@ -856,13 +858,13 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
           <p className="text-[19px] font-medium leading-[1.55] text-pfg">
             {isRu ? 'В русском языке ровно 5 сонорных согласных — они всегда звонкие и не имеют глухой пары:' : 'Rus tilida atigi 5 ta sonor undosh bor — ular doim jarangli va jarangsiz juftiga ega emas:'}
           </p>
-          <div className="flex items-center justify-center gap-3 py-3">
+          <div className="grid w-full grid-cols-5 gap-2 py-3">
             {['Й', 'Л', 'М', 'Н', 'Р'].map((ch) => (
               <button
                 key={ch}
                 type="button"
                 onClick={() => { speak(ch, 'ru'); playSound('assessment-click-option-1'); haptics.impact('light') }}
-                className="grid size-14 cursor-pointer place-items-center rounded-full border-2 border-[#29cc57] bg-[rgb(var(--p-success-rgb)/0.16)] font-display text-[22px] font-black text-[#29cc57] active:scale-95"
+                className="grid h-14 w-full cursor-pointer place-items-center rounded-full border-2 border-[#29cc57] bg-[rgb(var(--p-success-rgb)/0.16)] font-display text-[20px] font-black text-[#29cc57] active:scale-95"
               >
                 {ch}
               </button>
@@ -879,7 +881,7 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
           <p className="text-[20px] font-extrabold leading-snug text-pfg">
             {isRu ? 'Нажмите все сонорные буквы в слове «ЛИМОН».' : '«ЛИМОН» so‘zidagi barcha sonor harflarni bosing.'}
           </p>
-          <div className="flex items-center justify-center gap-2.5 py-2">
+          <div className="grid w-full grid-cols-5 gap-2 py-2">
             {limon.map((item) => {
               const on = picked.includes(item.id)
               return (
@@ -894,7 +896,7 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
                     setPicked((prev) => (prev.includes(item.id) ? prev.filter((x) => x !== item.id) : [...prev, item.id]))
                   }}
                   className={cn(
-                    'grid h-16 w-14 cursor-pointer place-items-center rounded-2xl border-2 font-display text-[24px] font-black transition-transform',
+                    'grid h-16 w-full cursor-pointer place-items-center rounded-2xl border-2 font-display text-[22px] font-black transition-transform',
                     checked === 'correct' && item.sonor
                       ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.16)] text-psuccess'
                       : on
@@ -930,7 +932,7 @@ export function SonornyeInteractivePhase1({ onClose, onStartPractice }: Phase1Le
             ))}
           </div>
           <p className="text-[15.5px] leading-relaxed text-pmuted">
-            {isRu ? 'Всегда звонкие, без глухой пары. Закрепим в официальной практике!' : 'Doim jarangli, jarangsiz jufti yo‘q. Endi rasmiy mashqda mustahkamlaymiz!'}
+            {isRu ? 'Всегда звонкие и не имеют глухой пары: Й, Л, М, Н, Р.' : 'Doim jarangli va jarangsiz juftiga ega emas: Й, Л, М, Н, Р.'}
           </p>
         </div>
       )}

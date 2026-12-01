@@ -195,7 +195,7 @@ export function ShipyashieInteractivePhase1({
           <HeroSoundStage isRu={isRu} />
           <div>
             <h1 className="font-display text-[30px] font-extrabold leading-tight tracking-tight text-pfg">
-              Шипящие и свистящие
+              {isRu ? 'Шипящие и свистящие' : 'Shipillovchi va hushtakli'}
             </h1>
             <p className="mt-3 text-[17.5px] leading-[1.55] text-pmuted">
               {isRu
@@ -314,14 +314,14 @@ export function ShipyashieInteractivePhase1({
               : 'Shipillovchidan keyin qaysi harf qo‘yiladi?'}
           </p>
 
-          <div className="flex items-center justify-center gap-2 py-2">
+          <div className="grid w-full max-w-[320px] grid-cols-5 gap-2 py-2">
             {['Ш', selected[0] ?? '?', 'П', 'О', 'Т'].map((ch, idx) => {
               const isSlot = idx === 1
               return (
                 <span
                   key={idx}
                   className={cn(
-                    'grid h-16 w-14 place-items-center rounded-2xl border-2 font-display text-[26px] font-black transition-all',
+                    'grid h-16 w-full place-items-center rounded-2xl border-2 font-display text-[24px] font-black transition-all',
                     isSlot
                       ? checked === 'correct'
                         ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.18)] text-psuccess scale-110'
@@ -393,8 +393,8 @@ export function ShipyashieInteractivePhase1({
 
           <p className="text-[15.5px] leading-relaxed text-pmuted">
             {isRu
-              ? 'Теперь закрепим тему в официальной практике и получим XP.'
-              : 'Endi mavzuni rasmiy mashqda mustahkamlab, XP va seriya olamiz.'}
+              ? '4 шипящих (Ж, Ш, Ч, Щ) и 3 свистящих (З, С, Ц).'
+              : '4 ta shipillovchi (Ж, Ш, Ч, Щ) va 3 ta hushtakli (З, С, Ц).'}
           </p>
         </div>
       )}

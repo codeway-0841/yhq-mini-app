@@ -21,6 +21,11 @@ const uid = 'rus-darslik-test'
 const moduleIdOf = (blockId: number) => DARSLIK_PROGRESS_MODULE_OFFSET + blockId
 const pathNode = (blockId: number, idx: number) =>
   document.querySelector<HTMLButtonElement>(`[data-path-node][data-module="${blockId}"][data-lesson="${idx}"]`)!
+// Block 1 sections 0..5 use bespoke Brilliant interactive Phase 1 lessons;
+// section 6 ("Ь И Ъ") is the first standard Markdown reader topic in Block 1.
+const PASSED_INTERACTIVE = ['1:0', '1:1', '1:2', '1:3', '1:4', '1:5']
+const MD_IDX = 6
+const MD_TOPIC_ID = '1:6'
 
 const CHECK: DarslikPublicCheck = {
   questions: [
@@ -86,7 +91,7 @@ async function answerCheck(quiz: HTMLElement) {
   expect(submit).toBeDisabled()
 
   fireEvent.click(within(quiz).getByRole('button', { name: 'Звуки' }))
-  fireEvent.click(within(quiz).getByRole('button', { name: '4' }))
+  fireEvent.click(within(quiz).getByRole('button', { name: '4', pressed: false }))
   expect(submit).toBeDisabled()
 
   fireEvent.change(within(quiz).getByPlaceholderText('Javobingizni yozing'), { target: { value: '3' } })
@@ -182,7 +187,7 @@ describe('RussianDarslikPage — learning path', () => {
     expect(pathNode(1, getBlockOutline(1).length - 1)).toBeInTheDocument()
   })
 
-  it('mavzuni o‘qib, server testini topshirgach keyingi mavzu ochiladi', async () => {
+  it('1-blokning birinchi mavzusi Brilliant interaktiv 1-faza darsini ochadi', async () => {
     render(<RussianDarslikPage />)
     await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
 
@@ -191,41 +196,55 @@ describe('RussianDarslikPage — learning path', () => {
     expect(screen.getByText('3–5 daqiqa')).toBeInTheDocument()
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
 
-    const reader = await waitForReader(`1-blok · 1/${getBlockOutline(1).length}`)
+    expect(await screen.findByTestId('brilliant-phase1-shell')).toBeInTheDocument()
+  })
+
+  it('mavzuni o‘qib, server testini topshirgach keyingi mavzu ochiladi', async () => {
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: PASSED_INTERACTIVE })
+    render(<RussianDarslikPage />)
+    await waitFor(() => expect(pathNode(1, MD_IDX)).not.toHaveAttribute('aria-disabled'))
+
+    fireEvent.click(pathNode(1, MD_IDX))
+    expect(await screen.findByText('Qisqa nazariya, misollar va interaktiv mashq.')).toBeInTheDocument()
+    expect(screen.getByText('3–5 daqiqa')).toBeInTheDocument()
+    fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
+
+    const reader = await waitForReader('Ь И Ъ')
     await waitReaderReady(reader)
-    expect(within(reader).getAllByText(/ЗВУКИ И БУКВЫ/).length).toBeGreaterThan(0)
-    expect(within(reader).queryByRole('heading', { name: /ГЛАСНЫЕ И СОГЛАСНЫЕ/ })).not.toBeInTheDocument()
+    expect(within(reader).getAllByText(/Ь И Ъ/).length).toBeGreaterThan(0)
+    expect(within(reader).queryByRole('heading', { name: /БУКВЫ Е, Ё, Ю, Я/i })).not.toBeInTheDocument()
 
     // O'qishning o'zi yetarli emas: server testi ochiladi, mavzu hali "passed" emas.
     fireEvent.click(await advanceToPractice(reader))
-    expect(useLessonsStore.getState().readByUser[uid][moduleIdOf(1)]).toEqual([0])
+    expect(useLessonsStore.getState().readByUser[uid][moduleIdOf(1)]).toContain(MD_IDX)
     const quiz = await waitForCheck()
-    await waitFor(() => expect(api.getDarslikCheck).toHaveBeenCalledWith('1:0'))
+    await waitFor(() => expect(api.getDarslikCheck).toHaveBeenCalledWith(MD_TOPIC_ID))
 
     await answerCheck(quiz)
 
     await waitFor(() => expect(api.submitDarslikCheck).toHaveBeenCalled())
-    expect(api.submitDarslikCheck).toHaveBeenCalledWith('1:0', expect.objectContaining({ q1: '1', q2: '2', q3: '3' }))
+    expect(api.submitDarslikCheck).toHaveBeenCalledWith(MD_TOPIC_ID, expect.objectContaining({ q1: '1', q2: '2', q3: '3' }))
     expect(await screen.findByText('Test o‘tdi!')).toBeInTheDocument()
 
     // Server natijasi lokal cache'ga ham tushadi va keyingi mavzu ochiladi.
-    await waitFor(() => expect(pathNode(1, 1)).not.toHaveAttribute('aria-disabled'))
-    expect(useLessonsStore.getState().byUser[uid][moduleIdOf(1)]).toContain(0)
+    await waitFor(() => expect(pathNode(1, MD_IDX + 1)).not.toHaveAttribute('aria-disabled'))
+    expect(useLessonsStore.getState().byUser[uid][moduleIdOf(1)]).toContain(MD_IDX)
 
     // Natijadan keyin keyingi mavzuga o'tish mumkin.
     fireEvent.click(within(checkElement()).getByRole('button', { name: 'Keyingi mavzu' }))
     await waitFor(() => {
-      expect(document.querySelector('.lesson-reader')!.textContent).toContain(`1-blok · 2/${getBlockOutline(1).length}`)
+      expect(document.querySelector('.lesson-reader')!.textContent).toMatch(/БУКВЫ Е, Ё, Ю, Я/i)
     })
   })
 
   it('test yopilsa ham o‘qilgan mavzu keyingisini ochmaydi', async () => {
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: PASSED_INTERACTIVE })
     render(<RussianDarslikPage />)
-    await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
+    await waitFor(() => expect(pathNode(1, MD_IDX)).not.toHaveAttribute('aria-disabled'))
 
-    fireEvent.click(pathNode(1, 0))
+    fireEvent.click(pathNode(1, MD_IDX))
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
-    const reader = await waitForReader(`1-blok · 1/${getBlockOutline(1).length}`)
+    const reader = await waitForReader('Ь И Ъ')
 
     fireEvent.click(await advanceToPractice(reader))
     const quiz = await waitForCheck()
@@ -236,27 +255,28 @@ describe('RussianDarslikPage — learning path', () => {
 
     fireEvent.click(within(reader).getByRole('button', { name: 'O‘qishni yopish' }))
 
-    expect(screen.getAllByText(`0/${getBlockOutline(1).length}`).length).toBeGreaterThan(0)
-    expect(pathNode(1, 0)).toHaveTextContent('Test kutilmoqda')
-    expect(pathNode(1, 1)).toHaveAttribute('aria-disabled', 'true')
-    expect(useLessonsStore.getState().byUser[uid]?.[moduleIdOf(1)]).toBeUndefined()
+    expect(screen.getAllByText(`${PASSED_INTERACTIVE.length}/${getBlockOutline(1).length}`).length).toBeGreaterThan(0)
+    expect(pathNode(1, MD_IDX)).toHaveTextContent('Test kutilmoqda')
+    expect(pathNode(1, MD_IDX + 1)).toHaveAttribute('aria-disabled', 'true')
+    expect(useLessonsStore.getState().byUser[uid]?.[moduleIdOf(1)] ?? []).not.toContain(MD_IDX)
   })
 
   it('server test yechilmaganda keyingi mavzu qulflangan qoladi', async () => {
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: PASSED_INTERACTIVE })
     vi.mocked(api.submitDarslikCheck).mockResolvedValue(FAILED)
     render(<RussianDarslikPage />)
-    await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
+    await waitFor(() => expect(pathNode(1, MD_IDX)).not.toHaveAttribute('aria-disabled'))
 
-    fireEvent.click(pathNode(1, 0))
+    fireEvent.click(pathNode(1, MD_IDX))
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
-    const reader = await waitForReader(`1-blok · 1/${getBlockOutline(1).length}`)
+    const reader = await waitForReader('Ь И Ъ')
 
     fireEvent.click(await advanceToPractice(reader))
     const quiz = await waitForCheck()
     await answerCheck(quiz)
 
     expect(await screen.findByText('Test o‘tilmadi')).toBeInTheDocument()
-    expect(pathNode(1, 1)).toHaveAttribute('aria-disabled', 'true')
+    expect(pathNode(1, MD_IDX + 1)).toHaveAttribute('aria-disabled', 'true')
 
     fireEvent.click(within(checkElement()).getByRole('button', { name: 'Mavzuga qaytish' }))
     expect(within(reader).getByRole('button', { name: 'Testni boshlash' })).toBeInTheDocument()
@@ -264,13 +284,14 @@ describe('RussianDarslikPage — learning path', () => {
   })
 
   it('server testi mavjud bo‘lmasa qayta urinishni taklif qiladi', async () => {
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: PASSED_INTERACTIVE })
     vi.mocked(api.getDarslikCheck).mockRejectedValue(new ApiError(503, 'PRACTICE_UNAVAILABLE', 'PRACTICE_UNAVAILABLE'))
     render(<RussianDarslikPage />)
-    await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
+    await waitFor(() => expect(pathNode(1, MD_IDX)).not.toHaveAttribute('aria-disabled'))
 
-    fireEvent.click(pathNode(1, 0))
+    fireEvent.click(pathNode(1, MD_IDX))
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
-    const reader = await waitForReader(`1-blok · 1/${getBlockOutline(1).length}`)
+    const reader = await waitForReader('Ь И Ъ')
 
     fireEvent.click(await advanceToPractice(reader))
     expect(await screen.findByText('Test vaqtincha mavjud emas. Keyinroq qayta urinib ko‘ring.')).toBeInTheDocument()
@@ -279,13 +300,14 @@ describe('RussianDarslikPage — learning path', () => {
   })
 
   it('server 403 qaytarsa progressni qayta yuklaydi va qulf sababini ko‘rsatadi', async () => {
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: PASSED_INTERACTIVE })
     vi.mocked(api.getDarslikCheck).mockRejectedValue(new ApiError(403, 'TOPIC_LOCKED', 'TOPIC_LOCKED'))
     render(<RussianDarslikPage />)
-    await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
+    await waitFor(() => expect(pathNode(1, MD_IDX)).not.toHaveAttribute('aria-disabled'))
 
-    fireEvent.click(pathNode(1, 0))
+    fireEvent.click(pathNode(1, MD_IDX))
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
-    const reader = await waitForReader(`1-blok · 1/${getBlockOutline(1).length}`)
+    const reader = await waitForReader('Ь И Ъ')
 
     fireEvent.click(await advanceToPractice(reader))
     expect(await screen.findByText('Mavzu qulflangan')).toBeInTheDocument()
@@ -293,16 +315,17 @@ describe('RussianDarslikPage — learning path', () => {
   })
 
   it('mundarijada keyingi mavzu testdan o‘tilmaguncha qulflangan', async () => {
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: PASSED_INTERACTIVE })
     render(<RussianDarslikPage />)
-    await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
+    await waitFor(() => expect(pathNode(1, MD_IDX)).not.toHaveAttribute('aria-disabled'))
 
-    fireEvent.click(pathNode(1, 0))
+    fireEvent.click(pathNode(1, MD_IDX))
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
-    const reader = await waitForReader(`1-blok · 1/${getBlockOutline(1).length}`)
+    const reader = await waitForReader('Ь И Ъ')
     await waitReaderReady(reader)
     fireEvent.click(within(reader).getByRole('button', { name: 'Mundarija' }))
-    expect(within(reader).getByRole('button', { name: /1\. ЗВУКИ И БУКВЫ/ })).not.toBeDisabled()
-    expect(within(reader).getByRole('button', { name: /2\. ГЛАСНЫЕ И СОГЛАСНЫЕ/ })).toBeDisabled()
+    expect(within(reader).getByRole('button', { name: /7\. Ь И Ъ/ })).not.toBeDisabled()
+    expect(within(reader).getByRole('button', { name: /8\. БУКВЫ Е, Ё, Ю, Я/ })).toBeDisabled()
   })
 
   it('qulflangan mavzu preview’da sabab bilan ko‘rsatiladi', async () => {
@@ -348,13 +371,14 @@ describe('RussianDarslikPage — learning path', () => {
   })
 
   it('bo‘lim nishoni va nazariya kartasida talaffuz tugmasini ko‘rsatadi', async () => {
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: PASSED_INTERACTIVE })
     render(<RussianDarslikPage />)
-    await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
+    await waitFor(() => expect(pathNode(1, MD_IDX)).not.toHaveAttribute('aria-disabled'))
 
     const firstBlock = document.getElementById('rus-block-1')!
     expect(firstBlock).toHaveTextContent('1-bo‘lim')
 
-    fireEvent.click(pathNode(1, 0))
+    fireEvent.click(pathNode(1, MD_IDX))
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
     const reader = await waitForReader()
     await waitReaderReady(reader)

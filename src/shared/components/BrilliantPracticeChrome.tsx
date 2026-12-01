@@ -52,6 +52,7 @@ export interface BrilliantPracticeHeaderProps {
   progressMax?: number
   progressPct?: number
   streakHot?: boolean
+  inFixedOverlay?: boolean
   srStatus?: ReactNode
 }
 
@@ -77,6 +78,7 @@ export function BrilliantPracticeHeader({
   progressMax,
   progressPct,
   streakHot: streakHotOverride,
+  inFixedOverlay = false,
   srStatus,
 }: BrilliantPracticeHeaderProps) {
   const isRu = language === 'ru'
@@ -97,7 +99,12 @@ export function BrilliantPracticeHeader({
       : null
 
   return (
-    <header className="sticky top-0 z-30 -mt-[var(--safe-top-body,0px)] lg:mt-0 bg-pcanvas pt-[var(--safe-top,0px)]">
+    <header
+      className={cn(
+        'sticky top-0 z-30 bg-pcanvas pt-[var(--safe-top,0px)]',
+        !inFixedOverlay && '-mt-[var(--safe-top-body,0px)] lg:mt-0',
+      )}
+    >
       <div className="mx-auto flex min-h-[56px] w-full max-w-[540px] items-center gap-3 px-4 py-2">
         <button
           type="button"

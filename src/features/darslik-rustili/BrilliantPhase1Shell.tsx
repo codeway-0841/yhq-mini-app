@@ -148,7 +148,7 @@ export function BrilliantPhase1Shell({
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
+    <div data-testid="brilliant-phase1-shell" className="fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
       <BrilliantPracticeHeader
         currentIndex={0}
         total={totalSteps}
@@ -160,6 +160,7 @@ export function BrilliantPhase1Shell({
         progressPct={progressPct}
         dots={[{}, {}, {}]}
         streakHot={Boolean(isFinalStep || stepIndex >= Math.max(1, totalSteps - 1))}
+        inFixedOverlay
       />
 
       <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center overflow-y-auto px-5 py-4">

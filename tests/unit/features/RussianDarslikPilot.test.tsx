@@ -9,7 +9,7 @@ import type {
   DarslikCheckResult,
   DarslikPublicCheck,
 } from '../../../shared/darslik-mastery'
-import { DARSLIK_PROGRESS_MODULE_OFFSET, getBlockOutline } from '../../../src/content/darslik-rustili'
+import { DARSLIK_PROGRESS_MODULE_OFFSET } from '../../../src/content/darslik-rustili'
 
 const { navigate } = vi.hoisted(() => ({ navigate: vi.fn() }))
 vi.mock('react-router-dom', async (original) => ({
@@ -149,15 +149,18 @@ afterEach(() => {
 
 describe('RussianDarslikPage — v2 pilot darsi', () => {
   it('v2 dars pass bo‘lgach keyingi mavzuni ochadi va reader’ni suradi', async () => {
+    const passedInteractive = ['1:0', '1:1', '1:2', '1:3', '1:4', '1:5']
+    const mdIdx = 6
+    vi.mocked(api.getDarslikProgress).mockResolvedValue({ passed: passedInteractive })
     render(<RussianDarslikPage />)
-    await waitFor(() => expect(api.getDarslikProgress).toHaveBeenCalled())
+    await waitFor(() => expect(pathNode(1, mdIdx)).not.toHaveAttribute('aria-disabled'))
 
-    expect(pathNode(1, 1)).toHaveAttribute('aria-disabled', 'true')
-    fireEvent.click(pathNode(1, 0))
+    expect(pathNode(1, mdIdx + 1)).toHaveAttribute('aria-disabled', 'true')
+    fireEvent.click(pathNode(1, mdIdx))
     fireEvent.click(await screen.findByRole('button', { name: 'Boshlash' }))
 
     const reader = document.querySelector('.lesson-reader') as HTMLElement
-    await waitFor(() => expect(reader.textContent).toContain(`1-blok · 1/${getBlockOutline(1).length}`))
+    await waitFor(() => expect(reader.textContent).toContain('Ь И Ъ'))
     fireEvent.click(await advanceToPractice(reader))
 
     const runner = await screen.findByTestId('lesson-runner')
@@ -167,12 +170,12 @@ describe('RussianDarslikPage — v2 pilot darsi', () => {
     expect(within(result).getByText('Dars yakunlandi!')).toBeInTheDocument()
 
     // Server natijasi lokal mastery'ga tushdi va keyingi tugun ochildi.
-    await waitFor(() => expect(pathNode(1, 1)).not.toHaveAttribute('aria-disabled'))
-    expect(useLessonsStore.getState().byUser[uid]?.[moduleIdOf(1)]).toContain(0)
+    await waitFor(() => expect(pathNode(1, mdIdx + 1)).not.toHaveAttribute('aria-disabled'))
+    expect(useLessonsStore.getState().byUser[uid]?.[moduleIdOf(1)]).toContain(mdIdx)
 
     fireEvent.click(within(result).getByRole('button', { name: 'Davom etish' }))
     expect(await screen.findByText(/3 kunlik seriya/i)).toBeInTheDocument()
     fireEvent.click(screen.getByTestId('lesson-result').querySelector('button:last-of-type') ?? screen.getAllByRole('button', { name: 'Davom etish' }).slice(-1)[0])
-    await waitFor(() => expect(reader.textContent).toContain(`1-blok · 2/${getBlockOutline(1).length}`))
+    await waitFor(() => expect(reader.textContent).toMatch(/БУКВЫ Е, Ё, Ю, Я/i))
   }, 30_000)
 })

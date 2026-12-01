@@ -394,7 +394,7 @@ export function ZvukiBukvyInteractivePhase1({
               : '«СОЛНЦЕ» so‘zida 6 ta harf, lekin 5 ta tovush bor. O‘qilmaydigan harfni bosing.'}
           </p>
 
-          <div className="flex items-center justify-center gap-2 py-2">
+          <div className="grid w-full grid-cols-6 gap-1.5 py-2">
             {['С', 'О', 'Л', 'Н', 'Ц', 'Е'].map((ch, idx) => {
               const picked = silentIdx === idx
               const isSilent = idx === 2
@@ -410,7 +410,7 @@ export function ZvukiBukvyInteractivePhase1({
                     haptics.impact('light')
                   }}
                   className={cn(
-                    'grid h-16 w-12 cursor-pointer place-items-center rounded-2xl border-2 font-display text-[23px] font-black transition-all',
+                    'grid h-14 w-full cursor-pointer place-items-center rounded-2xl border-2 font-display text-[21px] font-black transition-all',
                     checked === 'correct' && isSilent
                       ? 'border-psuccess bg-[rgb(var(--p-success-rgb)/0.16)] text-psuccess line-through opacity-75'
                       : checked === 'wrong' && picked
