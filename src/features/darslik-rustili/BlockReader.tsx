@@ -24,6 +24,8 @@ import {
   TvyordyeMyagkieInteractivePhase1,
   ZvonkieGlukhieInteractivePhase1,
 } from './Block1Phase1Lessons'
+import { BrilliantInteractiveEngine } from './BrilliantInteractiveEngine'
+import { BLOCK1_SECOND_HALF_LESSONS } from './Block1SecondHalfLessons'
 import { darslikTopicId } from '../../../shared/darslik-mastery'
 
 interface BlockReaderProps {
@@ -102,7 +104,8 @@ export function BlockReader({
   const [speaking, setSpeaking] = useState(false)
   const bodyRef = useRef<HTMLDivElement | null>(null)
 
-  const hasInteractivePhase1 = block.id === 1 && sectionIndex >= 0 && sectionIndex <= 5
+  const secondHalfSpec = block.id === 1 ? BLOCK1_SECOND_HALF_LESSONS[sectionIndex] : undefined
+  const hasInteractivePhase1 = block.id === 1 && ((sectionIndex >= 0 && sectionIndex <= 5) || Boolean(secondHalfSpec))
 
   // Android hardware back / Telegram BackButton — faqat oddiy o'quvchi ochiqligida yopadi.
   // Interaktiv Phase-1 va TopicCheck o'zlarining Exit dialoglari bilan boshqaradi.
@@ -236,6 +239,16 @@ export function BlockReader({
 
   if (hasInteractivePhase1) {
     const renderPhase1 = () => {
+      if (secondHalfSpec) {
+        return (
+          <BrilliantInteractiveEngine
+            key={secondHalfSpec.id}
+            spec={secondHalfSpec}
+            onClose={onClose}
+            onStartPractice={openPractice}
+          />
+        )
+      }
       switch (sectionIndex) {
         case 0: return <ZvukiBukvyInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
         case 1: return <GlasnyeInteractivePhase1 onClose={onClose} onStartPractice={openPractice} />
