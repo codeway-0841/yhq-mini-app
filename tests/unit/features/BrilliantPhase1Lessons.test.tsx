@@ -66,7 +66,7 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
     expect(onStartPractice).toHaveBeenCalledTimes(1)
   })
 
-  it('completes data-driven Syllable Slicer (Block 1 sec 8) via BrilliantInteractiveEngine', () => {
+  it('completes 3-act Syllable Slicer (Block 1 sec 8) via BrilliantInteractiveEngine', () => {
     const onClose = vi.fn()
     const onStartPractice = vi.fn()
     render(
@@ -77,19 +77,27 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
       />,
     )
 
-    // Step 0: Intro
-    expect(screen.getByText(/Bo‘g‘in \(Слог\)/i)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-
-    // Step 1: Syllable slicer МО | ЛО | КО (gaps 1 and 3)
+    // Act 1 (Kashfiyot): Syllable slicer МО | ЛО | КО (gaps 1 and 3)
+    expect(screen.getByText('KASHFIYOT')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'split-1' }))
     fireEvent.click(screen.getByRole('button', { name: 'split-3' }))
     fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
     expect(screen.getByText(/\+15 XP/i)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Step 2: Sorter (left = Ochiq: МА, КО; right = Yopiq: ДОМ, СОН)
-    fireEvent.click(screen.getByRole('button', { name: 'МА' }))
+    // Act 2 (Qoida): Rule card
+    expect(screen.getByText('QOIDA')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
+    // Act 3 (Amaliyot 1): МА | ШИ | НА (gaps 1 and 3)
+    expect(screen.getByText('AMALIYOT')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'split-1' }))
+    fireEvent.click(screen.getByRole('button', { name: 'split-3' }))
+    fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
+    // Act 3 (Amaliyot 2): Sorter (left = Ochiq: ВО, КО; right = Yopiq: ДОМ, СОН)
+    fireEvent.click(screen.getByRole('button', { name: 'ВО' }))
     fireEvent.click(screen.getByRole('button', { name: 'КО' }))
     fireEvent.click(screen.getByText(/Yopiq bo‘g‘in/i))
     fireEvent.click(screen.getByRole('button', { name: 'ДОМ' }))
@@ -98,12 +106,10 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
     expect(screen.getByText(/\+15 XP/i)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Step 3: Summary → hand off to Skill Check
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     expect(onStartPractice).toHaveBeenCalledTimes(1)
   })
 
-  it('completes data-driven Phonetic X-Ray (Block 1 sec 10) and shows amber sheet on wrong count', () => {
+  it('completes 3-act Phonetic X-Ray (Block 1 sec 10) with blank_fill and amber retry sheet', () => {
     const onClose = vi.fn()
     const onStartPractice = vi.fn()
     render(
@@ -114,10 +120,7 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
       />,
     )
 
-    // Step 0: Intro
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-
-    // Step 1: ЁЖ — try wrong (2, 2), then retry with right (2, 3)
+    // Act 1 (Kashfiyot): ЁЖ — try wrong (2, 2), then retry with right (2, 3)
     fireEvent.click(screen.getByRole('button', { name: '2' }))
     fireEvent.click(screen.getByRole('button', { name: '2' }))
     fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
@@ -130,14 +133,22 @@ describe('Brilliant Phase-1 Interactive Lessons', () => {
     expect(screen.getByText(/\+15 XP/i)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Step 2: КОНЬ (4 letters, 3 sounds)
+    // Act 2 (Qoida): Rule card
+    expect(screen.getByText('QOIDA')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
+    // Act 3 (Amaliyot 1): КОНЬ (4 letters, 3 sounds)
     fireEvent.click(screen.getByRole('button', { name: '4' }))
     fireEvent.click(screen.getByRole('button', { name: '3' }))
     fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Step 3: Summary → hand off
+    // Act 3 (Amaliyot 2): blank_fill ДУБ → [дуп]
+    fireEvent.click(screen.getByRole('button', { name: 'п' }))
+    fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    expect(screen.getByText(/\+15 XP/i)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
     expect(onStartPractice).toHaveBeenCalledTimes(1)
   })
 })

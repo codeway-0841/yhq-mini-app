@@ -16,11 +16,13 @@ export interface BilingualText {
   ru: string
 }
 
+export type LessonAct = 'discovery' | 'rule' | 'practice'
 export type HeroMetaphor = 'shield' | 'prism' | 'slicer' | 'pulse' | 'xray' | 'studio'
 
 export interface IntroStepSpec {
   kind: 'intro'
   id: string
+  act?: LessonAct
   metaphor: HeroMetaphor
   title: BilingualText
   subtitle: BilingualText
@@ -31,6 +33,7 @@ export interface IntroStepSpec {
 export interface ToggleLabStepSpec {
   kind: 'toggle_lab'
   id: string
+  act?: LessonAct
   metaphor: HeroMetaphor
   prompt: BilingualText
   toggleLabel: BilingualText
@@ -53,9 +56,46 @@ export interface ToggleLabStepSpec {
   whyTitle: BilingualText
 }
 
+export interface RuleCardStepSpec {
+  kind: 'rule_card'
+  id: string
+  act?: LessonAct
+  metaphor: HeroMetaphor
+  title: BilingualText
+  subtitle: BilingualText
+  rules: readonly {
+    formula: string
+    meaning: BilingualText
+    example: string
+    tone: 'blue' | 'emerald' | 'violet' | 'amber'
+  }[]
+}
+
+export interface BlankFillStepSpec {
+  kind: 'blank_fill'
+  id: string
+  act?: LessonAct
+  prompt: BilingualText
+  beforeBlank: string
+  afterBlank: string
+  /** Meaning or context cue — never spoils the grammatical answer */
+  meaningCue?: BilingualText
+  speakWord: string
+  choices: readonly {
+    id: string
+    label: string
+    /** Visual text rendered inside the word blank when selected */
+    insertText?: string
+  }[]
+  correctChoiceId: string
+  whyTitle: BilingualText
+  why: BilingualText
+}
+
 export interface SorterStepSpec {
   kind: 'sorter'
   id: string
+  act?: LessonAct
   prompt: BilingualText
   leftChamber: {
     label: BilingualText
@@ -80,13 +120,12 @@ export interface SorterStepSpec {
 export interface LetterTapStepSpec {
   kind: 'letter_tap'
   id: string
+  act?: LessonAct
   mode: 'single' | 'multi' | 'split'
   prompt: BilingualText
   word: string
   speakText?: string
-  /** For 'single'/'multi': indices into word characters (0..word.length-1). For 'split': gap indices (0..word.length-2). */
   correctIndices: readonly number[]
-  /** Optional subtitle shown under the word */
   hint?: BilingualText
   why: BilingualText
   whyTitle: BilingualText
@@ -95,10 +134,11 @@ export interface LetterTapStepSpec {
 export interface XrayCountStepSpec {
   kind: 'xray_count'
   id: string
+  act?: LessonAct
   prompt: BilingualText
   word: string
   speakText?: string
-  breakdown?: readonly { letter: string; sound: string; accent?: 'blue' | 'emerald' | 'amber' | 'violet' }[]
+  breakdown?: readonly { letter: string; sound: string }[]
   leftLabel: BilingualText
   rightLabel: BilingualText
   correctLeft: number
@@ -111,15 +151,17 @@ export interface XrayCountStepSpec {
 export interface SummaryStepSpec {
   kind: 'summary'
   id: string
+  act?: LessonAct
   metaphor: HeroMetaphor
   title: BilingualText
   points: readonly BilingualText[]
-  exampleWord?: string
 }
 
 export type InteractiveStepSpec =
   | IntroStepSpec
   | ToggleLabStepSpec
+  | RuleCardStepSpec
+  | BlankFillStepSpec
   | SorterStepSpec
   | LetterTapStepSpec
   | XrayCountStepSpec
@@ -130,102 +172,144 @@ export interface InteractiveLessonSpec {
   steps: readonly InteractiveStepSpec[]
 }
 
-const TONE_CLASSES: Record<'blue' | 'emerald' | 'violet' | 'amber', { active: string; idle: string; badge: string; chip: string }> = {
+const TONE_CLASSES: Record<'blue' | 'emerald' | 'violet' | 'amber', { active: string; idle: string; badge: string; chip: string; pill: string }> = {
   blue: {
     active: 'border-[#3557ff] bg-[rgb(var(--p-primary-rgb)/0.12)]',
     idle: 'border-pline bg-pcard',
     badge: 'text-[#3557ff]',
     chip: 'border-[#3557ff] bg-[#3557ff] text-white',
+    pill: 'bg-[rgb(var(--p-primary-rgb)/0.14)] text-[#3557ff]',
   },
   emerald: {
     active: 'border-emerald-500 bg-emerald-500/12',
     idle: 'border-pline bg-pcard',
     badge: 'text-emerald-600 dark:text-emerald-400',
     chip: 'border-emerald-500 bg-emerald-500 text-white',
+    pill: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
   },
   violet: {
     active: 'border-violet-500 bg-violet-500/12',
     idle: 'border-pline bg-pcard',
     badge: 'text-violet-600 dark:text-violet-400',
     chip: 'border-violet-500 bg-violet-500 text-white',
+    pill: 'bg-violet-500/15 text-violet-600 dark:text-violet-400',
   },
   amber: {
     active: 'border-amber-500 bg-amber-500/12',
     idle: 'border-pline bg-pcard',
     badge: 'text-amber-600 dark:text-amber-400',
     chip: 'border-amber-500 bg-amber-500 text-white',
+    pill: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+  },
+}
+
+const ACT_LABELS: Record<LessonAct, { uz: string; ru: string; cls: string }> = {
+  discovery: {
+    uz: 'KASHFIYOT',
+    ru: 'ОТКРЫТИЕ',
+    cls: 'bg-[rgb(var(--p-primary-rgb)/0.14)] text-pprimary',
+  },
+  rule: {
+    uz: 'QOIDA',
+    ru: 'ПРАВИЛО',
+    cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+  },
+  practice: {
+    uz: 'AMALIYOT',
+    ru: 'ПРАКТИКА',
+    cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
   },
 }
 
 /**
  * Brilliant-style Parametric SVG Hero Metaphors.
- * Every topic gets a distinctive, animated, Light+Dark-safe geometric visual.
+ * `active` triggers a physically meaningful transformation (e.g., barrier removed, prism collapsed).
  */
 function HeroMetaphorArt({ metaphor, active = false }: { metaphor: HeroMetaphor; active?: boolean }) {
   switch (metaphor) {
     case 'shield':
+      // active = false: С [Ъ barrier] ЕЛ (separated)
+      // active = true:  С Е Л (barrier removed, tiles slide together!)
       return (
-        <svg viewBox="0 0 220 110" className="h-[104px] w-[210px] text-pfg" aria-hidden="true">
-          <rect x="20" y="24" width="66" height="62" rx="16" fill="var(--p-surface)" stroke="var(--p-line)" strokeWidth="2.5" />
-          <text x="53" y="63" textAnchor="middle" fill="currentColor" fontSize="26" fontWeight="900">С</text>
-          <g className={cn('transition-transform duration-300', active ? 'translate-y-0 scale-105' : 'translate-y-0')}>
+        <svg viewBox="0 0 220 104" className="h-[96px] w-[204px] text-pfg" aria-hidden="true">
+          <g className="transition-transform duration-300" style={{ transform: active ? 'translateX(22px)' : 'translateX(0px)' }}>
+            <rect x="16" y="22" width="62" height="60" rx="16" fill="var(--p-surface)" stroke="var(--p-line)" strokeWidth="2.5" />
+            <text x="47" y="61" textAnchor="middle" fill="currentColor" fontSize="25" fontWeight="900">С</text>
+          </g>
+          <g
+            className="transition-all duration-300"
+            style={{ opacity: active ? 0 : 1, transform: active ? 'scale(0.5)' : 'scale(1)', transformOrigin: '110px 52px' }}
+          >
             <path
-              d="M110 14 L132 24 V58 C132 76 110 92 110 92 C110 92 88 76 88 58 V24 Z"
-              fill={active ? '#3557ff' : '#f59e0b'}
-              stroke={active ? '#1d4ed8' : '#b45309'}
+              d="M110 12 L132 22 V56 C132 74 110 90 110 90 C110 90 88 74 88 56 V22 Z"
+              fill="#f59e0b"
+              stroke="#b45309"
               strokeWidth="2.5"
             />
-            <text x="110" y="61" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="900">
-              {active ? 'Ь' : 'Ъ'}
-            </text>
+            <text x="110" y="59" textAnchor="middle" fill="#ffffff" fontSize="23" fontWeight="900">Ъ</text>
           </g>
-          <rect x="134" y="24" width="66" height="62" rx="16" fill="var(--p-surface)" stroke="var(--p-line)" strokeWidth="2.5" />
-          <text x="167" y="63" textAnchor="middle" fill="currentColor" fontSize="26" fontWeight="900">Е</text>
+          <g className="transition-transform duration-300" style={{ transform: active ? 'translateX(-22px)' : 'translateX(0px)' }}>
+            <rect x="142" y="22" width="62" height="60" rx="16" fill="var(--p-surface)" stroke={active ? '#3557ff' : 'var(--p-line)'} strokeWidth="2.5" />
+            <text x="173" y="61" textAnchor="middle" fill="currentColor" fontSize="25" fontWeight="900">Е</text>
+          </g>
         </svg>
       )
 
     case 'prism':
+      // active = false: Я splits into 2 beams [й’] + [а]
+      // active = true:  single beam [а] (after consonant)
       return (
-        <svg viewBox="0 0 220 110" className="h-[104px] w-[210px] text-pfg" aria-hidden="true">
-          <line x1="16" y1="55" x2="76" y2="55" stroke="#3557ff" strokeWidth="5" strokeLinecap="round" />
+        <svg viewBox="0 0 220 104" className="h-[96px] w-[204px] text-pfg" aria-hidden="true">
+          <line x1="16" y1="52" x2="76" y2="52" stroke="#3557ff" strokeWidth="5" strokeLinecap="round" />
           <polygon
-            points="108,16 74,90 142,90"
+            points="108,14 74,88 142,88"
             fill="var(--p-surface)"
             stroke="#7c3aed"
             strokeWidth="3"
             strokeLinejoin="round"
           />
-          <text x="108" y="72" textAnchor="middle" fill="currentColor" fontSize="24" fontWeight="900">Я</text>
-          <line x1="130" y1="45" x2="196" y2="28" stroke="#10b981" strokeWidth="4.5" strokeLinecap="round" />
-          <line x1="130" y1="66" x2="196" y2="82" stroke="#f59e0b" strokeWidth="4.5" strokeLinecap="round" />
-          <circle cx="198" cy="28" r="10" fill="#10b981" />
-          <text x="198" y="32" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="900">й’</text>
-          <circle cx="198" cy="82" r="10" fill="#f59e0b" />
-          <text x="198" y="86" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="900">а</text>
+          <text x="108" y="70" textAnchor="middle" fill="currentColor" fontSize="24" fontWeight="900">Я</text>
+          {active ? (
+            <>
+              <line x1="132" y1="52" x2="194" y2="52" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" />
+              <circle cx="198" cy="52" r="11" fill="#f59e0b" />
+              <text x="198" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="900">а</text>
+            </>
+          ) : (
+            <>
+              <line x1="130" y1="42" x2="194" y2="26" stroke="#10b981" strokeWidth="4.5" strokeLinecap="round" />
+              <line x1="130" y1="62" x2="194" y2="78" stroke="#f59e0b" strokeWidth="4.5" strokeLinecap="round" />
+              <circle cx="198" cy="26" r="10" fill="#10b981" />
+              <text x="198" y="30" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="900">й’</text>
+              <circle cx="198" cy="78" r="10" fill="#f59e0b" />
+              <text x="198" y="82" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="900">а</text>
+            </>
+          )}
         </svg>
       )
 
     case 'slicer':
       return (
-        <svg viewBox="0 0 220 110" className="h-[104px] w-[210px] text-pfg" aria-hidden="true">
-          <rect x="14" y="30" width="54" height="50" rx="14" fill="var(--p-surface)" stroke="#3557ff" strokeWidth="2.5" />
-          <text x="41" y="62" textAnchor="middle" fill="currentColor" fontSize="19" fontWeight="900">МО</text>
-          <line x1="77" y1="18" x2="77" y2="92" stroke="#29cc57" strokeWidth="3" strokeDasharray="5 5" strokeLinecap="round" />
-          <rect x="85" y="30" width="52" height="50" rx="14" fill="var(--p-surface)" stroke="#29cc57" strokeWidth="2.5" />
-          <text x="111" y="62" textAnchor="middle" fill="currentColor" fontSize="19" fontWeight="900">ЛО</text>
-          <line x1="145" y1="18" x2="145" y2="92" stroke="#29cc57" strokeWidth="3" strokeDasharray="5 5" strokeLinecap="round" />
-          <rect x="153" y="30" width="54" height="50" rx="14" fill="var(--p-surface)" stroke="#7c3aed" strokeWidth="2.5" />
-          <text x="180" y="62" textAnchor="middle" fill="currentColor" fontSize="19" fontWeight="900">КО</text>
+        <svg viewBox="0 0 220 104" className="h-[96px] w-[204px] text-pfg" aria-hidden="true">
+          <rect x="14" y="27" width="54" height="50" rx="14" fill="var(--p-surface)" stroke="#3557ff" strokeWidth="2.5" />
+          <text x="41" y="59" textAnchor="middle" fill="currentColor" fontSize="19" fontWeight="900">МО</text>
+          <line x1="77" y1="15" x2="77" y2="89" stroke="#29cc57" strokeWidth="3" strokeDasharray="5 5" strokeLinecap="round" />
+          <rect x="85" y="27" width="52" height="50" rx="14" fill="var(--p-surface)" stroke="#29cc57" strokeWidth="2.5" />
+          <text x="111" y="59" textAnchor="middle" fill="currentColor" fontSize="19" fontWeight="900">ЛО</text>
+          <line x1="145" y1="15" x2="145" y2="89" stroke="#29cc57" strokeWidth="3" strokeDasharray="5 5" strokeLinecap="round" />
+          <rect x="153" y="27" width="54" height="50" rx="14" fill="var(--p-surface)" stroke="#7c3aed" strokeWidth="2.5" />
+          <text x="180" y="59" textAnchor="middle" fill="currentColor" fontSize="19" fontWeight="900">КО</text>
         </svg>
       )
 
     case 'pulse':
       return (
-        <svg viewBox="0 0 220 110" className="h-[104px] w-[210px] text-pfg" aria-hidden="true">
+        <svg viewBox="0 0 220 104" className="h-[96px] w-[204px] text-pfg" aria-hidden="true">
           {[28, 56, 84, 112, 140, 168, 192].map((x, idx) => {
-            const h = idx === 4 ? 64 : idx === 3 || idx === 5 ? 36 : 20
-            const y = 86 - h
-            const isPeak = idx === 4
+            const peakIdx = active ? 2 : 4
+            const h = idx === peakIdx ? 60 : Math.abs(idx - peakIdx) === 1 ? 34 : 18
+            const y = 84 - h
+            const isPeak = idx === peakIdx
             return (
               <rect
                 key={x}
@@ -238,32 +322,32 @@ function HeroMetaphorArt({ metaphor, active = false }: { metaphor: HeroMetaphor;
               />
             )
           })}
-          <circle cx="140" cy="14" r="6" fill="#f59e0b" />
+          <circle cx={active ? 84 : 140} cy="14" r="6" fill="#f59e0b" />
         </svg>
       )
 
     case 'xray':
       return (
-        <svg viewBox="0 0 220 110" className="h-[104px] w-[210px] text-pfg" aria-hidden="true">
-          <rect x="20" y="20" width="180" height="70" rx="20" fill="var(--p-surface)" stroke="var(--p-line)" strokeWidth="2.5" />
-          <line x1="110" y1="20" x2="110" y2="90" stroke="#3557ff" strokeWidth="2.5" strokeDasharray="4 4" />
-          <text x="65" y="54" textAnchor="middle" fill="currentColor" fontSize="22" fontWeight="900">ЁЖ</text>
-          <text x="65" y="75" textAnchor="middle" fill="#64748b" fontSize="11" fontWeight="800">2 HARF</text>
-          <text x="155" y="54" textAnchor="middle" fill="#29cc57" fontSize="18" fontWeight="900">[й’ош]</text>
-          <text x="155" y="75" textAnchor="middle" fill="#10b981" fontSize="11" fontWeight="800">3 TOVUSH</text>
+        <svg viewBox="0 0 220 104" className="h-[96px] w-[204px] text-pfg" aria-hidden="true">
+          <rect x="18" y="18" width="184" height="68" rx="20" fill="var(--p-surface)" stroke="var(--p-line)" strokeWidth="2.5" />
+          <line x1="110" y1="18" x2="110" y2="86" stroke="#3557ff" strokeWidth="2.5" strokeDasharray="4 4" />
+          <text x="64" y="52" textAnchor="middle" fill="currentColor" fontSize="22" fontWeight="900">ЁЖ</text>
+          <text x="64" y="72" textAnchor="middle" fill="#64748b" fontSize="11" fontWeight="800">2 HARF</text>
+          <text x="156" y="52" textAnchor="middle" fill="#29cc57" fontSize="18" fontWeight="900">[й’ош]</text>
+          <text x="156" y="72" textAnchor="middle" fill="#10b981" fontSize="11" fontWeight="800">3 TOVUSH</text>
         </svg>
       )
 
     case 'studio':
       return (
-        <svg viewBox="0 0 220 110" className="h-[104px] w-[210px] text-pfg" aria-hidden="true">
-          <circle cx="110" cy="55" r="40" fill="var(--p-surface)" stroke="#3557ff" strokeWidth="2.5" strokeDasharray="6 4" />
-          <rect x="97" y="28" width="26" height="40" rx="13" fill="#3557ff" />
-          <path d="M84 56 C84 74 136 74 136 56" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-          <line x1="110" y1="74" x2="110" y2="88" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-          <line x1="94" y1="88" x2="126" y2="88" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-          <path d="M52 40 C42 50 42 60 52 70" fill="none" stroke="#29cc57" strokeWidth="3.5" strokeLinecap="round" />
-          <path d="M168 40 C178 50 178 60 168 70" fill="none" stroke="#29cc57" strokeWidth="3.5" strokeLinecap="round" />
+        <svg viewBox="0 0 220 104" className="h-[96px] w-[204px] text-pfg" aria-hidden="true">
+          <circle cx="110" cy="52" r="38" fill="var(--p-surface)" stroke={active ? '#29cc57' : '#3557ff'} strokeWidth="2.5" strokeDasharray="6 4" />
+          <rect x="97" y="25" width="26" height="38" rx="13" fill={active ? '#29cc57' : '#3557ff'} />
+          <path d="M84 53 C84 71 136 71 136 53" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="110" y1="71" x2="110" y2="85" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="94" y1="85" x2="126" y2="85" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M52 38 C42 48 42 58 52 68" fill="none" stroke="#29cc57" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M168 38 C178 48 178 58 168 68" fill="none" stroke="#29cc57" strokeWidth="3.5" strokeLinecap="round" />
         </svg>
       )
   }
@@ -276,9 +360,9 @@ interface BrilliantInteractiveEngineProps {
 }
 
 /**
- * Senior-grade reusable Brilliant 1:1 Interactive Lesson Engine.
- * Drives data-defined visual steps with direct-manipulation SVGs,
- * zero-jump sorting trays, syllable slicers, stress pulses, and phonetic X-rays.
+ * Brilliant 1:1 3-Act Interactive Lesson Engine (Kashfiyot → Qoida → Amaliyot).
+ * Supports direct-manipulation toggle labs, rule synthesis cards, interactive word
+ * blank fillers, zero-jump sorters, syllable slicers, stress pulses, and phonetic X-rays.
  */
 export function BrilliantInteractiveEngine({
   spec,
@@ -294,9 +378,10 @@ export function BrilliantInteractiveEngine({
   const [showExit, setShowExit] = useState(false)
   const [showWhy, setShowWhy] = useState(false)
 
-  // Step-local interactive states (reset cleanly on step change)
+  // Step-local interactive states
   const [toggled, setToggled] = useState(false)
   const [selectedOption, setSelectedOption] = useState<string | null>(null)
+  const [selectedBlankChoice, setSelectedBlankChoice] = useState<string | null>(null)
   const [activeChamber, setActiveChamber] = useState<'left' | 'right'>('left')
   const [placements, setPlacements] = useState<Record<string, 'left' | 'right'>>({})
   const [tappedIndices, setTappedIndices] = useState<number[]>([])
@@ -305,7 +390,7 @@ export function BrilliantInteractiveEngine({
   const [activeSlot, setActiveSlot] = useState<'left' | 'right'>('left')
 
   const step = spec.steps[stepIdx] ?? spec.steps[0]
-  const isInfoStep = step.kind === 'intro' || step.kind === 'summary'
+  const isInfoStep = step.kind === 'intro' || step.kind === 'rule_card' || step.kind === 'summary'
   const isFinalStep = stepIdx === spec.steps.length - 1
 
   useEffect(() => () => stopSpeaking(), [])
@@ -315,6 +400,7 @@ export function BrilliantInteractiveEngine({
     setShowWhy(false)
     setToggled(false)
     setSelectedOption(null)
+    setSelectedBlankChoice(null)
     setActiveChamber('left')
     setPlacements({})
     setTappedIndices([])
@@ -328,6 +414,8 @@ export function BrilliantInteractiveEngine({
     switch (step.kind) {
       case 'toggle_lab':
         return selectedOption !== null
+      case 'blank_fill':
+        return selectedBlankChoice !== null
       case 'sorter':
         return step.items.every((item) => placements[item.id] !== undefined)
       case 'letter_tap':
@@ -343,6 +431,9 @@ export function BrilliantInteractiveEngine({
     switch (step.kind) {
       case 'toggle_lab':
         ok = selectedOption === step.correctOptionId
+        break
+      case 'blank_fill':
+        ok = selectedBlankChoice === step.correctChoiceId
         break
       case 'sorter':
         ok = step.items.every((item) => placements[item.id] === item.target)
@@ -365,6 +456,7 @@ export function BrilliantInteractiveEngine({
   const handleRetry = () => {
     setChecked(null)
     if (step.kind === 'toggle_lab') setSelectedOption(null)
+    if (step.kind === 'blank_fill') setSelectedBlankChoice(null)
     if (step.kind === 'sorter') setPlacements({})
     if (step.kind === 'letter_tap') setTappedIndices([])
     if (step.kind === 'xray_count') {
@@ -385,7 +477,7 @@ export function BrilliantInteractiveEngine({
   }
 
   const whyInfo: Phase1WhyInfo = (() => {
-    if (step.kind === 'intro' || step.kind === 'summary') {
+    if (step.kind === 'intro' || step.kind === 'rule_card' || step.kind === 'summary') {
       return { prompt: '', answer: '', explanation: '' }
     }
     return {
@@ -441,6 +533,8 @@ export function BrilliantInteractiveEngine({
     }
   }
 
+  const actBadge = step.act ? ACT_LABELS[step.act] : null
+
   return (
     <BrilliantPhase1Shell
       stepIndex={stepIdx}
@@ -459,6 +553,14 @@ export function BrilliantInteractiveEngine({
       onAdvance={handleAdvance}
       onClose={onClose}
     >
+      {actBadge && (
+        <div className="mb-3 flex justify-center">
+          <span className={cn('rounded-full px-3 py-1 text-[11px] font-extrabold tracking-widest', actBadge.cls)}>
+            {isRu ? actBadge.ru : actBadge.uz}
+          </span>
+        </div>
+      )}
+
       {step.kind === 'intro' && (
         <div className="flex w-full flex-col items-center gap-5 text-center">
           <HeroMetaphorArt metaphor={step.metaphor} />
@@ -486,14 +588,14 @@ export function BrilliantInteractiveEngine({
       )}
 
       {step.kind === 'toggle_lab' && (
-        <div className="flex w-full flex-col items-center gap-5">
+        <div className="flex w-full flex-col items-center gap-4">
           <h2 className="text-center font-display text-[19px] font-extrabold leading-snug text-pfg">
             {pick(step.prompt)}
           </h2>
 
-          <div className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-pline bg-psurface p-4">
+          <div className="flex w-full flex-col items-center gap-2.5 rounded-3xl border-2 border-pline bg-psurface p-4">
             <HeroMetaphorArt metaphor={step.metaphor} active={toggled} />
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -506,21 +608,23 @@ export function BrilliantInteractiveEngine({
                 <span>{toggled ? step.afterState.word : step.beforeState.word}</span>
                 <Volume2 size={16} className="text-pprimary" />
               </button>
-              <span className="rounded-xl bg-[rgb(var(--p-primary-rgb)/0.12)] px-3 py-1 font-mono text-[15px] font-extrabold text-pprimary">
+              <span className="rounded-xl bg-[rgb(var(--p-primary-rgb)/0.12)] px-3 py-1 font-mono text-[14.5px] font-extrabold text-pprimary">
                 {toggled ? step.afterState.phonetic : step.beforeState.phonetic}
               </span>
             </div>
-            <p className="text-center text-[13px] font-bold text-pmuted">
+            <p className="text-center text-[13.5px] font-bold text-pmuted">
               {pick(toggled ? step.afterState.badge : step.beforeState.badge)}
             </p>
             <button
               type="button"
               onClick={() => {
-                setToggled((v) => !v)
+                const next = !toggled
+                setToggled(next)
+                speak(next ? step.afterState.word : step.beforeState.word, 'ru')
                 playSound('assessment-click-option-1')
                 haptics.impact('light')
               }}
-              className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-pprimary bg-pcard px-4 py-1.5 text-[13px] font-extrabold text-pprimary transition-transform active:scale-95"
+              className="mt-0.5 inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-pprimary bg-pcard px-4 py-1.5 text-[13px] font-extrabold text-pprimary transition-transform active:scale-95"
             >
               <Sparkles size={14} />
               <span>{pick(step.toggleLabel)}</span>
@@ -543,7 +647,7 @@ export function BrilliantInteractiveEngine({
                     haptics.impact('light')
                   }}
                   className={cn(
-                    'flex w-full cursor-pointer items-center justify-between rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-bold transition-all active:translate-y-[2px]',
+                    'flex w-full cursor-pointer items-center justify-between rounded-2xl border-2 px-4 py-3.5 text-left text-[14.5px] font-bold transition-all active:translate-y-[2px]',
                     selected
                       ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.12)] text-pfg shadow-[0_3px_0_var(--p-primary)]'
                       : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] hover:bg-psurface',
@@ -556,6 +660,130 @@ export function BrilliantInteractiveEngine({
           </div>
         </div>
       )}
+
+      {step.kind === 'rule_card' && (
+        <div className="flex w-full flex-col items-center gap-4">
+          <div className="space-y-1 text-center">
+            <h2 className="font-display text-[21px] font-extrabold leading-snug text-pfg">
+              {pick(step.title)}
+            </h2>
+            <p className="text-[14px] font-medium text-pmuted">
+              {pick(step.subtitle)}
+            </p>
+          </div>
+
+          <div className="flex w-full flex-col gap-2.5">
+            {step.rules.map((r, idx) => {
+              const tone = TONE_CLASSES[r.tone]
+              return (
+                <div
+                  key={idx}
+                  className="flex flex-col gap-2 rounded-3xl bg-psurface p-4 shadow-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={cn('rounded-xl px-2.5 py-1 font-display text-[13.5px] font-black', tone.pill)}>
+                      {r.formula}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        speak(r.example, 'ru')
+                        haptics.impact('light')
+                      }}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-pcard px-3 py-1 text-[13px] font-extrabold text-pfg shadow-xs active:scale-95"
+                    >
+                      <Volume2 size={14} className="text-pprimary" />
+                      <span>{r.example}</span>
+                    </button>
+                  </div>
+                  <p className="text-[14px] font-semibold leading-snug text-pfg">
+                    {pick(r.meaning)}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {step.kind === 'blank_fill' && (() => {
+        const chosen = step.choices.find((c) => c.id === selectedBlankChoice)
+        const blankDisplay = chosen ? (chosen.insertText ?? chosen.label) : '?'
+        return (
+          <div className="flex w-full flex-col items-center gap-5">
+            <h2 className="text-center font-display text-[19px] font-extrabold leading-snug text-pfg">
+              {pick(step.prompt)}
+            </h2>
+
+            <div className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-pline bg-psurface px-4 py-6">
+              <div className="flex flex-wrap items-center justify-center gap-1 font-display text-[28px] font-black tracking-wide text-pfg">
+                <span>{step.beforeBlank}</span>
+                <span
+                  className={cn(
+                    'mx-1 inline-grid min-w-[46px] place-items-center rounded-2xl border-2 px-2.5 py-1 transition-all',
+                    chosen
+                      ? 'border-pprimary bg-pprimary text-white shadow-[0_3px_0_#243fd6]'
+                      : 'border-dashed border-pprimary bg-pcard text-pprimary',
+                  )}
+                >
+                  {blankDisplay}
+                </span>
+                <span>{step.afterBlank}</span>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                {step.meaningCue && (
+                  <span className="text-[14px] font-bold text-pmuted">
+                    {pick(step.meaningCue)}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    speak(step.speakWord, 'ru')
+                    haptics.impact('light')
+                  }}
+                  aria-label={isRu ? 'Прослушать слово' : 'So‘zni tinglash'}
+                  className="grid size-9 cursor-pointer place-items-center rounded-full bg-pcard text-pprimary shadow-xs active:scale-95"
+                >
+                  <Volume2 size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div
+              className="grid w-full max-w-[330px] gap-2.5"
+              style={{ gridTemplateColumns: `repeat(${Math.min(step.choices.length, 3)}, minmax(0, 1fr))` }}
+            >
+              {step.choices.map((choice) => {
+                const selected = selectedBlankChoice === choice.id
+                return (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    aria-pressed={selected}
+                    disabled={checked === 'correct'}
+                    onClick={() => {
+                      if (checked === 'wrong') setChecked(null)
+                      setSelectedBlankChoice(choice.id)
+                      playSound('assessment-click-option-1')
+                      haptics.impact('light')
+                    }}
+                    className={cn(
+                      'flex h-14 cursor-pointer items-center justify-center rounded-2xl border-2 font-display text-[20px] font-black transition-all active:translate-y-[2px]',
+                      selected
+                        ? 'border-pprimary bg-[rgb(var(--p-primary-rgb)/0.14)] text-pprimary shadow-[0_3px_0_var(--p-primary)]'
+                        : 'border-pline bg-pcard text-pfg shadow-[0_3px_0_var(--p-line)] hover:bg-psurface',
+                    )}
+                  >
+                    {choice.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )
+      })()}
 
       {step.kind === 'sorter' && (() => {
         const leftTone = TONE_CLASSES[step.leftChamber.tone]
@@ -866,7 +1094,7 @@ export function BrilliantInteractiveEngine({
 
       {step.kind === 'summary' && (
         <div className="flex w-full flex-col items-center gap-5 text-center">
-          <HeroMetaphorArt metaphor={step.metaphor} active />
+          <HeroMetaphorArt metaphor={step.metaphor} active={false} />
           <h2 className="font-display text-[21px] font-extrabold leading-snug text-pfg">
             {pick(step.title)}
           </h2>

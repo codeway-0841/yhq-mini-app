@@ -1,153 +1,259 @@
 import type { InteractiveLessonSpec } from './BrilliantInteractiveEngine'
 
 /**
- * Block 1 Sections 6..11 — Data-driven Brilliant Interactive Phase-1 lessons.
- * Each topic uses a distinct HeroMetaphor and tailored direct-manipulation steps
- * powered by BrilliantInteractiveEngine.
+ * Block 1 Sections 6..11 — Genuine Brilliant 3-Act Lessons:
+ * KASHFIYOT (Discovery, zero spoilers) → QOIDA (Visual Formula) → AMALIYOT (Guided Practice).
+ * Topic titles stay aligned with outline.json.
  */
 export const BLOCK1_SECOND_HALF_LESSONS: Readonly<Record<number, InteractiveLessonSpec>> = {
+  // ─────────────────────────────────────────────────────────────
   // Section 6: Ь И Ъ
+  // ─────────────────────────────────────────────────────────────
   6: {
     id: 'block1-sec6-signs',
     steps: [
       {
-        kind: 'intro',
-        id: 'intro',
-        metaphor: 'shield',
-        title: { uz: 'Ь va Ъ — tovushsiz belgilar', ru: 'Ь и Ъ — буквы без звука' },
-        subtitle: {
-          uz: 'Ikkalasi ham alohida tovush bermaydi, lekin qo‘shni harflarning talaffuzini tubdan o‘zgartiradi.',
-          ru: 'Обе буквы не обозначают звука, но меняют звучание соседних букв.',
-        },
-        sampleWord: 'СЪЕЛ',
-        sampleHint: { uz: 'Ъ to‘siq qo‘yadi', ru: 'Ъ разделяет' },
-      },
-      {
         kind: 'toggle_lab',
-        id: 'shield-lab',
+        id: 'sec6-discover-syel',
+        act: 'discovery',
         metaphor: 'shield',
         prompt: {
-          uz: 'Ъ belgisini olib tashlang va farqni ko‘ring. Ъ nimani bajaradi?',
-          ru: 'Переключите знак и сравните. Какую роль выполняет Ъ?',
+          uz: 'Ikkala so‘zni tinglang. Ъ olib tashlanganda nima o‘zgardi?',
+          ru: 'Послушайте оба слова. Что изменилось, когда убрали Ъ?',
         },
-        toggleLabel: { uz: 'Ъ / Ь ni almashtirib ko‘ring', ru: 'Переключить СЪЕЛ ↔ СЕЛ' },
+        toggleLabel: { uz: 'Ъ ni olib tashlab solishtiring', ru: 'Убрать / вернуть Ъ' },
         beforeState: {
           word: 'СЪЕЛ',
           phonetic: '[с й’эл]',
-          badge: { uz: 'Ъ undosh bilan Е orasiga to‘siq qo‘yadi', ru: 'Ъ не даёт С слиться с Е' },
+          badge: { uz: 'Ma’nosi: «Yedi» (ovqat yedi)', ru: 'Значение: «съел еду»' },
         },
         afterState: {
           word: 'СЕЛ',
           phonetic: '[с’эл]',
-          badge: { uz: 'Ъ siz С yumshaydi va [й’] yo‘qoladi', ru: 'Без Ъ согласный С смягчается' },
+          badge: { uz: 'Ma’nosi: «O‘tirdi» (stulga o‘tirdi)', ru: 'Значение: «сел на стул»' },
         },
         options: [
-          { id: 'separate', label: { uz: 'Undosh va Е/Ё/Ю/Я orasini ajratadi', ru: 'Разделяет согласный и Е/Ё/Ю/Я' } },
-          { id: 'soften', label: { uz: 'Oldingi undoshni yumshatadi', ru: 'Смягчает предыдущий согласный' } },
-          { id: 'vowel', label: { uz: 'Yangi unli tovush qo‘shadi', ru: 'Добавляет новый гласный звук' } },
+          { id: 'merge', label: { uz: 'С va Е qo‘shilib ketdi, [й’] yo‘qoldi va ma’no o‘zgardi', ru: 'С и Е слились, [й’] исчез и смысл слова изменился' } },
+          { id: 'silent', label: { uz: 'Talaffuz ham, ma’no ham o‘zgarmadi', ru: 'Ни звучание, ни смысл не изменились' } },
+          { id: 'stress', label: { uz: 'Faqat urg‘u boshqa harfga ko‘chdi', ru: 'Только ударение перешло на другую букву' } },
         ],
-        correctOptionId: 'separate',
-        whyTitle: { uz: 'Ayirish Ъ belgisi', ru: 'Разделительный Ъ' },
+        correctOptionId: 'merge',
+        whyTitle: { uz: 'Ъ — ayiruvchi to‘siq', ru: 'Ъ — разделительный барьер' },
         why: {
-          uz: 'Ъ faqat old qo‘shimcha (приставка) dan keyin, Е, Ё, Ю, Я oldida yozilib, undoshni unlidan ajratadi: СЪЕЛ → [с й’эл].',
-          ru: 'Ъ пишется после приставки на согласный перед Е, Ё, Ю, Я и разделяет их: СЪЕЛ → [с й’эл].',
+          uz: 'Ъ o‘zi tovush bermaydi, lekin С va Е orasida to‘siq bo‘lib, [й’] tovushini saqlab qoladi: СЪЕЛ [с й’эл] ≠ СЕЛ [с’эл].',
+          ru: 'Ъ не даёт звука, но не позволяет согласной С слиться с Е, сохраняя [й’]: СЪЕЛ [с й’эл] ≠ СЕЛ [с’эл].',
+        },
+      },
+      {
+        kind: 'rule_card',
+        id: 'sec6-rule',
+        act: 'rule',
+        metaphor: 'shield',
+        title: { uz: 'Qachon Ъ, qachon Ь yoziladi?', ru: 'Когда пишется Ъ, а когда Ь?' },
+        subtitle: {
+          uz: 'Ikkalasi ham alohida tovush bermaydi, lekin o‘rni qat’iy farq qiladi:',
+          ru: 'Оба знака не дают звука, но их позиции строго различаются:',
+        },
+        rules: [
+          {
+            formula: 'Приставка + Ъ + Е, Ё, Ю, Я',
+            meaning: { uz: 'Undoshga tugagan old qo‘shimchadan keyin faqat Ъ yoziladi', ru: 'После приставки на согласный перед Е, Ё, Ю, Я — только Ъ' },
+            example: 'ОБЪЯВЛЕНИЕ',
+            tone: 'amber',
+          },
+          {
+            formula: 'Корень + Ь + Е, Ё, Ю, Я, И',
+            meaning: { uz: 'So‘z o‘zagi ichida (old qo‘shimchadan keyin emas) — ayiruvchi Ь', ru: 'Внутри корня (не после приставки) — разделительный Ь' },
+            example: 'ВЬЮГА',
+            tone: 'violet',
+          },
+          {
+            formula: 'Undosh + Ь',
+            meaning: { uz: 'So‘z oxirida yoki undosh oldida yumshatish uchun — faqat Ь', ru: 'В конце слова или перед согласным для мягкости — только Ь' },
+            example: 'МЕЛЬ',
+            tone: 'blue',
+          },
+        ],
+      },
+      {
+        kind: 'blank_fill',
+        id: 'sec6-blank-obyavlenie',
+        act: 'practice',
+        prompt: {
+          uz: '«ОБ» — old qo‘shimcha (приставка). Bo‘sh joyga qaysi belgi qo‘yiladi?',
+          ru: '«ОБ» — это приставка на согласный. Какой знак нужен в пропуске?',
+        },
+        beforeBlank: 'ОБ',
+        afterBlank: 'ЯВЛЕНИЕ',
+        meaningCue: { uz: 'Ma’nosi: e’lon', ru: 'Значение: сообщение, афиша' },
+        speakWord: 'объявление',
+        choices: [
+          { id: 'hard', label: 'Ъ' },
+          { id: 'soft', label: 'Ь' },
+          { id: 'none', label: '—', insertText: '' },
+        ],
+        correctChoiceId: 'hard',
+        whyTitle: { uz: 'ОБ + Ъ + ЯВЛЕНИЕ', ru: 'ОБ + Ъ + ЯВЛЕНИЕ' },
+        why: {
+          uz: '«ОБ-» undoshga tugagan old qo‘shimcha, undan keyin Я kelgan — shuning uchun qat’iy Ъ yoziladi.',
+          ru: 'После приставки на согласный «ОБ-» перед буквой Я всегда пишется Ъ.',
+        },
+      },
+      {
+        kind: 'blank_fill',
+        id: 'sec6-blank-vyuga',
+        act: 'practice',
+        prompt: {
+          uz: 'Bu so‘zda old qo‘shimcha yo‘q — hammasi bitta o‘zak. Qaysi belgi qo‘yiladi?',
+          ru: 'В этом слове нет приставки — это один корень. Какой знак нужен?',
+        },
+        beforeBlank: 'В',
+        afterBlank: 'ЮГА',
+        meaningCue: { uz: 'Ma’nosi: qor bo‘roni', ru: 'Значение: снежная буря' },
+        speakWord: 'вьюга',
+        choices: [
+          { id: 'hard', label: 'Ъ' },
+          { id: 'soft', label: 'Ь' },
+          { id: 'none', label: '—', insertText: '' },
+        ],
+        correctChoiceId: 'soft',
+        whyTitle: { uz: 'O‘zak ichida — ВЬЮГА', ru: 'Внутри корня — ВЬЮГА' },
+        why: {
+          uz: '«Вьюг-» o‘zak ichida Ю oldida ayiruvchi Ь yoziladi (Ъ faqat old qo‘shimchadan keyin ishlatiladi).',
+          ru: 'Внутри корня перед Ю пишется разделительный Ь (Ъ пишется только после приставок).',
         },
       },
       {
         kind: 'sorter',
-        id: 'sort-signs',
+        id: 'sec6-sort',
+        act: 'practice',
         prompt: {
-          uz: 'So‘zlarni belgining vazifasiga ko‘ra ajrating',
-          ru: 'Распределите слова по роли знака',
+          uz: 'Har bir so‘zda belgi qanday vazifa bajarayotganini ajrating',
+          ru: 'Определите роль знака в каждом слове',
         },
         leftChamber: {
-          label: { uz: 'Yumshatuvchi Ь', ru: 'Смягчающий Ь' },
-          sub: { uz: 'undoshni yumshatadi', ru: 'делает согласный мягким' },
+          label: { uz: 'Yumshatadi (Ь)', ru: 'Смягчает (Ь)' },
+          sub: { uz: 'undoshni yumshoq qiladi', ru: 'делает согласный мягким' },
           tone: 'blue',
         },
         rightChamber: {
-          label: { uz: 'Ayiruvchi Ь / Ъ', ru: 'Разделительный Ь / Ъ' },
-          sub: { uz: '[й’] tovushini saqlaydi', ru: 'сохраняет звук [й’]' },
+          label: { uz: 'Ajratadi (Ъ / Ь)', ru: 'Разделяет (Ъ / Ь)' },
+          sub: { uz: '[й’] tovushini saqlaydi', ru: 'сохраняет [й’] перед гласной' },
           tone: 'amber',
         },
         items: [
-          { id: 'pen', label: 'ПЕНЬ', target: 'left' },
-          { id: 'syel', label: 'СЪЕЛ', target: 'right' },
-          { id: 'kon', label: 'КОНЬ', target: 'left' },
-          { id: 'vyuga', label: 'ВЬЮГА', target: 'right' },
+          { id: 'brat', label: 'БРАТЬ', target: 'left' },
+          { id: 'podezd', label: 'ПОДЪЕЗД', target: 'right' },
+          { id: 'mel', label: 'МЕЛЬ', target: 'left' },
+          { id: 'semya', label: 'СЕМЬЯ', target: 'right' },
         ],
-        whyTitle: { uz: 'Ь ning ikki vazifasi', ru: 'Две роли Ь и роль Ъ' },
+        whyTitle: { uz: 'To‘g‘ri ajratildi', ru: 'Верное распределение' },
         why: {
-          uz: 'ПЕНЬ va КОНЬ da Ь oldingi undoshni yumshatadi. СЪЕЛ va ВЬЮГА da esa Ъ va Ь Е/Ю oldida ayiruvchi vazifasini bajaradi.',
-          ru: 'В словах ПЕНЬ и КОНЬ Ь смягчает согласный. В словах СЪЕЛ и ВЬЮГА знаки разделяют согласный и гласный, сохраняя [й’].',
+          uz: 'БРАТЬ va МЕЛЬ da Ь oxirgi undoshni yumshatadi. ПОДЪЕЗД va СЕМЬЯ da Ъ va Ь Е/Я oldida ayiruvchi vazifasini bajaradi.',
+          ru: 'В БРАТЬ и МЕЛЬ Ь смягчает согласный. В ПОДЪЕЗД и СЕМЬЯ знаки разделяют согласный и Е/Я.',
         },
-      },
-      {
-        kind: 'summary',
-        id: 'summary',
-        metaphor: 'shield',
-        title: { uz: 'Ь va Ъ — oltin qoida', ru: 'Ь и Ъ — главное правило' },
-        points: [
-          { uz: 'Ь va Ъ hech qachon alohida tovush bermaydi.', ru: 'Ь и Ъ никогда не обозначают отдельного звука.' },
-          { uz: 'Ъ faqat ajratadi (приставка + Е, Ё, Ю, Я): СЪЕЛ, ОБЪЯВЛЕНИЕ.', ru: 'Ъ только разделяет после приставки перед Е, Ё, Ю, Я.' },
-          { uz: 'Ь ham yumshatadi (КОНЬ), ham ajratadi (ВЬЮГА, СЕМЬЯ).', ru: 'Ь и смягчает (КОНЬ), и разделяет в корне (ВЬЮГА, СЕМЬЯ).' },
-        ],
       },
     ],
   },
 
+  // ─────────────────────────────────────────────────────────────
   // Section 7: БУКВЫ Е, Ё, Ю, Я
+  // ─────────────────────────────────────────────────────────────
   7: {
     id: 'block1-sec7-iotated',
     steps: [
       {
-        kind: 'intro',
-        id: 'intro',
-        metaphor: 'prism',
-        title: { uz: 'Е, Ё, Ю, Я — prizma harflar', ru: 'Е, Ё, Ю, Я — буквы-призмы' },
-        subtitle: {
-          uz: 'Bu 4 ta harf o‘rniga qarab goh 2 ta tovush ([й’]+unli), goh 1 ta tovush beradi.',
-          ru: 'Эти 4 буквы в зависимости от позиции дают либо 2 звука ([й’]+гласный), либо 1 звук.',
-        },
-        sampleWord: 'ЯМА',
-        sampleHint: { uz: 'Я → [й’ + а]', ru: 'Я → [й’ + а]' },
-      },
-      {
         kind: 'toggle_lab',
-        id: 'prism-lab',
+        id: 'sec7-discover',
+        act: 'discovery',
         metaphor: 'prism',
         prompt: {
-          uz: 'ЯМА va МЯЧ ni solishtiring. Qachon Я harfi 2 ta tovush beradi?',
-          ru: 'Сравните ЯМА и МЯЧ. Когда буква Я даёт 2 звука?',
+          uz: 'ЯМА va МЯЧ ni solishtiring. Nega bitta Я harfi ikki xil tovush beryapti?',
+          ru: 'Сравните ЯМА и МЯЧ. Почему одна буква Я звучит по-разному?',
         },
-        toggleLabel: { uz: 'ЯМА ↔ МЯЧ ni solishtiring', ru: 'Сравнить ЯМА ↔ МЯЧ' },
+        toggleLabel: { uz: 'ЯМА ↔ МЯЧ ni almashtiring', ru: 'Переключить ЯМА ↔ МЯЧ' },
         beforeState: {
           word: 'ЯМА',
           phonetic: '[й’ама]',
-          badge: { uz: 'So‘z boshida: 2 ta tovush [й’ + а]', ru: 'В начале слова: 2 звука [й’ + а]' },
+          badge: { uz: 'Ma’nosi: «Chuqur» (3 harf → 4 tovush)', ru: 'Значение: «яма» (3 буквы → 4 звука)' },
         },
         afterState: {
           word: 'МЯЧ',
           phonetic: '[м’ач’]',
-          badge: { uz: 'Undoshdan keyin: 1 ta tovush [а], М yumshaydi', ru: 'После согласного: 1 звук [а], М мягкий' },
+          badge: { uz: 'Ma’nosi: «To‘p» (3 harf → 3 tovush)', ru: 'Значение: «мяч» (3 буквы → 3 звука)' },
         },
         options: [
-          { id: 'three-pos', label: { uz: 'So‘z boshida, unlidan keyin, Ь/Ъ dan keyin', ru: 'В начале слова, после гласной и после Ь/Ъ' } },
-          { id: 'after-cons', label: { uz: 'Har doim undoshdan keyin', ru: 'Всегда после согласного' } },
-          { id: 'always', label: { uz: 'Istalgan joyda doim 2 ta tovush', ru: 'В любой позиции всегда 2 звука' } },
+          { id: 'pos', label: { uz: 'So‘z boshida Я 2 tovush [й’+а], undoshdan keyin 1 tovush [а] beradi', ru: 'В начале слова Я даёт 2 звука [й’+а], после согласного — 1 звук [а]' } },
+          { id: 'stress', label: { uz: 'Я faqat urg‘u tushmaganda 2 tovush beradi', ru: 'Я даёт 2 звука только без ударения' } },
+          { id: 'always', label: { uz: 'Ikkala so‘zda ham Я 2 ta tovush beradi', ru: 'В обоих словах Я даёт 2 звука' } },
         ],
-        correctOptionId: 'three-pos',
-        whyTitle: { uz: '3 ta maxsus pozitsiya', ru: '3 позиции для 2 звуков' },
+        correctOptionId: 'pos',
+        whyTitle: { uz: 'O‘ringa qarab o‘zgaradi', ru: 'Зависит от позиции' },
         why: {
-          uz: 'Е, Ё, Ю, Я faqat 3 holatda 2 ta tovush beradi: 1) so‘z boshida (ЯМА), 2) unlidan keyin (МАЯК), 3) Ь/Ъ dan keyin (ВЬЮГА).',
-          ru: 'Е, Ё, Ю, Я дают 2 звука в 3 позициях: в начале слова (ЯМА), после гласной (МАЯК) и после Ь/Ъ (ВЬЮГА).',
+          uz: 'ЯМА da Я so‘z boshida turibdi → [й’+а] (2 tovush). МЯЧ da М undoshidan keyin kelgan → [а] (1 tovush) va М ni yumshatadi.',
+          ru: 'В слове ЯМА буква Я в начале → 2 звука [й’+а]. В МЯЧ после согласного М → 1 звук [а] и мягкость М.',
+        },
+      },
+      {
+        kind: 'rule_card',
+        id: 'sec7-rule',
+        act: 'rule',
+        metaphor: 'prism',
+        title: { uz: 'Е, Ё, Ю, Я — 2 tovush qoidasi', ru: 'Когда Е, Ё, Ю, Я дают 2 звука?' },
+        subtitle: {
+          uz: 'Faqat 3 ta holatda [й’] + unli bo‘lib ajraladi; qolgan paytda 1 ta tovush:',
+          ru: 'Распадаются на [й’] + гласный ровно в 3 позициях:',
+        },
+        rules: [
+          {
+            formula: '1) So‘z boshida',
+            meaning: { uz: 'Я, Ё, Ю, Е bilan boshlangan har qanday so‘zda → 2 tovush', ru: 'В самом начале слова → 2 звука' },
+            example: 'ЮЛА',
+            tone: 'violet',
+          },
+          {
+            formula: '2) Unlidan keyin',
+            meaning: { uz: 'Oldida boshqa unli harf tursa → 2 tovush', ru: 'Сразу после другой гласной → 2 звука' },
+            example: 'МАЯК',
+            tone: 'emerald',
+          },
+          {
+            formula: '3) Ь yoki Ъ dan keyin',
+            meaning: { uz: 'Ayiruvchi belgilardan keyin → 2 tovush', ru: 'После разделительных Ь и Ъ → 2 звука' },
+            example: 'СЕМЬЯ',
+            tone: 'amber',
+          },
+        ],
+      },
+      {
+        kind: 'blank_fill',
+        id: 'sec7-blank-poet',
+        act: 'practice',
+        prompt: {
+          uz: 'ПОЁТ so‘zida Ё unli (О) dan keyin kelgan. U qanday talaffuz qilinadi?',
+          ru: 'В слове ПОЁТ буква Ё стоит после гласной О. Как она звучит?',
+        },
+        beforeBlank: 'ПО',
+        afterBlank: 'Т',
+        meaningCue: { uz: 'Ma’nosi: qo‘shiq aytadi', ru: 'Значение: поёт песню' },
+        speakWord: 'поёт',
+        choices: [
+          { id: 'two', label: '[й’о]', insertText: 'й’о' },
+          { id: 'one', label: '[о]', insertText: 'о' },
+        ],
+        correctChoiceId: 'two',
+        whyTitle: { uz: 'Unlidan keyin → 2 tovush', ru: 'После гласной → 2 звука' },
+        why: {
+          uz: 'ПОЁТ → [пай’о́т]. О unlisidan keyin kelgani uchun Ё ikkita tovush ([й’] va [о]) beradi.',
+          ru: 'ПОЁТ → [пай’о́т]: после гласной О буква Ё обозначает два звука [й’] и [о].',
         },
       },
       {
         kind: 'sorter',
-        id: 'sort-prism',
+        id: 'sec7-sort',
+        act: 'practice',
         prompt: {
-          uz: 'Е, Ё, Ю, Я nechta tovush berishiga qarab ajrating',
+          uz: 'So‘zlarni Е, Ё, Ю, Я beradigan tovushlar soniga ko‘ra ajrating',
           ru: 'Распределите слова: 2 звука или 1 звук',
         },
         leftChamber: {
@@ -161,297 +267,433 @@ export const BLOCK1_SECOND_HALF_LESSONS: Readonly<Record<number, InteractiveLess
           tone: 'emerald',
         },
         items: [
-          { id: 'yula', label: 'ЮЛА', target: 'left' },
-          { id: 'les', label: 'ЛЕС', target: 'right' },
-          { id: 'mayak', label: 'МАЯК', target: 'left' },
+          { id: 'yolka', label: 'ЁЛКА', target: 'left' },
           { id: 'myod', label: 'МЁД', target: 'right' },
+          { id: 'mayak', label: 'МАЯК', target: 'left' },
+          { id: 'les', label: 'ЛЕС', target: 'right' },
         ],
-        whyTitle: { uz: 'Yodda tuting', ru: 'Запомните' },
+        whyTitle: { uz: '3 pozitsiyani eslang', ru: 'Проверьте позицию' },
         why: {
-          uz: 'ЮЛА (so‘z boshi) va МАЯК (unlidan keyin) da 2 ta tovush. ЛЕС va МЁД da undoshdan keyin kelgani uchun 1 ta tovush beradi.',
-          ru: 'В ЮЛА (начало слова) и МАЯК (после гласной) — 2 звука. В ЛЕС и МЁД после согласного — 1 звук.',
+          uz: 'ЁЛКА (so‘z boshi) va МАЯК (unlidan keyin) → 2 tovush. МЁД va ЛЕС da undoshdan keyin kelgani uchun → 1 tovush.',
+          ru: 'ЁЛКА (начало слова) и МАЯК (после гласной) дают 2 звука. МЁД и ЛЕС — после согласного, 1 звук.',
         },
-      },
-      {
-        kind: 'summary',
-        id: 'summary',
-        metaphor: 'prism',
-        title: { uz: 'Е, Ё, Ю, Я — qisqa xulosa', ru: 'Е, Ё, Ю, Я — итог' },
-        points: [
-          { uz: '2 ta tovush: so‘z boshida (ЁЖ), unlidan keyin (ПОЁТ), Ь/Ъ dan keyin (СЪЕЛ).', ru: '2 звука: в начале (ЁЖ), после гласной (ПОЁТ), после Ь/Ъ (СЪЕЛ).' },
-          { uz: '1 ta tovush: undoshdan keyin (ЛЕС, МЁД, МЯЧ) — oldingi undoshni yumshatadi.', ru: '1 звук: после согласного (ЛЕС, МЁД, МЯЧ) — смягчает согласный.' },
-        ],
       },
     ],
   },
 
+  // ─────────────────────────────────────────────────────────────
   // Section 8: СЛОГ
+  // ─────────────────────────────────────────────────────────────
   8: {
     id: 'block1-sec8-syllable',
     steps: [
       {
-        kind: 'intro',
-        id: 'intro',
-        metaphor: 'slicer',
-        title: { uz: 'Bo‘g‘in (Слог) — unlilar soni', ru: 'Слог — сколько гласных, столько слогов' },
-        subtitle: {
-          uz: 'Rus tilida so‘zda nechta unli harf bo‘lsa, xuddi shuncha bo‘g‘in bo‘ladi.',
-          ru: 'В русском языке слог образует гласный: сколько гласных, столько и слогов.',
-        },
-        sampleWord: 'МО-ЛО-КО',
-        sampleHint: { uz: '3 ta unli = 3 ta bo‘g‘in', ru: '3 гласных = 3 слога' },
-      },
-      {
         kind: 'letter_tap',
-        id: 'slice-moloko',
+        id: 'sec8-discover-slice',
+        act: 'discovery',
         mode: 'split',
         prompt: {
-          uz: 'МОЛОКО so‘zini bo‘g‘inlarga ajratish uchun harflar orasiga bosing',
-          ru: 'Нажмите между буквами, чтобы разделить МОЛОКО на слоги',
+          uz: 'МОЛОКО so‘zini aytib ko‘ring va bo‘g‘inlarga bo‘lish uchun harflar orasiga bosing',
+          ru: 'Произнесите МОЛОКО и разделите слово на слоги нажатием между буквами',
         },
         word: 'МОЛОКО',
         correctIndices: [1, 3],
-        hint: { uz: '2 ta kesish chizig‘i qo‘ying: МО | ЛО | КО', ru: 'Поставьте 2 разделителя: МО | ЛО | КО' },
-        whyTitle: { uz: 'Ochiq bo‘g‘in qoidasi', ru: 'Правило открытого слога' },
+        hint: { uz: 'Nechta unli harf eshitsangiz — shuncha bo‘g‘in chiqadi', ru: 'Сколько гласных — столько слогов' },
+        whyTitle: { uz: 'МО | ЛО | КО — 3 ta bo‘g‘in', ru: 'МО | ЛО | КО — 3 слога' },
         why: {
-          uz: 'МО-ЛО-КО so‘zida 3 ta unli bor (О, О, О). Har bir bo‘g‘in unli bilan tugaydi — bu ochiq bo‘g‘inlar.',
-          ru: 'В слове МО-ЛО-КО три гласных — значит три слога. Все они оканчиваются на гласный (открытые).',
+          uz: 'МОЛОКО da 3 ta unli (О, О, О) bor — demak aniq 3 ta bo‘g‘in: МО-ЛО-КО.',
+          ru: 'В слове МОЛОКО три гласных — значит ровно три слога: МО-ЛО-КО.',
+        },
+      },
+      {
+        kind: 'rule_card',
+        id: 'sec8-rule',
+        act: 'rule',
+        metaphor: 'slicer',
+        title: { uz: 'Bo‘g‘in qoidasi', ru: 'Главные правила слога' },
+        subtitle: {
+          uz: 'Bo‘g‘inni faqat unli tovush hosil qiladi:',
+          ru: 'Слог всегда строится вокруг гласного звука:',
+        },
+        rules: [
+          {
+            formula: 'Unlilar soni = Bo‘g‘inlar soni',
+            meaning: { uz: '1 ta unli = 1 bo‘g‘in (СТРАХ), 3 ta unli = 3 bo‘g‘in (МО-ЛО-КО)', ru: 'Сколько гласных в слове — столько и слогов' },
+            example: 'СТРАХ',
+            tone: 'blue',
+          },
+          {
+            formula: 'Ochiq bo‘g‘in → unli bilan tugaydi',
+            meaning: { uz: 'Oxirgi harfi unli: ВО-ДА, МА-МА', ru: 'Оканчивается на гласный звук: ВО-ДА' },
+            example: 'ВОДА',
+            tone: 'emerald',
+          },
+          {
+            formula: 'Yopiq bo‘g‘in → undosh bilan tugaydi',
+            meaning: { uz: 'Oxirgi harfi undosh: ДОМ, СОН', ru: 'Оканчивается на согласный звук: ДОМ' },
+            example: 'ДОМ',
+            tone: 'amber',
+          },
+        ],
+      },
+      {
+        kind: 'letter_tap',
+        id: 'sec8-practice-slice',
+        act: 'practice',
+        mode: 'split',
+        prompt: {
+          uz: 'МАШИНА so‘zini bo‘g‘inlarga ajrating',
+          ru: 'Разделите слово МАШИНА на слоги',
+        },
+        word: 'МАШИНА',
+        correctIndices: [1, 3],
+        hint: { uz: 'Har bir bo‘g‘in unli bilan tugasin', ru: 'Каждый слог оканчивается на гласный' },
+        whyTitle: { uz: 'МА | ШИ | НА', ru: 'МА | ШИ | НА' },
+        why: {
+          uz: '3 ta unli (А, И, А) → 3 ta ochiq bo‘g‘in: МА-ШИ-НА.',
+          ru: 'Три гласные (А, И, А) образуют три открытых слога: МА-ШИ-НА.',
         },
       },
       {
         kind: 'sorter',
-        id: 'sort-syllables',
+        id: 'sec8-sort',
+        act: 'practice',
         prompt: {
-          uz: 'Bo‘g‘inlarni ochiq (unli bilan tugaydi) va yopiq (undosh bilan) guruhlarga ajrating',
+          uz: 'Bo‘g‘inlarni ochiq va yopiq guruhlarga ajrating',
           ru: 'Распределите слоги на открытые и закрытые',
         },
         leftChamber: {
           label: { uz: 'Ochiq bo‘g‘in', ru: 'Открытый слог' },
-          sub: { uz: 'unli bilan tugaydi', ru: 'оканчивается на гласный' },
+          sub: { uz: 'unli bilan tugaydi', ru: 'на гласный' },
           tone: 'emerald',
         },
         rightChamber: {
           label: { uz: 'Yopiq bo‘g‘in', ru: 'Закрытый слог' },
-          sub: { uz: 'undosh bilan tugaydi', ru: 'оканчивается на согласный' },
+          sub: { uz: 'undosh bilan tugaydi', ru: 'на согласный' },
           tone: 'blue',
         },
         items: [
-          { id: 'ma', label: 'МА', target: 'left' },
+          { id: 'vo', label: 'ВО', target: 'left' },
           { id: 'dom', label: 'ДОМ', target: 'right' },
           { id: 'ko', label: 'КО', target: 'left' },
           { id: 'son', label: 'СОН', target: 'right' },
         ],
-        whyTitle: { uz: 'Ochiq va yopiq bo‘g‘in', ru: 'Открытые и закрытые слоги' },
+        whyTitle: { uz: 'Ochiq vs Yopiq', ru: 'Открытый vs Закрытый' },
         why: {
-          uz: 'Unli tovush bilan tugagan bo‘g‘in — ochiq (МА, КО). Undosh bilan tugagan bo‘g‘in — yopiq (ДОМ, СОН).',
-          ru: 'Слог на гласный — открытый (МА, КО). Слог на согласный — закрытый (ДОМ, СОН).',
+          uz: 'ВО va КО unli bilan tugaydi (ochiq). ДОМ va СОН undosh bilan tugaydi (yopiq).',
+          ru: 'ВО и КО оканчиваются на гласный (открытые). ДОМ и СОН — на согласный (закрытые).',
         },
-      },
-      {
-        kind: 'summary',
-        id: 'summary',
-        metaphor: 'slicer',
-        title: { uz: 'Bo‘g‘in — oltin qoidalar', ru: 'Слог — главное' },
-        points: [
-          { uz: 'Nechta unli bo‘lsa — shuncha bo‘g‘in (МО-ЛО-КО = 3).', ru: 'Сколько в слове гласных, столько и слогов.' },
-          { uz: 'Ochiq bo‘g‘in unli bilan (ВО-ДА), yopiq bo‘g‘in undosh bilan (ДОМ) tugaydi.', ru: 'Открытый слог оканчивается на гласный, закрытый — на согласный.' },
-        ],
       },
     ],
   },
 
+  // ─────────────────────────────────────────────────────────────
   // Section 9: УДАРЕНИЕ
+  // ─────────────────────────────────────────────────────────────
   9: {
     id: 'block1-sec9-stress',
     steps: [
       {
-        kind: 'intro',
-        id: 'intro',
+        kind: 'toggle_lab',
+        id: 'sec9-discover-zamok',
+        act: 'discovery',
         metaphor: 'pulse',
-        title: { uz: 'Urg‘u (Ударение) — kuchli unli', ru: 'Ударение — выделение слога голосом' },
-        subtitle: {
-          uz: 'Rus tilida urg‘u erkin (har xil bo‘g‘inga tushadi) va ba’zan so‘z ma’nosini o‘zgartiradi.',
-          ru: 'В русском языке ударение разноместное и может менять смысл слова.',
+        prompt: {
+          uz: 'Bir xil yozilgan ЗАМОК so‘zini ikki xil o‘qing. Urg‘u nimani o‘zgartirdi?',
+          ru: 'Послушайте два варианта слова ЗАМОК. Что изменило ударение?',
         },
-        sampleWord: 'ЗАМОК',
-        sampleHint: { uz: 'зАмок (qasr) ≠ замОк (qulf)', ru: 'зАмок ≠ замОк' },
+        toggleLabel: { uz: 'Urg‘uni ko‘chirib ko‘ring', ru: 'Перенести ударение' },
+        beforeState: {
+          word: 'ЗА́МОК',
+          phonetic: '1-bo‘g‘in',
+          badge: { uz: 'Ma’nosi: «Qasr / qal’a»', ru: 'Значение: «дворец, крепость»' },
+        },
+        afterState: {
+          word: 'ЗАМО́К',
+          phonetic: '2-bo‘g‘in',
+          badge: { uz: 'Ma’nosi: «Qulf» (eshik qulfi)', ru: 'Значение: «дверной замок»' },
+        },
+        options: [
+          { id: 'meaning', label: { uz: 'So‘zning ma’nosi butunlay o‘zgardi', ru: 'Полностью изменился смысл слова' } },
+          { id: 'letters', label: { uz: 'So‘zdagi harflar soni o‘zgardi', ru: 'Изменилось количество букв' } },
+          { id: 'nothing', label: { uz: 'Ma’no bir xil qoldi', ru: 'Смысл остался прежним' } },
+        ],
+        correctOptionId: 'meaning',
+        whyTitle: { uz: 'Urg‘u ma’no farqlaydi', ru: 'Смыслоразличительная роль' },
+        why: {
+          uz: 'Rus tilida urg‘u qat’iy bitta bo‘g‘inga bog‘lanmagan (erkin). Shuning uchun ЗА́МОК (qasr) ≠ ЗАМО́К (qulf).',
+          ru: 'В русском языке ударение разноместное и подвижное: перенос ударения меняет значение слова.',
+        },
+      },
+      {
+        kind: 'rule_card',
+        id: 'sec9-rule',
+        act: 'rule',
+        metaphor: 'pulse',
+        title: { uz: 'Imtihondagi 3 ta oltin urg‘u qoidasi', ru: '3 главных правила ударения' },
+        subtitle: {
+          uz: 'Attestatsiya va milliy sertifikatda eng ko‘p tushadigan holatlar:',
+          ru: 'Самые частые экзаменационные ловушки:',
+        },
+        rules: [
+          {
+            formula: 'Ё harfi = doim urg‘uli',
+            meaning: { uz: 'So‘zda Ё bo‘lsa, urg‘u shubhasiz Ё ga tushadi', ru: 'Если в русском слове есть Ё — она ударная' },
+            example: 'СВЁКЛА',
+            tone: 'emerald',
+          },
+          {
+            formula: '-ИТЬ fe’llari → oxiriga',
+            meaning: { uz: 'Звонить, включить fe’llarida urg‘u qo‘shimchada: звони́т, включи́т', ru: 'В глаголах звони́т, включи́т ударение на окончании' },
+            example: 'ЗВОНИ́Т',
+            tone: 'blue',
+          },
+          {
+            formula: 'Qisqa otlar ko‘pligi → o‘zakda',
+            meaning: { uz: 'То́рты, ша́рфы, ба́нты — urg‘u hech qachon oxiriga ko‘chmaydi', ru: 'То́рты, ша́рфы, ба́нты — ударение неподвижно на корне' },
+            example: 'ТО́РТЫ',
+            tone: 'amber',
+          },
+        ],
       },
       {
         kind: 'letter_tap',
-        id: 'stress-zvonit',
+        id: 'sec9-practice-zvonit',
+        act: 'practice',
         mode: 'single',
         prompt: {
-          uz: 'ЗВОНИТ so‘zida urg‘u qaysi unliga tushadi? Harfni bosing',
-          ru: 'На какую гласную падает ударение в слове ЗВОНИТ? Нажмите букву',
+          uz: 'ЗВОНИТ so‘zida urg‘uli unlini bosing',
+          ru: 'Нажмите ударную гласную в слове ЗВОНИТ',
         },
         word: 'ЗВОНИТ',
         speakText: 'звони́т',
         correctIndices: [4],
-        hint: { uz: 'Ko‘p adashiladigan imtihon so‘zi!', ru: 'Частое экзаменационное слово!' },
-        whyTitle: { uz: 'To‘g‘ri talaffuz: звони́т', ru: 'Правильно: звони́т' },
+        whyTitle: { uz: 'To‘g‘ri: звони́т', ru: 'Правильно: звони́т' },
         why: {
-          uz: '«Звонить» fe’lining barcha shakllarida urg‘u oxirgi bo‘g‘inga tushadi: звони́т, звоня́т, позвони́т.',
-          ru: 'В глаголе «звонить» ударение всегда падает на окончание: звони́т, звоня́т, позвони́т.',
+          uz: '«Звони́т, звоня́т, позвони́т» — urg‘u doim oxirgi bo‘g‘indagi И/Я ga tushadi.',
+          ru: 'В глаголе «звонить» ударение всегда падает на окончание: звони́т.',
         },
       },
       {
         kind: 'letter_tap',
-        id: 'stress-torty',
+        id: 'sec9-practice-torty',
+        act: 'practice',
         mode: 'single',
         prompt: {
-          uz: 'ТОРТЫ so‘zida urg‘u qaysi unliga tushadi?',
-          ru: 'Отметьте ударную гласную в слове ТОРТЫ',
+          uz: 'ТОРТЫ so‘zida urg‘uli unlini bosing',
+          ru: 'Нажмите ударную гласную в слове ТОРТЫ',
         },
         word: 'ТОРТЫ',
         speakText: 'то́рты',
         correctIndices: [1],
-        hint: { uz: 'Ko‘plikda ham urg‘u o‘zgarmaydi', ru: 'Во множественном числе ударение остаётся на основе' },
-        whyTitle: { uz: 'To‘g‘ri talaffuz: то́рты', ru: 'Правильно: то́рты' },
+        whyTitle: { uz: 'To‘g‘ri: то́рты', ru: 'Правильно: то́рты' },
         why: {
-          uz: '«Торт — то́рты», «шарф — ша́рфы» kabi so‘zlarda urg‘u o‘zakda qoladi.',
-          ru: 'В словах то́рты, ша́рфы, ба́нты ударение неподвижно на корне.',
+          uz: '«Торт — то́рты» so‘zida urg‘u o‘zakda (О) qoladi; «торты́» deyish xato.',
+          ru: 'В слове «то́рты» ударение остаётся на корневом О.',
         },
-      },
-      {
-        kind: 'summary',
-        id: 'summary',
-        metaphor: 'pulse',
-        title: { uz: 'Urg‘u — eslab qoling', ru: 'Ударение — запомните' },
-        points: [
-          { uz: 'Ё harfi bor so‘zlarda urg‘u deyarli doim Ё ga tushadi (свёкла).', ru: 'Буква Ё в русских словах почти всегда ударная (свёкла).' },
-          { uz: 'Imtihon xitlari: звони́т, то́рты, ша́рфы, краси́вее.', ru: 'Слова-ловушки: звони́т, то́рты, ша́рфы, краси́вее.' },
-        ],
       },
     ],
   },
 
+  // ─────────────────────────────────────────────────────────────
   // Section 10: ФОНЕТИЧЕСКИЙ РАЗБОР
+  // ─────────────────────────────────────────────────────────────
   10: {
     id: 'block1-sec10-phonetic-analysis',
     steps: [
       {
-        kind: 'intro',
-        id: 'intro',
-        metaphor: 'xray',
-        title: { uz: 'Fonetik tahlil — so‘z rentgeni', ru: 'Фонетический разбор — рентген слова' },
-        subtitle: {
-          uz: 'Fonetik tahlilda biz harflarni emas, aynan eshitiladigan tovushlarni sanaymiz va tavsiflaymiz.',
-          ru: 'При разборе мы анализируем реальные звуки, а не просто написание букв.',
-        },
-        sampleWord: 'ЁЖ',
-        sampleHint: { uz: '2 harf → 3 tovush [й’ош]', ru: '2 буквы → 3 звука [й’ош]' },
-      },
-      {
         kind: 'xray_count',
-        id: 'xray-yozh',
+        id: 'sec10-discover-yozh',
+        act: 'discovery',
         prompt: {
-          uz: 'ЁЖ so‘zida nechta harf va nechta tovush bor?',
-          ru: 'Сколько букв и сколько звуков в слове ЁЖ?',
+          uz: 'ЁЖ so‘zini tinglang. Unda nechta harf va nechta tovush bor?',
+          ru: 'Послушайте слово ЁЖ. Сколько в нём букв и сколько звуков?',
         },
         word: 'ЁЖ',
-        breakdown: [
-          { letter: 'Ё', sound: '[й’] + [о]' },
-          { letter: 'Ж', sound: '[ш] (jarangsiz)' },
-        ],
         leftLabel: { uz: 'Harflar', ru: 'Буквы' },
         rightLabel: { uz: 'Tovushlar', ru: 'Звуки' },
         correctLeft: 2,
         correctRight: 3,
         bank: [1, 2, 3, 4, 5],
-        whyTitle: { uz: 'ЁЖ → [й’ош]', ru: 'ЁЖ → [й’ош]' },
+        whyTitle: { uz: 'ЁЖ → [й’ош]: 2 harf, 3 tovush', ru: 'ЁЖ → [й’ош]: 2 буквы, 3 звука' },
         why: {
-          uz: 'Ё so‘z boshida 2 ta tovush ([й’], [о]) beradi, Ж esa so‘z oxirida jarangsizlashib [ш] bo‘lib eshitiladi. Jami: 2 harf, 3 tovush.',
-          ru: 'Ё в начале слова даёт 2 звука [й’] и [о], а Ж на конце оглушается в [ш]. Итого: 2 буквы, 3 звука.',
+          uz: 'Ё so‘z boshida 2 tovush ([й’] + [о]) beradi, Ж oxirida [ш] ga jarangsizlashadi. Shuning uchun tovushlar harflardan ko‘p!',
+          ru: 'Ё в начале слова даёт 2 звука [й’] и [о], а Ж на конце оглушается в [ш]. Звуков больше, чем букв!',
         },
       },
       {
+        kind: 'rule_card',
+        id: 'sec10-rule',
+        act: 'rule',
+        metaphor: 'xray',
+        title: { uz: 'Fonetik tahlilda 3 ta asosiy tuzoq', ru: '3 главные ловушки фонетического разбора' },
+        subtitle: {
+          uz: 'Harflar soni tovushlar soniga teng bo‘lmaydigan holatlar:',
+          ru: 'Когда число букв и звуков не совпадает:',
+        },
+        rules: [
+          {
+            formula: 'Ё, Е, Ю, Я (boshida) → +1 tovush',
+            meaning: { uz: '1 ta harf 2 ta tovush beradi (ЁЖ: 2 harf, 3 tovush)', ru: '1 буква = 2 звука (ЁЖ: 2 буквы, 3 звука)' },
+            example: 'ЁЖ',
+            tone: 'emerald',
+          },
+          {
+            formula: 'Ь, Ъ → −1 tovush',
+            meaning: { uz: 'Tovush bermaydi (КОНЬ: 4 harf, 3 tovush)', ru: 'Не обозначают звука (КОНЬ: 4 буквы, 3 звука)' },
+            example: 'КОНЬ',
+            tone: 'blue',
+          },
+          {
+            formula: 'So‘z oxirida jarangsizlanish',
+            meaning: { uz: 'Ж→[ш], Д→[т], Б→[п], В→[ф] bo‘lib eshitiladi', ru: 'Звонкие парные на конце оглушаются (ДУБ → [дуп])' },
+            example: 'ДУБ',
+            tone: 'amber',
+          },
+        ],
+      },
+      {
         kind: 'xray_count',
-        id: 'xray-kon',
+        id: 'sec10-practice-kon',
+        act: 'practice',
         prompt: {
-          uz: 'КОНЬ so‘zida nechta harf va nechta tovush bor?',
-          ru: 'Сколько букв и сколько звуков в слове КОНЬ?',
+          uz: 'Endi КОНЬ so‘zini tahlil qiling: nechta harf va nechta tovush?',
+          ru: 'Разберите слово КОНЬ: сколько букв и сколько звуков?',
         },
         word: 'КОНЬ',
-        breakdown: [
-          { letter: 'К', sound: '[к]' },
-          { letter: 'О', sound: '[о]' },
-          { letter: 'Н', sound: '[н’]' },
-          { letter: 'Ь', sound: '[—]' },
-        ],
         leftLabel: { uz: 'Harflar', ru: 'Буквы' },
         rightLabel: { uz: 'Tovushlar', ru: 'Звуки' },
         correctLeft: 4,
         correctRight: 3,
         bank: [2, 3, 4, 5, 6],
-        whyTitle: { uz: 'КОНЬ → [кон’]', ru: 'КОНЬ → [кон’]' },
+        whyTitle: { uz: 'КОНЬ → [кон’]: 4 harf, 3 tovush', ru: 'КОНЬ → [кон’]: 4 буквы, 3 звука' },
         why: {
-          uz: 'Ь tovush bermaydi, faqat Н ni yumshatadi ([н’]). Shuning uchun 4 ta harf, lekin 3 ta tovush.',
-          ru: 'Ь звука не обозначает, только смягчает [н’]. Поэтому 4 буквы, но 3 звука.',
+          uz: 'Ь alohida tovush bermaydi, faqat Н ni yumshoq [н’] qiladi. Jami: 4 harf, 3 tovush.',
+          ru: 'Ь не даёт звука, только смягчает [н’]. Итого: 4 буквы и 3 звука.',
         },
       },
       {
-        kind: 'summary',
-        id: 'summary',
-        metaphor: 'xray',
-        title: { uz: 'Fonetik tahlil tartibi', ru: 'Алгоритм фонетического разбора' },
-        points: [
-          { uz: '1) Bo‘g‘inlarga bo‘ling va urg‘uni qo‘ying.', ru: '1) Разделите на слоги и поставьте ударение.' },
-          { uz: '2) Transkripsiyani yozing (Ё/Е/Ю/Я, Ь/Ъ va jarangsizlanishga qarang).', ru: '2) Запишите транскрипцию с учётом позиций букв и оглушения.' },
-          { uz: '3) Harflar soni va tovushlar sonini alohida sanang.', ru: '3) Посчитайте отдельно количество букв и количество звуков.' },
+        kind: 'blank_fill',
+        id: 'sec10-practice-dub',
+        act: 'practice',
+        prompt: {
+          uz: 'ДУБ so‘zining oxirida Б harfi qaysi tovush bo‘lib eshitiladi?',
+          ru: 'Какой звук слышится на конце слова ДУБ?',
+        },
+        beforeBlank: '[ду',
+        afterBlank: ']',
+        meaningCue: { uz: 'Ma’nosi: eman daraxti', ru: 'Значение: дерево дуб' },
+        speakWord: 'дуб',
+        choices: [
+          { id: 'p', label: 'п' },
+          { id: 'b', label: 'б' },
+          { id: 'p_soft', label: 'п’' },
         ],
+        correctChoiceId: 'p',
+        whyTitle: { uz: 'So‘z oxirida Б → [п]', ru: 'Оглушение на конце: Б → [п]' },
+        why: {
+          uz: 'Jarangli juft undoshlar (б, в, г, д, ж, з) so‘z oxirida jarangsizlashadi: ДУБ → [дуп].',
+          ru: 'Парные звонкие согласные на конце слова оглушаются: ДУБ → [дуп].',
+        },
       },
     ],
   },
 
+  // ─────────────────────────────────────────────────────────────
   // Section 11: ОРФОЭПИЧЕСКИЕ НОРМЫ
+  // ─────────────────────────────────────────────────────────────
   11: {
     id: 'block1-sec11-orthoepy',
     steps: [
       {
-        kind: 'intro',
-        id: 'intro',
-        metaphor: 'studio',
-        title: { uz: 'Orfoepiya — to‘g‘ri talaffuz studiyasi', ru: 'Орфоэпия — нормы произношения' },
-        subtitle: {
-          uz: 'Rus tilida ko‘p so‘zlar yozilganidek emas, adabiy talaffuz me’yoriga ko‘ra o‘qiladi.',
-          ru: 'Многие русские слова произносятся не так, как пишутся — по орфоэпической норме.',
-        },
-        sampleWord: 'ЧТО',
-        sampleHint: { uz: '[што] deb o‘qiladi', ru: 'читается [што]' },
-      },
-      {
         kind: 'toggle_lab',
-        id: 'ortho-chto',
+        id: 'sec11-discover',
+        act: 'discovery',
         metaphor: 'studio',
         prompt: {
-          uz: 'КОНЕЧНО so‘zining adabiy talaffuzi qaysi?',
-          ru: 'Как правильно произносится слово КОНЕЧНО по норме?',
+          uz: 'ЧТО so‘zi yozilganidek o‘qiladimi yoki boshqachami? Tinglab solishtiring:',
+          ru: 'Читается ли слово ЧТО так, как пишется? Послушайте и сравните:',
         },
-        toggleLabel: { uz: 'Yozilishi ↔ Talaffuzini ko‘ring', ru: 'Написание ↔ Произношение' },
+        toggleLabel: { uz: 'Yozilishi ↔ Adabiy talaffuz', ru: 'Написание ↔ Норма речи' },
         beforeState: {
-          word: 'КОНЕЧНО',
-          phonetic: 'ЧН → [шн]',
-          badge: { uz: 'ЧН birikmasi bu so‘zda [шн] bo‘lib o‘qiladi', ru: 'Сочетание ЧН здесь произносится как [шн]' },
+          word: 'ЧТО',
+          phonetic: 'harfma-harf',
+          badge: { uz: 'Yozuvda «ЧТ» turibdi', ru: 'На письме сочетание «ЧТ»' },
         },
         afterState: {
           word: 'ЧТО',
-          phonetic: 'ЧТ → [шт]',
-          badge: { uz: 'ЧТО va ЧТОБЫ ham [шт] bilan aytiladi', ru: 'ЧТО и ЧТОБЫ тоже читаются через [шт]' },
+          phonetic: '[што]',
+          badge: { uz: 'Jonli adabiy nutqda [шт] eshitiladi', ru: 'В литературной речи звучит [шт]' },
         },
         options: [
-          { id: 'shn', label: { uz: '[кан’эшна] — ШН bilan', ru: '[кан’эшна] — через ШН' } },
-          { id: 'chn', label: { uz: '[кан’эчна] — ЧН bilan', ru: '[кан’эчна] — через ЧН' } },
+          { id: 'shto', label: { uz: 'Adabiy me’yor — [што] deb aytish', ru: 'Литературная норма — произносить [што]' } },
+          { id: 'chto', label: { uz: 'Har doim qat’iy [что] deyish shart', ru: 'Всегда обязательно говорить [что]' } },
         ],
-        correctOptionId: 'shn',
-        whyTitle: { uz: 'ЧН → [шн] me’yori', ru: 'Норма ЧН → [шн]' },
+        correctOptionId: 'shto',
+        whyTitle: { uz: 'Orfoepiya — to‘g‘ri talaffuz me’yori', ru: 'Орфоэпия — норма произношения' },
         why: {
-          uz: '«Конечно», «скучно», «яичница» so‘zlarida ЧН birikmasi adabiy tilda [шн] deb talaffuz qilinadi.',
-          ru: 'В словах «конечно», «скучно», «яичница» нормой является произношение [шн].',
+          uz: 'Rus tilida «что», «чтобы» so‘zlari adabiy tilda [што], [штобы] tarzida talaffuz qilinadi.',
+          ru: 'В словах «что», «чтобы» орфоэпической нормой является произношение [шт].',
+        },
+      },
+      {
+        kind: 'rule_card',
+        id: 'sec11-rule',
+        act: 'rule',
+        metaphor: 'studio',
+        title: { uz: 'Asosiy orfoepik me’yorlar', ru: 'Главные орфоэпические нормы' },
+        subtitle: {
+          uz: 'Imtihonlarda eng ko‘p tekshiriladigan talaffuz qoidalari:',
+          ru: 'Самые частые нормы на экзаменах:',
+        },
+        rules: [
+          {
+            formula: 'ЧН → [шн]',
+            meaning: { uz: 'Конечно, скучно, яичница so‘zlarida [шн] o‘qiladi', ru: 'В словах конечно, скучно, яичница звучит [шн]' },
+            example: 'КОНЕЧНО',
+            tone: 'blue',
+          },
+          {
+            formula: 'ЧТ → [шт]',
+            meaning: { uz: 'Что, чтобы, ничто so‘zlarida [шт] o‘qiladi', ru: 'В словах что, чтобы звучит [шт]' },
+            example: 'ЧТОБЫ',
+            tone: 'emerald',
+          },
+          {
+            formula: 'Свёкла, краси́вее, балова́ть',
+            meaning: { uz: 'Urg‘u me’yoriga qat’iy rioya qilinadi', ru: 'Строгая норма ударения в трудных словах' },
+            example: 'СВЁКЛА',
+            tone: 'amber',
+          },
+        ],
+      },
+      {
+        kind: 'blank_fill',
+        id: 'sec11-practice-konechno',
+        act: 'practice',
+        prompt: {
+          uz: 'КОНЕЧНО so‘zida «ЧН» birikmasi adabiy tilda qanday aytiladi?',
+          ru: 'Как произносится сочетание «ЧН» в слове КОНЕЧНО по норме?',
+        },
+        beforeBlank: '[кан’э',
+        afterBlank: 'а]',
+        meaningCue: { uz: 'Ma’nosi: albatta', ru: 'Значение: разумеется' },
+        speakWord: 'конечно',
+        choices: [
+          { id: 'shn', label: 'шн' },
+          { id: 'chn', label: 'чн' },
+        ],
+        correctChoiceId: 'shn',
+        whyTitle: { uz: 'КОНЕЧНО → [кан’эшна]', ru: 'КОНЕЧНО → [кан’эшна]' },
+        why: {
+          uz: '«Конечно» so‘zida ЧН doim [шн] tarzida talaffuz qilinadi — bu qat’iy adabiy me’yor.',
+          ru: 'В слове «конечно» произношение [шн] является обязательной нормой.',
         },
       },
       {
         kind: 'letter_tap',
-        id: 'ortho-svekla',
+        id: 'sec11-practice-svekla',
+        act: 'practice',
         mode: 'single',
         prompt: {
           uz: 'СВЁКЛА so‘zida urg‘u qaysi harfga tushadi?',
@@ -460,22 +702,11 @@ export const BLOCK1_SECOND_HALF_LESSONS: Readonly<Record<number, InteractiveLess
         word: 'СВЁКЛА',
         speakText: 'свёкла',
         correctIndices: [2],
-        hint: { uz: 'Ё harfini eslang!', ru: 'Вспомните правило буквы Ё!' },
         whyTitle: { uz: 'To‘g‘ri: свёкла', ru: 'Правильно: свёкла' },
         why: {
-          uz: 'Rus tilida Ё doim urg‘uli: свёкла (sveklá deyish xato).',
-          ru: 'Буква Ё всегда ударная: свёкла (не «свекла́»).',
+          uz: 'Ё harfi rus tilida doim urg‘uli: свёкла («свекла́» — qo‘pol orfoepik xato).',
+          ru: 'Буква Ё всегда ударная: свёкла («свекла́» — грубая ошибка).',
         },
-      },
-      {
-        kind: 'summary',
-        id: 'summary',
-        metaphor: 'studio',
-        title: { uz: 'Orfoepiya — asosiy me’yorlar', ru: 'Орфоэпия — главные нормы' },
-        points: [
-          { uz: 'ЧТО → [што], КОНЕЧНО → [кан’эшна], СКУЧНО → [скушна].', ru: 'ЧТО → [што], КОНЕЧНО → [кан’эшна], СКУЧНО → [скушна].' },
-          { uz: 'Urg‘u me’yorlari: звони́т, то́рты, свёкла, краси́вее, балова́ть.', ru: 'Ударение: звони́т, то́рты, свёкла, краси́вее, балова́ть.' },
-        ],
       },
     ],
   },
