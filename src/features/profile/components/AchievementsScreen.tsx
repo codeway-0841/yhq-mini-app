@@ -8,11 +8,10 @@ import { type useT } from '../../../shared/i18n'
 import { cn } from '../../../shared/lib/cn'
 import { haptics } from '../../../platform/haptics'
 import { useAchievementCelebrationStore } from '../../../shared/store/useAchievementCelebrationStore'
-import { useAppStore } from '../../../shared/store/useAppStore'
 
 export type TabKey = 'all' | AchievementCategory
 
-/** Bitta yutuq kartasi (Tarot / Collector Matte + Gold Foil uslubi) */
+/** Bitta yutuq kartasi (asl 2-ustunli ochiq nishon ko'rinishi + masked Gold Foil specular jilosi) */
 function AchievementCard({
   a,
   stats,
@@ -23,15 +22,11 @@ function AchievementCard({
   tt: ReturnType<typeof useT>
 }) {
   const openDetailSheet = useAchievementCelebrationStore((s) => s.openDetailSheet)
-  const lang = useAppStore((s) => s.settings.language)
-  const cardRef = useRef<HTMLButtonElement>(null)
-
+  const btnRef = useRef<HTMLButtonElement>(null)
   const unlocked = isUnlocked(a, stats)
   const cur = Math.min(a.get(stats), a.target)
-  const pct = a.target > 0 ? Math.min(100, Math.round((cur / a.target) * 100)) : 0
   const badgeUrl = getBadgeUrl(a)
   const preset = getFoilPreset(a.tier, unlocked)
-  const tierLabel = lang === 'ru' ? preset.label.ru : preset.label.uz
 
   const handleClick = () => {
     haptics.selection()
@@ -42,194 +37,159 @@ function AchievementCard({
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>) => {
       if (!unlocked) return
-      const el = cardRef.current
+      const el = btnRef.current
       if (!el) return
       const rect = el.getBoundingClientRect()
       const x = ((e.clientX - rect.left) / rect.width) * 100
       const y = ((e.clientY - rect.top) / rect.height) * 100
-      const rx = ((50 - y) / 50) * 6
-      const ry = ((x - 50) / 50) * 8
-      el.style.setProperty('--foil-x', `${x.toFixed(1)}%`)
-      el.style.setProperty('--foil-y', `${y.toFixed(1)}%`)
+      const rx = ((50 - y) / 50) * 10
+      const ry = ((x - 50) / 50) * 14
+      el.style.setProperty('--foil-pos', `${x.toFixed(1)}%`)
+      el.style.setProperty('--foil-y-pos', `${y.toFixed(1)}%`)
       el.style.setProperty('--tilt-x', `${rx.toFixed(2)}deg`)
       el.style.setProperty('--tilt-y', `${ry.toFixed(2)}deg`)
-      el.style.setProperty('--sheen-op', '1')
+      el.style.setProperty('--foil-op', '0.9')
     },
     [unlocked],
   )
 
   const handlePointerLeave = useCallback(() => {
-    const el = cardRef.current
+    const el = btnRef.current
     if (!el) return
+    el.style.setProperty('--foil-pos', '50%')
+    el.style.setProperty('--foil-y-pos', '40%')
     el.style.setProperty('--tilt-x', '0deg')
     el.style.setProperty('--tilt-y', '0deg')
-    el.style.setProperty('--sheen-op', '0')
+    el.style.setProperty('--foil-op', '0')
   }, [])
 
-  const gradId = `grid-foil-${a.id}`
+  const maskStyle = badgeUrl
+    ? {
+        WebkitMaskImage: `url(${badgeUrl})`,
+        maskImage: `url(${badgeUrl})`,
+        WebkitMaskSize: 'contain',
+        maskSize: 'contain',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+        WebkitMaskPosition: 'center',
+        maskPosition: 'center',
+      }
+    : undefined
 
   return (
     <button
-      ref={cardRef}
+      ref={btnRef}
       type="button"
       onClick={handleClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label={`${tt(a.titleKey)}, ${unlocked ? tt('achStatusAchieved') : `${cur}/${a.target}`}`}
-      style={
-        unlocked
-          ? {
-              background: `linear-gradient(180deg, ${preset.matteCardTop} 0%, ${preset.matteCardBottom} 100%)`,
-              borderColor: preset.borderColor,
-              transform: 'perspective(650px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))',
-            }
-          : undefined
-      }
-      className={cn(
-        'group relative flex flex-col items-center justify-between text-center select-none cursor-pointer overflow-hidden rounded-[22px] px-3 pt-4 pb-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary transition-[transform,box-shadow] duration-200 ease-out active:scale-[0.97]',
-        unlocked
-          ? 'border shadow-[0_10px_24px_rgba(0,0,0,0.22)]'
-          : 'bg-psurface border border-pline',
-      )}
+      className="group flex flex-col items-center text-center select-none cursor-pointer focus-visible:outline-none transition-transform duration-150 active:scale-95"
     >
-      {/* ── FOIL ORNATE SVG FRAME (Ochilgan kartalarda #D4AF37 / tier metall ramka) ── */}
-      {unlocked && (
-        <svg
-          viewBox="0 0 180 236"
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={preset.foilDarkHex} />
-              <stop offset="30%" stopColor={preset.foilHex} />
-              <stop offset="50%" stopColor={preset.foilHighlightHex} />
-              <stop offset="72%" stopColor={preset.foilHex} />
-              <stop offset="100%" stopColor={preset.foilDarkHex} />
-            </linearGradient>
-          </defs>
-          {/* Tashqi va ichki nozik foil ramka */}
-          <rect
-            x="7"
-            y="7"
-            width="166"
-            height="222"
-            rx="15"
-            fill="none"
-            stroke={`url(#${gradId})`}
-            strokeWidth="1.6"
-          />
-          <rect
-            x="12"
-            y="12"
-            width="156"
-            height="212"
-            rx="11"
-            fill="none"
-            stroke={`url(#${gradId})`}
-            strokeWidth="0.7"
-            opacity="0.75"
-          />
-          {/* 4 burchak nuqtalari */}
-          <circle cx="18" cy="18" r="2.2" fill={`url(#${gradId})`} />
-          <circle cx="162" cy="18" r="2.2" fill={`url(#${gradId})`} />
-          <circle cx="18" cy="218" r="2.2" fill={`url(#${gradId})`} />
-          <circle cx="162" cy="218" r="2.2" fill={`url(#${gradId})`} />
-        </svg>
-      )}
-
-      {/* ── DINAMIK METALLIC SPECULAR SHEEN (hover / pointermove paytida) ── */}
-      {unlocked && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-          style={{
-            opacity: 'var(--sheen-op, 0)',
-            background: `radial-gradient(circle 110px at var(--foil-x, 50%) var(--foil-y, 35%), ${preset.foilHighlightHex}44 0%, ${preset.foilHex}18 42%, transparent 72%)`,
-          }}
-        />
-      )}
-
-      {/* ── YUQORI TIER YORLIG'I ── */}
-      <span
-        className={cn(
-          'relative z-10 text-[9px] font-bold tracking-[0.22em] uppercase',
-          unlocked ? 'opacity-90' : 'text-pmuted opacity-60',
-        )}
-        style={unlocked ? { color: preset.foilHex } : undefined}
+      {/* Katta 3D Nishon (asl ko'rinish saqlangan; ochilganida Procreate Gold Foil specular jilosi) */}
+      <div
+        className="relative flex items-center justify-center size-32 sm:size-36 mb-1"
+        style={{
+          perspective: '650px',
+          WebkitPerspective: '650px',
+        }}
       >
-        {tierLabel}
-      </span>
-
-      {/* ── MARKAZIY NISHON + FOIL HALO ── */}
-      <div className="relative z-10 flex items-center justify-center size-[104px] sm:size-[116px] my-2">
-        {unlocked && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-1 rounded-full pointer-events-none"
-            style={{
-              border: `1px solid ${preset.borderColor}`,
-              boxShadow: `0 0 22px ${preset.ambientGlow}`,
-            }}
-          />
-        )}
         {badgeUrl ? (
-          <img
-            src={badgeUrl}
-            alt={tt(a.titleKey)}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className={cn(
-              'relative z-10 size-[88px] sm:size-[98px] object-contain pointer-events-none select-none transition-transform duration-300 group-hover:scale-105',
+          <div
+            className="relative size-28 sm:size-32 transition-transform duration-200 ease-out group-hover:scale-105"
+            style={
               unlocked
-                ? 'drop-shadow-[0_10px_16px_rgba(0,0,0,0.42)]'
-                : 'grayscale opacity-35 contrast-75 brightness-95',
+                ? {
+                    transform: 'rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))',
+                    transformStyle: 'preserve-3d',
+                  }
+                : undefined
+            }
+          >
+            <img
+              src={badgeUrl}
+              alt={tt(a.titleKey)}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className={cn(
+                'w-full h-full object-contain pointer-events-none select-none transition-all duration-300',
+                unlocked
+                  ? 'drop-shadow-[0_10px_18px_rgba(0,0,0,0.12)]'
+                  : 'grayscale opacity-35 contrast-75 brightness-95',
+              )}
+            />
+
+            {/* Foil specular jilosi — faqat nishon silueti ichida (mask-image) */}
+            {unlocked && (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                  style={{
+                    ...maskStyle,
+                    mixBlendMode: 'color-dodge',
+                    opacity: 'var(--foil-op, 0)',
+                    background: `linear-gradient(
+                      118deg,
+                      transparent calc(var(--foil-pos, 50%) - 38%),
+                      ${preset.foilHex}77 calc(var(--foil-pos, 50%) - 10%),
+                      ${preset.foilHighlightHex}cc var(--foil-pos, 50%),
+                      ${preset.foilHex}77 calc(var(--foil-pos, 50%) + 10%),
+                      transparent calc(var(--foil-pos, 50%) + 38%)
+                    )`,
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                  style={{
+                    ...maskStyle,
+                    mixBlendMode: 'soft-light',
+                    opacity: 'var(--foil-op, 0)',
+                    background: `radial-gradient(
+                      circle at var(--foil-pos, 50%) var(--foil-y-pos, 40%),
+                      ${preset.foilHighlightHex} 0%,
+                      ${preset.foilHex}88 38%,
+                      transparent 76%
+                    )`,
+                  }}
+                />
+              </>
             )}
-          />
+          </div>
         ) : (
-          <div className="size-24 rounded-2xl bg-pcard flex items-center justify-center text-3xl">
+          <div className="size-28 rounded-2xl bg-gray-100 dark:bg-white/10 flex items-center justify-center text-3xl">
             🏆
           </div>
         )}
       </div>
 
-      {/* ── SARLAVHA + HOLAT ── */}
-      <div className="relative z-10 w-full px-1">
-        <p
-          className={cn(
-            'text-[13.5px] sm:text-[14px] font-bold leading-snug text-center line-clamp-1',
-            unlocked ? 'bg-clip-text text-transparent' : 'text-pmuted font-medium',
-          )}
-          style={unlocked ? { backgroundImage: preset.cssFoilGradient } : undefined}
-        >
-          {tt(a.titleKey)}
-        </p>
+      {/* Sarlavha */}
+      <p
+        className={cn(
+          'text-[14px] sm:text-[15px] font-bold leading-snug px-1 text-center line-clamp-1',
+          unlocked ? 'text-gray-900 dark:text-white' : 'text-gray-400 font-medium',
+        )}
+      >
+        {tt(a.titleKey)}
+      </p>
 
-        <div className="mt-1.5 flex items-center justify-center gap-1 text-[11.5px] font-semibold">
-          {unlocked ? (
-            <>
-              <CheckCircle2 size={12.5} style={{ color: preset.foilHex }} />
-              <span style={{ color: preset.foilHex }}>{tt('achStatusAchieved')}</span>
-            </>
-          ) : (
-            <div className="w-full max-w-[116px]">
-              <div className="flex items-center justify-center gap-1 text-pmuted">
-                <Lock size={11} />
-                <span className="tabular-nums">
-                  {cur} / {a.target}
-                </span>
-              </div>
-              <div className="mt-1 h-1 w-full rounded-full bg-pline overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-pprimary transition-[width] duration-500"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-            </div>
-          )}
-        </div>
+      {/* Holat: Erishildi (ko'k checkmark) yoki Qulf (kulrang qulf + progress) */}
+      <div className="mt-1 flex items-center justify-center gap-1 text-[12px] font-semibold">
+        {unlocked ? (
+          <>
+            <CheckCircle2 size={13} fill="#0066FF" className="text-white" />
+            <span className="text-[#0066FF]">{tt('achStatusAchieved')}</span>
+          </>
+        ) : (
+          <>
+            <Lock size={12} className="text-gray-400" />
+            <span className="text-gray-400 tabular-nums">
+              {cur} / {a.target}
+            </span>
+          </>
+        )}
       </div>
     </button>
   )
@@ -372,8 +332,8 @@ export default function AchievementsScreen({
             </span>
           </div>
 
-          {/* ── 2-USTUNLI COLLECTOR FOIL KARTALAR PANJARASI ── */}
-          <div className="grid grid-cols-2 gap-3.5 p-0.5">
+          {/* ── 2-USTUNLI KATTA NISHONLAR PANJARASI (Taphey Style) ── */}
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 p-1">
             {sorted.map((a) => (
               <AchievementCard key={a.id} a={a} stats={stats} tt={tt} />
             ))}
