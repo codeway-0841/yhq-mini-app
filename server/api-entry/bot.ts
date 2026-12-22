@@ -248,6 +248,31 @@ bot.command('start', async (ctx) => {
     await sendPremiumInvoice(ctx, planParam)
     return
   }
+  // Alohida kurs uchun Telegram Stars invoice: t.me/bot?start=course_<courseId>
+  if (param && /^course_(\d{1,9})$/.test(param)) {
+    const courseId = Number(param.slice(7))
+    const from = ctx.from
+    if (!from || !Number.isSafeInteger(courseId) || courseId <= 0) return
+    const course = await coursesRepository.findPublishedById(courseId)
+    if (!course || (course.accessMode !== 'paid' && course.accessMode !== 'pro_or_paid') || course.priceStars <= 0) {
+      await ctx.reply("Bu kurs Telegram Stars orqali sotuvda emas.")
+      return
+    }
+    if (await coursesRepository.hasEntitlement(String(from.id), course.id)) {
+      await ctx.reply(`✅ «${course.titleUz}» kursi sizda allaqachon ochiq. Ilova: /start`)
+      return
+    }
+    const invoiceTitle = course.titleUz.trim().slice(0, 32) || 'KIVVI Kurs'
+    const invoiceDesc = (course.subtitleUz.trim() || 'KIVVI kursi — umrbod kirish huquqi').slice(0, 255)
+    await ctx.replyWithInvoice(
+      invoiceTitle,
+      invoiceDesc,
+      `course:${course.id}:${from.id}`,
+      'XTR',
+      [{ label: invoiceTitle, amount: course.priceStars }],
+    )
+    return
+  }
   // Yopiq guruhga kirish: t.me/bot?start=group_<subjectId>
   if (param && /^group_([a-z0-9_-]+)$/.test(param)) {
     const subjectId = param.replace(/^group_/, '')

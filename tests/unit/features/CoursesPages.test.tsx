@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { CoursesCatalogPage, CourseDetailPage } from '../../../src/features/courses'
+import { CoursesCatalogPage, CourseDetailPage, CourseCheckoutSheet } from '../../../src/features/courses'
 import { api } from '../../../src/shared/api'
+import * as nativePlatform from '../../../src/platform/native'
 
 const SAMPLE_COURSE = {
   id: 1,
@@ -124,5 +125,20 @@ describe('CoursesCatalogPage & CourseDetailPage', () => {
       expect(screen.getByText('100%')).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Sertifikat olish' })).toBeInTheDocument()
     })
+  })
+
+  it('shows Click/Payme + Telegram Stars on web/TG, and Google Play only on native APK', () => {
+    vi.spyOn(nativePlatform, 'isNativeApp').mockReturnValue(false)
+    const { unmount } = render(
+      <CourseCheckoutSheet course={SAMPLE_COURSE} lang="uz" onClose={vi.fn()} />,
+    )
+    expect(screen.getByRole('button', { name: 'Click' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Telegram Stars · 250/i })).toBeInTheDocument()
+    unmount()
+
+    vi.spyOn(nativePlatform, 'isNativeApp').mockReturnValue(true)
+    render(<CourseCheckoutSheet course={SAMPLE_COURSE} lang="uz" onClose={vi.fn()} />)
+    expect(screen.getByRole('button', { name: /Google Play orqali sotib olish/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Click' })).not.toBeInTheDocument()
   })
 })

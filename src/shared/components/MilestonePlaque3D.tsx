@@ -5,6 +5,7 @@ import { getFoilPreset } from '../config/achievement-foil'
 import { useT } from '../i18n'
 import { useAppStore } from '../store/useAppStore'
 import { cn } from '../lib/cn'
+import BadgeFoilShader from './BadgeFoilShader'
 
 interface MilestonePlaque3DProps {
   achievement: AchievementDef
@@ -35,8 +36,9 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
   const lang = useAppStore((s) => s.settings.language)
   const tt = useT(lang)
 
-  // Original 3D rotation + subtle X tilt for realistic light reflection
   const [isDragging, setIsDragging] = useState(false)
+  const [shaderReady, setShaderReady] = useState(false)
+  const [shaderFailed, setShaderFailed] = useState(false)
 
   const rootRef = useRef<HTMLDivElement>(null)
   const rotRef = useRef({ x: 0, y: 0 })
@@ -52,28 +54,19 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
   const isCompleted = progress ? progress.unlocked : unlocked
   const preset = getFoilPreset(achievement.tier, isCompleted)
 
-  // Direct DOM/CSS-variable update (60fps, zero React re-renders during animation/drag)
-  const applyTransformAndFoil = useCallback((rx: number, ry: number) => {
+  // Reset shader state when badgeUrl changes
+  useEffect(() => {
+    setShaderReady(false)
+    setShaderFailed(false)
+  }, [badgeUrl])
+
+  const applyTransform = useCallback((rx: number, ry: number) => {
     const el = rootRef.current
     if (!el) return
-    el.style.setProperty('--rx', `${rx.toFixed(2)}deg`)
-    el.style.setProperty('--ry', `${ry.toFixed(2)}deg`)
-
-    // Threads / Procreate Gold Foil physics:
-    // Straight-on (0deg) = rich subtle metallic tone.
-    // Tilted (|ry| / |rx| > 0) = sharp bright specular reflection sweeping across foil.
-    const sheenPos = 50 + ry * 1.9 + rx * 0.8
-    const tiltAmount = Math.min(1, Math.hypot(ry / 22, rx / 16))
-    const specularOpacity = 0.28 + tiltAmount * 0.72
-    const rimHighlight = 0.14 + tiltAmount * 0.42
-
-    el.style.setProperty('--foil-pos', `${sheenPos.toFixed(1)}%`)
-    el.style.setProperty('--foil-y-pos', `${(50 - rx * 2.1).toFixed(1)}%`)
-    el.style.setProperty('--foil-op', specularOpacity.toFixed(3))
-    el.style.setProperty('--foil-rim-op', rimHighlight.toFixed(3))
+    el.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
   }, [])
 
-  // Gentle breathing sway (original horizontal sway + subtle light angle shift)
+  // Sokin nafas oluvchi 3D tebranish (gorizontal Y + juda yumshoq X — hech qachon pastga osilmaydi)
   useEffect(() => {
     const reducedMotion =
       typeof window !== 'undefined' &&
@@ -81,46 +74,27 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
 
     let t = 0
     const animate = () => {
-      if (!draggingRef.current) {
+      if (!document.hidden && !draggingRef.current) {
         if (!hasInteractedRef.current && !reducedMotion) {
           t += 0.022
-          targetRotRef.current.y = Math.sin(t) * 14
-          targetRotRef.current.x = Math.cos(t * 0.7) * 5
+          targetRotRef.current.y = Math.sin(t) * 16
+          targetRotRef.current.x = Math.sin(t * 0.65) * 3.5
         }
-        // Smooth spring back / follow
         rotRef.current.x += (targetRotRef.current.x - rotRef.current.x) * 0.12
         rotRef.current.y += (targetRotRef.current.y - rotRef.current.y) * 0.12
-        applyTransformAndFoil(rotRef.current.x, rotRef.current.y)
+        applyTransform(rotRef.current.x, rotRef.current.y)
       }
       animFrameRef.current = requestAnimationFrame(animate)
     }
 
-    applyTransformAndFoil(0, 0)
+    applyTransform(0, 0)
     animFrameRef.current = requestAnimationFrame(animate)
 
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
       if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
     }
-  }, [applyTransformAndFoil])
-
-  // Optional mobile gyroscope tilt (Android / Telegram WebApp)
-  useEffect(() => {
-    if (!interactive || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    if (reducedMotion) return
-
-    const onOrientation = (e: DeviceOrientationEvent) => {
-      if (draggingRef.current) return
-      if (e.gamma === null || e.beta === null) return
-      hasInteractedRef.current = true
-      targetRotRef.current.y = Math.max(-24, Math.min(24, e.gamma * 0.7))
-      targetRotRef.current.x = Math.max(-14, Math.min(14, (45 - e.beta) * 0.45))
-    }
-
-    window.addEventListener('deviceorientation', onOrientation, { passive: true })
-    return () => window.removeEventListener('deviceorientation', onOrientation)
-  }, [interactive])
+  }, [applyTransform])
 
   const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     if (!interactive) return
@@ -146,15 +120,15 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
     const dx = e.clientX - dragStartRef.current.x
     const dy = e.clientY - dragStartRef.current.y
 
-    const nextY = Math.max(-40, Math.min(40, dragStartRef.current.startRotY + dx * 0.45))
-    const nextX = Math.max(-20, Math.min(20, dragStartRef.current.startRotX - dy * 0.25))
+    const nextY = Math.max(-36, Math.min(36, dragStartRef.current.startRotY + dx * 0.42))
+    const nextX = Math.max(-16, Math.min(16, dragStartRef.current.startRotX - dy * 0.22))
 
     rotRef.current.x = nextX
     rotRef.current.y = nextY
     targetRotRef.current.x = nextX
     targetRotRef.current.y = nextY
-    applyTransformAndFoil(nextX, nextY)
-  }, [applyTransformAndFoil])
+    applyTransform(nextX, nextY)
+  }, [applyTransform])
 
   const handlePointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current) return
@@ -166,34 +140,25 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
       // ignore
     }
 
-    // Smoothly spring back to center (0deg)
     targetRotRef.current.x = 0
     targetRotRef.current.y = 0
 
-    // After 1.5s idle, resume gentle swaying
     resetTimerRef.current = setTimeout(() => {
       hasInteractedRef.current = false
-    }, 1500)
+    }, 1200)
   }, [])
 
-  const maskStyle = badgeUrl
-    ? {
-        WebkitMaskImage: `url(${badgeUrl})`,
-        maskImage: `url(${badgeUrl})`,
-        WebkitMaskSize: 'contain',
-        maskSize: 'contain',
-        WebkitMaskRepeat: 'no-repeat',
-        maskRepeat: 'no-repeat',
-        WebkitMaskPosition: 'center',
-        maskPosition: 'center',
-      }
-    : undefined
+  const handleShaderReady = useCallback(() => setShaderReady(true), [])
+  const handleShaderFallback = useCallback(() => {
+    setShaderFailed(true)
+    setShaderReady(false)
+  }, [])
 
   return (
     <div
       data-no-swipe
       className={cn(
-        'relative flex flex-col items-center justify-center select-none touch-none py-6',
+        'relative flex flex-col items-center justify-center select-none touch-none py-2',
         interactive && 'cursor-grab active:cursor-grabbing',
         className,
       )}
@@ -203,15 +168,15 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
     >
-      {/* ── PLAQUE & ORBIT ANCHOR (Original 232x248 transparent floating badge) ── */}
-      <div className="relative flex items-center justify-center" style={{ width: 232, height: 248 }}>
+      {/* ── PLAQUE & ORBIT ANCHOR (Ixcham 216x224 — markazda turadi, pastga osilmaydi) ── */}
+      <div className="relative flex items-center justify-center" style={{ width: 216, height: 224 }}>
         {/* ── Soft Dotted Hexagon Orbit (Original Taphey Showcase Style) ── */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
           <svg
             viewBox="0 0 280 300"
             className={cn(
-              'w-[276px] h-[296px] pointer-events-none transition-opacity duration-300 shrink-0',
-              isCompleted ? 'text-black/25 dark:text-white/25 opacity-90' : 'text-black/10 dark:text-white/10 opacity-40',
+              'w-[252px] h-[268px] pointer-events-none transition-opacity duration-300 shrink-0',
+              isCompleted ? 'text-pfg/20 opacity-90' : 'text-pfg/10 opacity-45',
             )}
             aria-hidden="true"
           >
@@ -226,28 +191,27 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
           </svg>
         </div>
 
-        {/* 3D ROOT OBJECT: Original badge artwork + Threads/Procreate PBR metallic foil sheen */}
+        {/* 3D ROOT OBJECT */}
         <div
           ref={rootRef}
           className="w-full h-full relative"
           style={{
             transformStyle: 'preserve-3d',
-            transform: 'rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
-            transition: isDragging ? 'none' : 'transform 0.08s linear',
+            transition: isDragging ? 'none' : undefined,
             willChange: 'transform',
           }}
         >
-          {/* ── 3D PHYSICAL DEPTH EXTRUSION SLICES (metallic edge tone when unlocked) ── */}
-          {badgeUrl && [-4, 0, 3].map((z) => (
+          {/* ── ZICH 3D QALINLIK QATLAMLARI (orasi uzilmasdan silliq qirra beradi) ── */}
+          {badgeUrl && [-3, -1.5, 0, 1.5].map((z) => (
             <div
               key={z}
               className="absolute inset-0 pointer-events-none flex items-center justify-center"
               style={{
                 transform: `translateZ(${z}px)`,
                 filter: isCompleted
-                  ? 'brightness(0.76) contrast(1.08) saturate(1.15)'
-                  : 'grayscale(1) contrast(0.8) brightness(1.02)',
-                opacity: isCompleted ? 0.95 : 0.22,
+                  ? 'brightness(0.72) contrast(1.08) saturate(1.1)'
+                  : 'grayscale(1) contrast(0.8) brightness(0.95)',
+                opacity: isCompleted ? 0.92 : 0.2,
               }}
             >
               <img
@@ -261,18 +225,38 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
             </div>
           ))}
 
-          {/* ── FRONT FACE: ORIGINAL BADGE ARTWORK at translateZ(7px) ── */}
+          {/* ── OLD YUZASI: WebGL PBR Gold Foil Shader (asl shaffof nishon 1:1) + <img> fallback ── */}
           <div
             className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
             style={{
-              transform: 'translateZ(7px)',
+              transform: 'translateZ(3.5px)',
               filter: isCompleted
-                ? 'drop-shadow(0 14px 22px rgba(0,0,0,0.16))'
-                : 'drop-shadow(0 8px 18px rgba(0,0,0,0.06))',
+                ? 'drop-shadow(0 12px 20px rgba(0,0,0,0.18))'
+                : 'drop-shadow(0 6px 14px rgba(0,0,0,0.06))',
             }}
           >
             {badgeUrl ? (
               <div className="relative w-full h-full">
+                {/* WebGL PBR Gold Foil (Sobel normal + GGX specular + anisotropic glint) */}
+                {!shaderFailed && (
+                  <div
+                    className={cn(
+                      'absolute inset-0 transition-opacity duration-200',
+                      shaderReady ? 'opacity-100' : 'opacity-0',
+                    )}
+                  >
+                    <BadgeFoilShader
+                      badgeUrl={badgeUrl}
+                      preset={preset}
+                      unlocked={isCompleted}
+                      rotRef={rotRef}
+                      onReady={handleShaderReady}
+                      onFallback={handleShaderFallback}
+                    />
+                  </div>
+                )}
+
+                {/* Asl <img> (WebGL yuklanguncha, yoki WebGL/CORS fallback & a11y uchun) */}
                 <img
                   src={badgeUrl}
                   alt={title}
@@ -280,57 +264,14 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
                   decoding="async"
                   draggable={false}
                   className={cn(
-                    'w-full h-full object-contain pointer-events-none select-none transition-all duration-300',
+                    'w-full h-full object-contain pointer-events-none select-none transition-opacity duration-200',
+                    shaderReady && !shaderFailed ? 'opacity-0' : 'opacity-100',
                     !isCompleted && 'grayscale opacity-40 contrast-80 brightness-100',
                   )}
                 />
-
-                {/* ── THREADS / PROCREATE GOLD FOIL SPECULAR LAYER (clipped strictly to badge alpha) ── */}
-                {isCompleted && (
-                  <>
-                    {/* Layer 1: Low-roughness metallic reflection band sweeping with 3D angle */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        ...maskStyle,
-                        mixBlendMode: 'color-dodge',
-                        opacity: 'var(--foil-op, 0.35)',
-                        background: `linear-gradient(
-                          118deg,
-                          transparent calc(var(--foil-pos, 50%) - 36%),
-                          ${preset.foilDarkHex}33 calc(var(--foil-pos, 50%) - 18%),
-                          ${preset.foilHex}88 calc(var(--foil-pos, 50%) - 6%),
-                          ${preset.foilHighlightHex}cc var(--foil-pos, 50%),
-                          ${preset.foilHex}88 calc(var(--foil-pos, 50%) + 6%),
-                          ${preset.foilDarkHex}22 calc(var(--foil-pos, 50%) + 18%),
-                          transparent calc(var(--foil-pos, 50%) + 36%)
-                        )`,
-                      }}
-                    />
-
-                    {/* Layer 2: Soft directional metallic sheen (gives rich ochre/gold contrast on tilt) */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        ...maskStyle,
-                        mixBlendMode: 'soft-light',
-                        opacity: 'var(--foil-rim-op, 0.25)',
-                        background: `radial-gradient(
-                          circle at var(--foil-pos, 50%) var(--foil-y-pos, 42%),
-                          ${preset.foilHighlightHex} 0%,
-                          ${preset.foilHex}aa 32%,
-                          ${preset.foilDarkHex}55 68%,
-                          transparent 100%
-                        )`,
-                      }}
-                    />
-                  </>
-                )}
               </div>
             ) : (
-              <div className="size-44 rounded-3xl bg-pprimary flex items-center justify-center text-white text-5xl font-black">
+              <div className="size-40 rounded-3xl bg-pprimary flex items-center justify-center text-white text-5xl font-black">
                 🏆
               </div>
             )}

@@ -16,6 +16,7 @@ import {
 import { goBack } from '../../shared/lib/navigation'
 import { VideoLessonPlayer } from './components/VideoLessonPlayer'
 import { CourseCheckoutSheet } from './components/CourseCheckoutSheet'
+import { CourseReviewsSection } from './components/CourseReviewsSection'
 
 function formatDuration(sec: number, ru: boolean): string {
   if (sec <= 0) return ''
@@ -42,6 +43,7 @@ export default function CourseDetailPage() {
   const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [certOpen, setCertOpen] = useState(false)
   const [pendingOrderId, setPendingOrderId] = useState<string | null>(null)
+  const [awaitingStarsReturn, setAwaitingStarsReturn] = useState(false)
 
   const loadCourse = useCallback(async () => {
     if (!slug) return
@@ -72,8 +74,22 @@ export default function CourseDetailPage() {
     setCheckoutOpen(false)
     setCertOpen(false)
     setPendingOrderId(null)
+    setAwaitingStarsReturn(false)
     void loadCourse()
   }, [slug, loadCourse])
+
+  // Telegram Stars botdan qaytganda kurs holatini bir marta yangilash
+  useEffect(() => {
+    if (!awaitingStarsReturn) return
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        setAwaitingStarsReturn(false)
+        void loadCourse()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [awaitingStarsReturn, loadCourse])
 
   // Post-checkout entitlement refresh: to'lovdan qaytganda buyurtma holatini tekshiramiz (max 10 daqiqa)
   useEffect(() => {
@@ -347,6 +363,12 @@ export default function CourseDetailPage() {
                 </div>
               </section>
             ))}
+
+            <CourseReviewsSection
+              subjectId={course.subjectId}
+              lang={lang}
+              canWrite={isCourseUnlocked}
+            />
           </div>
         )}
       </div>
@@ -357,6 +379,8 @@ export default function CourseDetailPage() {
           lang={lang}
           onClose={() => setCheckoutOpen(false)}
           onOrderCreated={(orderId) => setPendingOrderId(orderId)}
+          onPurchased={() => void loadCourse()}
+          onStarsStarted={() => setAwaitingStarsReturn(true)}
         />
       )}
 

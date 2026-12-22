@@ -66,19 +66,19 @@ export default function AchievementCelebrationModal() {
       {/* Confetti celebration pieces */}
       <Confetti count={40} />
 
-      {/* ── Apple / Taphey Style Milestone Sheet (Full-height Scroll Container, Always Pristine) ── */}
+      {/* ── Milestone Sheet (No-shaffof semantik fon, ixcham tepa oraliq) ── */}
       <div
-        className="relative w-full sm:max-w-[440px] mx-auto rounded-t-[32px] sm:rounded-t-[36px] rounded-b-none bg-[#FAF9FC] dark:bg-[#0B0C10] text-gray-900 dark:text-white shadow-2xl dark:shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-y-auto max-h-[calc(100dvh-max(var(--safe-top,0px),24px))] flex flex-col overscroll-contain transition-colors"
+        className="relative w-full sm:max-w-[440px] mx-auto rounded-t-[32px] sm:rounded-t-[36px] rounded-b-none bg-psurface text-pfg shadow-2xl overflow-y-auto max-h-[calc(100dvh-max(var(--safe-top,0px),24px))] flex flex-col overscroll-contain transition-colors"
       >
 
-        {/* ── TOP HEADER (Transparent so math grid / kataklar show seamlessly to the top) ── */}
+        {/* ── TOP HEADER ── */}
         <div
           data-floating-controls
           className="pointer-events-none sticky top-[0px] /* safe-top: sheet header */ z-30 w-full shrink-0 bg-transparent pt-3 pb-1 px-4"
         >
           {/* Top Sheet Grab Handle */}
           <div data-drag-handle className="pointer-events-auto flex justify-center py-1 cursor-grab active:cursor-grabbing touch-none select-none">
-            <div data-drag-handle className="w-10 h-1 rounded-full bg-gray-300 dark:bg-white/20 mt-1 mb-4" />
+            <div data-drag-handle className="w-10 h-1 rounded-full bg-plineStrong mt-0.5 mb-1" />
           </div>
 
           <div className="flex items-center justify-between">
@@ -97,34 +97,32 @@ export default function AchievementCelebrationModal() {
         </div>
 
         {/* ── SCROLLABLE BODY CONTENT ── */}
-        <div className="relative z-10 px-5 pt-4 pb-8 flex flex-col items-center text-center">
+        <div className="relative z-10 px-5 pt-1 pb-8 flex flex-col items-center text-center">
           {/* ── 3D FLOATING ROTATABLE BADGE ── */}
           <MilestonePlaque3D
             achievement={currentBadge}
             unlocked={true}
-            className="my-2"
           />
 
           {/* Status Pill: Achieved */}
-          <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold shadow-2xs mt-3 bg-[#EBF3FF] dark:bg-[#002B5B] text-[#0066FF] dark:text-[#3894FF] border border-[#D0E2FF]/80 dark:border-[#004B99]/60">
-            <CheckCircle2 size={13} fill="currentColor" />
+          <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold mt-2 bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border border-[rgb(var(--p-primary-rgb)/0.25)]">
+            <CheckCircle2 size={13} />
             <span>{tt('achStatusAchieved')}</span>
           </div>
 
           {/* Big Bold Milestone Title */}
-          <h2 className="text-[25px] sm:text-[27px] font-bold text-gray-900 dark:text-white tracking-tight mt-2.5 leading-snug px-3">
+          <h2 className="text-[24px] sm:text-[26px] font-bold text-pfg tracking-tight mt-2.5 leading-snug px-3">
             {tt(currentBadge.titleKey)}
           </h2>
 
-          {/* Reward Subtitle — tanga GLOBAL CoinIcon bilan (endi emoji vizuali,
-              lekin bitta komponent orqali — butun ilova bir xil ko'rinadi) */}
-          <p className="mt-1 inline-flex flex-wrap items-center justify-center gap-1.5 text-[15px] font-semibold text-[#0066FF] dark:text-[#3894FF] sm:text-[16px]">
+          {/* Reward Subtitle */}
+          <p className="mt-1 inline-flex flex-wrap items-center justify-center gap-1.5 text-[15px] font-semibold text-pprimary sm:text-[16px]">
             <span className="tabular-nums">+{currentBadge.reward.xp} XP · +{currentBadge.reward.coins}</span>
             <CoinIcon size={17} />
           </p>
 
           {/* Description Paragraph */}
-          <p className="text-[14px] text-gray-500 dark:text-gray-400 max-w-[340px] mt-2 leading-relaxed px-4">
+          <p className="text-[14px] text-pmuted max-w-[340px] mt-1.5 leading-relaxed px-4">
             {tt(currentBadge.descKey)}
           </p>
 
