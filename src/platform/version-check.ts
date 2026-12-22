@@ -74,10 +74,7 @@ export async function getNativeAppVersion(): Promise<string | null> {
  */
 export async function fetchAppVersionInfo(apiBase: string): Promise<AppVersionInfo | null> {
   try {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 5000)
-    const res = await fetch(`${apiBase}/app-version`, { signal: controller.signal })
-    clearTimeout(timer)
+    const res = await fetch(`${apiBase}/app-version`, { signal: AbortSignal.timeout(5000) })
     if (!res.ok) return null
     return await res.json() as AppVersionInfo
   } catch {

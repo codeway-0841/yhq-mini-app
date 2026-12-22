@@ -62,6 +62,28 @@ function unlockScroll() {
   }
 }
 
+let inertLocks = 0
+function lockRootInert() {
+  if (inertLocks === 0) {
+    const root = document.getElementById('root')
+    if (root) {
+      root.inert = true
+      root.setAttribute('inert', '')
+    }
+  }
+  inertLocks++
+}
+function unlockRootInert() {
+  inertLocks = Math.max(0, inertLocks - 1)
+  if (inertLocks === 0) {
+    const root = document.getElementById('root')
+    if (root) {
+      root.inert = false
+      root.removeAttribute('inert')
+    }
+  }
+}
+
 const isTop = (id: symbol) => dialogStack[dialogStack.length - 1] === id
 
 function findScrollContainer(el: HTMLElement | null, stopEl: HTMLElement | null): HTMLElement | null {
@@ -159,6 +181,7 @@ export default function DialogOverlay({
     const id = idRef.current
     dialogStack.push(id)
     if (lockBodyScroll) lockScroll()
+    if (portal) lockRootInert()
     prevFocusRef.current = document.activeElement
 
     // Global navigation modal stack ro'yxatiga qo'shish (Telegram BackButton & Android hardware back uchun)
@@ -171,6 +194,7 @@ export default function DialogOverlay({
       const i = dialogStack.indexOf(id)
       if (i >= 0) dialogStack.splice(i, 1)
       if (lockBodyScroll) unlockScroll()
+      if (portal) unlockRootInert()
 
       if (closeTimerRef.current !== null) {
         window.clearTimeout(closeTimerRef.current)
@@ -181,7 +205,7 @@ export default function DialogOverlay({
       const prev = prevFocusRef.current
       if (prev instanceof HTMLElement && document.contains(prev)) prev.focus()
     }
-  }, [requestClose, lockBodyScroll])
+  }, [requestClose, lockBodyScroll, portal])
 
   // Escape — FAQAT eng yuqoridagi overlay (nested'da pastki yopilmaydi)
   useEffect(() => {

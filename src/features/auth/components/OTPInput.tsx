@@ -39,8 +39,18 @@ export default function OTPInput({
   const handleChange = (index: number, inputValue: string) => {
     if (disabled) return
 
-    // Only allow digits
-    const digit = inputValue.replace(/\D/g, '').slice(-1)
+    // Only allow digits; support multi-digit SMS autofill into the input
+    const cleaned = inputValue.replace(/\D/g, '')
+    if (cleaned.length > 1) {
+      const filled = cleaned.slice(0, length)
+      onChange(filled)
+      const focusIndex = Math.min(filled.length, length - 1)
+      inputsRef.current[focusIndex]?.focus()
+      setFocused(focusIndex)
+      return
+    }
+
+    const digit = cleaned.slice(-1)
 
     const newDigits = [...digits]
     newDigits[index] = digit || ' '
@@ -115,9 +125,9 @@ export default function OTPInput({
           ref={(el) => (inputsRef.current[index] = el)}
           type="text"
           inputMode="numeric"
-          autoComplete="one-time-code"
-          pattern="[0-9]"
-          maxLength={1}
+          autoComplete={index === 0 ? 'one-time-code' : 'off'}
+          pattern="[0-9]*"
+          maxLength={index === 0 ? length : 1}
           value={digit === ' ' ? '' : digit}
           onChange={(e) => handleChange(index, e.target.value)}
           onKeyDown={(e) => handleKeyDown(index, e)}

@@ -94,18 +94,12 @@ function assertChunk(raw: unknown): ChunkPayload {
 }
 
 async function fetchJson(url: string, token: string): Promise<unknown> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
-  try {
-    const res = await fetch(url, {
-      headers: { Authorization: `Bearer ${token}` },
-      signal: controller.signal,
-    })
-    if (!res.ok) throw new Error(`r2_http_${res.status}`)
-    return await res.json()
-  } finally {
-    clearTimeout(timer)
-  }
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  })
+  if (!res.ok) throw new Error(`r2_http_${res.status}`)
+  return await res.json()
 }
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {

@@ -488,7 +488,7 @@ export default function LoginPage() {
                 </>
               )}
 
-              {error && <p className="text-[12px] font-semibold text-pdanger">{error}</p>}
+              {error && <p role="alert" className="text-[12px] font-semibold text-pdanger">{error}</p>}
 
               {mode === 'login' && (
                 <button
@@ -534,7 +534,7 @@ export default function LoginPage() {
               />
 
               {error && (
-                <p className="text-[12px] font-semibold text-pdanger text-center animate-fadeIn">
+                <p role="alert" className="text-[12px] font-semibold text-pdanger text-center animate-fadeIn">
                   {error}
                 </p>
               )}

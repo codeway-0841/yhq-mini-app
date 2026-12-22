@@ -118,7 +118,9 @@ export default function LiveListPage() {
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') void handleCreate() }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) void handleCreate()
+                }}
                 placeholder={tt('liveCreatePlaceholder')}
                 maxLength={120}
                 className="h-11 min-w-0 rounded-2xl bg-psurface px-4 text-[15px] text-pfg outline-none placeholder:text-pmuted focus:ring-2 focus:ring-pprimary"

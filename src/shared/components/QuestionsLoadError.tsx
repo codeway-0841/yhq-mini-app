@@ -23,7 +23,7 @@ export default function QuestionsLoadError({ error, lang }: { error: string; lan
   const rateLimited = /429|too_many_requests/i.test(error)
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-8 text-center">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-8 text-center">
       <AlertTriangle size={40} strokeWidth={1.5} className="text-pwarning opacity-80" />
       <p className="font-display text-[17px] font-semibold text-pfg">{tt('qLoadFailed')}</p>
       <p className="max-w-[34ch] text-[13.5px] leading-relaxed text-pmuted">

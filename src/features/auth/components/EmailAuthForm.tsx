@@ -103,7 +103,7 @@ export default function EmailAuthForm({ mode, language, onSuccess, onToggleMode 
       )}
 
       {error && (
-        <p className="text-[12px] font-semibold text-pdanger animate-fadeIn">
+        <p role="alert" className="text-[12px] font-semibold text-pdanger animate-fadeIn">
           {error}
         </p>
       )}

@@ -61,7 +61,7 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProps, E
         // bo'lishi mumkin, shuning uchun bu ekran ui/ qatlamiga TAYANMAYDI.
         // Faqat CSS tokenlariga bog'lanadi (ular tema bilan birga ishlaydi).
         <div style={{
-          minHeight: '100vh',
+          minHeight: '100dvh',
           background: 'var(--theme-canvas)',
           display: 'flex',
           flexDirection: 'column',

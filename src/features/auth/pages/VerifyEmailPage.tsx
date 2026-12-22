@@ -47,7 +47,7 @@ export default function VerifyEmailPage() {
   }, [status, navigate])
 
   return (
-    <div className="min-h-screen bg-pcanvas flex items-center justify-center px-6">
+    <div className="min-h-dvh bg-pcanvas flex items-center justify-center px-6">
       <div className="w-full max-w-md">
         <div className="rounded-2xl bg-pcard p-8 text-center space-y-4 shadow-xs">
           {status === 'verifying' && (
