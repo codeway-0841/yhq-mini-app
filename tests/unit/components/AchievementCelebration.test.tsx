@@ -6,7 +6,9 @@ import { useAppStore } from '../../../src/shared/store/useAppStore'
 import { useDailyStore } from '../../../src/shared/store/useDailyStore'
 import { checkAndCelebrateAchievements } from '../../../src/shared/lib/achievement-detector'
 import AchievementCelebrationModal from '../../../src/shared/components/AchievementCelebrationModal'
+import AchievementDetailSheet from '../../../src/shared/components/AchievementDetailSheet'
 import { BadgeCard3D } from '../../../src/shared/components/BadgeCard3D'
+import { resetAccountState } from '../../../src/shared/store/account'
 import type { AchievementStats } from '../../../src/shared/api'
 
 // Mock haptics & sounds to avoid browser errors in test
@@ -160,5 +162,47 @@ describe('Senior Achievement Celebration & 3D Badges', () => {
       useDailyStore.setState({ celebrationStreak: null, celebrationMeta: null })
     })
     expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+
+  it('preview rejimida (Tantanani ko\'rish) tanga va XP qo\'shilmaydi', () => {
+    const ach = ACHIEVEMENTS.find((a) => a.id === 'correct100')!
+    useAchievementCelebrationStore.getState().triggerCelebration(ach, { preview: true })
+
+    render(<AchievementCelebrationModal />)
+
+    expect(screen.queryByRole('button', { name: /Mukofotni olish/i })).toBeNull()
+    const closeBtns = screen.getAllByRole('button', { name: /Yopish/i })
+    act(() => {
+      fireEvent.click(closeBtns[closeBtns.length - 1])
+    })
+
+    const store = useAppStore.getState()
+    expect(store.coins).toBe(50)
+    expect(store.xp).toBe(200)
+  })
+
+  it('qulflangan nishon DetailSheet da ulashish va tantanani ko\'rish tugmalarini yashiradi', () => {
+    const lockedAch = ACHIEVEMENTS.find((a) => a.id === 'correct25000')!
+    useAchievementCelebrationStore.getState().openDetailSheet(lockedAch, {
+      current: 120,
+      target: 25000,
+      unlocked: false,
+    })
+
+    render(<AchievementDetailSheet />)
+
+    expect(screen.queryByText(/Tantanani ko'rish/i)).toBeNull()
+    expect(screen.queryByRole('button', { name: /Do'stlarga ulashish/i })).toBeNull()
+  })
+
+  it('resetAccountState kivvi_celebrated_badges va celebration store ni tozalaydi', () => {
+    const ach = ACHIEVEMENTS.find((a) => a.id === 'correct100')!
+    localStorage.setItem('kivvi_celebrated_badges', JSON.stringify(['correct100']))
+    useAchievementCelebrationStore.getState().triggerCelebration(ach)
+
+    resetAccountState()
+
+    expect(localStorage.getItem('kivvi_celebrated_badges')).toBeNull()
+    expect(useAchievementCelebrationStore.getState().currentCelebration).toBeNull()
   })
 })

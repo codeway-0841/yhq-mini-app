@@ -1,7 +1,14 @@
 import { useState, useMemo, useCallback, useRef } from 'react'
 import { CheckCircle2, Lock } from 'lucide-react'
 import ModalShell from '../../../shared/components/ModalShell'
-import { ACHIEVEMENTS, isUnlocked, getBadgeUrl, type AchievementDef, type AchievementCategory } from '../../../shared/config/achievements'
+import {
+  ACHIEVEMENTS,
+  isUnlocked,
+  getBadgeUrl,
+  sortAchievementsByPriority,
+  type AchievementDef,
+  type AchievementCategory,
+} from '../../../shared/config/achievements'
 import { getFoilPreset } from '../../../shared/config/achievement-foil'
 import type { AchievementStats } from '../../../shared/api'
 import { type useT } from '../../../shared/i18n'
@@ -11,7 +18,7 @@ import { useAchievementCelebrationStore } from '../../../shared/store/useAchieve
 
 export type TabKey = 'all' | AchievementCategory
 
-/** Bitta yutuq kartasi (asl 2-ustunli ochiq nishon ko'rinishi + mobil/desktop foil jilosi) */
+/** Bitta yutuq kartasi (asl 2-ustunli ochiq nishon ko'rinishi + mobil/desktop foil jilosi + progress) */
 function AchievementCard({
   a,
   stats,
@@ -27,6 +34,7 @@ function AchievementCard({
   const btnRef = useRef<HTMLButtonElement>(null)
   const unlocked = isUnlocked(a, stats)
   const cur = Math.min(a.get(stats), a.target)
+  const pct = a.target > 0 ? Math.min(100, Math.round((cur / a.target) * 100)) : 0
   const badgeUrl = getBadgeUrl(a)
   const preset = getFoilPreset(a.tier, unlocked)
 
@@ -89,11 +97,11 @@ function AchievementCard({
                 : undefined
             }
           >
-            {/* Sokin tier metallik muhit nuri (mobilda ham ko'rinadi, ramka qo'shmaydi) */}
+            {/* Sokin tier metallik muhit nuri */}
             {unlocked && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-3 rounded-full blur-xl opacity-55 group-hover:opacity-85 transition-opacity duration-300"
+                className="pointer-events-none absolute inset-3 rounded-full blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-300"
                 style={{ backgroundColor: preset.ambientGlow }}
               />
             )}
@@ -108,7 +116,9 @@ function AchievementCard({
                 'relative z-10 w-full h-full object-contain pointer-events-none select-none transition-all duration-300',
                 unlocked
                   ? 'drop-shadow-[0_10px_18px_rgba(0,0,0,0.16)]'
-                  : 'grayscale opacity-35 contrast-75 brightness-95',
+                  : pct >= 50
+                    ? 'grayscale opacity-55 contrast-90 brightness-95'
+                    : 'grayscale opacity-35 contrast-75 brightness-95',
               )}
             />
 
@@ -116,13 +126,13 @@ function AchievementCard({
             {unlocked && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-2 z-20 overflow-hidden rounded-full opacity-40 motion-reduce:hidden"
+                className="pointer-events-none absolute inset-2 z-20 overflow-hidden rounded-full opacity-45 motion-reduce:hidden"
               >
                 <div
                   className="w-1/2 h-full -skew-x-12 animate-[shimmer_4.5s_infinite_ease-in-out]"
                   style={{
                     animationDelay: `${(index % 6) * 0.65}s`,
-                    background: `linear-gradient(90deg, transparent 0%, ${preset.foilHighlightHex}88 50%, transparent 100%)`,
+                    background: `linear-gradient(90deg, transparent 0%, ${preset.foilHighlightHex}90 50%, transparent 100%)`,
                   }}
                 />
               </div>
@@ -145,20 +155,32 @@ function AchievementCard({
         {tt(a.titleKey)}
       </p>
 
-      {/* Holat: Erishildi yoki Qulf + progress */}
-      <div className="mt-1 flex items-center justify-center gap-1 text-[12px] font-semibold">
-        {unlocked ? (
-          <>
-            <CheckCircle2 size={13} className="text-pprimary" />
-            <span className="text-pprimary">{tt('achStatusAchieved')}</span>
-          </>
-        ) : (
-          <>
-            <Lock size={12} className="text-pmuted" />
-            <span className="text-pmuted tabular-nums">
-              {cur} / {a.target}
-            </span>
-          </>
+      {/* Holat: Erishildi (tier foil aksent nuqtasi bilan) yoki Qulf + ixcham progress */}
+      <div className="mt-1 flex flex-col items-center justify-center w-full max-w-[132px]">
+        <div className="flex items-center justify-center gap-1 text-[12px] font-semibold">
+          {unlocked ? (
+            <>
+              <CheckCircle2 size={13} style={{ color: preset.foilHex }} />
+              <span className="text-pprimary">{tt('achStatusAchieved')}</span>
+            </>
+          ) : (
+            <>
+              <Lock size={11.5} className="text-pmuted shrink-0" />
+              <span className="text-pmuted tabular-nums">
+                {cur} / {a.target}
+              </span>
+            </>
+          )}
+        </div>
+
+        {/* Faqat aktiv progressi bor qulflangan nishonlarda motivatsion mini-bar */}
+        {!unlocked && pct > 0 && (
+          <div className="mt-1 h-1 w-20 rounded-full bg-pline overflow-hidden">
+            <div
+              className="h-full rounded-full bg-pprimary transition-[width] duration-500"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
         )}
       </div>
     </button>
@@ -166,8 +188,8 @@ function AchievementCard({
 }
 
 /**
- * AchievementsScreen — profildagi "Nishonlar" yoki "Marralar" bosilganda
- * ochiladigan kolleksiya ekrani: 2-ustunli katta nishonlar va umumiy progress.
+ * AchievementsScreen — profildagi "Nishonlar" bosilganda ochiladigan
+ * Brilliant 1:1 kolleksiya ekrani: aqlli saralangan 2-ustunli nishonlar va progress.
  */
 export default function AchievementsScreen({
   stats,
@@ -193,15 +215,15 @@ export default function AchievementsScreen({
     return tabAchievements.filter((a) => isUnlocked(a, stats)).length
   }, [tabAchievements, stats])
 
-  // Tartiblash: erishilganlari oldinda, qulflanganlari ortda
+  // Aqlli saralash: 1) Ochilganlar (yuqori tier oldinda) -> 2) Eng yaqin qolganlar (% bo'yicha)
   const sorted = useMemo(() => {
-    return [...tabAchievements].sort((a, b) => Number(isUnlocked(b, stats)) - Number(isUnlocked(a, stats)))
+    return sortAchievementsByPriority(tabAchievements, stats)
   }, [tabAchievements, stats])
 
-  // Keyingi zabt etilmagan marra
+  // Eng yaqin keyingi marra/nishon (saralangan ro'yxatdan birinchi qulflangani!)
   const nextTarget = useMemo(() => {
-    return tabAchievements.find((a) => !isUnlocked(a, stats))
-  }, [tabAchievements, stats])
+    return sorted.find((a) => !isUnlocked(a, stats))
+  }, [sorted, stats])
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'all', label: tt('tabAll') },
@@ -212,6 +234,10 @@ export default function AchievementsScreen({
   const totalMetric = stats.totalCorrect ?? 0
   const formattedMetric = new Intl.NumberFormat('fr-FR').format(totalMetric)
   const pct = Math.min(100, Math.round((unlockedCount / Math.max(tabAchievements.length, 1)) * 100))
+
+  const summaryHeroValue = activeTab === 'badge' ? String(unlockedCount) : formattedMetric
+  const summaryHeroLabel =
+    activeTab === 'badge' ? tt('achUnlockedBadgesLabel') : tt('achCorrectAnswersLabel')
 
   const content = (
     <ModalShell
@@ -226,7 +252,7 @@ export default function AchievementsScreen({
       bodyClassName="px-4"
     >
       {/* Tab Controls (Barchasi | Marralar | Nishonlar) */}
-      <div className="mb-3 flex items-center rounded-xl bg-pcard p-1">
+      <div className="mb-3 flex items-center rounded-2xl bg-pcard p-1">
         {tabs.map((t) => {
           const isSelected = activeTab === t.key
           return (
@@ -238,7 +264,7 @@ export default function AchievementsScreen({
                 setActiveTab(t.key)
               }}
               className={cn(
-                'flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold transition-all duration-150 cursor-pointer text-center',
+                'flex-1 rounded-xl py-1.5 text-[12.5px] font-semibold transition-all duration-150 cursor-pointer text-center',
                 isSelected
                   ? 'bg-psurface text-pfg shadow-xs font-bold'
                   : 'text-pmuted hover:text-pfg',
@@ -252,15 +278,15 @@ export default function AchievementsScreen({
 
       {/* Scrollable Container */}
       <div className="pb-6">
-        {/* ── TOP STATS / SUMMARY CARD (Semantik KIVVI tokenlari bilan) ── */}
-        <div className="mt-1 mb-5 rounded-2xl bg-pcard p-4 sm:p-5">
+        {/* ── TOP STATS / SUMMARY CARD (Brilliant 1:1 bg-pcard) ── */}
+        <div className="mt-1 mb-5 rounded-3xl bg-pcard p-4 sm:p-5 shadow-xs">
           <div className="flex items-start justify-between">
             <div>
-              <span className="text-[28px] font-extrabold text-pfg tracking-tight tabular-nums leading-none">
-                {formattedMetric}
+              <span className="font-display text-[28px] font-extrabold text-pfg tracking-tight tabular-nums leading-none">
+                {summaryHeroValue}
               </span>
-              <p className="text-xs font-medium text-pmuted mt-1">
-                {tt('achCorrectAnswersLabel')}
+              <p className="text-xs font-medium text-pmuted mt-1.5">
+                {summaryHeroLabel}
               </p>
             </div>
             <div className="text-right">
@@ -271,14 +297,14 @@ export default function AchievementsScreen({
           </div>
 
           {/* Progress Bar */}
-          <div className="h-1.5 w-full bg-pline rounded-full mt-3 overflow-hidden">
+          <div className="h-2 w-full bg-pline rounded-full mt-3.5 overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700 bg-pprimary"
               style={{ width: `${pct}%` }}
             />
           </div>
 
-          {/* Next Milestone Meta */}
+          {/* Next Closest Target Meta */}
           <div className="flex items-center justify-between gap-2 mt-2.5 text-[11.5px] font-medium text-pmuted">
             <span className="truncate">
               {nextTarget
@@ -286,7 +312,7 @@ export default function AchievementsScreen({
                 : tt('achAllCompleted')}
             </span>
             {nextTarget && (
-              <span className="tabular-nums shrink-0">
+              <span className="tabular-nums shrink-0 font-semibold text-pprimary">
                 {tt('achRemainingShort').replace(
                   '{count}',
                   String(Math.max(0, nextTarget.target - Math.min(nextTarget.get(stats), nextTarget.target))),
@@ -298,7 +324,7 @@ export default function AchievementsScreen({
 
         {/* Section Sarlavhasi */}
         <div className="flex items-center justify-between px-1 mb-3">
-          <h3 className="text-[18px] font-bold text-pfg tracking-tight">
+          <h3 className="font-display text-[18px] font-bold text-pfg tracking-tight">
             {tt('achCollectionTitle')}
           </h3>
           <span className="text-xs font-medium text-pmuted tabular-nums">

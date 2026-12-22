@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ACHIEVEMENTS, isUnlocked } from '../../../src/shared/config/achievements'
+import { ACHIEVEMENTS, isUnlocked, sortAchievementsByPriority } from '../../../src/shared/config/achievements'
 import type { AchievementStats } from '../../../src/shared/api'
 
 describe('Achievements Unlocking Logic', () => {
@@ -74,5 +74,32 @@ describe('Achievements Unlocking Logic', () => {
 
     expect(isUnlocked(achStreak, { ...baseStats, bestStreak: 6 })).toBe(false)
     expect(isUnlocked(achStreak, { ...baseStats, bestStreak: 7 })).toBe(true)
+  })
+
+  it('achievementCollector haqiqiy ochilgan yutuqlar sonini sanaydi (totalCorrect/250 emas)', () => {
+    const collector = ACHIEVEMENTS.find((a) => a.id === 'achievementCollector')!
+    expect(collector).toBeDefined()
+
+    // 5000 ta to'g'ri javob bo'lsa ham jami ochilgan yutuqlar 20 taga yetmasa — qulflangan!
+    const stats5k: AchievementStats = { ...baseStats, totalCorrect: 5000 }
+    expect(collector.get(stats5k)).toBeLessThan(20)
+    expect(isUnlocked(collector, stats5k)).toBe(false)
+  })
+
+  it('sortAchievementsByPriority ochilgan yuqori tierlarni va eng yaqin (%) qulflanganlarni oldinga qo\'yadi', () => {
+    const s: AchievementStats = {
+      ...baseStats,
+      totalCorrect: 100, // correct100 (bronze) + speedMaster (silver) ochiladi
+      totalFixed: 90,    // errorHunter 90% (90/100)
+      octagonWins: 2,    // winStreak10 20% (2/10)
+    }
+    const sorted = sortAchievementsByPriority(ACHIEVEMENTS, s)
+
+    // Ochilgan silver (speedMaster) bronze (correct100) dan oldin turadi
+    expect(sorted[0].id).toBe('speedMaster')
+    expect(sorted[1].id).toBe('correct100')
+    // Qulflanganlardan 90% bo'lgan errorHunter birinchi qulflangan o'rinda turadi
+    const firstLocked = sorted.find((a) => !isUnlocked(a, s))!
+    expect(firstLocked.id).toBe('errorHunter')
   })
 })

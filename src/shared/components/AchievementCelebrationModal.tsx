@@ -4,6 +4,7 @@ import { CheckCircle2, ArrowRight } from 'lucide-react'
 import { useAchievementCelebrationStore } from '../store/useAchievementCelebrationStore'
 import { useAppStore } from '../store/useAppStore'
 import { useDailyStore } from '../store/useDailyStore'
+import { getFoilPreset } from '../config/achievement-foil'
 import { useT } from '../i18n'
 import { playSound } from '../lib/sounds'
 import { haptics } from '../../platform/haptics'
@@ -15,6 +16,7 @@ import { MilestonePlaque3D } from './MilestonePlaque3D'
 export default function AchievementCelebrationModal() {
   const currentBadge = useAchievementCelebrationStore((s) => s.currentCelebration)
   const unlockedQueue = useAchievementCelebrationStore((s) => s.unlockedQueue)
+  const isPreview = useAchievementCelebrationStore((s) => s.isPreviewCelebration)
   const dismissCurrent = useAchievementCelebrationStore((s) => s.dismissCurrent)
   const streakModalOpen = useDailyStore((s) => s.celebrationStreak !== null)
   const lang = useAppStore((s) => s.settings.language)
@@ -29,8 +31,16 @@ export default function AchievementCelebrationModal() {
     haptics.achievement()
   }, [currentBadge, streakModalOpen])
 
-  const handleClaim = useCallback(() => {
+  const handleAction = useCallback(() => {
     if (!currentBadge || isClaiming) return
+
+    // Preview rejimida ("Tantanani ko'rish") soxta tanga/XP qo'shilmaydi!
+    if (isPreview) {
+      haptics.selection()
+      dismissCurrent()
+      return
+    }
+
     setIsClaiming(true)
     playSound('coins')
     haptics.success()
@@ -45,13 +55,14 @@ export default function AchievementCelebrationModal() {
       setIsClaiming(false)
       dismissCurrent()
     }, 280)
-  }, [currentBadge, isClaiming, dismissCurrent])
+  }, [currentBadge, isClaiming, isPreview, dismissCurrent])
 
-  
   if (!currentBadge || streakModalOpen) return null
   if (typeof document === 'undefined') return null
 
   const totalCount = unlockedQueue.length + 1
+  const preset = getFoilPreset(currentBadge.tier, true)
+  const tierLabel = lang === 'ru' ? preset.label.ru : preset.label.uz
 
   return (
     <DialogOverlay
@@ -66,11 +77,10 @@ export default function AchievementCelebrationModal() {
       {/* Confetti celebration pieces */}
       <Confetti count={40} />
 
-      {/* ── Milestone Sheet (No-shaffof semantik fon, ixcham tepa oraliq) ── */}
+      {/* ── Milestone Sheet (No-shaffof semantik fon, Brilliant 1:1 CTA) ── */}
       <div
         className="relative w-full sm:max-w-[440px] mx-auto rounded-t-[32px] sm:rounded-t-[36px] rounded-b-none bg-psurface text-pfg shadow-2xl overflow-y-auto max-h-[calc(100dvh-max(var(--safe-top,0px),24px))] flex flex-col overscroll-contain transition-colors"
       >
-
         {/* ── TOP HEADER ── */}
         <div
           data-floating-controls
@@ -98,20 +108,29 @@ export default function AchievementCelebrationModal() {
 
         {/* ── SCROLLABLE BODY CONTENT ── */}
         <div className="relative z-10 px-5 pt-1 pb-8 flex flex-col items-center text-center">
-          {/* ── 3D FLOATING ROTATABLE BADGE ── */}
+          {/* ── 3D FLOATING ROTATABLE BADGE (Hero Entrance + Gold Foil) ── */}
           <MilestonePlaque3D
             achievement={currentBadge}
             unlocked={true}
           />
 
-          {/* Status Pill: Achieved */}
-          <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold mt-2 bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border border-[rgb(var(--p-primary-rgb)/0.25)]">
-            <CheckCircle2 size={13} />
-            <span>{tt('achStatusAchieved')}</span>
+          {/* Status + Tier Pill Row */}
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border border-[rgb(var(--p-primary-rgb)/0.25)]">
+              <CheckCircle2 size={13} />
+              <span>{tt('achStatusAchieved')}</span>
+            </div>
+
+            <span
+              className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-extrabold tracking-wider bg-pcard"
+              style={{ color: preset.foilHex }}
+            >
+              {tierLabel}
+            </span>
           </div>
 
           {/* Big Bold Milestone Title */}
-          <h2 className="text-[24px] sm:text-[26px] font-bold text-pfg tracking-tight mt-2.5 leading-snug px-3">
+          <h2 className="font-display text-[24px] sm:text-[26px] font-bold text-pfg tracking-tight mt-2.5 leading-snug px-3">
             {tt(currentBadge.titleKey)}
           </h2>
 
@@ -126,21 +145,21 @@ export default function AchievementCelebrationModal() {
             {tt(currentBadge.descKey)}
           </p>
 
-          {/* Claim Reward Button */}
+          {/* Brilliant 1:1 Primary CTA Button */}
           <div className="mt-6 w-full max-w-[370px] flex flex-col gap-2">
             <Button
               type="button"
-              variant="secondary"
+              variant={isPreview ? 'secondary' : 'primary'}
               block
               size="lg"
-              onClick={handleClaim}
+              onClick={handleAction}
               disabled={isClaiming}
               loading={isClaiming}
               className="h-14 font-black text-[16px] tracking-wide"
             >
-              <span>{tt('achClaimReward')}</span>
-              {totalCount > 1 && (
-                <span className="ml-1 text-xs opacity-80 flex items-center gap-0.5">
+              <span>{isPreview ? tt('close') : tt('achClaimReward')}</span>
+              {!isPreview && totalCount > 1 && (
+                <span className="ml-1 text-xs opacity-90 flex items-center gap-0.5">
                   <ArrowRight size={13} />
                   (1/{totalCount})
                 </span>

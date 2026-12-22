@@ -19,6 +19,7 @@ import { useServerTestSessionStore } from './useServerTestSessionStore'
 import { emitAccountReset }    from '../lib/account-events'
 import { invalidateLeaderboardCache } from '../lib/leaderboard-cache'
 import { invalidateAchievementsCache } from '../lib/achievements-cache'
+import { useAchievementCelebrationStore } from './useAchievementCelebrationStore'
 
 /**
  * Account-scoped persist kalitlari — account switch'da disk'dan ham o'chiriladi.
@@ -48,6 +49,8 @@ export const ACCOUNT_STORAGE_KEYS = [
   // "Sharh yozdim / keyinroq" holati (shared/store/useReviewPromptStore) —
   // aynan shu akkaunt haqidagi ma'lumot, keyingi akkauntga o'tmasligi shart
   'yhq-review-prompt',
+  // Nishonlangan yutuqlar ro'yxati — boshqa akkauntga o'tganda tozalanishi shart
+  'kivvi_celebrated_badges',
 ] as const
 
 /**
@@ -77,6 +80,7 @@ export function resetAccountState(): void {
   useServerTestSessionStore.getState().clear()
   invalidateLeaderboardCache() // isYou bayroqlari yangi account'niki bo'lsin
   invalidateAchievementsCache()
+  useAchievementCelebrationStore.getState().resetAccount()
   // P1-6: in-memory user-scoped store'lar (masalan math-board sessiyasi) —
   // localStorage tozalash yetmaydi, feature'lar shu event'ga obuna.
   emitAccountReset()

@@ -67,9 +67,53 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'streak30',             icon: CheckCircle2, badgeImage: '/badges/badge-streak-7.webp',        color: '#b45309', category: 'badge', tier: 'gold',   titleKey: 'ach30DayStreak',          descKey: 'ach30DayStreakDesc',          target: 30,    reward: { xp: 600, coins: 120 },  rarityPercent: 7.8, get: (s) => s.bestStreak },
   { id: 'allSubjectsMaster',    icon: CheckCircle2, badgeImage: '/badges/badge-all-subjects-80.webp', color: '#059669', category: 'badge', tier: 'gold',   titleKey: 'achAllSubjectsMaster',    descKey: 'achAllSubjectsMasterDesc',    target: 3,     reward: { xp: 750, coins: 150 },  rarityPercent: 6.5, get: (s) => s.subjectAccuracy?.filter((x) => x.answered >= 20).length ?? 0 },
   { id: 'errorHunter',          icon: CheckCircle2, badgeImage: '/badges/badge-target-accuracy.webp', color: '#dc2626', category: 'badge', tier: 'silver', titleKey: 'achErrorHunter',          descKey: 'achErrorHunterDesc',          target: 100,   reward: { xp: 300, coins: 50 },   rarityPercent: 14,  get: (s) => s.totalFixed },
-  { id: 'achievementCollector', icon: CheckCircle2, badgeImage: '/badges/badge-octagon-10.webp',      color: '#2563eb', category: 'badge', tier: 'mythic', titleKey: 'achAchievementCollector', descKey: 'achAchievementCollectorDesc', target: 20,    reward: { xp: 1500, coins: 300 }, rarityPercent: 2.1, get: (s) => s.totalCorrect >= 5000 ? 20 : Math.floor(s.totalCorrect / 250) },
+  { id: 'achievementCollector', icon: CheckCircle2, badgeImage: '/badges/badge-octagon-10.webp',      color: '#2563eb', category: 'badge', tier: 'mythic', titleKey: 'achAchievementCollector', descKey: 'achAchievementCollectorDesc', target: 20,    reward: { xp: 1500, coins: 300 }, rarityPercent: 2.1, get: (s) => countUnlockedExcludingCollector(s) },
   { id: 'kivviLegend',          icon: CheckCircle2, badgeImage: '/badges/badge-kivvi-master.webp',    color: '#d97706', category: 'badge', tier: 'mythic', titleKey: 'achKivviLegend',          descKey: 'achKivviLegendDesc',          target: 50000, reward: { xp: 3500, coins: 777 }, rarityPercent: 0.4, get: (s) => s.totalCorrect },
 ]
+
+function countUnlockedExcludingCollector(s: AchievementStats): number {
+  let count = 0
+  for (const a of ACHIEVEMENTS) {
+    if (a.id === 'achievementCollector') continue
+    if (a.get(s) >= a.target) count++
+  }
+  return count
+}
+
+export const TIER_ORDER: Record<AchievementTier, number> = {
+  mythic: 4,
+  gold: 3,
+  silver: 2,
+  bronze: 1,
+}
+
+/**
+ * Yutuqlarni aqlli tartiblash:
+ *  1) Ochilganlar oldinda (eng yuqori tier -> kattaroq target)
+ *  2) Qulflanganlar bajarilish foizi (%) kamayish tartibida -> kichikroq target oldinda
+ */
+export function sortAchievementsByPriority(
+  items: readonly AchievementDef[],
+  stats: AchievementStats | null,
+): AchievementDef[] {
+  if (!stats) return [...items]
+  return [...items].sort((a, b) => {
+    const aUn = isUnlocked(a, stats)
+    const bUn = isUnlocked(b, stats)
+    if (aUn !== bUn) return Number(bUn) - Number(aUn)
+
+    if (aUn && bUn) {
+      const tierDiff = TIER_ORDER[b.tier] - TIER_ORDER[a.tier]
+      if (tierDiff !== 0) return tierDiff
+      return b.target - a.target
+    }
+
+    const aPct = a.target > 0 ? Math.min(1, a.get(stats) / a.target) : 0
+    const bPct = b.target > 0 ? Math.min(1, b.get(stats) / b.target) : 0
+    if (Math.abs(bPct - aPct) > 0.001) return bPct - aPct
+    return a.target - b.target
+  })
+}
 
 export const MILESTONES = ACHIEVEMENTS.filter((a) => a.category === 'milestone')
 export const BADGES = ACHIEVEMENTS.filter((a) => a.category === 'badge')

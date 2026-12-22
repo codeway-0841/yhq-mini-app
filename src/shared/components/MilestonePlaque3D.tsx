@@ -36,15 +36,28 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
   const lang = useAppStore((s) => s.settings.language)
   const tt = useT(lang)
 
-  const [isDragging, setIsDragging] = useState(false)
   const [shaderReady, setShaderReady] = useState(false)
   const [shaderFailed, setShaderFailed] = useState(false)
 
+  const containerRef = useRef<HTMLDivElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const rotRef = useRef({ x: 0, y: 0 })
   const targetRotRef = useRef({ x: 0, y: 0 })
-  const dragStartRef = useRef({ x: 0, y: 0, startRotX: 0, startRotY: 0 })
-  const draggingRef = useRef(false)
+  const dragRef = useRef<{
+    active: boolean
+    pointerId: number | null
+    startX: number
+    startY: number
+    startRotX: number
+    startRotY: number
+  }>({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    startRotX: 0,
+    startRotY: 0,
+  })
   const hasInteractedRef = useRef(false)
   const animFrameRef = useRef<number | null>(null)
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -54,99 +67,159 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
   const isCompleted = progress ? progress.unlocked : unlocked
   const preset = getFoilPreset(achievement.tier, isCompleted)
 
-  // Reset shader state when badgeUrl changes
   useEffect(() => {
     setShaderReady(false)
     setShaderFailed(false)
   }, [badgeUrl])
 
-  const applyTransform = useCallback((rx: number, ry: number) => {
-    const el = rootRef.current
-    if (!el) return
-    el.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
-  }, [])
-
-  // Sokin nafas oluvchi 3D tebranish (gorizontal Y + juda yumshoq X — hech qachon pastga osilmaydi)
+  // Yagona 60fps animatsiya sikli: kirish sweep + drag + nafas oluvchi tebranish
   useEffect(() => {
     const reducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
+    // Hero Entrance: ochilgan nishon -24deg burchakdan kirib kelib, birlamchi Gold Foil chaqnash beradi
+    let entranceScale = isCompleted && !reducedMotion ? 0.84 : 1
+    if (isCompleted && !reducedMotion) {
+      rotRef.current = { x: 6, y: -24 }
+      targetRotRef.current = { x: 0, y: 0 }
+    } else {
+      rotRef.current = { x: 0, y: 0 }
+      targetRotRef.current = { x: 0, y: 0 }
+    }
+
     let t = 0
     const animate = () => {
-      if (!document.hidden && !draggingRef.current) {
-        if (!hasInteractedRef.current && !reducedMotion) {
+      if (!document.hidden) {
+        if (!dragRef.current.active && !hasInteractedRef.current && !reducedMotion) {
           t += 0.022
           targetRotRef.current.y = Math.sin(t) * 16
           targetRotRef.current.x = Math.sin(t * 0.65) * 3.5
         }
-        rotRef.current.x += (targetRotRef.current.x - rotRef.current.x) * 0.12
-        rotRef.current.y += (targetRotRef.current.y - rotRef.current.y) * 0.12
-        applyTransform(rotRef.current.x, rotRef.current.y)
+
+        const ease = dragRef.current.active ? 0.35 : 0.12
+        rotRef.current.x += (targetRotRef.current.x - rotRef.current.x) * ease
+        rotRef.current.y += (targetRotRef.current.y - rotRef.current.y) * ease
+        entranceScale += (1 - entranceScale) * 0.14
+
+        const el = rootRef.current
+        if (el) {
+          el.style.transform = `scale3d(${entranceScale.toFixed(3)}, ${entranceScale.toFixed(3)}, 1) rotateX(${rotRef.current.x.toFixed(2)}deg) rotateY(${rotRef.current.y.toFixed(2)}deg)`
+        }
       }
       animFrameRef.current = requestAnimationFrame(animate)
     }
 
-    applyTransform(0, 0)
     animFrameRef.current = requestAnimationFrame(animate)
-
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
       if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
     }
-  }, [applyTransform])
+  }, [achievement.id, isCompleted])
 
-  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+  // Mobil touch + desktop mouse uchun window-level drag boshqaruvi
+  // (barmoq elementdan chiqib ketsa yoki scroll aralashsa ham qotib qolmaydi)
+  useEffect(() => {
     if (!interactive) return
-    if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
-    draggingRef.current = true
-    hasInteractedRef.current = true
-    setIsDragging(true)
-    dragStartRef.current = {
-      x: e.clientX,
-      y: e.clientY,
-      startRotX: rotRef.current.x,
-      startRotY: rotRef.current.y,
+    const container = containerRef.current
+    if (!container) return
+
+    const endDrag = () => {
+      if (!dragRef.current.active) return
+      dragRef.current.active = false
+      dragRef.current.pointerId = null
+      targetRotRef.current.x = 0
+      targetRotRef.current.y = 0
+
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
+      resetTimerRef.current = setTimeout(() => {
+        hasInteractedRef.current = false
+      }, 1200)
     }
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId)
-    } catch {
-      // ignore
+
+    const onWindowPointerMove = (e: PointerEvent) => {
+      const d = dragRef.current
+      if (!d.active) return
+      if (d.pointerId !== null && e.pointerId !== d.pointerId) return
+
+      const dx = e.clientX - d.startX
+      const dy = e.clientY - d.startY
+      targetRotRef.current.y = Math.max(-38, Math.min(38, d.startRotY + dx * 0.45))
+      targetRotRef.current.x = Math.max(-18, Math.min(18, d.startRotX - dy * 0.22))
+    }
+
+    const onWindowPointerUp = (e: PointerEvent) => {
+      const d = dragRef.current
+      if (!d.active) return
+      if (d.pointerId !== null && e.pointerId !== d.pointerId) return
+      endDrag()
+    }
+
+    // Touch WebView / Telegram da gorizontal surishni scroll yoki back-gesture olib qo'ymasligi uchun
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return
+      const touch = e.touches[0]
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
+      hasInteractedRef.current = true
+      dragRef.current = {
+        active: true,
+        pointerId: null,
+        startX: touch.clientX,
+        startY: touch.clientY,
+        startRotX: rotRef.current.x,
+        startRotY: rotRef.current.y,
+      }
+    }
+
+    const onTouchMove = (e: TouchEvent) => {
+      const d = dragRef.current
+      if (!d.active || e.touches.length !== 1) return
+      e.preventDefault()
+      const touch = e.touches[0]
+      const dx = touch.clientX - d.startX
+      const dy = touch.clientY - d.startY
+      targetRotRef.current.y = Math.max(-38, Math.min(38, d.startRotY + dx * 0.48))
+      targetRotRef.current.x = Math.max(-18, Math.min(18, d.startRotX - dy * 0.22))
+    }
+
+    const onTouchEnd = () => endDrag()
+
+    window.addEventListener('pointermove', onWindowPointerMove, { passive: true })
+    window.addEventListener('pointerup', onWindowPointerUp, { passive: true })
+    window.addEventListener('pointercancel', onWindowPointerUp, { passive: true })
+    window.addEventListener('blur', endDrag)
+
+    container.addEventListener('touchstart', onTouchStart, { passive: true })
+    container.addEventListener('touchmove', onTouchMove, { passive: false })
+    container.addEventListener('touchend', onTouchEnd, { passive: true })
+    container.addEventListener('touchcancel', onTouchEnd, { passive: true })
+
+    return () => {
+      window.removeEventListener('pointermove', onWindowPointerMove)
+      window.removeEventListener('pointerup', onWindowPointerUp)
+      window.removeEventListener('pointercancel', onWindowPointerUp)
+      window.removeEventListener('blur', endDrag)
+
+      container.removeEventListener('touchstart', onTouchStart)
+      container.removeEventListener('touchmove', onTouchMove)
+      container.removeEventListener('touchend', onTouchEnd)
+      container.removeEventListener('touchcancel', onTouchEnd)
     }
   }, [interactive])
 
-  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current) return
-    const dx = e.clientX - dragStartRef.current.x
-    const dy = e.clientY - dragStartRef.current.y
-
-    const nextY = Math.max(-36, Math.min(36, dragStartRef.current.startRotY + dx * 0.42))
-    const nextX = Math.max(-16, Math.min(16, dragStartRef.current.startRotX - dy * 0.22))
-
-    rotRef.current.x = nextX
-    rotRef.current.y = nextY
-    targetRotRef.current.x = nextX
-    targetRotRef.current.y = nextY
-    applyTransform(nextX, nextY)
-  }, [applyTransform])
-
-  const handlePointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current) return
-    draggingRef.current = false
-    setIsDragging(false)
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId)
-    } catch {
-      // ignore
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (!interactive || e.pointerType === 'touch') return
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
+    hasInteractedRef.current = true
+    dragRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startRotX: rotRef.current.x,
+      startRotY: rotRef.current.y,
     }
-
-    targetRotRef.current.x = 0
-    targetRotRef.current.y = 0
-
-    resetTimerRef.current = setTimeout(() => {
-      hasInteractedRef.current = false
-    }, 1200)
-  }, [])
+  }, [interactive])
 
   const handleShaderReady = useCallback(() => setShaderReady(true), [])
   const handleShaderFallback = useCallback(() => {
@@ -156,17 +229,15 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
 
   return (
     <div
+      ref={containerRef}
       data-no-swipe
       className={cn(
-        'relative flex flex-col items-center justify-center select-none touch-none py-2',
+        'relative flex w-full flex-col items-center justify-center select-none touch-none py-2',
         interactive && 'cursor-grab active:cursor-grabbing',
         className,
       )}
       style={{ perspective: '900px', WebkitPerspective: '900px' }}
       onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
     >
       {/* ── PLAQUE & ORBIT ANCHOR (Ixcham 216x224 — markazda turadi, pastga osilmaydi) ── */}
       <div className="relative flex items-center justify-center" style={{ width: 216, height: 224 }}>
@@ -197,7 +268,6 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
           className="w-full h-full relative"
           style={{
             transformStyle: 'preserve-3d',
-            transition: isDragging ? 'none' : undefined,
             willChange: 'transform',
           }}
         >
@@ -269,6 +339,21 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
                     !isCompleted && 'grayscale opacity-40 contrast-80 brightness-100',
                   )}
                 />
+
+                {/* CORS / non-WebGL fallback holatida ham ishlaydigan toza diagonal foil jilosi */}
+                {isCompleted && (!shaderReady || shaderFailed) && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-4 overflow-hidden rounded-full opacity-55 motion-reduce:hidden"
+                  >
+                    <div
+                      className="w-1/2 h-full -skew-x-12 animate-[shimmer_3.6s_infinite_ease-in-out]"
+                      style={{
+                        background: `linear-gradient(90deg, transparent 0%, ${preset.foilHighlightHex}aa 50%, transparent 100%)`,
+                      }}
+                    />
+                  </div>
+                )}
               </div>
             ) : (
               <div className="size-40 rounded-3xl bg-pprimary flex items-center justify-center text-white text-5xl font-black">

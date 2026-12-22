@@ -1,11 +1,17 @@
 import { useMemo } from 'react'
 import { ChevronRight, Check } from 'lucide-react'
-import { MILESTONES, isUnlocked, getBadgeUrl, type AchievementDef } from '../../../shared/config/achievements'
+import {
+  ACHIEVEMENTS,
+  isUnlocked,
+  getBadgeUrl,
+  sortAchievementsByPriority,
+  type AchievementDef,
+} from '../../../shared/config/achievements'
+import { getFoilPreset } from '../../../shared/config/achievement-foil'
 import type { AchievementStats } from '../../../shared/api'
 import { type useT } from '../../../shared/i18n'
 import { cn } from '../../../shared/lib/cn'
 import { haptics } from '../../../platform/haptics'
-
 import { useAchievementCelebrationStore } from '../../../shared/store/useAchievementCelebrationStore'
 
 interface MilestonesPreviewSectionProps {
@@ -26,7 +32,9 @@ function MilestonePreviewItem({
   const openDetailSheet = useAchievementCelebrationStore((s) => s.openDetailSheet)
   const unlocked = stats ? isUnlocked(a, stats) : false
   const cur = stats ? Math.min(a.get(stats), a.target) : 0
+  const pct = a.target > 0 ? Math.min(100, Math.round((cur / a.target) * 100)) : 0
   const badgeUrl = getBadgeUrl(a)
+  const preset = getFoilPreset(a.tier, unlocked)
 
   const handleClick = () => {
     haptics.selection()
@@ -38,13 +46,21 @@ function MilestonePreviewItem({
       type="button"
       onClick={handleClick}
       aria-label={`${tt(a.titleKey)}, ${unlocked ? tt('achStatusUnlocked') : `${cur}/${a.target}`}`}
-      className="group flex flex-col items-center justify-center text-center focus-visible:outline-none select-none transition-transform duration-150 active:scale-95 cursor-pointer py-1"
+      className="group flex flex-col items-center justify-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary rounded-2xl select-none transition-transform duration-150 active:scale-95 cursor-pointer py-1"
     >
-      <div className="relative flex size-12 items-center justify-center">
+      <div className="relative flex size-13 items-center justify-center">
+        {unlocked && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-1.5 rounded-full blur-md opacity-55"
+            style={{ backgroundColor: preset.ambientGlow }}
+          />
+        )}
+
         <div
           className={cn(
-            'flex size-12 items-center justify-center transition-[transform,opacity] duration-200 ease-out',
-            !unlocked && 'opacity-60 saturate-[0.5]',
+            'relative z-10 flex size-12 items-center justify-center transition-[transform,opacity] duration-200 ease-out',
+            !unlocked && 'grayscale opacity-45 contrast-90',
           )}
         >
           {badgeUrl ? (
@@ -58,45 +74,51 @@ function MilestonePreviewItem({
           ) : null}
         </div>
 
-        {unlocked && (
-          <span className="absolute -bottom-0.5 -right-0.5 grid size-3.5 place-items-center rounded-full border border-pcanvas bg-psuccess shadow-xs">
-            <Check size={8} strokeWidth={3} className="text-white" />
+        {unlocked ? (
+          <span className="absolute -bottom-0.5 -right-0.5 z-20 grid size-4 place-items-center rounded-full border-2 border-pcard bg-psuccess shadow-xs">
+            <Check size={8.5} strokeWidth={3.2} className="text-white" />
           </span>
-        )}
+        ) : pct > 0 ? (
+          <span className="absolute -bottom-1 z-20 rounded-full bg-psurface border border-pline px-1.5 py-px text-[9px] font-bold tabular-nums text-pmuted">
+            {pct}%
+          </span>
+        ) : null}
       </div>
     </button>
   )
 }
 
 export function MilestonesPreviewSection({ stats, tt, onOpenAll }: MilestonesPreviewSectionProps) {
-  // Select 4 milestone badges: unlocked first, then closest upcoming milestone goals
-  const previewMilestones = useMemo(() => {
-    if (!stats) return MILESTONES.slice(0, 4)
-    return [...MILESTONES]
-      .sort((a, b) => {
-        const aUn = isUnlocked(a, stats)
-        const bUn = isUnlocked(b, stats)
-        if (aUn !== bUn) return Number(bUn) - Number(aUn)
-        const aPct = a.get(stats) / a.target
-        const bPct = b.get(stats) / b.target
-        return bPct - aPct
-      })
-      .slice(0, 4)
+  // Barcha 32 ta yutuqdan eng yuqori ochilganlar + eng yaqin keyingi yutuqlar (4 ta)
+  const previewItems = useMemo(() => {
+    return sortAchievementsByPriority(ACHIEVEMENTS, stats).slice(0, 4)
+  }, [stats])
+
+  const unlockedTotal = useMemo(() => {
+    if (!stats) return 0
+    return ACHIEVEMENTS.filter((a) => isUnlocked(a, stats)).length
   }, [stats])
 
   return (
     <div className="mx-4 mb-3 rounded-3xl bg-pcard border-2 border-plineStrong p-3.5 shadow-xs">
-      {/* Header with Barchasi > */}
+      {/* Header with counter & Barchasi > */}
       <div className="flex items-center justify-between mb-2">
-        <h3 className="font-display text-[14.5px] font-bold text-pfg tracking-tight">
-          {tt('badgesTitle')}
-        </h3>
+        <div className="flex items-center gap-2">
+          <h3 className="font-display text-[14.5px] font-bold text-pfg tracking-tight">
+            {tt('badgesTitle')}
+          </h3>
+          {stats && (
+            <span className="rounded-full bg-psurface px-2 py-0.5 text-[11px] font-bold tabular-nums text-pmuted">
+              {unlockedTotal}/{ACHIEVEMENTS.length}
+            </span>
+          )}
+        </div>
 
         <button
           type="button"
           onClick={() => {
             haptics.impact('light')
-            onOpenAll('milestone')
+            onOpenAll('all')
           }}
           className="group flex items-center gap-1 text-[12px] font-semibold text-pmuted hover:text-pfg transition-colors active:opacity-70 cursor-pointer"
         >
@@ -105,9 +127,9 @@ export function MilestonesPreviewSection({ stats, tt, onOpenAll }: MilestonesPre
         </button>
       </div>
 
-      {/* 4 Milestones Row */}
+      {/* 4 Featured Achievements Row */}
       <div className="grid grid-cols-4 gap-1.5 pt-0.5">
-        {previewMilestones.map((a) => (
+        {previewItems.map((a) => (
           <MilestonePreviewItem
             key={a.id}
             a={a}
