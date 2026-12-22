@@ -4,10 +4,11 @@ import { VideoLessonPlayer } from '../../../src/features/courses'
 
 describe('VideoLessonPlayer', () => {
   it('renders mobile video player with speed toggle and UZ/RU aria labels', () => {
-    const { getByRole, container } = render(
+    const { getByRole, getByTestId, container } = render(
       <VideoLessonPlayer
         hlsUrl="https://vz-demo.b-cdn.net/v1/playlist.m3u8?token=abc"
         title="1-dars: Chorrahalar"
+        watermarkText="KIVVI · 999999999"
         lang="uz"
       />,
     )
@@ -16,6 +17,7 @@ describe('VideoLessonPlayer', () => {
     expect(video).toBeTruthy()
     expect(video).toHaveAttribute('playsinline')
     expect(video).toHaveAttribute('controlslist', 'nodownload')
+    expect(getByTestId('video-watermark')).toHaveTextContent('KIVVI · 999999999')
 
     const speedBtn = getByRole('button', { name: /Ijro tezligi 1x/i })
     fireEvent.click(speedBtn)

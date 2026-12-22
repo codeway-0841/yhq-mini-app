@@ -39,6 +39,7 @@ describe('CoursesCatalogPage & CourseDetailPage', () => {
 
     await waitFor(() => {
       expect(screen.getByText('YHQ Video Kurs')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Mening kurslarim' })).toBeInTheDocument()
     })
   })
 

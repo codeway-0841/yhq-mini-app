@@ -5,6 +5,7 @@ import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { api, type CourseSummaryItem, type MyCoursesResponse } from '../../shared/api'
+import { track } from '../../shared/lib/analytics'
 import { SUBJECT_BASES } from '../../../shared/subjects'
 import { goBack } from '../../shared/lib/navigation'
 
@@ -19,6 +20,7 @@ export default function CoursesCatalogPage() {
   const reqIdRef = useRef(0)
 
   const [subject, setSubject] = useState<string>('')
+  const [onlyMine, setOnlyMine] = useState(false)
   const [courses, setCourses] = useState<CourseSummaryItem[]>([])
   const [myData, setMyData] = useState<MyCoursesResponse | null>(null)
   const [loading, setLoading] = useState(true)
@@ -45,14 +47,25 @@ export default function CoursesCatalogPage() {
   }, [subject, ru])
 
   useEffect(() => {
+    track('course_catalog_view', { subject: subject || 'all' })
     void load()
-  }, [load])
+  }, [load, subject])
 
   const ownedIds = useMemo(
     () => new Set((myData?.entitlements ?? []).map((e) => e.courseId)),
     [myData],
   )
   const hasPro = Boolean(myData?.hasPro)
+
+  const visibleCourses = useMemo(() => {
+    if (!onlyMine) return courses
+    return courses.filter(
+      (c) =>
+        c.accessMode === 'free' ||
+        ownedIds.has(c.id) ||
+        ((c.accessMode === 'pro' || c.accessMode === 'pro_or_paid') && hasPro),
+    )
+  }, [courses, onlyMine, ownedIds, hasPro])
 
   return (
     <div className="min-h-dvh bg-pcanvas text-pfg">
@@ -64,16 +77,25 @@ export default function CoursesCatalogPage() {
       />
 
       <div className="px-4 pb-10">
-        {/* Subject filter chips */}
+        {/* Subject + "My Courses" filter chips */}
         <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-1">
           <button
             type="button"
-            onClick={() => setSubject('')}
+            onClick={() => { setOnlyMine(false); setSubject('') }}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
-              subject === '' ? 'bg-pprimary text-ponprimary' : 'bg-psurface text-pmuted hover:text-pfg'
+              !onlyMine && subject === '' ? 'bg-pprimary text-ponprimary' : 'bg-psurface text-pmuted hover:text-pfg'
             }`}
           >
             {ru ? 'Все' : 'Barchasi'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOnlyMine((v) => !v)}
+            className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+              onlyMine ? 'bg-pprimary text-ponprimary' : 'bg-psurface text-pmuted hover:text-pfg'
+            }`}
+          >
+            {ru ? 'Мои курсы' : 'Mening kurslarim'}
           </button>
           {SUBJECT_BASES.map((s) => (
             <button
@@ -108,23 +130,25 @@ export default function CoursesCatalogPage() {
           </div>
         )}
 
-        {!loading && !error && courses.length === 0 && (
+        {!loading && !error && visibleCourses.length === 0 && (
           <div className="rounded-2xl bg-pcard p-8 text-center">
             <BookOpen className="mx-auto mb-3 text-pmuted" size={32} />
             <p className="text-base font-semibold text-pfg">
-              {ru ? 'Курсы скоро появятся' : 'Kurslar tez orada qo‘shiladi'}
+              {onlyMine
+                ? (ru ? 'У вас пока нет открытых курсов' : 'Sizda hali ochilgan kurslar yo‘q')
+                : (ru ? 'Курсы скоро появятся' : 'Kurslar tez orada qo‘shiladi')}
             </p>
             <p className="mt-1 text-sm text-pmuted">
-              {ru
-                ? 'Видеокурсы и интерактивные модули готовятся к публикации.'
-                : 'Video kurslar va interaktiv modullar nashrga tayyorlanmoqda.'}
+              {onlyMine
+                ? (ru ? 'Откройте бесплатный курс или оформите доступ к выбранному курсу.' : 'Bepul kursni oching yoki kerakli kursga kirish huquqini oling.')
+                : (ru ? 'Видеокурсы и интерактивные модули готовятся к публикации.' : 'Video kurslar va interaktiv modullar nashrga tayyorlanmoqda.')}
             </p>
           </div>
         )}
 
-        {!loading && !error && courses.length > 0 && (
+        {!loading && !error && visibleCourses.length > 0 && (
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {courses.map((course) => {
+            {visibleCourses.map((course) => {
               const title = ru ? course.titleRu : course.titleUz
               const subtitle = ru ? course.subtitleRu : course.subtitleUz
               const unlocked =

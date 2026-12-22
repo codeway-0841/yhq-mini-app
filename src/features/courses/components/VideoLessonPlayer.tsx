@@ -12,6 +12,8 @@ export interface VideoLessonPlayerProps {
   initialWatchedSec?: number
   /** Poster rasm URL (ixtiyoriy) */
   posterUrl?: string
+  /** Piratlikdan qo'shimcha himoya: dinamik watermark matni (masalan, KIVVI · userId) */
+  watermarkText?: string
   /** Til ('uz' | 'ru') */
   lang?: 'uz' | 'ru'
   /** Progress saqlash callback (har 10s, pause va ended paytida) */
@@ -28,6 +30,7 @@ export function VideoLessonPlayer({
   title,
   initialWatchedSec = 0,
   posterUrl,
+  watermarkText,
   lang = 'uz',
   onProgress,
 }: VideoLessonPlayerProps) {
@@ -39,6 +42,15 @@ export function VideoLessonPlayer({
   const resumedRef = useRef(false)
   const [speed, setSpeed] = useState<PlaybackSpeed>(1)
   const [errorCode, setErrorCode] = useState<'load_failed' | null>(null)
+  const [wmCorner, setWmCorner] = useState(0)
+
+  useEffect(() => {
+    if (!watermarkText) return
+    const timer = window.setInterval(() => {
+      setWmCorner((c) => (c + 1) % 4)
+    }, 30_000)
+    return () => window.clearInterval(timer)
+  }, [watermarkText])
 
   useEffect(() => {
     const video = videoRef.current
@@ -149,6 +161,23 @@ export function VideoLessonPlayer({
           onEnded={() => emitProgress(true)}
           className="size-full object-contain"
         />
+        {watermarkText && (
+          <span
+            aria-hidden="true"
+            data-testid="video-watermark"
+            className={`pointer-events-none select-none absolute z-10 rounded bg-black/25 px-2 py-0.5 text-[10px] font-mono text-white/30 ${
+              wmCorner === 0
+                ? 'top-3 left-3'
+                : wmCorner === 1
+                  ? 'top-3 right-3'
+                  : wmCorner === 2
+                    ? 'bottom-12 right-3'
+                    : 'bottom-12 left-3'
+            }`}
+          >
+            {watermarkText}
+          </span>
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-psurface">

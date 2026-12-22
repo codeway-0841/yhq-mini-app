@@ -14,6 +14,7 @@ import {
   type MyCoursesResponse,
 } from '../../shared/api'
 import { goBack } from '../../shared/lib/navigation'
+import { track } from '../../shared/lib/analytics'
 import { VideoLessonPlayer } from './components/VideoLessonPlayer'
 import { CourseCheckoutSheet } from './components/CourseCheckoutSheet'
 import { CourseReviewsSection } from './components/CourseReviewsSection'
@@ -28,6 +29,7 @@ export default function CourseDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>()
   const navigate = useNavigate()
   const lang = useAppStore((s) => s.settings.language)
+  const userId = useAppStore((s) => s.user?.id)
   const ru = lang === 'ru'
   const courseReqIdRef = useRef(0)
   const lessonReqIdRef = useRef(0)
@@ -58,6 +60,7 @@ export default function CourseDetailPage() {
       if (reqId !== courseReqIdRef.current) return
       setCourse(detail)
       setMyData(mine)
+      track('course_view', { courseId: detail.id, slug: detail.slug })
     } catch {
       if (reqId !== courseReqIdRef.current) return
       setError(ru ? 'Курс не найден' : 'Kurs topilmadi')
@@ -134,20 +137,26 @@ export default function CourseDetailPage() {
     return map
   }, [myData])
 
-  const { totalLessons, completedLessons, progressPct } = useMemo(() => {
-    if (!course) return { totalLessons: 0, completedLessons: 0, progressPct: 0 }
+  const { totalLessons, completedLessons, progressPct, nextLesson } = useMemo(() => {
+    if (!course) return { totalLessons: 0, completedLessons: 0, progressPct: 0, nextLesson: null as CourseLessonItem | null }
     let total = 0
     let done = 0
+    let firstIncomplete: CourseLessonItem | null = null
     for (const m of course.modules) {
       for (const l of m.lessons) {
         total += 1
-        if (progressMap.get(l.id)?.completedAt) done += 1
+        if (progressMap.get(l.id)?.completedAt) {
+          done += 1
+        } else if (!firstIncomplete) {
+          firstIncomplete = l
+        }
       }
     }
     return {
       totalLessons: total,
       completedLessons: done,
       progressPct: total > 0 ? Math.round((done / total) * 100) : 0,
+      nextLesson: firstIncomplete,
     }
   }, [course, progressMap])
 
@@ -168,12 +177,14 @@ export default function CourseDetailPage() {
       if (course.accessMode === 'pro') {
         navigate('/premium')
       } else {
+        track('course_checkout_open', { courseId: course.id, slug: course.slug })
         setCheckoutOpen(true)
       }
       return
     }
 
     const reqId = ++lessonReqIdRef.current
+    track('course_lesson_open', { courseId: course.id, lessonId: lesson.id, type: lesson.lessonType })
     setActiveLesson(lesson)
     setLessonAccess(null)
     setAccessError(null)
@@ -195,6 +206,9 @@ export default function CourseDetailPage() {
   const handleVideoProgress = useCallback(
     (watchedSec: number, completed: boolean) => {
       if (!activeLesson) return
+      if (completed) {
+        track('course_lesson_complete', { lessonId: activeLesson.id, type: activeLesson.lessonType })
+      }
       void api
         .saveCourseLessonProgress(activeLesson.id, { watchedSec, completed })
         .then((saved) => {
@@ -234,6 +248,7 @@ export default function CourseDetailPage() {
                 title={ru ? activeLesson.titleRu : activeLesson.titleUz}
                 initialWatchedSec={progressMap.get(activeLesson.id)?.watchedSec ?? 0}
                 posterUrl={course.coverUrl ?? undefined}
+                watermarkText={userId ? `KIVVI · ${userId}` : undefined}
                 lang={lang}
                 onProgress={handleVideoProgress}
               />
@@ -292,10 +307,29 @@ export default function CourseDetailPage() {
                 </div>
               )}
 
+              {isCourseUnlocked && nextLesson && (
+                <div className="mt-4">
+                  <Button variant="primary" size="default" block onClick={() => void handleOpenLesson(nextLesson)}>
+                    <Play size={15} />
+                    {completedLessons > 0
+                      ? (ru ? 'Продолжить обучение' : 'O‘qishni davom ettirish')
+                      : (ru ? 'Начать курс' : 'Kursni boshlash')}
+                  </Button>
+                </div>
+              )}
+
               {!isCourseUnlocked && (
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                   {(course.accessMode === 'paid' || course.accessMode === 'pro_or_paid') && course.priceUzs > 0 && (
-                    <Button variant="primary" size="default" block onClick={() => setCheckoutOpen(true)}>
+                    <Button
+                      variant="primary"
+                      size="default"
+                      block
+                      onClick={() => {
+                        track('course_checkout_open', { courseId: course.id, slug: course.slug })
+                        setCheckoutOpen(true)
+                      }}
+                    >
                       {ru
                         ? `Купить курс · ${course.priceUzs.toLocaleString('uz-UZ')} сум`
                         : `Kursni sotib olish · ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}

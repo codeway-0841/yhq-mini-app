@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ChevronRight, Crown, Lock, PlayCircle } from 'lucide-react'
-import { api, type CourseSummaryItem } from '../../../shared/api'
+import { CheckCircle2, ChevronRight, Crown, Lock, PlayCircle } from 'lucide-react'
+import { api, type CourseSummaryItem, type MyCoursesResponse } from '../../../shared/api'
 
 interface Props {
   subjectId: string
@@ -13,6 +13,7 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
   const ru = lang === 'ru'
   const reqIdRef = useRef(0)
   const [courses, setCourses] = useState<CourseSummaryItem[]>([])
+  const [myData, setMyData] = useState<MyCoursesResponse | null>(null)
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
@@ -20,12 +21,14 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
     setLoaded(false)
     void (async () => {
       try {
-        let list = await api.getCourses(subjectId)
-        if (list.length === 0) {
-          list = await api.getCourses()
-        }
+        const [subjectList, mine] = await Promise.all([
+          api.getCourses(subjectId),
+          api.getMyCourses().catch(() => null),
+        ])
+        const list = subjectList.length > 0 ? subjectList : await api.getCourses()
         if (reqId !== reqIdRef.current) return
         setCourses(list.slice(0, 4))
+        setMyData(mine)
       } catch {
         if (reqId !== reqIdRef.current) return
         setCourses([])
@@ -34,6 +37,12 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
       }
     })()
   }, [subjectId])
+
+  const ownedIds = useMemo(
+    () => new Set((myData?.entitlements ?? []).map((e) => e.courseId)),
+    [myData],
+  )
+  const hasPro = Boolean(myData?.hasPro)
 
   if (!loaded) {
     return (
@@ -108,15 +117,26 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
                   </div>
                 )}
                 <div className="p-3">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2 py-0.5 text-[10px] font-semibold text-pmuted">
-                    {c.accessMode === 'free' ? (
-                      ru ? 'Бесплатно' : 'Bepul'
-                    ) : c.accessMode === 'pro' ? (
-                      <><Crown size={10} className="text-pprimary" /> Pro</>
+                  {(() => {
+                    const unlocked =
+                      c.accessMode === 'free' ||
+                      ownedIds.has(c.id) ||
+                      ((c.accessMode === 'pro' || c.accessMode === 'pro_or_paid') && hasPro)
+                    return unlocked ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-psuccess/15 px-2 py-0.5 text-[10px] font-semibold text-psuccess">
+                        <CheckCircle2 size={10} />
+                        {c.accessMode === 'free' ? (ru ? 'Бесплатно' : 'Bepul') : (ru ? 'Открыт' : 'Ochilgan')}
+                      </span>
                     ) : (
-                      <><Lock size={10} /> {c.priceUzs.toLocaleString('uz-UZ')} {ru ? 'сум' : 'so‘m'}</>
-                    )}
-                  </span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2 py-0.5 text-[10px] font-semibold text-pmuted">
+                        {c.accessMode === 'pro' ? (
+                          <><Crown size={10} className="text-pprimary" /> Pro</>
+                        ) : (
+                          <><Lock size={10} /> {c.priceUzs.toLocaleString('uz-UZ')} {ru ? 'сум' : 'so‘m'}</>
+                        )}
+                      </span>
+                    )
+                  })()}
                   <p className="mt-1.5 line-clamp-2 text-xs font-bold leading-snug text-pfg">{title}</p>
                 </div>
               </button>
