@@ -80,4 +80,49 @@ describe('CoursesCatalogPage & CourseDetailPage', () => {
       expect(screen.getByText('Kirish darsi')).toBeInTheDocument()
     })
   })
+
+  it('shows 100% progress and certificate CTA when all lessons are completed', async () => {
+    vi.spyOn(api, 'getCourseDetail').mockResolvedValue({
+      ...SAMPLE_COURSE,
+      accessMode: 'free',
+      modules: [
+        {
+          id: 10,
+          titleUz: '1-modul',
+          titleRu: 'Модуль 1',
+          sortOrder: 1,
+          lessons: [
+            {
+              id: 101,
+              moduleId: 10,
+              titleUz: 'Kirish darsi',
+              titleRu: 'Вводный урок',
+              lessonType: 'video',
+              isFreePreview: true,
+              durationSec: 300,
+              sortOrder: 1,
+            },
+          ],
+        },
+      ],
+    })
+    vi.spyOn(api, 'getMyCourses').mockResolvedValue({
+      hasPro: false,
+      entitlements: [],
+      progress: [{ lessonId: 101, watchedSec: 300, completedAt: '2026-12-22T00:00:00Z', updatedAt: '2026-12-22T00:00:00Z' }],
+    })
+
+    render(
+      <MemoryRouter initialEntries={['/kurslar/yhq-video-kurs']}>
+        <Routes>
+          <Route path="/kurslar/:slug" element={<CourseDetailPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('100%')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Sertifikat olish' })).toBeInTheDocument()
+    })
+  })
 })

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { CheckCircle2, FileQuestion, Lock, Play, Radio, Sparkles } from 'lucide-react'
+import { Award, CheckCircle2, FileQuestion, Lock, Play, Radio, Sparkles } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
 import { useAppStore } from '../../shared/store/useAppStore'
+import { CertificateModal } from '../test'
 import {
   api,
   type CourseDetailItem,
@@ -27,6 +28,7 @@ export default function CourseDetailPage() {
   const navigate = useNavigate()
   const lang = useAppStore((s) => s.settings.language)
   const ru = lang === 'ru'
+  const courseReqIdRef = useRef(0)
   const lessonReqIdRef = useRef(0)
 
   const [course, setCourse] = useState<CourseDetailItem | null>(null)
@@ -38,10 +40,12 @@ export default function CourseDetailPage() {
   const [lessonAccess, setLessonAccess] = useState<CourseLessonAccessResponse | null>(null)
   const [accessError, setAccessError] = useState<string | null>(null)
   const [checkoutOpen, setCheckoutOpen] = useState(false)
+  const [certOpen, setCertOpen] = useState(false)
   const [pendingOrderId, setPendingOrderId] = useState<string | null>(null)
 
   const loadCourse = useCallback(async () => {
     if (!slug) return
+    const reqId = ++courseReqIdRef.current
     setLoading(true)
     setError(null)
     try {
@@ -49,18 +53,27 @@ export default function CourseDetailPage() {
         api.getCourseDetail(slug),
         api.getMyCourses().catch(() => null),
       ])
+      if (reqId !== courseReqIdRef.current) return
       setCourse(detail)
       setMyData(mine)
     } catch {
+      if (reqId !== courseReqIdRef.current) return
       setError(ru ? 'Курс не найден' : 'Kurs topilmadi')
     } finally {
-      setLoading(false)
+      if (reqId === courseReqIdRef.current) setLoading(false)
     }
   }, [slug, ru])
 
   useEffect(() => {
+    lessonReqIdRef.current++
+    setActiveLesson(null)
+    setLessonAccess(null)
+    setAccessError(null)
+    setCheckoutOpen(false)
+    setCertOpen(false)
+    setPendingOrderId(null)
     void loadCourse()
-  }, [loadCourse])
+  }, [slug, loadCourse])
 
   // Post-checkout entitlement refresh: to'lovdan qaytganda buyurtma holatini tekshiramiz (max 10 daqiqa)
   useEffect(() => {
@@ -104,6 +117,23 @@ export default function CourseDetailPage() {
     for (const p of myData?.progress ?? []) map.set(p.lessonId, p)
     return map
   }, [myData])
+
+  const { totalLessons, completedLessons, progressPct } = useMemo(() => {
+    if (!course) return { totalLessons: 0, completedLessons: 0, progressPct: 0 }
+    let total = 0
+    let done = 0
+    for (const m of course.modules) {
+      for (const l of m.lessons) {
+        total += 1
+        if (progressMap.get(l.id)?.completedAt) done += 1
+      }
+    }
+    return {
+      totalLessons: total,
+      completedLessons: done,
+      progressPct: total > 0 ? Math.round((done / total) * 100) : 0,
+    }
+  }, [course, progressMap])
 
   const isCourseUnlocked = useMemo(() => {
     if (!course) return false
@@ -209,9 +239,43 @@ export default function CourseDetailPage() {
               </p>
             )}
 
-            {/* Course summary & CTA */}
+            {/* Course summary, progress & CTA */}
             <div className="rounded-2xl bg-pcard p-4">
               {subtitle && <p className="text-sm text-pmuted">{subtitle}</p>}
+
+              {totalLessons > 0 && (isCourseUnlocked || completedLessons > 0) && (
+                <div className="mt-3">
+                  <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
+                    <span className="text-pmuted">
+                      {ru
+                        ? `Пройдено ${completedLessons} из ${totalLessons}`
+                        : `${completedLessons} / ${totalLessons} dars tugallandi`}
+                    </span>
+                    <span className="text-pfg">{progressPct}%</span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-psurface">
+                    <div
+                      className="h-full rounded-full bg-pprimary transition-[width] duration-300"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {totalLessons > 0 && completedLessons === totalLessons && (
+                <div className="mt-4 flex flex-col gap-3 rounded-xl bg-psurface p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <Award size={20} className="shrink-0 text-psuccess" />
+                    <p className="text-xs font-bold text-pfg">
+                      {ru ? 'Курс завершён! Ваш сертификат готов.' : 'Kurs yakunlandi! Sertifikatingiz tayyor.'}
+                    </p>
+                  </div>
+                  <Button variant="primary" size="sm" onClick={() => setCertOpen(true)}>
+                    {ru ? 'Получить сертификат' : 'Sertifikat olish'}
+                  </Button>
+                </div>
+              )}
+
               {!isCourseUnlocked && (
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                   {(course.accessMode === 'paid' || course.accessMode === 'pro_or_paid') && course.priceUzs > 0 && (
@@ -293,6 +357,15 @@ export default function CourseDetailPage() {
           lang={lang}
           onClose={() => setCheckoutOpen(false)}
           onOrderCreated={(orderId) => setPendingOrderId(orderId)}
+        />
+      )}
+
+      {certOpen && totalLessons > 0 && (
+        <CertificateModal
+          score={completedLessons}
+          total={totalLessons}
+          percent={100}
+          onClose={() => setCertOpen(false)}
         />
       )}
     </div>

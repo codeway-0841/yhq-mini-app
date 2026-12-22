@@ -1413,6 +1413,7 @@ export const courses = pgTable('courses', {
   updatedAt:           timestamp('updated_at').defaultNow().$onUpdateFn(() => new Date()).notNull(),
 }, (t) => [
   unique('uq_courses_slug').on(t.slug),
+  unique('uq_courses_google_play_product_id').on(t.googlePlayProductId),
   index('idx_courses_status_sort').on(t.status, t.sortOrder),
   index('idx_courses_subject').on(t.subjectId),
   check('chk_courses_access_mode', sql`${t.accessMode} IN ('free','pro','paid','pro_or_paid')`),

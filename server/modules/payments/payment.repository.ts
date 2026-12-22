@@ -23,6 +23,19 @@ export interface CompleteProviderOrderInput extends CompletePaymentInput {
   orderRawDetails: Record<string, unknown>
 }
 
+export interface CompleteDirectCoursePaymentInput {
+  telegramChargeId: string
+  providerChargeId: string
+  userId: string
+  courseId: number
+  source: 'stars' | 'google_play'
+  orderId?: string | null
+  amount: number
+  currency: string
+  payload: string
+  rawUpdate: Record<string, unknown>
+}
+
 export interface CompleteProviderCourseOrderInput {
   orderPk: number
   orderId: string
@@ -379,5 +392,79 @@ export const paymentRepository = {
         rawDetails: row.raw_details ?? {},
       },
     }
+  },
+
+  /**
+   * Telegram Stars va Google Play Billing orqali to'g'ridan-to'g'ri kurs xaridi:
+   * payments ledger insert + course_entitlements upsert bitta atomik SQL statementda.
+   */
+  async completeDirectCoursePayment(input: CompleteDirectCoursePaymentInput): Promise<CompletePaymentResult> {
+    const planTag = `course:${input.courseId}`
+    const rows = await executeRows<{
+      user_exists: boolean
+      inserted: boolean
+      entitled: boolean
+    }>(sql`
+      WITH target_user AS (
+        SELECT id FROM users WHERE id = ${input.userId}
+      ), inserted AS (
+        INSERT INTO payments (
+          telegram_payment_charge_id,
+          provider_payment_charge_id,
+          user_id,
+          plan,
+          amount,
+          currency,
+          payload,
+          status,
+          raw_update
+        )
+        SELECT
+          ${input.telegramChargeId},
+          ${input.providerChargeId},
+          target_user.id,
+          ${planTag},
+          ${input.amount},
+          ${input.currency},
+          ${input.payload},
+          'completed',
+          ${JSON.stringify(input.rawUpdate)}::jsonb
+        FROM target_user
+        ON CONFLICT (telegram_payment_charge_id) DO NOTHING
+        RETURNING user_id
+      ), entitled AS (
+        INSERT INTO course_entitlements (
+          user_id,
+          course_id,
+          source,
+          order_id,
+          granted_at,
+          expires_at
+        )
+        SELECT
+          inserted.user_id,
+          ${input.courseId},
+          ${input.source},
+          ${input.orderId ?? null},
+          now(),
+          NULL
+        FROM inserted
+        ON CONFLICT (user_id, course_id) DO UPDATE SET
+          source = EXCLUDED.source,
+          order_id = EXCLUDED.order_id,
+          expires_at = NULL
+        RETURNING id
+      )
+      SELECT
+        EXISTS (SELECT 1 FROM target_user) AS user_exists,
+        EXISTS (SELECT 1 FROM inserted) AS inserted,
+        EXISTS (SELECT 1 FROM entitled) AS entitled
+    `)
+
+    const row = rows[0]
+    if (!row?.user_exists) return 'user_not_found'
+    if (!row.inserted) return 'duplicate'
+    if (!row.entitled) throw new Error('Course payment ledger inserted without entitlement activation')
+    return 'activated'
   },
 }

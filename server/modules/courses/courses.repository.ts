@@ -46,6 +46,56 @@ export const coursesRepository = {
     return rows.map(toPublicCourseSummary)
   },
 
+  async findPublishedById(courseId: number): Promise<PublicCourseSummary | null> {
+    const [course] = await db
+      .select({
+        id: courses.id,
+        slug: courses.slug,
+        subjectId: courses.subjectId,
+        titleUz: courses.titleUz,
+        titleRu: courses.titleRu,
+        subtitleUz: courses.subtitleUz,
+        subtitleRu: courses.subtitleRu,
+        coverUrl: courses.coverUrl,
+        instructorName: courses.instructorName,
+        accessMode: courses.accessMode,
+        priceUzs: courses.priceUzs,
+        priceStars: courses.priceStars,
+        googlePlayProductId: courses.googlePlayProductId,
+        sortOrder: courses.sortOrder,
+      })
+      .from(courses)
+      .where(and(eq(courses.id, courseId), eq(courses.status, 'published')))
+      .limit(1)
+
+    return course ? toPublicCourseSummary(course) : null
+  },
+
+  async findPublishedByGooglePlayProductId(productId: string): Promise<PublicCourseSummary | null> {
+    const [course] = await db
+      .select({
+        id: courses.id,
+        slug: courses.slug,
+        subjectId: courses.subjectId,
+        titleUz: courses.titleUz,
+        titleRu: courses.titleRu,
+        subtitleUz: courses.subtitleUz,
+        subtitleRu: courses.subtitleRu,
+        coverUrl: courses.coverUrl,
+        instructorName: courses.instructorName,
+        accessMode: courses.accessMode,
+        priceUzs: courses.priceUzs,
+        priceStars: courses.priceStars,
+        googlePlayProductId: courses.googlePlayProductId,
+        sortOrder: courses.sortOrder,
+      })
+      .from(courses)
+      .where(and(eq(courses.googlePlayProductId, productId), eq(courses.status, 'published')))
+      .limit(1)
+
+    return course ? toPublicCourseSummary(course) : null
+  },
+
   async findPublishedBySlug(slug: string): Promise<PublicCourseDetail | null> {
     const [course] = await db
       .select({

@@ -12,6 +12,7 @@ import { z } from 'zod'
 import { config } from '../../config'
 import { AppError } from '../../middleware/error-handler'
 import { getPlanByGooglePlayProductId, type PlanKey } from '../../../shared/premium-plans'
+import { coursesRepository } from '../courses/courses.repository'
 import { paymentRepository } from './payment.repository'
 
 export const GooglePlayVerifySchema = z.object({
@@ -28,10 +29,11 @@ interface GoogleServiceAccount {
 }
 
 export interface GooglePlayVerificationResult {
-  ok:      true
-  status:  'activated' | 'duplicate'
-  plan:    PlanKey
-  consume: boolean
+  ok:        true
+  status:    'activated' | 'duplicate'
+  plan:      PlanKey | `course:${number}`
+  courseId?: number
+  consume:   boolean
 }
 
 const ANDROID_PUBLISHER_SCOPE = 'https://www.googleapis.com/auth/androidpublisher'
@@ -176,11 +178,22 @@ export async function verifyAndCompleteGooglePlayPurchase(
   deps: {
     verifyPurchase?: (i: GooglePlayVerifyInput) => Promise<VerifiedGooglePurchase>
     completePayment?: typeof paymentRepository.complete
+    findCourseByProductId?: typeof coursesRepository.findPublishedByGooglePlayProductId
+    completeCoursePayment?: typeof paymentRepository.completeDirectCoursePayment
   } = {},
 ): Promise<GooglePlayVerificationResult> {
   const plan = getPlanByGooglePlayProductId(input.productId)
-  if (!plan) {
+  const findCourseFn = deps.findCourseByProductId ?? coursesRepository.findPublishedByGooglePlayProductId.bind(coursesRepository)
+  const course = plan ? null : await findCourseFn(input.productId)
+
+  if (!plan && !course) {
     throw new AppError(400, 'Unknown Google Play productId', 'INVALID_PRODUCT')
+  }
+  if (course && (course.accessMode !== 'paid' && course.accessMode !== 'pro_or_paid')) {
+    throw new AppError(400, 'Course is not purchasable via Google Play', 'COURSE_NOT_PURCHASABLE')
+  }
+  if (course && input.productType !== 'inapp') {
+    throw new AppError(400, 'Course purchases must use inapp productType', 'INVALID_PRODUCT_TYPE')
   }
 
   const verifyFn = deps.verifyPurchase ?? fetchGooglePlayPurchase
@@ -189,17 +202,52 @@ export async function verifyAndCompleteGooglePlayPurchase(
     throw new AppError(402, 'Google Play purchase is not completed or invalid', 'PURCHASE_NOT_VALID')
   }
 
-  const completeFn = deps.completePayment ?? paymentRepository.complete.bind(paymentRepository)
   const chargeId = buildGooglePlayChargeId(input.purchaseToken)
+
+  if (course) {
+    const completeCourseFn = deps.completeCoursePayment ?? paymentRepository.completeDirectCoursePayment.bind(paymentRepository)
+    const status = await completeCourseFn({
+      telegramChargeId: chargeId,
+      providerChargeId: verified.orderId || chargeId,
+      userId,
+      courseId: course.id,
+      source: 'google_play',
+      orderId: verified.orderId || null,
+      amount: course.priceUzs,
+      currency: 'UZS',
+      payload: `gplay_course_${course.id}_${userId}`,
+      rawUpdate: {
+        provider: 'google_play',
+        itemType: 'course',
+        courseId: course.id,
+        productId: input.productId,
+        productType: input.productType,
+        orderId: verified.orderId,
+        verified: verified.raw,
+      },
+    })
+    if (status === 'user_not_found') {
+      throw new AppError(404, 'User not found')
+    }
+    return {
+      ok: true,
+      status,
+      plan: `course:${course.id}`,
+      courseId: course.id,
+      consume: false,
+    }
+  }
+
+  const completeFn = deps.completePayment ?? paymentRepository.complete.bind(paymentRepository)
   const status = await completeFn({
     telegramChargeId: chargeId,
     providerChargeId: verified.orderId || chargeId,
     userId,
-    plan:             plan.key,
-    days:             plan.days,
-    amount:           plan.priceUzs,
+    plan:             plan!.key,
+    days:             plan!.days,
+    amount:           plan!.priceUzs,
     currency:         'UZS',
-    payload:          `gplay_${plan.key}_${userId}`,
+    payload:          `gplay_${plan!.key}_${userId}`,
     rawUpdate:        {
       provider:    'google_play',
       productId:   input.productId,
@@ -216,7 +264,7 @@ export async function verifyAndCompleteGooglePlayPurchase(
   return {
     ok:      true,
     status,
-    plan:    plan.key,
+    plan:    plan!.key,
     consume: input.productType === 'inapp',
   }
 }

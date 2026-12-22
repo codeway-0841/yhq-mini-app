@@ -6,7 +6,13 @@ import { usersRepository } from '../modules/users/users.repository'
 import { PREMIUM_PLANS, getPlan, parseStartParam, type PlanKey } from '../../shared/premium-plans'
 import { assertProdConfig, assertBotWebhookConfig, config } from '../config'
 import { paymentRepository } from '../modules/payments/payment.repository'
-import { paymentErrorMessage, validatePremiumPayment } from '../modules/payments/payment.service'
+import {
+  paymentErrorMessage,
+  validatePremiumPayment,
+  parseCourseStarsPayload,
+  validateCourseStarsPayment,
+} from '../modules/payments/payment.service'
+import { coursesRepository } from '../modules/courses/courses.repository'
 import { parseReferralParam } from '../utils/parse'
 import { extractOwnContactPhone } from '../modules/users/contact-phone'
 import { settingsRepository } from '../modules/settings/settings.repository'
@@ -482,9 +488,33 @@ bot.callbackQuery([REMINDER_CALLBACK_MUTE, REMINDER_CALLBACK_UNMUTE], async (ctx
   }
 })
 
-// Checkout faqat payload, payer, summa va currency shared tarifga mos bo'lsa tasdiqlanadi.
+// Checkout faqat payload, payer, summa va currency shared tarif yoki kursga mos bo'lsa tasdiqlanadi.
 bot.on('pre_checkout_query', async (ctx) => {
   const query = ctx.preCheckoutQuery
+  const coursePayload = parseCourseStarsPayload(query.invoice_payload)
+  if (coursePayload) {
+    const course = await coursesRepository.findPublishedById(coursePayload.courseId)
+    const courseVal = validateCourseStarsPayment(
+      {
+        payerId: String(ctx.from.id),
+        payload: query.invoice_payload,
+        currency: query.currency,
+        totalAmount: query.total_amount,
+      },
+      course,
+    )
+    if (!courseVal.ok) {
+      await ctx.answerPreCheckoutQuery(false, { error_message: paymentErrorMessage(courseVal.reason) })
+      return
+    }
+    if (await coursesRepository.hasEntitlement(courseVal.userId, courseVal.courseId)) {
+      await ctx.answerPreCheckoutQuery(false, { error_message: 'Siz bu kursni allaqachon sotib olgansiz' })
+      return
+    }
+    await ctx.answerPreCheckoutQuery(true)
+    return
+  }
+
   const validation = validatePremiumPayment({
     payerId: String(ctx.from.id),
     payload: query.invoice_payload,
@@ -503,6 +533,59 @@ bot.on('message:successful_payment', async (ctx) => {
   const uid = ctx.from?.id
   const payment = ctx.message?.successful_payment
   if (!uid || !payment) return
+
+  const coursePayload = parseCourseStarsPayload(payment.invoice_payload)
+  if (coursePayload) {
+    const course = await coursesRepository.findPublishedById(coursePayload.courseId)
+    const courseVal = validateCourseStarsPayment(
+      {
+        payerId: String(uid),
+        payload: payment.invoice_payload,
+        currency: payment.currency,
+        totalAmount: payment.total_amount,
+      },
+      course,
+    )
+    if (!courseVal.ok) {
+      Sentry.captureMessage('Invalid successful Telegram course payment', {
+        level: 'error',
+        extra: { reason: courseVal.reason, telegramUserId: String(uid) },
+      })
+      await ctx.reply("To'lov qabul qilindi, lekin kurs invoice tekshiruvidan o'tmadi. @kiwi_uz_bot'ga yozing.")
+      return
+    }
+    try {
+      await usersRepository.ensureExists(courseVal.userId, {
+        firstName: ctx.from.first_name,
+        lastName: ctx.from.last_name ?? null,
+        username: ctx.from.username ?? null,
+      })
+      const result = await paymentRepository.completeDirectCoursePayment({
+        telegramChargeId: payment.telegram_payment_charge_id,
+        providerChargeId: payment.provider_payment_charge_id,
+        userId: courseVal.userId,
+        courseId: courseVal.courseId,
+        source: 'stars',
+        amount: payment.total_amount,
+        currency: payment.currency,
+        payload: payment.invoice_payload,
+        rawUpdate: ctx.update as unknown as Record<string, unknown>,
+      })
+      if (result === 'user_not_found') {
+        throw new Error(`Course payment payer is not initialized: ${uid}`)
+      }
+      if (result === 'duplicate') {
+        await ctx.reply("✅ Bu kurs to'lovi avval faollashtirilgan.")
+        return
+      }
+      await ctx.reply(`🎉 Tabriklaymiz — «${course!.titleUz}» kursi ochildi! Ilova: /start`)
+    } catch (err) {
+      console.error('[bot] course activation failed:', err)
+      Sentry.captureException(err)
+      await ctx.reply("To'lov qabul qilindi, lekin kursni ochishda xato. @kiwi_uz_bot'ga yozing.")
+    }
+    return
+  }
 
   const validation = validatePremiumPayment({
     payerId: String(uid),

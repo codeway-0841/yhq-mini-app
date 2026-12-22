@@ -1,0 +1,129 @@
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { ChevronRight, Crown, Lock, PlayCircle } from 'lucide-react'
+import { api, type CourseSummaryItem } from '../../../shared/api'
+
+interface Props {
+  subjectId: string
+  lang: 'uz' | 'ru'
+}
+
+export function DashboardCoursesSection({ subjectId, lang }: Props) {
+  const navigate = useNavigate()
+  const ru = lang === 'ru'
+  const reqIdRef = useRef(0)
+  const [courses, setCourses] = useState<CourseSummaryItem[]>([])
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    const reqId = ++reqIdRef.current
+    setLoaded(false)
+    void (async () => {
+      try {
+        let list = await api.getCourses(subjectId)
+        if (list.length === 0) {
+          list = await api.getCourses()
+        }
+        if (reqId !== reqIdRef.current) return
+        setCourses(list.slice(0, 4))
+      } catch {
+        if (reqId !== reqIdRef.current) return
+        setCourses([])
+      } finally {
+        if (reqId === reqIdRef.current) setLoaded(true)
+      }
+    })()
+  }, [subjectId])
+
+  if (!loaded) {
+    return (
+      <section className="px-4 pt-3 pb-2" aria-hidden="true">
+        <div className="mb-2.5 h-4 w-28 animate-pulse rounded bg-psurface" />
+        <div className="h-20 w-full animate-pulse rounded-2xl bg-psurface" />
+      </section>
+    )
+  }
+
+  return (
+    <section className="px-4 pt-3 pb-2">
+      <div className="mb-2.5 flex items-center justify-between">
+        <h2 className="text-sm font-bold text-pfg">
+          {ru ? 'Видеокурсы' : 'Video kurslar'}
+        </h2>
+        <button
+          type="button"
+          onClick={() => navigate('/kurslar')}
+          className="inline-flex items-center gap-0.5 text-xs font-semibold text-pprimary hover:underline"
+        >
+          {ru ? 'Все курсы' : 'Barcha kurslar'}
+          <ChevronRight size={14} />
+        </button>
+      </div>
+
+      {courses.length === 0 ? (
+        <button
+          type="button"
+          onClick={() => navigate('/kurslar')}
+          className="flex w-full items-center justify-between gap-3 rounded-2xl bg-pcard p-4 text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-psurface text-pprimary">
+              <PlayCircle size={22} />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-pfg">
+                {ru ? 'Курсы и видеоуроки' : 'Kurslar va video darsliklar'}
+              </p>
+              <p className="mt-0.5 truncate text-xs text-pmuted">
+                {ru ? 'Видео, интерактивные шаги и тесты' : 'Video, interaktiv mashqlar va testlar'}
+              </p>
+            </div>
+          </div>
+          <ChevronRight size={18} className="shrink-0 text-pmuted" />
+        </button>
+      ) : (
+        <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
+          {courses.map((c) => {
+            const title = ru ? c.titleRu : c.titleUz
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => navigate(`/kurslar/${c.slug}`)}
+                className="flex w-56 shrink-0 flex-col overflow-hidden rounded-2xl bg-pcard text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
+              >
+                {c.coverUrl ? (
+                  <img
+                    src={c.coverUrl}
+                    alt={title}
+                    width={448}
+                    height={252}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-video w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex aspect-video w-full items-center justify-center bg-psurface">
+                    <PlayCircle size={32} className="text-pprimary opacity-80" />
+                  </div>
+                )}
+                <div className="p-3">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2 py-0.5 text-[10px] font-semibold text-pmuted">
+                    {c.accessMode === 'free' ? (
+                      ru ? 'Бесплатно' : 'Bepul'
+                    ) : c.accessMode === 'pro' ? (
+                      <><Crown size={10} className="text-pprimary" /> Pro</>
+                    ) : (
+                      <><Lock size={10} /> {c.priceUzs.toLocaleString('uz-UZ')} {ru ? 'сум' : 'so‘m'}</>
+                    )}
+                  </span>
+                  <p className="mt-1.5 line-clamp-2 text-xs font-bold leading-snug text-pfg">{title}</p>
+                </div>
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}

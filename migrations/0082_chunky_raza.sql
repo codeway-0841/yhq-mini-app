@@ -1,0 +1,1 @@
+ALTER TABLE "courses" ADD CONSTRAINT "uq_courses_google_play_product_id" UNIQUE("google_play_product_id");

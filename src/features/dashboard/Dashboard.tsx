@@ -15,6 +15,7 @@ import { TopBar } from './components/TopBar'
 import DynamicIsland, { SHOW_DYNAMIC_ISLAND } from './components/DynamicIsland'
 import { ProgressCard } from './components/ProgressCard'
 import { LearningGuide } from './components/LearningGuide'
+import { DashboardCoursesSection } from './components/DashboardCoursesSection'
 import { PromoBanner, SHOW_PROMO } from './components/PromoBanner'
 import { SubjectEmpty } from './components/SubjectSwitcher'
 import { MilestoneScene, LevelUpScene } from './components/Celebrations'
@@ -136,6 +137,8 @@ export default function Dashboard() {
             />
 
             <LearningGuide summary={learningSummary} />
+
+            <DashboardCoursesSection subjectId={subject.id} lang={settings.language} />
           </div>
 
           {/* Promo banner */}
