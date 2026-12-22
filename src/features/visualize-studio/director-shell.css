@@ -1,0 +1,146 @@
+/* Adapted 1:1 from Aaryan1524/Visualize (MIT License) director.css, scoped to .vs-director-root */
+
+.vs-director-root[data-theme='light'] {
+  --sd-canvas: #f6f5f0;
+  --sd-canvas-bg: radial-gradient(ellipse 88% 82% at 50% 45%, #faf9f5 0%, #f6f5f0 58%, #ecebe4 100%);
+  --sd-ink: #16171a;
+  --sd-ink-2: #5b5e66;
+  --sd-ink-3: #858891;
+  --sd-hair: rgba(22, 23, 26, 0.11);
+  --sd-hair-strong: rgba(22, 23, 26, 0.22);
+  --sd-glass: rgba(248, 247, 242, 0.8);
+  --sd-glass-strong: rgba(252, 251, 248, 0.92);
+  --sd-pill-active: #16171a;
+  --sd-pill-active-ink: #f8f7f2;
+  --sd-accent: #e05a1e;
+  --sd-verified: #157a59;
+  --sd-verified-bg: rgba(21, 122, 89, 0.12);
+  --sd-verified-hair: rgba(21, 122, 89, 0.34);
+  --sd-leader-stroke: rgba(22, 23, 26, 0.42);
+  --sd-leader-halo: rgba(246, 245, 240, 0.92);
+  --sd-shadow-soft: 0 2px 10px rgba(18, 20, 24, 0.05), 0 12px 32px -14px rgba(18, 20, 24, 0.16);
+  --sd-shadow-chip: 0 1px 4px rgba(18, 20, 24, 0.08), 0 8px 20px -10px rgba(18, 20, 24, 0.14);
+}
+
+.vs-director-root[data-theme='dark'] {
+  --sd-canvas: #111317;
+  --sd-canvas-bg: radial-gradient(ellipse 88% 82% at 50% 45%, #191d24 0%, #111317 58%, #0b0d10 100%);
+  --sd-ink: #f2f2ef;
+  --sd-ink-2: #a0a4ad;
+  --sd-ink-3: #6e737e;
+  --sd-hair: rgba(242, 242, 239, 0.12);
+  --sd-hair-strong: rgba(242, 242, 239, 0.24);
+  --sd-glass: rgba(20, 23, 29, 0.76);
+  --sd-glass-strong: rgba(24, 28, 35, 0.9);
+  --sd-pill-active: #f2f2ef;
+  --sd-pill-active-ink: #111317;
+  --sd-accent: #f06d42;
+  --sd-verified: #52c79a;
+  --sd-verified-bg: rgba(82, 199, 154, 0.14);
+  --sd-verified-hair: rgba(82, 199, 154, 0.36);
+  --sd-leader-stroke: rgba(242, 242, 239, 0.46);
+  --sd-leader-halo: rgba(17, 19, 23, 0.92);
+  --sd-shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.34), 0 16px 40px -14px rgba(0, 0, 0, 0.62);
+  --sd-shadow-chip: 0 2px 8px rgba(0, 0, 0, 0.32), 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+}
+
+.vs-director-root {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background-color: var(--sd-canvas);
+  background-image: var(--sd-canvas-bg);
+  color: var(--sd-ink);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.vs-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.vs-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.vs-stage canvas:active {
+  cursor: grabbing;
+}
+
+.vs-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.vs-callout-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vs-callout-line {
+  fill: none;
+  stroke: var(--sd-leader-stroke);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.vs-callout-halo {
+  fill: var(--sd-leader-halo);
+}
+
+.vs-callout-dot {
+  fill: var(--sd-accent);
+}
+
+.vs-callout-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 210px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--sd-hair);
+  background: var(--sd-glass-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--sd-shadow-chip);
+  color: var(--sd-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vs-glass-panel {
+  border: 1px solid var(--sd-hair);
+  background: var(--sd-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--sd-shadow-soft);
+}
+
+.vs-glass-strong {
+  border: 1px solid var(--sd-hair);
+  background: var(--sd-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--sd-shadow-soft);
+}

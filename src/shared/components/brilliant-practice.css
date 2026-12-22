@@ -265,9 +265,196 @@ body[data-theme='dark'] .brilliant-practice-correct-xp {
   color: #3be073;
 }
 
+@keyframes brilliant-shake-x {
+  0% { transform: translateX(0); }
+  12% { transform: translateX(-9px); }
+  30% { transform: translateX(9px); }
+  48% { transform: translateX(-7px); }
+  65% { transform: translateX(5px); }
+  80% { transform: translateX(-3px); }
+  90% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes brilliant-border-glow {
+  0% { box-shadow: 0 0 0 0 rgb(41 204 87 / 0); }
+  50% { box-shadow: 0 0 20px 6px var(--brilliant-glow-color, rgb(41 204 87 / 0.28)); }
+  100% { box-shadow: 0 0 0 0 rgb(41 204 87 / 0); }
+}
+
+.brilliant-widget-stage[data-evaluation='wrong'] {
+  animation: brilliant-shake-x 450ms ease;
+}
+
+.brilliant-widget-stage[data-evaluation='correct'] {
+  --brilliant-glow-color: rgb(41 204 87 / 0.28);
+  animation: brilliant-border-glow 850ms ease-out;
+  border-radius: 24px;
+}
+
+/* ── Brilliant.org 1:1 Widget Surface, 3D Tactile Tiles & Custom Slider ── */
+.brilliant-stage-card {
+  width: 100%;
+  border-radius: 22px;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 2px;
+  transition: border-color 180ms ease;
+}
+.brilliant-stage-card[data-evaluation='correct'] {
+  border-color: #29cc57;
+  padding: 10px;
+}
+.brilliant-stage-card[data-evaluation='wrong'] {
+  border-color: #f59e0b;
+  padding: 10px;
+}
+
+.brilliant-canvas-well {
+  border-radius: 20px;
+  background: var(--p-surface, #f5f5f7);
+  border: 1.5px solid var(--p-line, #e4e4e7);
+  overflow: hidden;
+}
+body[data-theme='dark'] .brilliant-canvas-well {
+  background: #1a1a1f;
+  border-color: #2c2c34;
+}
+
+.brilliant-readout-primary {
+  background: rgb(53 87 255 / 0.14);
+  color: #3557ff;
+}
+body[data-theme='dark'] .brilliant-readout-primary {
+  background: rgb(91 120 255 / 0.22);
+  color: #9bb1ff;
+}
+
+.brilliant-tile-btn {
+  border-radius: 16px;
+  border: 2px solid var(--p-line, #e4e4e7);
+  background: var(--p-card, #ffffff);
+  color: var(--p-fg, #18181b);
+  box-shadow: 0 3px 0 var(--p-line, #e4e4e7);
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out, border-color 140ms ease, background-color 140ms ease;
+  cursor: pointer;
+}
+body[data-theme='dark'] .brilliant-tile-btn {
+  background: #1f1f24;
+  border-color: #33333c;
+  box-shadow: 0 3px 0 #111115;
+}
+.brilliant-tile-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--p-line, #e4e4e7);
+}
+.brilliant-tile-btn[data-active='true'] {
+  border-color: #3557ff;
+  background: rgb(53 87 255 / 0.14);
+  color: #3557ff;
+  box-shadow: 0 3px 0 #3557ff;
+}
+body[data-theme='dark'] .brilliant-tile-btn[data-active='true'] {
+  border-color: #5b78ff;
+  background: rgb(91 120 255 / 0.22);
+  color: #c7d4ff;
+  box-shadow: 0 3px 0 #3557ff;
+}
+.brilliant-tile-btn[data-active='true']:active:not(:disabled) {
+  box-shadow: 0 1px 0 #3557ff;
+}
+.brilliant-tile-btn[data-tone='solid'] {
+  border-color: #2f49ec;
+  background: #3557ff;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #243fd6;
+}
+.brilliant-tile-btn[data-tone='solid']:active:not(:disabled) {
+  box-shadow: 0 1px 0 #243fd6;
+}
+.brilliant-tile-btn[data-state='correct'] {
+  border-color: #29cc57;
+  background: rgb(41 204 87 / 0.16);
+  color: #16a34a;
+  box-shadow: 0 3px 0 #29cc57;
+}
+body[data-theme='dark'] .brilliant-tile-btn[data-state='correct'] {
+  color: #6ee7a0;
+}
+.brilliant-tile-btn[data-state='wrong'] {
+  border-color: #f59e0b;
+  background: rgb(245 158 11 / 0.16);
+  color: #b45309;
+  box-shadow: 0 3px 0 #f59e0b;
+}
+body[data-theme='dark'] .brilliant-tile-btn[data-state='wrong'] {
+  color: #fcd34d;
+}
+.brilliant-tile-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+@keyframes brilliant-current-flow {
+  to { stroke-dashoffset: -36; }
+}
+@keyframes brilliant-bulb-breathe {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.brilliant-current-wire {
+  animation: brilliant-current-flow 0.85s linear infinite;
+}
+.brilliant-current-wire-fast {
+  animation: brilliant-current-flow 0.35s linear infinite;
+}
+.brilliant-bulb-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brilliant-bulb-breathe 2.2s ease-in-out infinite;
+}
+
+.brilliant-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--p-line, #dcdce0);
+  outline: none;
+  cursor: pointer;
+}
+.brilliant-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 3px solid #3557ff;
+  box-shadow: 0 3px 0 rgb(53 87 255 / 0.28), 0 4px 10px rgb(0 0 0 / 0.14);
+  transition: transform 100ms ease;
+}
+.brilliant-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.brilliant-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 3px solid #3557ff;
+  box-shadow: 0 3px 0 rgb(53 87 255 / 0.28), 0 4px 10px rgb(0 0 0 / 0.14);
+}
+body[data-theme='dark'] .brilliant-slider::-webkit-slider-thumb,
+body[data-theme='dark'] .brilliant-slider::-moz-range-thumb {
+  background: #1c1c20;
+  border-color: #5b78ff;
+}
+
 body[data-no-animation='true'] .brilliant-practice-runner,
 body[data-no-animation='true'] .brilliant-practice-question-enter,
-body[data-no-animation='true'] .brilliant-practice-feedback-pop { animation: none; }
+body[data-no-animation='true'] .brilliant-practice-feedback-pop,
+body[data-no-animation='true'] .brilliant-widget-stage { animation: none; }
 body[data-no-animation='true'] .brilliant-practice-progress span,
 body[data-no-animation='true'] .brilliant-practice-dots i,
 body[data-no-animation='true'] .brilliant-practice-dock,
@@ -276,7 +463,8 @@ body[data-no-animation='true'] .brilliant-practice-check { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .brilliant-practice-runner,
   .brilliant-practice-question-enter,
-  .brilliant-practice-feedback-pop { animation: none; }
+  .brilliant-practice-feedback-pop,
+  .brilliant-widget-stage { animation: none; }
   .brilliant-practice-progress span,
   .brilliant-practice-dots i,
   .brilliant-practice-dock,

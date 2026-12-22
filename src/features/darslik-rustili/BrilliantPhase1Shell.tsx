@@ -164,7 +164,12 @@ export function BrilliantPhase1Shell({
       />
 
       <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center overflow-y-auto px-5 py-4">
-        {children}
+        <div
+          data-evaluation={checked ?? undefined}
+          className="brilliant-widget-stage w-full"
+        >
+          {children}
+        </div>
       </main>
 
       {/* 1:1 Brilliant Bottom Dock: Exercise / Emerald Correct! (br_poly_06) / Warm Amber Not quite. (br_poly_wrong) */}
