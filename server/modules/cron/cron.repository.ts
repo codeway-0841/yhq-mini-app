@@ -3,8 +3,7 @@ import { db } from '../../db/connection'
 import {
   analyticsEvents, answerTokens, auditLogs, dailyLimits, dailyRecords, dailyStreaks, jobRuns,
   leagueRolloverLog, linkCodes, loginHistory, otpCodes, progress, rateLimits,
-  sessions, telegramLoginCodes,
-  testSessions,
+  sessions, telegramLoginCodes, testSessions, userSettings,
 } from '../../schema'
 import { authRepository } from '../auth/auth.repository'
 
@@ -59,6 +58,36 @@ export const cronRepository = {
       .from(dailyRecords)
       .where(gte(dailyRecords.date, cutoffDate))
     return rows.map((r) => r.userId)
+  },
+
+  /** So'nggi N kunda faol bo'lgan userlar va ularning eng oxirgi faollik sanasi (backoff uchun) */
+  async listRecentActiveUsersLastDate(cutoffDate: string): Promise<Map<string, string>> {
+    const rows = await db
+      .select({
+        userId: dailyRecords.userId,
+        lastDate: sql<string>`MAX(${dailyRecords.date})`,
+      })
+      .from(dailyRecords)
+      .where(gte(dailyRecords.date, cutoffDate))
+      .groupBy(dailyRecords.userId)
+    return new Map(rows.map((r) => [r.userId, String(r.lastDate)]))
+  },
+
+  /** Foydalanuvchilarning eslatma sozlamasi (opt-out) va tili */
+  async getReminderPrefsForUsers(userIds: string[]): Promise<Map<string, { enabled: boolean; language: 'uz' | 'ru' }>> {
+    if (userIds.length === 0) return new Map()
+    const rows = await db
+      .select({
+        userId: userSettings.userId,
+        enabled: userSettings.dailyRemindersEnabled,
+        language: userSettings.language,
+      })
+      .from(userSettings)
+      .where(inArray(userSettings.userId, userIds))
+    return new Map(rows.map((r) => [
+      r.userId,
+      { enabled: Boolean(r.enabled), language: r.language === 'ru' ? 'ru' : 'uz' },
+    ]))
   },
 
   /** Aynan shu kunda faol bo'lgan user id'lar */

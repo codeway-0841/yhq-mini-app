@@ -9,6 +9,13 @@ import { paymentRepository } from '../modules/payments/payment.repository'
 import { paymentErrorMessage, validatePremiumPayment } from '../modules/payments/payment.service'
 import { parseReferralParam } from '../utils/parse'
 import { extractOwnContactPhone } from '../modules/users/contact-phone'
+import { settingsRepository } from '../modules/settings/settings.repository'
+import {
+  REMINDER_BUTTON_LABELS,
+  REMINDER_CALLBACK_MUTE,
+  REMINDER_CALLBACK_UNMUTE,
+  type ReminderLang,
+} from '../modules/cron/daily-reminder'
 
 // api/index.js (server/api-entry/index.ts) va server/index.ts bu tekshiruvni
 // boot'da chaqiradi — bu yerda ham chaqiramiz (BOT_TOKEN/CRON_SECRET/OTP_PEPPER
@@ -443,6 +450,36 @@ bot.callbackQuery(/^buy_(month|year|lifetime)$/, async (ctx) => {
   const planKey = ctx.match[1] as PlanKey
   await ctx.answerCallbackQuery()
   await sendPremiumInvoice(ctx, planKey)
+})
+
+// Kunlik eslatmani o'chirish / qayta yoqish (Telegram inline tugma)
+bot.callbackQuery([REMINDER_CALLBACK_MUTE, REMINDER_CALLBACK_UNMUTE], async (ctx) => {
+  const tgId = ctx.from?.id
+  if (!tgId) {
+    await ctx.answerCallbackQuery()
+    return
+  }
+  const uid = String(tgId)
+  const enable = ctx.callbackQuery.data === REMINDER_CALLBACK_UNMUTE
+
+  await settingsRepository.ensureExists(uid)
+  await settingsRepository.patch(uid, { dailyRemindersEnabled: enable })
+  const current = await settingsRepository.findByUserId(uid)
+  const lang: ReminderLang = current?.language === 'ru' ? 'ru' : 'uz'
+  const labels = REMINDER_BUTTON_LABELS[lang]
+
+  const nextKb = new InlineKeyboard()
+    .webApp(labels.start, APP_URL)
+    .row()
+    .text(enable ? labels.mute : labels.unmute, enable ? REMINDER_CALLBACK_MUTE : REMINDER_CALLBACK_UNMUTE)
+
+  await ctx.answerCallbackQuery({ text: enable ? labels.unmutedReply : labels.mutedReply })
+  await ctx.editMessageReplyMarkup({ reply_markup: nextKb }).catch(() => {})
+  if (!enable) {
+    await ctx.reply(labels.mutedReply, {
+      reply_markup: new InlineKeyboard().text(labels.unmute, REMINDER_CALLBACK_UNMUTE),
+    }).catch(() => {})
+  }
 })
 
 // Checkout faqat payload, payer, summa va currency shared tarifga mos bo'lsa tasdiqlanadi.

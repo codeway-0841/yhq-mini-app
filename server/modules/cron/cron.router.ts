@@ -25,6 +25,16 @@ import { distributeWeeklyPrizes } from '../leaderboard/tournament-prize.service'
 import { bossRepository } from '../boss/boss.repository'
 import { bossPeriodKey } from '../../../shared/boss-battle'
 import { decideStreakOutcome } from '../../../shared/streak-save'
+import {
+  REMINDER_BUTTON_LABELS,
+  REMINDER_CALLBACK_MUTE,
+  REMINDER_LOOKBACK_DAYS,
+  buildChargeRiskWarning,
+  buildDailyReminderMessage,
+  daysBetweenIsoDates,
+  shouldSendDailyReminder,
+  type ReminderLang,
+} from './daily-reminder'
 
 const router = Router()
 
@@ -44,7 +54,8 @@ interface CronRunResult { status: number; body: Record<string, unknown> }
 //    shularni chaqiradi) ───────────────────────────────────────────────────
 
 /** Kunlik eslatma (19:00 Toshkent = 14:00 UTC).
- *  Kimlarga: so'nggi 14 kunda faol VA bugun hali faol bo'lmagan TG-linkli userlar. */
+ *  Kimlarga: 1–2–3–5–10-kunlik backoff jadvaliga tushgan, bugun hali faol bo'lmagan
+ *  va eslatmani o'chirmagan TG-linkli userlar. */
 async function runDailyReminder(): Promise<CronRunResult> {
   const token = config.telegram.botToken
   if (!token) {
@@ -58,18 +69,29 @@ async function runDailyReminder(): Promise<CronRunResult> {
   }
 
   try {
-    const cutoff = tashkentDate(14)
+    const cutoff = tashkentDate(REMINDER_LOOKBACK_DAYS)
 
-    // So'nggi 14 kunda faol foydalanuvchilar
-    const recent = await cronRepository.listRecentActiveUserIds(cutoff)
+    // So'nggi 10 kunda faol foydalanuvchilar + ularning eng oxirgi faollik sanasi
+    const lastActiveByUser = await cronRepository.listRecentActiveUsersLastDate(cutoff)
 
     // Bugun allaqachon faol — ularga eslatma kerak emas
     const done = await cronRepository.listActiveOnDate(today)
 
-    // FAQAT Telegram-linked userlar (raqam-string id) — telefon+parol akkauntlarida
-    // ('p_<digits>') TG chat yo'q, ularga SMS yog'och emas: xabar yuborib bo'lmaydi.
-    const targets = [...new Set(recent)]
-      .filter((uid) => !done.has(uid) && /^\d+$/.test(uid))
+    // FAQAT Telegram-linked userlar (raqam-string id) + 1–2–3–5–10-kunlik backoff filtri
+    const daysInactiveOf = new Map<string, number>()
+    const candidates: string[] = []
+    for (const [uid, lastDate] of lastActiveByUser.entries()) {
+      if (done.has(uid) || !/^\d+$/.test(uid)) continue
+      const gap = daysBetweenIsoDates(lastDate, today)
+      if (!shouldSendDailyReminder(gap)) continue
+      daysInactiveOf.set(uid, gap)
+      candidates.push(uid)
+    }
+
+    // Opt-out (🔕 Eslatmani o'chirish) va til sozlamasi
+    const prefsOf = await cronRepository.getReminderPrefsForUsers(candidates)
+    const targets = candidates.filter((uid) => prefsOf.get(uid)?.enabled !== false)
+    const mutedSkipped = candidates.length - targets.length
 
     // Personalized: har userning eng uzun streak'i (xabarga kiritiladi)
     const streakOf = await cronRepository.topStreaksForUsers(targets)
@@ -77,37 +99,33 @@ async function runDailyReminder(): Promise<CronRunResult> {
     const riskOf = await cronRepository.streakSaveRiskForUsers(targets, today)
 
     const bot = new Bot(token)
-    const keyboard = () => new InlineKeyboard().webApp('🔥 Mashqni boshlash', APP_URL)
-    const chargeRiskWarning = (uid: string): string => {
+    const langOf = (uid: string): ReminderLang => prefsOf.get(uid)?.language ?? 'uz'
+    const keyboardFor = (uid: string) => {
+      const labels = REMINDER_BUTTON_LABELS[langOf(uid)]
+      return new InlineKeyboard()
+        .webApp(labels.start, APP_URL)
+        .row()
+        .text(labels.mute, REMINDER_CALLBACK_MUTE)
+    }
+    const chargeRiskWarning = (uid: string, lang: ReminderLang): string => {
       const risk = riskOf.get(uid)
       if (!risk) return ''
       const outcome = decideStreakOutcome({
         gapDays: risk.gapDaysTomorrow, charges: risk.charges,
       })
-      if (outcome === 'charge_save') {
-        const needed = Math.max(1, risk.gapDaysTomorrow)
-        return `\n\n🔋 Seriya zaryadingiz bor — bugun qolib ketsa, ${needed} ta zaryad seriyangizni saqlab qoladi.`
-      }
-      if (outcome === 'reset' && risk.gapDaysTomorrow <= 1) {
-        return `\n\n⚠️ Seriya zaryadingiz yo'q — bugun mashq qilmasangiz seriyangiz 0 ga tushadi.`
-      }
-      return ''
+      return buildChargeRiskWarning(outcome, risk.gapDaysTomorrow, lang)
     }
     const textFor = (uid: string) => {
-      const s = streakOf.get(uid) ?? 0
-      if (s > 0) {
-        return (
-          `🔥 ${s} kunlik seriyangiz xavf ostida!\n\n` +
-          `Bugun hali mashq qilmadingiz — 1 ta dars, to'liq bilet yoki 15 ta savol seriyangizni saqlab qoladi. ` +
-          `1 kun o'tkazilsa intizom 0 ga tushadi!` +
-          chargeRiskWarning(uid)
-        )
-      }
-      return (
-        `🔥 Bugungi mashqni qolmang!\n\n` +
-        `2 daqiqalik kichik test — katta natijaga birinchi qadam. ` +
-        `Kamida 1 ta bilet yoki 15 ta savol = intizom seriyasi!`
-      )
+      const lang = langOf(uid)
+      const streak = streakOf.get(uid) ?? 0
+      const daysSinceLastActive = daysInactiveOf.get(uid) ?? 1
+      return buildDailyReminderMessage({
+        date: today,
+        streak,
+        daysSinceLastActive,
+        lang,
+        chargeWarning: streak > 0 && daysSinceLastActive < 5 ? chargeRiskWarning(uid, lang) : '',
+      })
     }
 
     // Checkpoint-resume (audit H-6): 30s maxDuration'dan oshib function o'ldirilsa,
@@ -124,7 +142,7 @@ async function runDailyReminder(): Promise<CronRunResult> {
     for (let i = startOffset; i < targets.length; i += 20) {
       const batch = targets.slice(i, i + 20)
       const results = await Promise.allSettled(
-        batch.map((uid) => bot.api.sendMessage(Number(uid), textFor(uid), { reply_markup: keyboard() })),
+        batch.map((uid) => bot.api.sendMessage(Number(uid), textFor(uid), { reply_markup: keyboardFor(uid) })),
       )
       for (const r of results) {
         if (r.status === 'fulfilled') sent++
@@ -139,7 +157,7 @@ async function runDailyReminder(): Promise<CronRunResult> {
       })
     }
 
-    const result = { date: today, targets: targets.length, sent, blocked, failed }
+    const result = { date: today, targets: targets.length, mutedSkipped, sent, blocked, failed }
     await cronRepository.complete('daily-reminder', today, result)
     return { status: 200, body: { ok: true, ...result } }
   } catch (err) {
