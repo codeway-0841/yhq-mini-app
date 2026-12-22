@@ -1,0 +1,300 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { CheckCircle2, FileQuestion, Lock, Play, Radio, Sparkles } from 'lucide-react'
+import { PageHeader } from '../../shared/components/ui/page-header'
+import { Button } from '../../shared/components/ui/button'
+import { useAppStore } from '../../shared/store/useAppStore'
+import {
+  api,
+  type CourseDetailItem,
+  type CourseLessonAccessResponse,
+  type CourseLessonItem,
+  type CourseLessonProgressItem,
+  type MyCoursesResponse,
+} from '../../shared/api'
+import { goBack } from '../../shared/lib/navigation'
+import { VideoLessonPlayer } from './components/VideoLessonPlayer'
+import { CourseCheckoutSheet } from './components/CourseCheckoutSheet'
+
+function formatDuration(sec: number, ru: boolean): string {
+  if (sec <= 0) return ''
+  const mins = Math.max(1, Math.round(sec / 60))
+  return `${mins} ${ru ? 'мин' : 'min'}`
+}
+
+export default function CourseDetailPage() {
+  const { slug = '' } = useParams<{ slug: string }>()
+  const navigate = useNavigate()
+  const lang = useAppStore((s) => s.settings.language)
+  const ru = lang === 'ru'
+  const lessonReqIdRef = useRef(0)
+
+  const [course, setCourse] = useState<CourseDetailItem | null>(null)
+  const [myData, setMyData] = useState<MyCoursesResponse | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const [activeLesson, setActiveLesson] = useState<CourseLessonItem | null>(null)
+  const [lessonAccess, setLessonAccess] = useState<CourseLessonAccessResponse | null>(null)
+  const [accessError, setAccessError] = useState<string | null>(null)
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
+  const [pendingOrderId, setPendingOrderId] = useState<string | null>(null)
+
+  const loadCourse = useCallback(async () => {
+    if (!slug) return
+    setLoading(true)
+    setError(null)
+    try {
+      const [detail, mine] = await Promise.all([
+        api.getCourseDetail(slug),
+        api.getMyCourses().catch(() => null),
+      ])
+      setCourse(detail)
+      setMyData(mine)
+    } catch {
+      setError(ru ? 'Курс не найден' : 'Kurs topilmadi')
+    } finally {
+      setLoading(false)
+    }
+  }, [slug, ru])
+
+  useEffect(() => {
+    void loadCourse()
+  }, [loadCourse])
+
+  // Post-checkout entitlement refresh: to'lovdan qaytganda buyurtma holatini tekshiramiz (max 10 daqiqa)
+  useEffect(() => {
+    if (!pendingOrderId) return
+    let stopped = false
+    const deadline = Date.now() + 10 * 60 * 1000
+
+    const checkOrder = async () => {
+      if (Date.now() > deadline) {
+        setPendingOrderId(null)
+        return
+      }
+      try {
+        const res = await api.checkPaymentOrder(pendingOrderId)
+        if (stopped) return
+        if (res.status === 'completed') {
+          setPendingOrderId(null)
+          void loadCourse()
+        } else if (res.status === 'cancelled' || res.status === 'failed') {
+          setPendingOrderId(null)
+        }
+      } catch {
+        // best-effort polling
+      }
+    }
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void checkOrder()
+    }
+    const timer = window.setInterval(() => void checkOrder(), 4000)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [pendingOrderId, loadCourse])
+
+  const progressMap = useMemo(() => {
+    const map = new Map<number, CourseLessonProgressItem>()
+    for (const p of myData?.progress ?? []) map.set(p.lessonId, p)
+    return map
+  }, [myData])
+
+  const isCourseUnlocked = useMemo(() => {
+    if (!course) return false
+    if (course.accessMode === 'free') return true
+    const owned = (myData?.entitlements ?? []).some((e) => e.courseId === course.id)
+    const hasPro = Boolean(myData?.hasPro)
+    if (course.accessMode === 'pro') return hasPro
+    if (course.accessMode === 'paid') return owned
+    return hasPro || owned
+  }, [course, myData])
+
+  const handleOpenLesson = async (lesson: CourseLessonItem) => {
+    if (!course) return
+    const allowed = lesson.isFreePreview || isCourseUnlocked
+    if (!allowed) {
+      if (course.accessMode === 'pro') {
+        navigate('/premium')
+      } else {
+        setCheckoutOpen(true)
+      }
+      return
+    }
+
+    const reqId = ++lessonReqIdRef.current
+    setActiveLesson(lesson)
+    setLessonAccess(null)
+    setAccessError(null)
+    try {
+      const res = await api.getCourseLessonAccess(course.slug, lesson.id)
+      if (reqId !== lessonReqIdRef.current) return
+      setLessonAccess(res)
+      if (res.lessonType === 'quiz' && res.quizTopicId) {
+        navigate('/test/1', { state: { mode: 'topic', topicId: res.quizTopicId } })
+      } else if (res.lessonType === 'interactive' && res.interactiveRef) {
+        navigate(res.interactiveRef.startsWith('/') ? res.interactiveRef : `/darslik`)
+      }
+    } catch {
+      if (reqId !== lessonReqIdRef.current) return
+      setAccessError(ru ? 'Не удалось открыть урок' : 'Darsni ochishda xatolik yuz berdi')
+    }
+  }
+
+  const handleVideoProgress = useCallback(
+    (watchedSec: number, completed: boolean) => {
+      if (!activeLesson) return
+      void api
+        .saveCourseLessonProgress(activeLesson.id, { watchedSec, completed })
+        .then((saved) => {
+          setMyData((prev) => {
+            if (!prev) return prev
+            const rest = prev.progress.filter((p) => p.lessonId !== saved.lessonId)
+            return { ...prev, progress: [...rest, saved] }
+          })
+        })
+        .catch(() => {})
+    },
+    [activeLesson],
+  )
+
+  const title = course ? (ru ? course.titleRu : course.titleUz) : (ru ? 'Курс' : 'Kurs')
+  const subtitle = course ? (ru ? course.subtitleRu : course.subtitleUz) : ''
+
+  return (
+    <div className="min-h-dvh bg-pcanvas text-pfg">
+      <PageHeader title={title} subtitle={course?.instructorName || undefined} size="md" onBack={() => goBack(navigate)} />
+
+      <div className="px-4 pb-10">
+        {loading && <div className="h-44 animate-pulse rounded-2xl bg-psurface" />}
+
+        {!loading && error && (
+          <div className="rounded-2xl bg-pcard p-6 text-center">
+            <p role="alert" className="text-sm font-medium text-pdanger">{error}</p>
+          </div>
+        )}
+
+        {!loading && course && (
+          <div className="flex flex-col gap-4">
+            {/* Active video player or pending-video placeholder */}
+            {activeLesson && lessonAccess?.playback?.hlsUrl && (
+              <VideoLessonPlayer
+                hlsUrl={lessonAccess.playback.hlsUrl}
+                title={ru ? activeLesson.titleRu : activeLesson.titleUz}
+                initialWatchedSec={progressMap.get(activeLesson.id)?.watchedSec ?? 0}
+                posterUrl={course.coverUrl ?? undefined}
+                lang={lang}
+                onProgress={handleVideoProgress}
+              />
+            )}
+            {activeLesson &&
+              (activeLesson.lessonType === 'video' || activeLesson.lessonType === 'live_replay') &&
+              lessonAccess &&
+              !lessonAccess.playback?.hlsUrl && (
+                <div className="rounded-2xl bg-pcard p-6 text-center">
+                  <p className="text-sm font-semibold text-pfg">
+                    {ru ? 'Видео скоро появится' : 'Video tez orada qo‘shiladi'}
+                  </p>
+                </div>
+              )}
+
+            {accessError && (
+              <p role="alert" className="rounded-2xl bg-pdanger/10 px-4 py-3 text-sm font-medium text-pdanger">
+                {accessError}
+              </p>
+            )}
+
+            {/* Course summary & CTA */}
+            <div className="rounded-2xl bg-pcard p-4">
+              {subtitle && <p className="text-sm text-pmuted">{subtitle}</p>}
+              {!isCourseUnlocked && (
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  {(course.accessMode === 'paid' || course.accessMode === 'pro_or_paid') && course.priceUzs > 0 && (
+                    <Button variant="primary" size="default" block onClick={() => setCheckoutOpen(true)}>
+                      {ru
+                        ? `Купить курс · ${course.priceUzs.toLocaleString('uz-UZ')} сум`
+                        : `Kursni sotib olish · ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
+                    </Button>
+                  )}
+                  {(course.accessMode === 'pro' || course.accessMode === 'pro_or_paid') && (
+                    <Button variant="secondary" size="default" block onClick={() => navigate('/premium')}>
+                      {ru ? 'Открыть с Pro' : 'Pro obuna bilan ochish'}
+                    </Button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Modules & lessons */}
+            {course.modules.map((mod) => (
+              <section key={mod.id} className="rounded-2xl bg-pcard p-4">
+                <h2 className="mb-3 text-sm font-bold text-pfg">
+                  {ru ? mod.titleRu : mod.titleUz}
+                </h2>
+                <div className="flex flex-col gap-2">
+                  {mod.lessons.map((lesson) => {
+                    const done = Boolean(progressMap.get(lesson.id)?.completedAt)
+                    const unlocked = lesson.isFreePreview || isCourseUnlocked
+                    const isSelected = activeLesson?.id === lesson.id
+                    const Icon =
+                      lesson.lessonType === 'interactive'
+                        ? Sparkles
+                        : lesson.lessonType === 'quiz'
+                          ? FileQuestion
+                          : lesson.lessonType === 'live_replay'
+                            ? Radio
+                            : Play
+
+                    return (
+                      <button
+                        key={lesson.id}
+                        type="button"
+                        onClick={() => void handleOpenLesson(lesson)}
+                        className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left transition-colors ${
+                          isSelected ? 'bg-pprimary/15 text-pfg' : 'bg-psurface hover:bg-pline'
+                        }`}
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-pcard text-pprimary">
+                            {done ? <CheckCircle2 size={16} className="text-psuccess" /> : unlocked ? <Icon size={15} /> : <Lock size={14} className="text-pmuted" />}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-pfg">
+                              {ru ? lesson.titleRu : lesson.titleUz}
+                            </p>
+                            <div className="mt-0.5 flex items-center gap-2 text-[11px] text-pmuted">
+                              {lesson.durationSec > 0 && <span>{formatDuration(lesson.durationSec, ru)}</span>}
+                              {lesson.isFreePreview && !isCourseUnlocked && (
+                                <span className="rounded-full bg-psuccess/15 px-2 py-0.5 font-semibold text-psuccess">
+                                  {ru ? 'Бесплатно' : 'Bepul'}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {checkoutOpen && course && (
+        <CourseCheckoutSheet
+          course={course}
+          lang={lang}
+          onClose={() => setCheckoutOpen(false)}
+          onOrderCreated={(orderId) => setPendingOrderId(orderId)}
+        />
+      )}
+    </div>
+  )
+}

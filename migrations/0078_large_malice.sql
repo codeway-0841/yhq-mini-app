@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "daily_reminders_enabled" boolean DEFAULT true NOT NULL;

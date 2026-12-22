@@ -15,8 +15,10 @@ path. Never request, expose, or test with production secrets or user data.
 - Authentication and identity: authorization on every user-owned resource, Bearer/initData recovery,
   verified phone ownership, Telegram canonical identity, and cross-account isolation/reset.
 - Money and authority: webhook verification, replay/concurrency safety, atomic state transitions,
-  ledger consistency, idempotency, server-authoritative scoring, coins, payments, and entitlements.
-- Data exposure: no answers or explanations in public question payloads, private/no-store user data,
+  ledger consistency, idempotency, server-authoritative scoring, coins, payments (`subscription` and
+  `course` item types), and hybrid course/Pro entitlements.
+- Data exposure: no answers or explanations in public question payloads, no `video_provider_id` or
+  signed HLS URLs in public course catalogs, short-lived playback tokens on `private/no-store` routes,
   deliberate public-client boundaries, least-privilege response fields, and safe error messages/logs.
 - Content and cache: private R2, path/token scope, authentication before cache, and publish marker last.
 - Input and abuse: zod validation, injection/path traversal, rate-limit boundaries, malformed input,

@@ -64,9 +64,14 @@ const libraryChunk         = () => import('./features/library/LibraryPage')
 const libraryReaderChunk   = () => import('./features/library/LibraryReaderPage')
 
 const liveListChunk        = () => import('./features/live/LivePages')
+const coursesCatalogChunk  = () => import('./features/courses/CoursesCatalogPage')
+const courseDetailChunk    = () => import('./features/courses/CourseDetailPage')
 const reviewsChunk         = () => import('./features/reviews/ReviewsPage')
 const mascotStudioChunk = () => import('./features/mascot-studio/MascotStudioPage')
-const riveMvpChunk      = () => import('./features/rive-mvp/BrilliantMvpPage')
+const riveMvpChunk         = () => import('./features/rive-mvp/BrilliantMvpPage')
+const widgetsMvpChunk      = () => import('./features/widgets-mvp/WidgetsMvpPage')
+const visualizeStudioChunk = () => import('./features/visualize-studio/VisualizeStudioPage')
+const jumboqChunk          = () => import('./features/jumboq/JumboqPage')
 const lessonTransitionHostChunk = () => import('./features/lessons/LessonTransitionHost')
 
 const TestPage        = lazy(testPageChunk)
@@ -105,9 +110,14 @@ const LibraryReaderPage = lazy(libraryReaderChunk)
 
 const LiveListPage     = lazy(async () => ({ default: (await liveListChunk()).default }))
 const LiveRoomPage     = lazy(async () => ({ default: (await liveListChunk()).LiveRoomRoute }))
+const CoursesCatalogPage = lazy(coursesCatalogChunk)
+const CourseDetailPage   = lazy(courseDetailChunk)
 const ReviewsPage      = lazy(reviewsChunk)
 const MascotStudioPage = lazy(mascotStudioChunk)
-const BrilliantMvpPage = lazy(riveMvpChunk)
+const BrilliantMvpPage    = lazy(riveMvpChunk)
+const WidgetsMvpPage      = lazy(widgetsMvpChunk)
+const VisualizeStudioPage = lazy(visualizeStudioChunk)
+const JumboqPage          = lazy(jumboqChunk)
 
 // NAVIGATSIYA "FLASH" FIX (2026-09-01): react-router v7 joylashuv
 // yangilanishini React.startTransition ichida bajaradi — lazy chunk hali
@@ -121,13 +131,13 @@ const routeChunkPrefetchers = [
   // 1-to'lqin (Core tab-root va birlamchi oqimlar — Data Saver / 2G da faqat shular tortiladi):
   testlarChunk, octagonChunk, modesChunk, testPageChunk, profilChunk, biletlarChunk,
   // 2-to'lqin (Asosiy ta'lim va iqtisodiyot sahifalari):
-  topicsChunk, darslikChunk, lessonTransitionHostChunk, xatolarChunk, belgilarChunk, shopChunk, premiumChunk, royaleChunk,
+  topicsChunk, darslikChunk, coursesCatalogChunk, courseDetailChunk, lessonTransitionHostChunk, xatolarChunk, belgilarChunk, shopChunk, premiumChunk, royaleChunk,
   streakChunk, leaderboardChunk, statistikaChunk, flashcardsChunk,
   searchChunk, signsGameChunk, courseMapChunk, literatureMapChunk, libraryChunk, libraryReaderChunk,
   reviewsChunk,
   // 3-to'lqin (Og'ir AI/Studio vositalar va kam kiriladigan auth/admin sahifalar):
   aiTestHubChunk, aiTestSessionChunk,
-  liveListChunk, mascotStudioChunk, riveMvpChunk, notFoundChunk, onboardingChunk, loginChunk,
+  liveListChunk, mascotStudioChunk, riveMvpChunk, widgetsMvpChunk, visualizeStudioChunk, jumboqChunk, notFoundChunk, onboardingChunk, loginChunk,
   verifyEmailChunk, resetPasswordChunk, adminChunk,
 ]
 
@@ -270,6 +280,13 @@ export default function App() {
     }
   }, [])
 
+  const [hash, setHash] = useState(() => (typeof window !== 'undefined' ? window.location.hash : ''))
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   // initData DEAD — reload Telegram'ni yangilamadi, yagona yechim: yopib-qayta ochish.
   // Bu ekran splash'dan ham OLDIN turadi (dead holatda boot'un davomi ma'nosiz).
   if (initDataDead) {
@@ -304,8 +321,12 @@ export default function App() {
 
   // Email verification/reset pages — accessible without auth (user clicks link from email).
   // Links arrive as /#/verify-email?token=xxx or /verify-email?token=xxx
-  const hash = window.location.hash
   const pathname = window.location.pathname
+  const bypassLocalAuth =
+    import.meta.env.DEV &&
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+    !new URLSearchParams(window.location.search).has('auth')
 
   let content: React.ReactNode = null
   if (pathname.startsWith('/verify-email') || hash.startsWith('#/verify-email')) {
@@ -335,10 +356,24 @@ export default function App() {
       <HashRouter>
         <Suspense fallback={<PageLoader />}>
           <Routes>
-            <Route path="/maskotlar" element={<MascotStudioPage />} />
-            <Route path="/mvp"       element={<BrilliantMvpPage />} />
-            <Route path="/rive-mvp"  element={<BrilliantMvpPage />} />
+            <Route path="/maskotlar"   element={<MascotStudioPage />} />
+            <Route path="/mvp"         element={<BrilliantMvpPage />} />
+            <Route path="/rive-mvp"    element={<BrilliantMvpPage />} />
+            <Route path="/widgets-mvp"      element={<WidgetsMvpPage />} />
+            <Route path="/visualize-studio" element={<VisualizeStudioPage />} />
+            <Route path="/jumboq"           element={<JumboqPage />} />
             <Route path="*" element={<MascotStudioPage />} />
+          </Routes>
+        </Suspense>
+      </HashRouter>
+    )
+  } else if (pathname.startsWith('/jumboq') || hash.startsWith('#/jumboq')) {
+    content = (
+      <HashRouter>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/jumboq" element={<JumboqPage />} />
+            <Route path="*" element={<JumboqPage />} />
           </Routes>
         </Suspense>
       </HashRouter>
@@ -364,13 +399,13 @@ export default function App() {
   // ONBOARDING BIRINCHI (2026-10 oqim o'zgarishi): 3-qadam Telegram orqali
   // KIRISH. Shuning uchun auth'dan oldin ko'rsatiladi — login sahifasi faqat
   // onboarding tugagan, lekin sessiya yo'q holatda qoladi (fallback).
-  } else if (!onboarded) {
+  } else if (!bypassLocalAuth && !onboarded) {
     content = (
       <Suspense fallback={<PageLoader />}>
         <Onboarding onDone={finishOnboarding} authed={isAuthed} />
       </Suspense>
     )
-  } else if (!isAuthed) {
+  } else if (!bypassLocalAuth && !isAuthed) {
     content = (
       <Suspense fallback={<PageLoader />}>
         <LoginPage />
@@ -419,13 +454,18 @@ export default function App() {
 
             <Route path="/live" element={<LiveListPage />} />
             <Route path="/live/:id" element={<LiveRoomPage />} />
+            <Route path="/kurslar" element={<CoursesCatalogPage />} />
+            <Route path="/kurslar/:slug" element={<CourseDetailPage />} />
 
 
 
             <Route path="/sharhlar"   element={<ReviewsPage />} />
-            <Route path="/maskotlar" element={<MascotStudioPage />} />
-            <Route path="/mvp"       element={<BrilliantMvpPage />} />
-            <Route path="/rive-mvp"  element={<BrilliantMvpPage />} />
+            <Route path="/maskotlar"   element={<MascotStudioPage />} />
+            <Route path="/mvp"         element={<BrilliantMvpPage />} />
+            <Route path="/rive-mvp"    element={<BrilliantMvpPage />} />
+            <Route path="/widgets-mvp"      element={<WidgetsMvpPage />} />
+            <Route path="/visualize-studio" element={<VisualizeStudioPage />} />
+            <Route path="/jumboq"           element={<JumboqPage />} />
             <Route path="/admin"      element={<AdminPage />} />
             <Route path="*"           element={<NotFound />} />
           </Routes>

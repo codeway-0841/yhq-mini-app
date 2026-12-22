@@ -316,7 +316,11 @@ export const paymentOrders = pgTable('payment_orders', {
   id:              serial('id').primaryKey(),
   orderId:         text('order_id').notNull().unique(),
   userId:          text('user_id').notNull().references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
-  plan:            text('plan').notNull(), // 'month' | 'year' | 'lifetime'
+  /** 'subscription' (Pro obuna) | 'course' (alohida kurs xaridi) */
+  itemType:        text('item_type').$type<'subscription' | 'course'>().default('subscription').notNull(),
+  /** itemType='course' bo'lganda tegishli courses.id */
+  courseId:        integer('course_id').references(() => courses.id, { onDelete: 'restrict' }),
+  plan:            text('plan').notNull(), // 'month' | 'year' | 'lifetime' | 'course:<id>'
   amountUzs:       integer('amount_uzs').notNull(),
   provider:        text('provider').notNull(), // 'click' | 'payme'
   status:          text('status').default('pending').notNull(), // 'pending' | 'completed' | 'cancelled' | 'failed'
@@ -326,6 +330,8 @@ export const paymentOrders = pgTable('payment_orders', {
   updatedAt:       timestamp('updated_at').defaultNow().$onUpdateFn(() => new Date()).notNull(),
 }, (t) => [
   index('idx_payment_orders_user').on(t.userId, t.createdAt),
+  check('chk_payment_orders_item_type', sql`${t.itemType} IN ('subscription','course')`),
+  check('chk_payment_orders_course_ref', sql`(${t.itemType} = 'subscription' AND ${t.courseId} IS NULL) OR (${t.itemType} = 'course' AND ${t.courseId} IS NOT NULL)`),
   // orderId UNIQUE → uning o'z implicit index'i bor (duplikat idx o'chirildi, migration 0045)
 ])
 
@@ -423,6 +429,7 @@ export const userSettings = pgTable('settings', {
   language:        languageEnum('language').default('uz').notNull(),
   theme:           themeEnum('theme').default('dark').notNull(),
   offlineMode:     boolean('offline_mode').default(false).notNull(),
+  dailyRemindersEnabled: boolean('daily_reminders_enabled').default(true).notNull(),
 })
 
 /**
@@ -1368,5 +1375,115 @@ export const reviewHelpful = pgTable('review_helpful', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
 }, (t) => [
   primaryKey({ columns: [t.reviewId, t.userId] }),
+])
+
+// ─── KURSLAR & VIDEO DARSLIKLAR (Universal E-Learning) ──────────────────────
+
+export const COURSE_ACCESS_MODES = ['free', 'pro', 'paid', 'pro_or_paid'] as const
+export type CourseAccessMode = typeof COURSE_ACCESS_MODES[number]
+
+export const COURSE_LESSON_TYPES = ['video', 'interactive', 'quiz', 'live_replay'] as const
+export type CourseLessonType = typeof COURSE_LESSON_TYPES[number]
+
+export const COURSE_ENTITLEMENT_SOURCES = ['click', 'payme', 'stars', 'google_play', 'promo', 'admin'] as const
+export type CourseEntitlementSource = typeof COURSE_ENTITLEMENT_SOURCES[number]
+
+/**
+ * Kurslar katalogi (video + interaktiv + quiz + live replay).
+ * Public katalogda faqat status='published' qatorlar ko'rinadi.
+ */
+export const courses = pgTable('courses', {
+  id:                  serial('id').primaryKey(),
+  slug:                text('slug').notNull(),
+  /** shared/subjects.ts dagi fan ID (ixtiyoriy — umumiy kurslar uchun null) */
+  subjectId:           text('subject_id'),
+  titleUz:             text('title_uz').notNull(),
+  titleRu:             text('title_ru').notNull(),
+  subtitleUz:          text('subtitle_uz').default('').notNull(),
+  subtitleRu:          text('subtitle_ru').default('').notNull(),
+  coverUrl:            text('cover_url'),
+  instructorName:      text('instructor_name').default('').notNull(),
+  accessMode:          text('access_mode').$type<CourseAccessMode>().default('free').notNull(),
+  priceUzs:            integer('price_uzs').default(0).notNull(),
+  priceStars:          integer('price_stars').default(0).notNull(),
+  googlePlayProductId: text('google_play_product_id'),
+  status:              text('status').$type<'draft' | 'published'>().default('draft').notNull(),
+  sortOrder:           integer('sort_order').default(0).notNull(),
+  createdAt:           timestamp('created_at').defaultNow().notNull(),
+  updatedAt:           timestamp('updated_at').defaultNow().$onUpdateFn(() => new Date()).notNull(),
+}, (t) => [
+  unique('uq_courses_slug').on(t.slug),
+  index('idx_courses_status_sort').on(t.status, t.sortOrder),
+  index('idx_courses_subject').on(t.subjectId),
+  check('chk_courses_access_mode', sql`${t.accessMode} IN ('free','pro','paid','pro_or_paid')`),
+  check('chk_courses_status', sql`${t.status} IN ('draft','published')`),
+  check('chk_courses_price_uzs_nonneg', sql`${t.priceUzs} >= 0`),
+  check('chk_courses_price_stars_nonneg', sql`${t.priceStars} >= 0`),
+])
+
+/** Kurs modullari (tartiblangan bo'limlar). */
+export const courseModules = pgTable('course_modules', {
+  id:        serial('id').primaryKey(),
+  courseId:  integer('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  titleUz:   text('title_uz').notNull(),
+  titleRu:   text('title_ru').notNull(),
+  sortOrder: integer('sort_order').default(0).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+}, (t) => [
+  index('idx_course_modules_course_sort').on(t.courseId, t.sortOrder),
+])
+
+/**
+ * Kurs darslari: video, Brilliant-style interaktiv, quiz yoki LiveKit replay.
+ * XAVFSIZLIK: `videoProviderId` public katalog API'larida HECH QACHON qaytarilmaydi.
+ */
+export const courseLessons = pgTable('course_lessons', {
+  id:              serial('id').primaryKey(),
+  moduleId:        integer('module_id').notNull().references(() => courseModules.id, { onDelete: 'cascade' }),
+  titleUz:         text('title_uz').notNull(),
+  titleRu:         text('title_ru').notNull(),
+  lessonType:      text('lesson_type').$type<CourseLessonType>().notNull(),
+  isFreePreview:   boolean('is_free_preview').default(false).notNull(),
+  durationSec:     integer('duration_sec').default(0).notNull(),
+  videoProvider:   text('video_provider').$type<'bunny' | 'cloudflare' | 'r2'>(),
+  videoProviderId: text('video_provider_id'),
+  interactiveRef:  text('interactive_ref'),
+  quizTopicId:     integer('quiz_topic_id'),
+  liveRoomId:      integer('live_room_id').references(() => liveRooms.id, { onDelete: 'set null' }),
+  sortOrder:       integer('sort_order').default(0).notNull(),
+  createdAt:       timestamp('created_at').defaultNow().notNull(),
+}, (t) => [
+  index('idx_course_lessons_module_sort').on(t.moduleId, t.sortOrder),
+  check('chk_course_lessons_type', sql`${t.lessonType} IN ('video','interactive','quiz','live_replay')`),
+  check('chk_course_lessons_duration_nonneg', sql`${t.durationSec} >= 0`),
+  check('chk_course_lessons_video_provider', sql`${t.videoProvider} IS NULL OR ${t.videoProvider} IN ('bunny','cloudflare','r2')`),
+])
+
+/** Server-authoritative kurs kirish huquqi (alohida xarid / promokod / admin). */
+export const courseEntitlements = pgTable('course_entitlements', {
+  id:        serial('id').primaryKey(),
+  userId:    text('user_id').notNull().references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+  courseId:  integer('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  source:    text('source').$type<CourseEntitlementSource>().notNull(),
+  orderId:   text('order_id'),
+  grantedAt: timestamp('granted_at').defaultNow().notNull(),
+  expiresAt: timestamp('expires_at'),
+}, (t) => [
+  unique('uq_course_entitlements_user_course').on(t.userId, t.courseId),
+  index('idx_course_entitlements_user').on(t.userId),
+  check('chk_course_entitlements_source', sql`${t.source} IN ('click','payme','stars','google_play','promo','admin')`),
+])
+
+/** Foydalanuvchining dars bo'yicha progressi (video resume + tugallanganlik). */
+export const courseLessonProgress = pgTable('course_lesson_progress', {
+  userId:      text('user_id').notNull().references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+  lessonId:    integer('lesson_id').notNull().references(() => courseLessons.id, { onDelete: 'cascade' }),
+  watchedSec:  integer('watched_sec').default(0).notNull(),
+  completedAt: timestamp('completed_at'),
+  updatedAt:   timestamp('updated_at').defaultNow().$onUpdateFn(() => new Date()).notNull(),
+}, (t) => [
+  primaryKey({ columns: [t.userId, t.lessonId] }),
+  index('idx_course_lesson_progress_user').on(t.userId),
+  check('chk_course_lesson_progress_watched_nonneg', sql`${t.watchedSec} >= 0`),
 ])
 

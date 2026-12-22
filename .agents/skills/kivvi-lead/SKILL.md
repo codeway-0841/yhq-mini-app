@@ -14,6 +14,10 @@ diff. Inspect only the files needed to resolve architecture and ownership decisi
 - Define in-scope behavior, explicit non-goals, affected surfaces, dependencies, and rollout risk.
 - Reuse current components, modules, contracts, and tests. Reject duplicate configuration or a new
   abstraction without a demonstrated second consumer.
+- Preserve Brilliant-level simplicity within the 4-tab allowlist (`route-chrome.ts`) as KIVVI grows
+  into a universal e-learning app (video courses, interactive `course-engine`, live classes, tests/exams).
+- Account for hybrid monetization (`free | pro | paid | pro_or_paid`) and platform billing rules
+  (Google Play Billing in APK; Click, Payme, Telegram Stars, and promo codes on Web/Telegram).
 - Preserve the boundaries and security invariants in `AGENTS.md`. Read only the relevant section of
   `docs/agent-context/architecture.md`, `backend.md`, or `design.md` when that domain is affected.
 - Split work by independently owned outcome, not by arbitrary file count. Small changes stay with

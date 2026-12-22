@@ -227,6 +227,12 @@ export function promptAddToHomeScreen(): boolean {
 }
 
 /** Open a t.me link inside Telegram (or a new browser tab as fallback). */
+export function openLink(url: string): void {
+  const tg = getTelegramWebApp()
+  if (tg?.openLink) tg.openLink(url)
+  else window.open(url, '_blank', 'noopener,noreferrer')
+}
+
 export function openTelegramLink(url: string): void {
   const tg = getTelegramWebApp()
   if (tg?.openTelegramLink) tg.openTelegramLink(url)

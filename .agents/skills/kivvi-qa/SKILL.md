@@ -18,6 +18,7 @@ first. Never use production credentials or production fixtures, including for co
 | Shared CSS/shell | Design/safe-area/import guards + affected navigation/modal tests + mobile visual check |
 | API/auth | Backend types + handler/validation/auth tests; denied user, malformed input and recovery |
 | Coins/payments/scoring | Replay, concurrent claims, authorization and ledger invariants; independent security review if material |
+| Courses/video/live | Entitlement gate (denied/preview/Pro/paid), `private/no-store` playback URL, mobile player & resume state |
 | Schema | Migration journal/snapshot checks; explicit isolated test DB integration; rollback/recovery reasoning |
 | Release/shared infrastructure | Existing CI gates and relevant E2E; platform build only when in scope |
 

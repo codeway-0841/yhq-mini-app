@@ -21,6 +21,7 @@ import {
 import { handlePaymeRpc, buildPaymePaymentUrl, verifyPaymeAuth } from './payme.service'
 import { GooglePlayVerifySchema, verifyAndCompleteGooglePlayPurchase } from './google-play.service'
 import { promoRepository } from '../promo/promo.repository'
+import { coursesRepository } from '../courses/courses.repository'
 
 export const paymentRouter = Router()
 
@@ -37,6 +38,13 @@ const CreateOrderSchema = z.object({
   provider: z.enum(['click', 'payme']).default('click'),
   returnUrl: z.string().url().optional(),
   /** Chegirma promokodi (discount_percent turi) — server QAYTA tekshiradi. */
+  promoCode: z.string().trim().min(3).max(30).optional(),
+})
+
+const CreateCourseOrderSchema = z.object({
+  courseSlug: z.string().regex(/^[a-z0-9-]{2,80}$/),
+  provider: z.enum(['click', 'payme']).default('click'),
+  returnUrl: z.string().url().optional(),
   promoCode: z.string().trim().min(3).max(30).optional(),
 })
 
@@ -138,6 +146,115 @@ paymentRouter.post(
 )
 
 /**
+ * 1.5. Create Course Payment Order (Alohida pullik kurs xaridi)
+ * Server-authoritative: narx va accessMode bazadagi published kursdan olinadi.
+ */
+paymentRouter.post(
+  '/create-course-order',
+  requireAuth,
+  orderLimiter,
+  validate({ body: CreateCourseOrderSchema }),
+  wrap(async (req: any, res) => {
+    const { courseSlug, provider, returnUrl, promoCode } = req.body as z.infer<typeof CreateCourseOrderSchema>
+    const userId = req.userId as string
+
+    const course = await coursesRepository.findPublishedBySlug(courseSlug)
+    if (!course) {
+      throw new AppError(404, 'Kurs topilmadi', 'COURSE_NOT_FOUND')
+    }
+    if ((course.accessMode !== 'paid' && course.accessMode !== 'pro_or_paid') || course.priceUzs <= 0) {
+      throw new AppError(400, 'Bu kursni alohida sotib olib bo‘lmaydi', 'COURSE_NOT_PURCHASABLE')
+    }
+    if (await coursesRepository.hasEntitlement(userId, course.id)) {
+      throw new AppError(409, 'Siz bu kursni allaqachon sotib olgansiz', 'COURSE_ALREADY_OWNED')
+    }
+
+    let finalAmount = course.priceUzs
+    let discountPercent = 0
+    if (promoCode) {
+      const promo = await promoRepository.findByCode(promoCode)
+      if (!promo) throw new AppError(404, 'Promokod topilmadi', 'PROMO_NOT_FOUND')
+      if (!promo.isActive) throw new AppError(400, 'Promokod faol emas', 'PROMO_INACTIVE')
+      if (promo.expiresAt && new Date(promo.expiresAt) < new Date()) {
+        throw new AppError(400, 'Promokodning amal qilish muddati tugagan', 'PROMO_EXPIRED')
+      }
+      if (promo.type !== 'discount_percent') {
+        throw new AppError(400, 'Bu promokod chegirma kodi emas', 'PROMO_NOT_DISCOUNT')
+      }
+      discountPercent = promo.value
+      finalAmount = applyDiscount(course.priceUzs, discountPercent)
+    }
+
+    const randomSuffix = crypto.randomBytes(4).toString('hex')
+    const orderId = `crd_${Date.now()}_${randomSuffix}`
+    const rawDetails: Record<string, unknown> = {
+      courseSlug: course.slug,
+      ...(promoCode ? { promoCode: promoCode.toUpperCase(), discountPercent } : {}),
+    }
+
+    let order: { orderId: string; amountUzs: number; provider: string }
+    if (promoCode) {
+      const reserved = await promoRepository.createDiscountPaymentOrder(promoCode, {
+        orderId,
+        userId,
+        itemType: 'course',
+        courseId: course.id,
+        plan: `course:${course.id}`,
+        amountUzs: finalAmount,
+        provider,
+        rawDetails,
+      })
+      if (reserved.status === 'created') {
+        order = reserved.order
+      } else {
+        switch (reserved.status) {
+          case 'not_found': throw new AppError(404, 'Promokod topilmadi', 'PROMO_NOT_FOUND')
+          case 'inactive': throw new AppError(400, 'Promokod faol emas', 'PROMO_INACTIVE')
+          case 'expired': throw new AppError(400, 'Promokodning amal qilish muddati tugagan', 'PROMO_EXPIRED')
+          case 'not_discount': throw new AppError(400, 'Bu promokod chegirma kodi emas', 'PROMO_NOT_DISCOUNT')
+          case 'already_used': throw new AppError(400, 'Siz ushbu promokodni avval ishlatgansiz', 'PROMO_ALREADY_USED')
+          case 'user_pending': throw new AppError(400, 'Ushbu promokod bilan to\'lov kutilayotgan buyurtmangiz mavjud', 'PROMO_PENDING_EXISTS')
+          case 'limit_reached': throw new AppError(400, 'Promokoddan foydalanish limiti tugagan', 'PROMO_LIMIT_REACHED')
+        }
+      }
+    } else {
+      const [created] = await db
+        .insert(paymentOrders)
+        .values({
+          orderId,
+          userId,
+          itemType: 'course',
+          courseId: course.id,
+          plan: `course:${course.id}`,
+          amountUzs: finalAmount,
+          provider,
+          status: 'pending',
+          rawDetails,
+        })
+        .returning()
+      order = created
+    }
+
+    const paymentUrl = provider === 'payme'
+      ? buildPaymePaymentUrl({ orderId: order.orderId, amountUzs: order.amountUzs, returnUrl })
+      : buildClickPaymentUrl({ orderId: order.orderId, amount: order.amountUzs, returnUrl })
+
+    res.set('Cache-Control', 'private, no-store')
+    res.status(201).json({
+      ok: true,
+      orderId: order.orderId,
+      itemType: 'course',
+      courseId: course.id,
+      courseSlug: course.slug,
+      amountUzs: order.amountUzs,
+      provider: order.provider,
+      discountPercent,
+      paymentUrl,
+    })
+  })
+)
+
+/**
  * 2. Check Order Status
  * Authenticated endpoint: poll or check if order is completed.
  */
@@ -157,9 +274,12 @@ paymentRouter.get(
       throw new AppError(404, 'Order not found')
     }
 
+    res.set('Cache-Control', 'private, no-store')
     res.json({
       ok: true,
       orderId: order.orderId,
+      itemType: order.itemType,
+      courseId: order.courseId,
       status: order.status,
       plan: order.plan,
       amountUzs: order.amountUzs,

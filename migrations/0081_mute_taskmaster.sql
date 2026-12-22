@@ -1,0 +1,2 @@
+ALTER TABLE "payment_orders" ADD CONSTRAINT "payment_orders_course_id_courses_id_fk" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "payment_orders" ADD CONSTRAINT "chk_payment_orders_course_ref" CHECK (("payment_orders"."item_type" = 'subscription' AND "payment_orders"."course_id" IS NULL) OR ("payment_orders"."item_type" = 'course' AND "payment_orders"."course_id" IS NOT NULL));

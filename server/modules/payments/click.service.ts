@@ -341,27 +341,52 @@ export async function handleClickComplete(input: ClickCompleteInput): Promise<Cl
     }
   }
 
-  // 6. ATOMIK COMPLETE: order claim + payment ledger + premium entitlement bitta
-  //    statementda. Shu bilan completed-order/lekin-premium-yo'q crash oynasi yopiladi.
-  const plan = getPlan(order.plan)
+  // 6. ATOMIK COMPLETE: order claim + payment ledger + entitlement (Pro yoki kurs)
+  //    bitta statementda. Shu bilan completed-order/entitlement-yo'q crash oynasi yopiladi.
+  const isCourseOrder = order.itemType === 'course' && typeof order.courseId === 'number'
+  const plan = isCourseOrder ? null : getPlan(order.plan)
+  if (!isCourseOrder && !plan) {
+    return {
+      click_trans_id: clickTransId,
+      merchant_trans_id: merchantTransId,
+      error: CLICK_ERRORS.ORDER_NOT_FOUND,
+      error_note: 'Invalid order item',
+    }
+  }
   let confirmedId = order.id
-  if (plan) {
+  if (isCourseOrder || plan) {
     const chargeId = `click_${clickTransId}`
-    const result = await paymentRepository.completeProviderOrder({
-      orderPk: order.id,
-      orderId: order.orderId,
-      telegramChargeId: chargeId,
-      providerChargeId: String(clickTransId),
-      providerTransId: String(clickTransId),
-      userId: order.userId,
-      plan: plan.key as PlanKey,
-      days: plan.days,
-      amount: order.amountUzs,
-      currency: 'UZS',
-      payload: `click_order_${order.orderId}`,
-      rawUpdate: input as unknown as Record<string, unknown>,
-      orderRawDetails: input as unknown as Record<string, unknown>,
-    })
+    const result = isCourseOrder
+      ? await paymentRepository.completeProviderCourseOrder({
+          orderPk: order.id,
+          orderId: order.orderId,
+          courseId: order.courseId!,
+          source: 'click',
+          telegramChargeId: chargeId,
+          providerChargeId: String(clickTransId),
+          providerTransId: String(clickTransId),
+          userId: order.userId,
+          amount: order.amountUzs,
+          currency: 'UZS',
+          payload: `click_course_${order.courseId}_${order.orderId}`,
+          rawUpdate: input as unknown as Record<string, unknown>,
+          orderRawDetails: input as unknown as Record<string, unknown>,
+        })
+      : await paymentRepository.completeProviderOrder({
+          orderPk: order.id,
+          orderId: order.orderId,
+          telegramChargeId: chargeId,
+          providerChargeId: String(clickTransId),
+          providerTransId: String(clickTransId),
+          userId: order.userId,
+          plan: plan!.key as PlanKey,
+          days: plan!.days,
+          amount: order.amountUzs,
+          currency: 'UZS',
+          payload: `click_order_${order.orderId}`,
+          rawUpdate: input as unknown as Record<string, unknown>,
+          orderRawDetails: input as unknown as Record<string, unknown>,
+        })
     if (result.status === 'user_not_found') {
       return {
         click_trans_id: clickTransId,

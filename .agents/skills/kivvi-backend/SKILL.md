@@ -14,8 +14,12 @@ section before changing auth, API, database, coins, payments, content/R2, or ser
 - Validate new input with zod. Express handlers use `wrap()` and `AppError`; follow the existing
   router/repository boundary.
 - Read server environment only through `server/config/index.ts`. Never add `NODE_ENV` to env files.
-- Keep scoring, coins, payments, entitlements, and identity changes server-authoritative,
-  authorized, atomic where required, and idempotent under retries or concurrent requests.
+- Keep scoring, coins, payments, subscriptions, per-course entitlements (`course_entitlements`), and
+  identity changes server-authoritative, authorized, atomic where required, and idempotent across
+  Click, Payme, Telegram Stars, Google Play, and promo codes.
+- Video courses & live replays: never expose raw `video_provider_id` or signed playback URLs in public
+  catalog endpoints; issue short-lived signed HLS playback URLs only via authenticated `private, no-store`
+  endpoints after verifying `is_free_preview` or hybrid course access (`free | pro | paid | pro_or_paid`).
 - Preserve Bearer/initData recovery, verified phone ownership, Telegram canonical identity,
   private/no-store user responses, and the deliberate unauthenticated public-content client.
 - Database changes require generated migration, monotonic journal and snapshot preservation.

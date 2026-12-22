@@ -17,6 +17,8 @@ export interface PromoCodeRow {
 export interface DiscountOrderInput {
   orderId: string
   userId: string
+  itemType?: 'subscription' | 'course'
+  courseId?: number | null
   plan: string
   amountUzs: number
   provider: string
@@ -130,10 +132,12 @@ export const promoRepository = {
         return { status: 'limit_reached' as const }
       }
 
+      const itemType = input.itemType ?? 'subscription'
+      const courseId = input.courseId ?? null
       const rows = await executeRows<DiscountOrderResult extends { status: 'created'; order: infer O } ? O : never>(sql`
-        INSERT INTO payment_orders (order_id, user_id, plan, amount_uzs, provider, status, raw_details)
+        INSERT INTO payment_orders (order_id, user_id, item_type, course_id, plan, amount_uzs, provider, status, raw_details)
         VALUES (
-          ${input.orderId}, ${input.userId}, ${input.plan}, ${input.amountUzs},
+          ${input.orderId}, ${input.userId}, ${itemType}, ${courseId}, ${input.plan}, ${input.amountUzs},
           ${input.provider}, 'pending', ${JSON.stringify(input.rawDetails)}::jsonb
         )
         RETURNING id, order_id AS "orderId", user_id AS "userId", plan,

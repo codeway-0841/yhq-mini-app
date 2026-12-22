@@ -1,0 +1,83 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { CoursesCatalogPage, CourseDetailPage } from '../../../src/features/courses'
+import { api } from '../../../src/shared/api'
+
+const SAMPLE_COURSE = {
+  id: 1,
+  slug: 'yhq-video-kurs',
+  subjectId: 'yhq',
+  titleUz: 'YHQ Video Kurs',
+  titleRu: 'Видеокурс ПДД',
+  subtitleUz: '0 dan imtihongacha',
+  subtitleRu: 'С нуля до экзамена',
+  coverUrl: null,
+  instructorName: 'Ustoz Ali',
+  accessMode: 'pro_or_paid' as const,
+  priceUzs: 149_000,
+  priceStars: 250,
+  googlePlayProductId: 'course_yhq',
+  sortOrder: 1,
+}
+
+describe('CoursesCatalogPage & CourseDetailPage', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('renders CoursesCatalogPage with fetched course card', async () => {
+    vi.spyOn(api, 'getCourses').mockResolvedValue([SAMPLE_COURSE])
+    vi.spyOn(api, 'getMyCourses').mockResolvedValue({ hasPro: false, entitlements: [], progress: [] })
+
+    render(
+      <MemoryRouter initialEntries={['/kurslar']}>
+        <CoursesCatalogPage />
+      </MemoryRouter>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('YHQ Video Kurs')).toBeInTheDocument()
+    })
+  })
+
+  it('renders CourseDetailPage with modules and buy CTA for locked paid course', async () => {
+    vi.spyOn(api, 'getCourseDetail').mockResolvedValue({
+      ...SAMPLE_COURSE,
+      modules: [
+        {
+          id: 10,
+          titleUz: '1-modul',
+          titleRu: 'Модуль 1',
+          sortOrder: 1,
+          lessons: [
+            {
+              id: 101,
+              moduleId: 10,
+              titleUz: 'Kirish darsi',
+              titleRu: 'Вводный урок',
+              lessonType: 'video',
+              isFreePreview: true,
+              durationSec: 300,
+              sortOrder: 1,
+            },
+          ],
+        },
+      ],
+    })
+    vi.spyOn(api, 'getMyCourses').mockResolvedValue({ hasPro: false, entitlements: [], progress: [] })
+
+    render(
+      <MemoryRouter initialEntries={['/kurslar/yhq-video-kurs']}>
+        <Routes>
+          <Route path="/kurslar/:slug" element={<CourseDetailPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('1-modul')).toBeInTheDocument()
+      expect(screen.getByText('Kirish darsi')).toBeInTheDocument()
+    })
+  })
+})

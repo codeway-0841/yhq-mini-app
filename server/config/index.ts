@@ -133,6 +133,10 @@ const envSchema = z.object({
   LIVE_ENABLED: z.enum(['true', 'false']).optional().default('true'),
   /** Dars yozuvi (Egress → R2 → kutubxona VOD) — default O'CHIQ, kerak bo'lganda 'true' */
   LIVE_RECORDING_ENABLED: z.enum(['true', 'false']).optional().default('false'),
+  /** Video darsliklar (Bunny Stream HLS token auth) */
+  BUNNY_STREAM_CDN_HOST:   z.string().optional(),
+  BUNNY_STREAM_TOKEN_KEY:  z.string().optional(),
+  VIDEO_TOKEN_TTL_SECONDS: z.string().regex(/^\d+$/).optional(),
   /** Live join-token HMAC kaliti (10 daqiqalik xona bileti) */
   LIVE_TOKEN_SECRET: z.string().optional()
     .transform((v) => (v && v.trim().length > 0 ? v.trim() : undefined))
@@ -414,6 +418,14 @@ export const config = {
     recordingEnabled: env.LIVE_RECORDING_ENABLED === 'true',
     /** Master switch (rollback) — o'chiq bo'lsa router 503 (webhook'dan tashqari) */
     enabled: env.LIVE_ENABLED !== 'false',
+  },
+
+  /** Video darsliklar (Bunny Stream signed HLS — fail-closed) */
+  video: {
+    bunnyCdnHost:    env.BUNNY_STREAM_CDN_HOST?.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '') || '',
+    bunnyTokenKey:   env.BUNNY_STREAM_TOKEN_KEY?.trim() || '',
+    tokenTtlSeconds: Math.min(3600, Math.max(300, Number(env.VIDEO_TOKEN_TTL_SECONDS ?? '1800'))),
+    isBunnyConfigured: Boolean(env.BUNNY_STREAM_CDN_HOST?.trim() && env.BUNNY_STREAM_TOKEN_KEY?.trim()),
   },
 
   /** APK majburiy/yumshoq yangilash — env orqali nazorat.

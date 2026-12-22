@@ -91,18 +91,17 @@ async function request<T>(
     sentInitData = true
   }
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  const signal = AbortSignal.timeout(timeoutMs)
   let res: Response
   try {
     res = await fetch(`${config.apiBaseUrl}${path}`, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
-      signal: controller.signal,
+      signal,
     })
   } catch (err: any) {
-    if (controller.signal.aborted) {
+    if (signal.aborted) {
       throw new ApiError(
         408,
         `So'rov vaqti tugadi (${Math.round(timeoutMs / 1000)} soniya). Iltimos, qayta urinib ko'ring.`,
@@ -110,8 +109,6 @@ async function request<T>(
       )
     }
     throw err
-  } finally {
-    clearTimeout(timer)
   }
   if (!res.ok) {
     const text = await res.text().catch(() => res.statusText)
@@ -162,13 +159,12 @@ async function request<T>(
  * post-answer gate'li — unga credential KERAK).
  */
 async function requestPublic<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  const signal = AbortSignal.timeout(timeoutMs)
   let res: Response
   try {
-    res = await fetch(`${config.apiBaseUrl}${path}`, { signal: controller.signal })
+    res = await fetch(`${config.apiBaseUrl}${path}`, { signal })
   } catch (err) {
-    if (controller.signal.aborted) {
+    if (signal.aborted) {
       throw new ApiError(
         408,
         `So'rov vaqti tugadi (${Math.round(timeoutMs / 1000)} soniya). Iltimos, qayta urinib ko'ring.`,
@@ -176,8 +172,6 @@ async function requestPublic<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T
       )
     }
     throw err
-  } finally {
-    clearTimeout(timer)
   }
   if (!res.ok) {
     const text = await res.text().catch(() => res.statusText)
@@ -1243,6 +1237,8 @@ export const api = {
     request<{
       ok: boolean
       orderId: string
+      itemType: 'subscription' | 'course'
+      courseId: number | null
       status: 'pending' | 'completed' | 'cancelled' | 'failed'
       plan: string
       amountUzs: number
@@ -1361,6 +1357,73 @@ export const api = {
     request<{ ok: boolean; review: ReviewItem }>('POST', '/reviews', data),
   toggleHelpfulReview: (id: number) =>
     request<{ ok: boolean; liked: boolean }>('POST', `/reviews/${id}/helpful`),
+
+  // ── Courses & Video Lessons (Universal E-Learning) ───────────────────────
+  getCourses: (subject?: string) => {
+    const qs = subject ? `?subject=${encodeURIComponent(subject)}` : ''
+    return requestPublic<CourseSummaryItem[]>(`/courses${qs}`)
+  },
+  getCourseDetail: (slug: string) =>
+    requestPublic<CourseDetailItem>(`/courses/${encodeURIComponent(slug)}`),
+  getMyCourses: () =>
+    request<MyCoursesResponse>('GET', '/me/courses'),
+  getCourseLessonAccess: (slug: string, lessonId: number) =>
+    request<CourseLessonAccessResponse>('GET', `/me/courses/${encodeURIComponent(slug)}/lessons/${lessonId}/access`),
+  saveCourseLessonProgress: (lessonId: number, data: { watchedSec: number; completed?: boolean }) =>
+    request<CourseLessonProgressItem>('PUT', `/me/courses/lessons/${lessonId}/progress`, data),
+  createCourseOrder: (data: {
+    courseSlug: string
+    provider: 'click' | 'payme'
+    returnUrl?: string
+    promoCode?: string
+  }) =>
+    request<CreateCourseOrderResponse>('POST', '/payments/create-course-order', data),
+
+  // ── Admin Courses CMS ────────────────────────────────────────────────────
+  adminListCourses: () =>
+    request<AdminCourseItem[]>('GET', '/admin/courses'),
+  adminCreateCourse: (data: {
+    slug: string
+    subjectId?: string | null
+    titleUz: string
+    titleRu: string
+    subtitleUz?: string
+    subtitleRu?: string
+    instructorName?: string
+    accessMode: CourseAccessMode
+    priceUzs: number
+    status?: 'draft' | 'published'
+  }) =>
+    request<AdminCourseItem>('POST', '/admin/courses', data),
+  adminUpdateCourse: (id: number, data: Partial<AdminCourseItem>) =>
+    request<AdminCourseItem>('PATCH', `/admin/courses/${id}`, data),
+  adminDeleteCourse: (id: number) =>
+    request<{ ok: true }>('DELETE', `/admin/courses/${id}`),
+  adminGetCourseStructure: (id: number) =>
+    request<AdminCourseStructure>('GET', `/admin/courses/${id}/structure`),
+  adminCreateCourseModule: (courseId: number, data: { titleUz: string; titleRu: string; sortOrder?: number }) =>
+    request<{ id: number; courseId: number; titleUz: string; titleRu: string; sortOrder: number }>('POST', `/admin/courses/${courseId}/modules`, data),
+  adminDeleteCourseModule: (moduleId: number) =>
+    request<{ ok: true }>('DELETE', `/admin/courses/modules/${moduleId}`),
+  adminCreateCourseLesson: (
+    moduleId: number,
+    data: {
+      titleUz: string
+      titleRu: string
+      lessonType: CourseLessonType
+      isFreePreview?: boolean
+      durationSec?: number
+      videoProvider?: 'bunny' | 'cloudflare' | 'r2' | null
+      videoProviderId?: string | null
+      interactiveRef?: string | null
+      quizTopicId?: number | null
+    },
+  ) =>
+    request<AdminCourseLessonItem>('POST', `/admin/courses/modules/${moduleId}/lessons`, data),
+  adminDeleteCourseLesson: (lessonId: number) =>
+    request<{ ok: true }>('DELETE', `/admin/courses/lessons/${lessonId}`),
+  adminAttachLiveReplay: (moduleId: number, data: { liveRoomId: number; titleUz?: string; titleRu?: string; isFreePreview?: boolean }) =>
+    request<AdminCourseLessonItem>('POST', `/admin/courses/modules/${moduleId}/attach-live-replay`, data),
 }
 
 export interface ReviewUser {
@@ -1648,6 +1711,117 @@ export interface TournamentWinner {
 export interface TournamentSeason {
   periodKey: string   // 'YYYY-MM-DD' — hafta dushanbasi
   winners:   TournamentWinner[]
+}
+
+export type CourseAccessMode = 'free' | 'pro' | 'paid' | 'pro_or_paid'
+export type CourseLessonType = 'video' | 'interactive' | 'quiz' | 'live_replay'
+
+export interface CourseSummaryItem {
+  id: number
+  slug: string
+  subjectId: string | null
+  titleUz: string
+  titleRu: string
+  subtitleUz: string
+  subtitleRu: string
+  coverUrl: string | null
+  instructorName: string
+  accessMode: CourseAccessMode
+  priceUzs: number
+  priceStars: number
+  googlePlayProductId: string | null
+  sortOrder: number
+}
+
+export interface CourseLessonItem {
+  id: number
+  moduleId: number
+  titleUz: string
+  titleRu: string
+  lessonType: CourseLessonType
+  isFreePreview: boolean
+  durationSec: number
+  sortOrder: number
+}
+
+export interface CourseModuleItem {
+  id: number
+  titleUz: string
+  titleRu: string
+  sortOrder: number
+  lessons: CourseLessonItem[]
+}
+
+export interface CourseDetailItem extends CourseSummaryItem {
+  modules: CourseModuleItem[]
+}
+
+export interface CourseEntitlementItem {
+  courseId: number
+  source: string
+  grantedAt: string
+  expiresAt: string | null
+}
+
+export interface CourseLessonProgressItem {
+  lessonId: number
+  watchedSec: number
+  completedAt: string | null
+  updatedAt: string
+}
+
+export interface MyCoursesResponse {
+  hasPro: boolean
+  entitlements: CourseEntitlementItem[]
+  progress: CourseLessonProgressItem[]
+}
+
+export interface CourseLessonAccessResponse {
+  granted: true
+  courseId: number
+  lessonId: number
+  lessonType: CourseLessonType
+  durationSec: number
+  interactiveRef: string | null
+  quizTopicId: number | null
+  liveRoomId: number | null
+  videoReady: boolean
+  playback: { hlsUrl: string; expiresAt: string } | null
+}
+
+export interface CreateCourseOrderResponse {
+  ok: true
+  orderId: string
+  itemType: 'course'
+  courseId: number
+  courseSlug: string
+  amountUzs: number
+  provider: 'click' | 'payme'
+  discountPercent: number
+  paymentUrl: string
+}
+
+export interface AdminCourseItem extends CourseSummaryItem {
+  status: 'draft' | 'published'
+}
+
+export interface AdminCourseLessonItem extends CourseLessonItem {
+  videoProvider: 'bunny' | 'cloudflare' | 'r2' | null
+  videoProviderId: string | null
+  interactiveRef: string | null
+  quizTopicId: number | null
+  liveRoomId: number | null
+}
+
+export interface AdminCourseStructure extends AdminCourseItem {
+  modules: {
+    id: number
+    courseId: number
+    titleUz: string
+    titleRu: string
+    sortOrder: number
+    lessons: AdminCourseLessonItem[]
+  }[]
 }
 
 

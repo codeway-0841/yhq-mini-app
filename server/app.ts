@@ -49,6 +49,8 @@ import shareRouter        from './modules/share/share.router'
 import liveRouter          from './modules/live/live.router'
 import { paymentRouter }  from './modules/payments/payment.router'
 import reviewsRouter      from './modules/reviews/reviews.router'
+import coursesRouter      from './modules/courses/courses.router'
+import adminCoursesRouter from './modules/courses/admin-courses.router'
 
 export function createApp() {
   const app = express()
@@ -201,6 +203,8 @@ export function createApp() {
   app.use('/api', liveRouter)
   app.use('/api/payments', paymentRouter)
   app.use('/api', reviewsRouter)
+  app.use('/api', coursesRouter)
+  app.use('/api', adminCoursesRouter)
 
   // 404 catch-all for unmatched /api routes
   app.use('/api', (_req, res) => {

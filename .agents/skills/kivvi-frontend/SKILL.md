@@ -12,8 +12,12 @@ modals, safe areas, sticky behavior, premium UI, or the shop.
 
 ## Implementation rules
 
-- Reuse shared UI primitives and design tokens. Preserve mathematical grid backgrounds unless the
-  user explicitly removes them.
+- Reuse shared UI primitives and design tokens (`bg-pcanvas`, `bg-pcard`, `bg-psurface`). Keep global
+  backgrounds solid opaque (no dotted/grid patterns), `PageHeader` opaque at root level, modals/sheets
+  opaque without top white borders, and primary actions strictly on `<Button variant="primary|secondary">`.
+- Consult `modern-web-guidance` for HTML/CSS/DOM, forms, dialogs, accessibility, and CWV tasks. Prefer
+  `min-h-dvh` over `100vh`, `DialogOverlay` (with `#root` `inert`) over raw `role="dialog"`, and dynamic
+  imports for heavy media players (`hls.js`, Rive, PDF).
 - Keep `src/shared` and `src/platform` independent of features/content. Cross-feature imports use
   the target feature's `index.ts`; Telegram and Capacitor access use platform wrappers.
 - Add user-visible copy in both UZ and RU. Preserve mobile document scroll, desktop panel scroll,

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { goBack } from '../../shared/lib/navigation'
-import { Ticket, HelpCircle, Users, BarChart3, ShieldCheck, Send, Sparkles, MessageSquare, Package } from 'lucide-react'
+import { Ticket, HelpCircle, Users, BarChart3, ShieldCheck, Send, Sparkles, MessageSquare, Package, Clapperboard } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { useAppStore } from '../../shared/store/useAppStore'
 import AdminPromoTab from './components/AdminPromoTab'
@@ -12,8 +12,9 @@ import AdminBroadcastTab from './components/AdminBroadcastTab'
 import AdminStatsTab from './components/AdminStatsTab'
 import AdminSmsTab from './components/AdminSmsTab'
 import AdminOrdersTab from './components/AdminOrdersTab'
+import AdminCoursesTab from './components/AdminCoursesTab'
 
-type AdminTab = 'promos' | 'questions' | 'studio' | 'users' | 'broadcast' | 'sms' | 'stats' | 'orders'
+type AdminTab = 'promos' | 'courses' | 'questions' | 'studio' | 'users' | 'broadcast' | 'sms' | 'stats' | 'orders'
 
 export default function AdminPage() {
   const navigate = useNavigate()
@@ -32,6 +33,7 @@ export default function AdminPage() {
 
   const tabs: { id: AdminTab; label: string; icon: typeof Ticket }[] = [
     { id: 'promos',    label: 'Promokod',   icon: Ticket },
+    { id: 'courses',   label: 'Kurslar',    icon: Clapperboard },
     { id: 'questions', label: 'Savollar',   icon: HelpCircle },
     { id: 'studio',    label: 'AI Studiya', icon: Sparkles },
     { id: 'users',     label: 'O\'quvchilar', icon: Users },
@@ -58,7 +60,7 @@ export default function AdminPage() {
         className="mb-4"
       >
         <div className="px-4 pb-2">
-          <div className="grid grid-cols-8 gap-1 p-1 bg-psurface rounded-2xl shadow-xs">
+          <div className="flex gap-1 overflow-x-auto no-scrollbar p-1 bg-psurface rounded-2xl shadow-xs sm:grid sm:grid-cols-9">
             {tabs.map((tab) => {
               const Icon = tab.icon
               const isActive = activeTab === tab.id
@@ -67,7 +69,7 @@ export default function AdminPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`py-2 px-0.5 rounded-xl text-[10px] font-semibold flex flex-col items-center gap-1 transition-[transform,background-color,border-color,color,opacity] duration-150 ease-out cursor-pointer ${
+                  className={`min-w-[64px] shrink-0 sm:min-w-0 py-2 px-1.5 rounded-xl text-[10px] font-semibold flex flex-col items-center gap-1 transition-[transform,background-color,border-color,color,opacity] duration-150 ease-out cursor-pointer ${
                     isActive
                       ? 'bg-ppurple text-ponprimary shadow-md scale-[1.02]'
                       : 'text-pmuted hover:text-pfg'
@@ -87,6 +89,7 @@ export default function AdminPage() {
       {/* Tab Content — desktop'da keng (jadvallar nafas oladi) */}
       <div className="max-w-md mx-auto lg:max-w-2xl">
         {activeTab === 'promos' && <AdminPromoTab />}
+        {activeTab === 'courses' && <AdminCoursesTab lang={lang} />}
         {activeTab === 'questions' && <AdminQuestionsTab lang={lang} />}
         {activeTab === 'studio' && <AdminAiStudioTab />}
         {activeTab === 'users' && <AdminUsersTab />}

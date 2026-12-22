@@ -173,63 +173,61 @@ async function performTransaction(params: Record<string, unknown>): Promise<RpcO
   }
   if (order.status === 'cancelled') return err(PAYME_ERRORS.CANT_PERFORM, 'Tranzaksiya bekor qilingan')
 
-  // ATOMIK COMPLETE: order claim + payment ledger + premium entitlement bitta
-  // statementda. Shu bilan completed-order/lekin-premium-yo'q crash oynasi yopiladi.
+  // ATOMIK COMPLETE: order claim + payment ledger + entitlement (Pro yoki kurs)
+  // bitta statementda. Shu bilan completed-order/entitlement-yo'q crash oynasi yopiladi.
   const performTime = Date.now()
-  const plan = getPlan(order.plan)
-  if (plan) {
-    const result = await paymentRepository.completeProviderOrder({
-      orderPk: order.id,
-      orderId: order.orderId,
-      telegramChargeId: `payme_${paymeTxId}`,
-      providerChargeId: paymeTxId,
-      providerTransId: paymeTxId,
-      userId: order.userId,
-      plan: plan.key as PlanKey,
-      days: plan.days,
-      amount: order.amountUzs,
-      currency: 'UZS',
-      payload: `payme_order_${order.orderId}`,
-      rawUpdate: { provider: 'payme', paymeTxId },
-      orderRawDetails: { ...order.rawDetails, paymeState: 2, performTime },
-    })
-    if (result.status === 'user_not_found') {
-      return err(PAYME_ERRORS.CANT_PERFORM, 'Foydalanuvchi topilmadi')
-    }
-    if (result.status === 'not_pending') {
-      const [fresh] = await db.select().from(paymentOrders).where(eq(paymentOrders.id, order.id))
-      if (fresh?.status === 'completed') return ok(txView(fresh))
-      return err(PAYME_ERRORS.CANT_PERFORM, 'Tranzaksiya holati o‘zgargan')
-    }
-    if ('order' in result) {
-      await redeemOrderPromo(order)
-      return ok(txView({
-        ...order,
-        status: result.order.status as OrderRow['status'],
-        providerTransId: result.order.providerTransId,
-        rawDetails: result.order.rawDetails,
-      }))
-    }
+  const isCourseOrder = order.itemType === 'course' && typeof order.courseId === 'number'
+  const plan = isCourseOrder ? null : getPlan(order.plan)
+  if (!isCourseOrder && !plan) {
+    return err(PAYME_ERRORS.CANT_PERFORM, 'Buyurtma turi noto‘g‘ri')
   }
 
-  const [claimed] = await db
-    .update(paymentOrders)
-    .set({
-      status: 'completed',
-      rawDetails: { ...order.rawDetails, paymeState: 2, performTime },
-    })
-    .where(and(eq(paymentOrders.id, order.id), eq(paymentOrders.status, 'pending')))
-    .returning()
-  if (!claimed) {
+  const result = isCourseOrder
+    ? await paymentRepository.completeProviderCourseOrder({
+        orderPk: order.id,
+        orderId: order.orderId,
+        courseId: order.courseId!,
+        source: 'payme',
+        telegramChargeId: `payme_${paymeTxId}`,
+        providerChargeId: paymeTxId,
+        providerTransId: paymeTxId,
+        userId: order.userId,
+        amount: order.amountUzs,
+        currency: 'UZS',
+        payload: `payme_course_${order.courseId}_${order.orderId}`,
+        rawUpdate: { provider: 'payme', paymeTxId },
+        orderRawDetails: { ...order.rawDetails, paymeState: 2, performTime },
+      })
+    : await paymentRepository.completeProviderOrder({
+        orderPk: order.id,
+        orderId: order.orderId,
+        telegramChargeId: `payme_${paymeTxId}`,
+        providerChargeId: paymeTxId,
+        providerTransId: paymeTxId,
+        userId: order.userId,
+        plan: plan!.key as PlanKey,
+        days: plan!.days,
+        amount: order.amountUzs,
+        currency: 'UZS',
+        payload: `payme_order_${order.orderId}`,
+        rawUpdate: { provider: 'payme', paymeTxId },
+        orderRawDetails: { ...order.rawDetails, paymeState: 2, performTime },
+      })
+  if (result.status === 'user_not_found') {
+    return err(PAYME_ERRORS.CANT_PERFORM, 'Foydalanuvchi topilmadi')
+  }
+  if (!('order' in result)) {
     const [fresh] = await db.select().from(paymentOrders).where(eq(paymentOrders.id, order.id))
     if (fresh?.status === 'completed') return ok(txView(fresh))
     return err(PAYME_ERRORS.CANT_PERFORM, 'Tranzaksiya holati o‘zgargan')
   }
-
-  // Promokod redemption — best-effort (premium allaqachon berilgan)
   await redeemOrderPromo(order)
-
-  return ok(txView(claimed))
+  return ok(txView({
+    ...order,
+    status: result.order.status as OrderRow['status'],
+    providerTransId: result.order.providerTransId,
+    rawDetails: result.order.rawDetails,
+  }))
 }
 
 async function cancelTransaction(params: Record<string, unknown>): Promise<RpcOutcome> {
