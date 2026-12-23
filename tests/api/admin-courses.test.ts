@@ -3,6 +3,7 @@ import request from 'supertest'
 import { createApp } from '../../server/app'
 import { db } from '../../server/db/connection'
 import { adminCoursesRepository } from '../../server/modules/courses/admin-courses.repository'
+import { coursesRepository } from '../../server/modules/courses/courses.repository'
 
 const app = createApp()
 
@@ -196,5 +197,78 @@ describe('Admin Courses CMS API (/api/admin/courses)', () => {
       .set('x-telegram-init-data', ADMIN_TG)
     expect(del.status).toBe(409)
     expect(del.body.details).toBe('COURSE_HAS_ORDERS')
+  })
+
+  it('updates module, updates lesson, and grants manual course entitlement to user', async () => {
+    mockAdminLookup(true)
+    const modSpy = vi.spyOn(adminCoursesRepository, 'updateModule').mockResolvedValue({
+      id: 10,
+      courseId: 1,
+      titleUz: 'Yangilangan modul',
+      titleRu: 'Обновлённый модуль',
+      sortOrder: 20,
+      createdAt: new Date(),
+    })
+
+    const modRes = await request(app)
+      .patch('/api/admin/courses/modules/10')
+      .set('x-telegram-init-data', ADMIN_TG)
+      .send({ titleUz: 'Yangilangan modul', sortOrder: 20 })
+    expect(modRes.status).toBe(200)
+    expect(modSpy).toHaveBeenCalledWith(10, { titleUz: 'Yangilangan modul', sortOrder: 20 })
+
+    mockAdminLookup(true)
+    const lessonSpy = vi.spyOn(adminCoursesRepository, 'updateLesson').mockResolvedValue({
+      id: 301,
+      moduleId: 10,
+      titleUz: '1-dars (yangilandi)',
+      titleRu: 'Урок 1',
+      lessonType: 'video',
+      isFreePreview: true,
+      durationSec: 420,
+      videoProvider: 'bunny',
+      videoProviderId: 'guid-123',
+      interactiveRef: null,
+      quizTopicId: null,
+      liveRoomId: null,
+      sortOrder: 10,
+      createdAt: new Date(),
+    })
+
+    const lessonRes = await request(app)
+      .patch('/api/admin/courses/lessons/301')
+      .set('x-telegram-init-data', ADMIN_TG)
+      .send({ videoProvider: 'bunny', videoProviderId: 'guid-123', durationSec: 420, isFreePreview: true })
+    expect(lessonRes.status).toBe(200)
+    expect(lessonSpy).toHaveBeenCalledWith(301, {
+      videoProvider: 'bunny',
+      videoProviderId: 'guid-123',
+      durationSec: 420,
+      isFreePreview: true,
+    })
+
+    mockAdminLookup(true)
+    const grantSpy = vi.spyOn(coursesRepository, 'grantEntitlement').mockResolvedValue({
+      id: 77,
+      userId: '555001',
+      courseId: 1,
+      source: 'admin',
+      orderId: null,
+      grantedAt: new Date(),
+      expiresAt: null,
+    })
+
+    const grantRes = await request(app)
+      .post('/api/admin/courses/1/grant')
+      .set('x-telegram-init-data', ADMIN_TG)
+      .send({ userId: '555001' })
+    expect(grantRes.status).toBe(201)
+    expect(grantRes.body.ok).toBe(true)
+    expect(grantSpy).toHaveBeenCalledWith({
+      userId: '555001',
+      courseId: 1,
+      source: 'admin',
+      expiresAt: null,
+    })
   })
 })

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Award, CheckCircle2, FileQuestion, Lock, Play, Radio, Sparkles } from 'lucide-react'
+import { ArrowRight, Award, CheckCircle2, FileQuestion, Lock, Play, Radio, Sparkles } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
 import { useAppStore } from '../../shared/store/useAppStore'
+import { useDailyStore, todayStr } from '../../shared/store/useDailyStore'
+import { DEFAULT_SUBJECT_ID } from '../../../shared/subjects'
 import { CertificateModal } from '../test'
 import {
   api,
@@ -137,13 +139,23 @@ export default function CourseDetailPage() {
     return map
   }, [myData])
 
-  const { totalLessons, completedLessons, progressPct, nextLesson } = useMemo(() => {
-    if (!course) return { totalLessons: 0, completedLessons: 0, progressPct: 0, nextLesson: null as CourseLessonItem | null }
+  const { totalLessons, completedLessons, progressPct, nextLesson, orderedLessons } = useMemo(() => {
+    if (!course) {
+      return {
+        totalLessons: 0,
+        completedLessons: 0,
+        progressPct: 0,
+        nextLesson: null as CourseLessonItem | null,
+        orderedLessons: [] as CourseLessonItem[],
+      }
+    }
     let total = 0
     let done = 0
     let firstIncomplete: CourseLessonItem | null = null
+    const flat: CourseLessonItem[] = []
     for (const m of course.modules) {
       for (const l of m.lessons) {
+        flat.push(l)
         total += 1
         if (progressMap.get(l.id)?.completedAt) {
           done += 1
@@ -157,8 +169,16 @@ export default function CourseDetailPage() {
       completedLessons: done,
       progressPct: total > 0 ? Math.round((done / total) * 100) : 0,
       nextLesson: firstIncomplete,
+      orderedLessons: flat,
     }
   }, [course, progressMap])
+
+  const followingLesson = useMemo(() => {
+    if (!activeLesson) return null
+    const idx = orderedLessons.findIndex((l) => l.id === activeLesson.id)
+    if (idx < 0 || idx + 1 >= orderedLessons.length) return null
+    return orderedLessons[idx + 1] ?? null
+  }, [activeLesson, orderedLessons])
 
   const isCourseUnlocked = useMemo(() => {
     if (!course) return false
@@ -188,40 +208,63 @@ export default function CourseDetailPage() {
     setActiveLesson(lesson)
     setLessonAccess(null)
     setAccessError(null)
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
     try {
       const res = await api.getCourseLessonAccess(course.slug, lesson.id)
       if (reqId !== lessonReqIdRef.current) return
       setLessonAccess(res)
-      if (res.lessonType === 'quiz' && res.quizTopicId) {
-        navigate('/test/1', { state: { mode: 'topic', topicId: res.quizTopicId } })
-      } else if (res.lessonType === 'interactive' && res.interactiveRef) {
-        navigate(res.interactiveRef.startsWith('/') ? res.interactiveRef : `/darslik`)
-      }
     } catch {
       if (reqId !== lessonReqIdRef.current) return
       setAccessError(ru ? 'Не удалось открыть урок' : 'Darsni ochishda xatolik yuz berdi')
     }
   }
 
-  const handleVideoProgress = useCallback(
-    (watchedSec: number, completed: boolean) => {
-      if (!activeLesson) return
-      if (completed) {
-        track('course_lesson_complete', { lessonId: activeLesson.id, type: activeLesson.lessonType })
+  const persistLessonProgress = useCallback(
+    (lesson: CourseLessonItem, watchedSec: number, completed: boolean) => {
+      const alreadyDone = Boolean(progressMap.get(lesson.id)?.completedAt)
+      if (completed && !alreadyDone) {
+        track('course_lesson_complete', { lessonId: lesson.id, type: lesson.lessonType })
+        if (userId && userId !== '0') {
+          void useDailyStore
+            .getState()
+            .touchActivity(userId, todayStr(), course?.subjectId || DEFAULT_SUBJECT_ID)
+            .catch(() => {})
+        }
       }
       void api
-        .saveCourseLessonProgress(activeLesson.id, { watchedSec, completed })
+        .saveCourseLessonProgress(lesson.id, { watchedSec, completed })
         .then((saved) => {
           setMyData((prev) => {
-            if (!prev) return prev
-            const rest = prev.progress.filter((p) => p.lessonId !== saved.lessonId)
-            return { ...prev, progress: [...rest, saved] }
+            const base: MyCoursesResponse = prev ?? { hasPro: false, entitlements: [], progress: [] }
+            const rest = base.progress.filter((p) => p.lessonId !== saved.lessonId)
+            return { ...base, progress: [...rest, saved] }
           })
         })
         .catch(() => {})
     },
-    [activeLesson],
+    [course?.subjectId, progressMap, userId],
   )
+
+  const handleVideoProgress = useCallback(
+    (watchedSec: number, completed: boolean) => {
+      if (!activeLesson) return
+      persistLessonProgress(activeLesson, watchedSec, completed)
+    },
+    [activeLesson, persistLessonProgress],
+  )
+
+  const handleLaunchActivityLesson = () => {
+    if (!activeLesson || !lessonAccess) return
+    persistLessonProgress(activeLesson, Math.max(60, activeLesson.durationSec || 60), true)
+    if (lessonAccess.lessonType === 'quiz' && lessonAccess.quizTopicId) {
+      navigate('/test/1', { state: { mode: 'topic', topicId: lessonAccess.quizTopicId } })
+    } else if (lessonAccess.lessonType === 'interactive') {
+      const ref = lessonAccess.interactiveRef
+      navigate(ref && ref.startsWith('/') ? ref : '/darslik')
+    }
+  }
 
   const title = course ? (ru ? course.titleRu : course.titleUz) : (ru ? 'Курс' : 'Kurs')
   const subtitle = course ? (ru ? course.subtitleRu : course.subtitleUz) : ''
@@ -264,8 +307,97 @@ export default function CourseDetailPage() {
                 </div>
               )}
 
+            {/* Interactive or Quiz lesson runner card inside the course flow */}
+            {activeLesson &&
+              (activeLesson.lessonType === 'interactive' || activeLesson.lessonType === 'quiz') &&
+              lessonAccess && (
+                <div className="rounded-2xl bg-pcard p-5 space-y-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[rgb(var(--p-primary-rgb)/0.15)] text-pprimary">
+                      {activeLesson.lessonType === 'interactive' ? <Sparkles size={17} /> : <FileQuestion size={17} />}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-pprimary">
+                        {activeLesson.lessonType === 'interactive'
+                          ? (ru ? 'Интерактивная практика' : 'Interaktiv amaliyot')
+                          : (ru ? 'Проверка знаний (Тест)' : 'Bilimni tekshirish (Test)')}
+                      </p>
+                      <h2 className="truncate text-base font-bold text-pfg">
+                        {ru ? activeLesson.titleRu : activeLesson.titleUz}
+                      </h2>
+                    </div>
+                  </div>
+                  <p className="text-xs text-pmuted">
+                    {activeLesson.lessonType === 'interactive'
+                      ? (ru
+                          ? 'Закрепите тему на интерактивном тренажёре и переходите к следующему шагу.'
+                          : 'Mavzuni interaktiv mashqda mustahkamlang va keyingi darsga o‘ting.')
+                      : (ru
+                          ? 'Решите тематический тест, чтобы проверить усвоение модуля.'
+                          : 'Modul qanchalik o‘zlashtirilganini mavzu testi orqali tekshiring.')}
+                  </p>
+                  <Button variant="primary" size="default" block onClick={handleLaunchActivityLesson}>
+                    {activeLesson.lessonType === 'interactive'
+                      ? (ru ? 'Открыть практику' : 'Amaliy mashqni boshlash')
+                      : (ru ? 'Начать тест по теме' : 'Mavzu testini boshlash')}
+                    <ArrowRight size={15} />
+                  </Button>
+                </div>
+              )}
+
+            {/* Continuous Brilliant Lesson Chain Bar (mark complete & advance to next lesson) */}
+            {activeLesson && lessonAccess && (() => {
+              const isCurrentDone = Boolean(progressMap.get(activeLesson.id)?.completedAt)
+              const nextTitle = followingLesson ? (ru ? followingLesson.titleRu : followingLesson.titleUz) : ''
+              return (
+                <div className="flex flex-col gap-2.5 rounded-2xl bg-pcard p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-2">
+                    {isCurrentDone ? (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-psuccess">
+                        <CheckCircle2 size={15} />
+                        {ru ? 'Урок пройден' : 'Dars yakunlandi'}
+                      </span>
+                    ) : (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() =>
+                          persistLessonProgress(
+                            activeLesson,
+                            Math.max(progressMap.get(activeLesson.id)?.watchedSec ?? 0, activeLesson.durationSec || 60),
+                            true,
+                          )
+                        }
+                      >
+                        <CheckCircle2 size={14} />
+                        {ru ? 'Отметить пройденным' : 'Yakunlandi deb belgilash'}
+                      </Button>
+                    )}
+                  </div>
+
+                  {followingLesson ? (
+                    <Button
+                      variant={isCurrentDone ? 'primary' : 'secondary'}
+                      size="sm"
+                      onClick={() => void handleOpenLesson(followingLesson)}
+                    >
+                      <span className="max-w-[180px] truncate">
+                        {ru ? `Далее: ${nextTitle}` : `Keyingi: ${nextTitle}`}
+                      </span>
+                      <ArrowRight size={14} />
+                    </Button>
+                  ) : totalLessons > 0 && completedLessons === totalLessons ? (
+                    <Button variant="primary" size="sm" onClick={() => setCertOpen(true)}>
+                      <Award size={14} />
+                      {ru ? 'Сертификат' : 'Sertifikat olish'}
+                    </Button>
+                  ) : null}
+                </div>
+              )
+            })()}
+
             {accessError && (
-              <p role="alert" className="rounded-2xl bg-pdanger/10 px-4 py-3 text-sm font-medium text-pdanger">
+              <p role="alert" className="rounded-2xl bg-[rgb(var(--p-danger-rgb)/0.12)] px-4 py-3 text-sm font-medium text-pdanger">
                 {accessError}
               </p>
             )}
@@ -370,7 +502,7 @@ export default function CourseDetailPage() {
                         type="button"
                         onClick={() => void handleOpenLesson(lesson)}
                         className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left transition-colors ${
-                          isSelected ? 'bg-pprimary/15 text-pfg' : 'bg-psurface hover:bg-pline'
+                          isSelected ? 'bg-[rgb(var(--p-primary-rgb)/0.15)] text-pfg' : 'bg-psurface hover:bg-pline'
                         }`}
                       >
                         <div className="flex min-w-0 items-center gap-3">
@@ -384,7 +516,7 @@ export default function CourseDetailPage() {
                             <div className="mt-0.5 flex items-center gap-2 text-[11px] text-pmuted">
                               {lesson.durationSec > 0 && <span>{formatDuration(lesson.durationSec, ru)}</span>}
                               {lesson.isFreePreview && !isCourseUnlocked && (
-                                <span className="rounded-full bg-psuccess/15 px-2 py-0.5 font-semibold text-psuccess">
+                                <span className="rounded-full bg-[rgb(var(--p-success-rgb)/0.15)] px-2 py-0.5 font-semibold text-psuccess">
                                   {ru ? 'Бесплатно' : 'Bepul'}
                                 </span>
                               )}

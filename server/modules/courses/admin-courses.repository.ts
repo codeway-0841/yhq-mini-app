@@ -59,6 +59,26 @@ export interface CreateLessonInput {
   sortOrder?: number
 }
 
+export interface UpdateModuleInput {
+  titleUz?: string
+  titleRu?: string
+  sortOrder?: number
+}
+
+export interface UpdateLessonInput {
+  titleUz?: string
+  titleRu?: string
+  lessonType?: CourseLessonType
+  isFreePreview?: boolean
+  durationSec?: number
+  videoProvider?: 'bunny' | 'cloudflare' | 'r2' | null
+  videoProviderId?: string | null
+  interactiveRef?: string | null
+  quizTopicId?: number | null
+  liveRoomId?: number | null
+  sortOrder?: number
+}
+
 export const adminCoursesRepository = {
   async listAll() {
     return db
@@ -160,6 +180,19 @@ export const adminCoursesRepository = {
     return row
   },
 
+  async updateModule(moduleId: number, input: UpdateModuleInput) {
+    const [row] = await db
+      .update(courseModules)
+      .set({
+        ...(input.titleUz !== undefined ? { titleUz: input.titleUz } : {}),
+        ...(input.titleRu !== undefined ? { titleRu: input.titleRu } : {}),
+        ...(input.sortOrder !== undefined ? { sortOrder: input.sortOrder } : {}),
+      })
+      .where(eq(courseModules.id, moduleId))
+      .returning()
+    return row ?? null
+  },
+
   async deleteModule(moduleId: number) {
     const [row] = await db.delete(courseModules).where(eq(courseModules.id, moduleId)).returning({ id: courseModules.id })
     return Boolean(row)
@@ -184,6 +217,27 @@ export const adminCoursesRepository = {
       })
       .returning()
     return row
+  },
+
+  async updateLesson(lessonId: number, input: UpdateLessonInput) {
+    const [row] = await db
+      .update(courseLessons)
+      .set({
+        ...(input.titleUz !== undefined ? { titleUz: input.titleUz } : {}),
+        ...(input.titleRu !== undefined ? { titleRu: input.titleRu } : {}),
+        ...(input.lessonType !== undefined ? { lessonType: input.lessonType } : {}),
+        ...(input.isFreePreview !== undefined ? { isFreePreview: input.isFreePreview } : {}),
+        ...(input.durationSec !== undefined ? { durationSec: input.durationSec } : {}),
+        ...(input.videoProvider !== undefined ? { videoProvider: input.videoProvider } : {}),
+        ...(input.videoProviderId !== undefined ? { videoProviderId: input.videoProviderId } : {}),
+        ...(input.interactiveRef !== undefined ? { interactiveRef: input.interactiveRef } : {}),
+        ...(input.quizTopicId !== undefined ? { quizTopicId: input.quizTopicId } : {}),
+        ...(input.liveRoomId !== undefined ? { liveRoomId: input.liveRoomId } : {}),
+        ...(input.sortOrder !== undefined ? { sortOrder: input.sortOrder } : {}),
+      })
+      .where(eq(courseLessons.id, lessonId))
+      .returning()
+    return row ?? null
   },
 
   async deleteLesson(lessonId: number) {

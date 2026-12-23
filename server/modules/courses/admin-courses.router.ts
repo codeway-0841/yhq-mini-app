@@ -5,6 +5,7 @@ import { validate } from '../../middleware/validate'
 import { wrap, AppError } from '../../middleware/error-handler'
 import { COURSE_ACCESS_MODES, COURSE_LESSON_TYPES } from '../../schema'
 import { adminCoursesRepository } from './admin-courses.repository'
+import { coursesRepository } from './courses.repository'
 
 const router = Router()
 
@@ -51,6 +52,11 @@ const CreateModuleBody = z.object({
   sortOrder: z.number().int().min(0).max(10_000).optional(),
 })
 
+const UpdateModuleBody = CreateModuleBody.partial().refine(
+  (obj) => Object.keys(obj).length > 0,
+  { message: 'Kamida bitta maydon kerak' },
+)
+
 const CreateLessonBody = z.object({
   titleUz: z.string().trim().min(2).max(120),
   titleRu: z.string().trim().min(2).max(120),
@@ -63,6 +69,16 @@ const CreateLessonBody = z.object({
   quizTopicId: z.number().int().positive().nullable().optional(),
   liveRoomId: z.number().int().positive().nullable().optional(),
   sortOrder: z.number().int().min(0).max(10_000).optional(),
+})
+
+const UpdateLessonBody = CreateLessonBody.partial().refine(
+  (obj) => Object.keys(obj).length > 0,
+  { message: 'Kamida bitta maydon kerak' },
+)
+
+const GrantCourseAccessBody = z.object({
+  userId: z.string().trim().min(1).max(64),
+  days: z.number().int().min(1).max(3650).nullable().optional(),
 })
 
 const AttachLiveReplayBody = z.object({
@@ -173,6 +189,17 @@ router.delete(
   }),
 )
 
+router.patch(
+  '/admin/courses/modules/:moduleId',
+  validate({ params: ModuleIdParams, body: UpdateModuleBody }),
+  wrap(async (req, res) => {
+    const { moduleId } = req.params as unknown as z.infer<typeof ModuleIdParams>
+    const updated = await adminCoursesRepository.updateModule(moduleId, req.body as z.infer<typeof UpdateModuleBody>)
+    if (!updated) throw new AppError(404, 'Modul topilmadi', 'MODULE_NOT_FOUND')
+    res.json(updated)
+  }),
+)
+
 router.post(
   '/admin/courses/modules/:moduleId/lessons',
   validate({ params: ModuleIdParams, body: CreateLessonBody }),
@@ -197,6 +224,41 @@ router.delete(
     const deleted = await adminCoursesRepository.deleteLesson(lessonId)
     if (!deleted) throw new AppError(404, 'Dars topilmadi', 'LESSON_NOT_FOUND')
     res.json({ ok: true })
+  }),
+)
+
+router.patch(
+  '/admin/courses/lessons/:lessonId',
+  validate({ params: LessonIdParams, body: UpdateLessonBody }),
+  wrap(async (req, res) => {
+    const { lessonId } = req.params as unknown as z.infer<typeof LessonIdParams>
+    const updated = await adminCoursesRepository.updateLesson(lessonId, req.body as z.infer<typeof UpdateLessonBody>)
+    if (!updated) throw new AppError(404, 'Dars topilmadi', 'LESSON_NOT_FOUND')
+    res.json(updated)
+  }),
+)
+
+router.post(
+  '/admin/courses/:id/grant',
+  validate({ params: IdParams, body: GrantCourseAccessBody }),
+  wrap(async (req, res) => {
+    const { id } = req.params as unknown as z.infer<typeof IdParams>
+    const { userId, days } = req.body as z.infer<typeof GrantCourseAccessBody>
+    const expiresAt = typeof days === 'number' ? new Date(Date.now() + days * 86_400_000) : null
+    try {
+      const granted = await coursesRepository.grantEntitlement({
+        userId,
+        courseId: id,
+        source: 'admin',
+        expiresAt,
+      })
+      res.status(201).json({ ok: true, entitlement: granted })
+    } catch (err) {
+      if (pgCode(err) === '23503') {
+        throw new AppError(404, 'Foydalanuvchi yoki kurs topilmadi', 'USER_OR_COURSE_NOT_FOUND')
+      }
+      throw err
+    }
   }),
 )
 

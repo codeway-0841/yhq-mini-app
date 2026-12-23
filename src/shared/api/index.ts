@@ -1389,10 +1389,14 @@ export const api = {
     titleRu: string
     subtitleUz?: string
     subtitleRu?: string
+    coverUrl?: string | null
     instructorName?: string
     accessMode: CourseAccessMode
     priceUzs: number
+    priceStars?: number
+    googlePlayProductId?: string | null
     status?: 'draft' | 'published'
+    sortOrder?: number
   }) =>
     request<AdminCourseItem>('POST', '/admin/courses', data),
   adminUpdateCourse: (id: number, data: Partial<AdminCourseItem>) =>
@@ -1403,6 +1407,8 @@ export const api = {
     request<AdminCourseStructure>('GET', `/admin/courses/${id}/structure`),
   adminCreateCourseModule: (courseId: number, data: { titleUz: string; titleRu: string; sortOrder?: number }) =>
     request<{ id: number; courseId: number; titleUz: string; titleRu: string; sortOrder: number }>('POST', `/admin/courses/${courseId}/modules`, data),
+  adminUpdateCourseModule: (moduleId: number, data: { titleUz?: string; titleRu?: string; sortOrder?: number }) =>
+    request<{ id: number; courseId: number; titleUz: string; titleRu: string; sortOrder: number }>('PATCH', `/admin/courses/modules/${moduleId}`, data),
   adminDeleteCourseModule: (moduleId: number) =>
     request<{ ok: true }>('DELETE', `/admin/courses/modules/${moduleId}`),
   adminCreateCourseLesson: (
@@ -1417,13 +1423,33 @@ export const api = {
       videoProviderId?: string | null
       interactiveRef?: string | null
       quizTopicId?: number | null
+      sortOrder?: number
     },
   ) =>
     request<AdminCourseLessonItem>('POST', `/admin/courses/modules/${moduleId}/lessons`, data),
+  adminUpdateCourseLesson: (
+    lessonId: number,
+    data: Partial<{
+      titleUz: string
+      titleRu: string
+      lessonType: CourseLessonType
+      isFreePreview: boolean
+      durationSec: number
+      videoProvider: 'bunny' | 'cloudflare' | 'r2' | null
+      videoProviderId: string | null
+      interactiveRef: string | null
+      quizTopicId: number | null
+      liveRoomId: number | null
+      sortOrder: number
+    }>,
+  ) =>
+    request<AdminCourseLessonItem>('PATCH', `/admin/courses/lessons/${lessonId}`, data),
   adminDeleteCourseLesson: (lessonId: number) =>
     request<{ ok: true }>('DELETE', `/admin/courses/lessons/${lessonId}`),
-  adminAttachLiveReplay: (moduleId: number, data: { liveRoomId: number; titleUz?: string; titleRu?: string; isFreePreview?: boolean }) =>
+  adminAttachLiveReplay: (moduleId: number, data: { liveRoomId: number; titleUz?: string; titleRu?: string; isFreePreview?: boolean; durationSec?: number; sortOrder?: number }) =>
     request<AdminCourseLessonItem>('POST', `/admin/courses/modules/${moduleId}/attach-live-replay`, data),
+  adminGrantCourseAccess: (courseId: number, data: { userId: string; days?: number | null }) =>
+    request<{ ok: true; entitlement: CourseEntitlementItem }>('POST', `/admin/courses/${courseId}/grant`, data),
 }
 
 export interface ReviewUser {
