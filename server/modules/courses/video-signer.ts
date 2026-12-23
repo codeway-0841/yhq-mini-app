@@ -1,5 +1,40 @@
 import crypto from 'node:crypto'
 import { config } from '../../config'
+import type { CourseVideoProvider } from '../../schema'
+
+const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/
+
+/**
+ * YouTube URL yoki 11 belgili ID'dan toza video ID ajratib oladi.
+ * Qo'llab-quvvatlanadi: `zsCGS-Yzjnw`, `https://youtu.be/zsCGS-Yzjnw`,
+ * `https://www.youtube.com/watch?v=zsCGS-Yzjnw`, `/embed/...`, `/shorts/...`, `/live/...`.
+ */
+export function extractYouTubeVideoId(raw: string): string | null {
+  const trimmed = raw.trim()
+  if (!trimmed) return null
+  if (YT_ID_RE.test(trimmed)) return trimmed
+
+  try {
+    const url = new URL(trimmed)
+    const host = url.hostname.replace(/^www\./i, '').toLowerCase()
+    if (host === 'youtu.be') {
+      const seg = url.pathname.split('/').filter(Boolean)[0] ?? ''
+      return YT_ID_RE.test(seg) ? seg : null
+    }
+    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+      const v = url.searchParams.get('v')
+      if (v && YT_ID_RE.test(v)) return v
+      const parts = url.pathname.split('/').filter(Boolean)
+      if (parts.length >= 2 && ['embed', 'shorts', 'live', 'v'].includes(parts[0]!)) {
+        const id = parts[1]!
+        return YT_ID_RE.test(id) ? id : null
+      }
+    }
+  } catch {
+    return null
+  }
+  return null
+}
 
 export interface SignedPlayback {
   hlsUrl: string
@@ -50,7 +85,7 @@ export function signBunnyHlsUrl(params: BunnySignParams): SignedPlayback {
  * Xom `videoProviderId` hech qachon alohida maydon sifatida client'ga chiqarilmaydi.
  */
 export function buildLessonPlayback(input: {
-  videoProvider: 'bunny' | 'cloudflare' | 'r2' | null
+  videoProvider: CourseVideoProvider | null
   videoProviderId: string | null
   nowSec?: number
 }): SignedPlayback | null {
@@ -68,6 +103,15 @@ export function buildLessonPlayback(input: {
       videoId: cleanId,
       expiresAtSec,
     })
+  }
+
+  if (input.videoProvider === 'youtube') {
+    const ytId = extractYouTubeVideoId(input.videoProviderId)
+    if (!ytId) return null
+    return {
+      hlsUrl: `https://www.youtube.com/embed/${ytId}?playsinline=1&rel=0&modestbranding=1`,
+      expiresAt: new Date(expiresAtSec * 1000).toISOString(),
+    }
   }
 
   if (input.videoProvider === 'r2') {

@@ -1385,6 +1385,9 @@ export type CourseAccessMode = typeof COURSE_ACCESS_MODES[number]
 export const COURSE_LESSON_TYPES = ['video', 'interactive', 'quiz', 'live_replay'] as const
 export type CourseLessonType = typeof COURSE_LESSON_TYPES[number]
 
+export const COURSE_VIDEO_PROVIDERS = ['bunny', 'cloudflare', 'r2', 'youtube'] as const
+export type CourseVideoProvider = typeof COURSE_VIDEO_PROVIDERS[number]
+
 export const COURSE_ENTITLEMENT_SOURCES = ['click', 'payme', 'stars', 'google_play', 'promo', 'admin'] as const
 export type CourseEntitlementSource = typeof COURSE_ENTITLEMENT_SOURCES[number]
 
@@ -1446,7 +1449,7 @@ export const courseLessons = pgTable('course_lessons', {
   lessonType:      text('lesson_type').$type<CourseLessonType>().notNull(),
   isFreePreview:   boolean('is_free_preview').default(false).notNull(),
   durationSec:     integer('duration_sec').default(0).notNull(),
-  videoProvider:   text('video_provider').$type<'bunny' | 'cloudflare' | 'r2'>(),
+  videoProvider:   text('video_provider').$type<CourseVideoProvider>(),
   videoProviderId: text('video_provider_id'),
   interactiveRef:  text('interactive_ref'),
   quizTopicId:     integer('quiz_topic_id'),
@@ -1457,7 +1460,7 @@ export const courseLessons = pgTable('course_lessons', {
   index('idx_course_lessons_module_sort').on(t.moduleId, t.sortOrder),
   check('chk_course_lessons_type', sql`${t.lessonType} IN ('video','interactive','quiz','live_replay')`),
   check('chk_course_lessons_duration_nonneg', sql`${t.durationSec} >= 0`),
-  check('chk_course_lessons_video_provider', sql`${t.videoProvider} IS NULL OR ${t.videoProvider} IN ('bunny','cloudflare','r2')`),
+  check('chk_course_lessons_video_provider', sql`${t.videoProvider} IS NULL OR ${t.videoProvider} IN ('bunny','cloudflare','r2','youtube')`),
 ])
 
 /** Server-authoritative kurs kirish huquqi (alohida xarid / promokod / admin). */

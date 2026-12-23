@@ -1,0 +1,2 @@
+ALTER TABLE "course_lessons" DROP CONSTRAINT "chk_course_lessons_video_provider";--> statement-breakpoint
+ALTER TABLE "course_lessons" ADD CONSTRAINT "chk_course_lessons_video_provider" CHECK ("course_lessons"."video_provider" IS NULL OR "course_lessons"."video_provider" IN ('bunny','cloudflare','r2','youtube'));

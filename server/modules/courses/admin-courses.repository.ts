@@ -8,6 +8,7 @@ import {
   liveRecordings,
   type CourseAccessMode,
   type CourseLessonType,
+  type CourseVideoProvider,
 } from '../../schema'
 
 export interface CreateCourseInput {
@@ -51,7 +52,7 @@ export interface CreateLessonInput {
   lessonType: CourseLessonType
   isFreePreview?: boolean
   durationSec?: number
-  videoProvider?: 'bunny' | 'cloudflare' | 'r2' | null
+  videoProvider?: CourseVideoProvider | null
   videoProviderId?: string | null
   interactiveRef?: string | null
   quizTopicId?: number | null
@@ -71,7 +72,7 @@ export interface UpdateLessonInput {
   lessonType?: CourseLessonType
   isFreePreview?: boolean
   durationSec?: number
-  videoProvider?: 'bunny' | 'cloudflare' | 'r2' | null
+  videoProvider?: CourseVideoProvider | null
   videoProviderId?: string | null
   interactiveRef?: string | null
   quizTopicId?: number | null

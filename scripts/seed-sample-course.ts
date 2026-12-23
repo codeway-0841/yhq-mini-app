@@ -5,16 +5,49 @@
  * Run: npx tsx scripts/seed-sample-course.ts
  */
 import 'dotenv/config'
-import { eq } from 'drizzle-orm'
+import { and, asc, eq, isNull } from 'drizzle-orm'
 import { db } from '../server/db/connection'
 import { courses, courseModules, courseLessons } from '../server/schema'
 
 const COURSE_SLUG = 'yhq-video-kurs'
+const SAMPLE_YOUTUBE_ID = 'zsCGS-Yzjnw'
+const SAMPLE_COVER_URL = `https://i.ytimg.com/vi/${SAMPLE_YOUTUBE_ID}/hqdefault.jpg`
 
 async function main() {
   const [existing] = await db.select().from(courses).where(eq(courses.slug, COURSE_SLUG)).limit(1)
   if (existing) {
-    console.log(`Course '${COURSE_SLUG}' already exists (id=${existing.id}) — skipping seed.`)
+    if (!existing.coverUrl) {
+      await db.update(courses).set({ coverUrl: SAMPLE_COVER_URL }).where(eq(courses.id, existing.id))
+    }
+    const [firstMod] = await db
+      .select()
+      .from(courseModules)
+      .where(eq(courseModules.courseId, existing.id))
+      .orderBy(asc(courseModules.sortOrder), asc(courseModules.id))
+      .limit(1)
+    if (firstMod) {
+      const [firstVideo] = await db
+        .select()
+        .from(courseLessons)
+        .where(
+          and(
+            eq(courseLessons.moduleId, firstMod.id),
+            eq(courseLessons.lessonType, 'video'),
+            isNull(courseLessons.videoProviderId),
+          ),
+        )
+        .orderBy(asc(courseLessons.sortOrder), asc(courseLessons.id))
+        .limit(1)
+      if (firstVideo) {
+        await db
+          .update(courseLessons)
+          .set({ videoProvider: 'youtube', videoProviderId: SAMPLE_YOUTUBE_ID })
+          .where(eq(courseLessons.id, firstVideo.id))
+        console.log(`Attached YouTube video '${SAMPLE_YOUTUBE_ID}' to existing lesson id=${firstVideo.id}.`)
+        return
+      }
+    }
+    console.log(`Course '${COURSE_SLUG}' already exists (id=${existing.id}) — up to date.`)
     return
   }
 
@@ -27,6 +60,7 @@ async function main() {
       titleRu: 'Полный видео- и интерактивный курс ПДД',
       subtitleUz: '0 dan rasmiy imtihongacha: qisqa video tahlillar, interaktiv mashqlar va mavzu testlari.',
       subtitleRu: 'С нуля до официального экзамена: короткие видеоразборы, интерактивная практика и тесты.',
+      coverUrl: 'https://i.ytimg.com/vi/zsCGS-Yzjnw/hqdefault.jpg',
       instructorName: 'KIVVI Ekspertlar jamoasi',
       accessMode: 'pro_or_paid',
       priceUzs: 149_000,
@@ -65,6 +99,8 @@ async function main() {
       lessonType: 'video',
       isFreePreview: true,
       durationSec: 420,
+      videoProvider: 'youtube',
+      videoProviderId: 'zsCGS-Yzjnw',
       sortOrder: 1,
     },
     {

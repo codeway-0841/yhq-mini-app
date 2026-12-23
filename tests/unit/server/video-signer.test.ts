@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { signBunnyHlsUrl, buildLessonPlayback } from '../../../server/modules/courses/video-signer'
+import { signBunnyHlsUrl, buildLessonPlayback, extractYouTubeVideoId } from '../../../server/modules/courses/video-signer'
 
 describe('video-signer (Bunny Stream HLS token auth)', () => {
   it('generates deterministic signed Bunny HLS URL with token, token_path, and expires', () => {
@@ -25,5 +25,19 @@ describe('video-signer (Bunny Stream HLS token auth)', () => {
     expect(() =>
       signBunnyHlsUrl({ cdnHost: 'vz.b-cdn.net', tokenKey: 'k', videoId: '///', expiresAtSec: 1_800_000_000 }),
     ).toThrow()
+  })
+
+  it('extracts YouTube video ID from youtu.be, watch, embed, and raw IDs and rejects invalid URLs', () => {
+    expect(extractYouTubeVideoId('https://youtu.be/zsCGS-Yzjnw')).toBe('zsCGS-Yzjnw')
+    expect(extractYouTubeVideoId('https://www.youtube.com/watch?v=zsCGS-Yzjnw&t=15s')).toBe('zsCGS-Yzjnw')
+    expect(extractYouTubeVideoId('zsCGS-Yzjnw')).toBe('zsCGS-Yzjnw')
+    expect(extractYouTubeVideoId('https://evil.example.com/zsCGS-Yzjnw')).toBeNull()
+
+    const playback = buildLessonPlayback({
+      videoProvider: 'youtube',
+      videoProviderId: 'https://youtu.be/zsCGS-Yzjnw',
+      nowSec: 1_700_000_000,
+    })
+    expect(playback?.hlsUrl).toBe('https://www.youtube.com/embed/zsCGS-Yzjnw?playsinline=1&rel=0&modestbranding=1')
   })
 })

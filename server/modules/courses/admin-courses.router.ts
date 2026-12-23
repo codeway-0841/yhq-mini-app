@@ -3,9 +3,10 @@ import { z } from 'zod'
 import { requireAdmin } from '../../middleware/admin'
 import { validate } from '../../middleware/validate'
 import { wrap, AppError } from '../../middleware/error-handler'
-import { COURSE_ACCESS_MODES, COURSE_LESSON_TYPES } from '../../schema'
+import { COURSE_ACCESS_MODES, COURSE_LESSON_TYPES, COURSE_VIDEO_PROVIDERS } from '../../schema'
 import { adminCoursesRepository } from './admin-courses.repository'
 import { coursesRepository } from './courses.repository'
+import { extractYouTubeVideoId } from './video-signer'
 
 const router = Router()
 
@@ -63,7 +64,7 @@ const CreateLessonBody = z.object({
   lessonType: z.enum(COURSE_LESSON_TYPES),
   isFreePreview: z.boolean().optional(),
   durationSec: z.number().int().min(0).max(86_400).optional(),
-  videoProvider: z.enum(['bunny', 'cloudflare', 'r2']).nullable().optional(),
+  videoProvider: z.enum(COURSE_VIDEO_PROVIDERS).nullable().optional(),
   videoProviderId: z.string().trim().max(200).nullable().optional(),
   interactiveRef: z.string().trim().max(200).nullable().optional(),
   quizTopicId: z.number().int().positive().nullable().optional(),
@@ -206,6 +207,11 @@ router.post(
   wrap(async (req, res) => {
     const { moduleId } = req.params as unknown as z.infer<typeof ModuleIdParams>
     const body = req.body as z.infer<typeof CreateLessonBody>
+    if (body.videoProvider === 'youtube' && body.videoProviderId) {
+      const ytId = extractYouTubeVideoId(body.videoProviderId)
+      if (!ytId) throw new AppError(400, 'Yaroqsiz YouTube URL yoki video ID', 'INVALID_YOUTUBE_URL')
+      body.videoProviderId = ytId
+    }
     try {
       const lesson = await adminCoursesRepository.createLesson({ moduleId, ...body })
       res.status(201).json(lesson)
@@ -232,7 +238,13 @@ router.patch(
   validate({ params: LessonIdParams, body: UpdateLessonBody }),
   wrap(async (req, res) => {
     const { lessonId } = req.params as unknown as z.infer<typeof LessonIdParams>
-    const updated = await adminCoursesRepository.updateLesson(lessonId, req.body as z.infer<typeof UpdateLessonBody>)
+    const body = req.body as z.infer<typeof UpdateLessonBody>
+    if (body.videoProvider === 'youtube' && body.videoProviderId) {
+      const ytId = extractYouTubeVideoId(body.videoProviderId)
+      if (!ytId) throw new AppError(400, 'Yaroqsiz YouTube URL yoki video ID', 'INVALID_YOUTUBE_URL')
+      body.videoProviderId = ytId
+    }
+    const updated = await adminCoursesRepository.updateLesson(lessonId, body)
     if (!updated) throw new AppError(404, 'Dars topilmadi', 'LESSON_NOT_FOUND')
     res.json(updated)
   }),
