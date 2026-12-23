@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
-import { Button } from '../../../shared/components/ui/button'
+import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
 
 interface InteractiveCheckpoint {
   promptUz: string
@@ -13,68 +12,115 @@ interface InteractiveCheckpoint {
   explainRu: string
 }
 
-const CHECKPOINTS: readonly InteractiveCheckpoint[] = [
+const YHQ_CHECKPOINTS: readonly InteractiveCheckpoint[] = [
   {
-    promptUz: '1-vaziyat: Qizil hoshiyali uchburchak yo‘l belgisi nimani anglatadi?',
-    promptRu: 'Ситуация 1: Что означает треугольный дорожный знак с красной каймой?',
+    promptUz: 'Qizil hoshiyali uchburchak yo‘l belgisi haydovchiga nimani bildiradi?',
+    promptRu: 'Что сообщает водителю треугольный дорожный знак с красной каймой?',
     optionsUz: [
-      'Xavf haqida oldindan ogohlantiradi — tezlikni moslash kerak',
-      'Harakatni butunlay taqiqlaydi — to‘xtash shart',
+      'Oldinda xavfli uchastka bor — tezlikni pasaytirish kerak',
+      'Harakatni butunlay taqiqlaydi — to‘xtash majburiy',
     ],
     optionsRu: [
-      'Предупреждает об опасности впереди — нужно снизить скорость',
+      'Впереди опасный участок — нужно снизить скорость',
       'Полностью запрещает движение — обязательна остановка',
     ],
     correctIdx: 0,
-    explainUz: 'Uchburchak ogohlantiruvchi belgilar haydovchini oldindagi xavfli uchastkaga oldindan tayyorlaydi.',
-    explainRu: 'Треугольные предупреждающие знаки заранее информируют водителя об опасном участке впереди.',
+    explainUz: 'Uchburchak ogohlantiruvchi belgilar haydovchini oldindagi xavfga oldindan tayyorlaydi.',
+    explainRu: 'Треугольные предупреждающие знаки заранее информируют водителя об опасном участке.',
   },
   {
-    promptUz: '2-vaziyat: Aholi punktida ogohlantiruvchi belgi xavfli joydan qancha oldin o‘rnatiladi?',
-    promptRu: 'Ситуация 2: За сколько метров до опасного участка ставится предупреждающий знак в населённом пункте?',
+    promptUz: 'Aholi punktida ogohlantiruvchi belgi xavfli joydan qancha oldin o‘rnatiladi?',
+    promptRu: 'За сколько метров до опасного участка ставится предупреждающий знак в городе?',
     optionsUz: ['50 – 100 metr oldin', '150 – 300 metr oldin'],
     optionsRu: ['За 50 – 100 метров', 'За 150 – 300 метров'],
     correctIdx: 0,
-    explainUz: 'Shahar ichida tezlik pastroq bo‘lgani uchun 50–100 m, shahar tashqarisida esa 150–300 m oldin o‘rnatiladi.',
-    explainRu: 'В населённых пунктах знак ставится за 50–100 м, а вне населённых пунктов — за 150–300 м.',
+    explainUz: 'Shahar ichida tezlik pastroq bo‘lgani uchun 50–100 m, tashqarisida esa 150–300 m oldin o‘rnatiladi.',
+    explainRu: 'В населённом пункте знак ставится за 50–100 м, вне его — за 150–300 м.',
   },
 ]
 
 export interface CourseInteractiveRunnerProps {
   title: string
+  subjectId?: string | null
   interactiveRef: string | null
   lang: 'uz' | 'ru'
   isCompleted: boolean
   onComplete: () => void
+  onNextLesson?: () => void
 }
 
 /**
- * Kurs ichidan chiqmasdan interaktiv tushuncha mashqini bajarish bloki.
- * Agar maxsus laboratoriya yo'li (`interactiveRef`, masalan `/darslik/rus-tili`) bo'lsa,
- * qo'shimcha tugma sifatida ham taklif etadi.
+ * Studio interactive practice module embedded inside the Lesson Room.
  */
 export function CourseInteractiveRunner({
   title,
+  subjectId,
   interactiveRef,
   lang,
   isCompleted,
   onComplete,
+  onNextLesson,
 }: CourseInteractiveRunnerProps) {
   const ru = lang === 'ru'
   const navigate = useNavigate()
+  const hasBuiltInCheckpoints = subjectId === 'yhq' || !subjectId
+
   const [stepIdx, setStepIdx] = useState(0)
   const [pickedIdx, setPickedIdx] = useState<number | null>(null)
   const [doneLocal, setDoneLocal] = useState(isCompleted)
 
-  const step = CHECKPOINTS[stepIdx]!
-  const isRight = pickedIdx === step.correctIdx
-
-  const handlePick = (idx: number) => {
-    setPickedIdx(idx)
+  if (!hasBuiltInCheckpoints) {
+    return (
+      <div className="cs-enter p-4 sm:p-5">
+        <div className="cs-surface p-6 text-center">
+          <span className="cs-pill cs-pill-accent mb-3">
+            <Sparkles size={12} />
+            {ru ? 'Интерактивный тренажёр' : 'Interaktiv mashq'}
+          </span>
+          <h2 className="cs-display text-[19px]">{title}</h2>
+          <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed" style={{ color: 'var(--cs-muted)' }}>
+            {ru
+              ? 'Откройте интерактивную практику, чтобы закрепить тему, и отметьте урок пройденным.'
+              : 'Mavzuni mustahkamlash uchun interaktiv mashqni oching va keyingi darsga o‘ting.'}
+          </p>
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+            {interactiveRef && interactiveRef.startsWith('/') && (
+              <button
+                type="button"
+                onClick={() => {
+                  onComplete()
+                  navigate(interactiveRef)
+                }}
+                className="cs-btn cs-btn-primary cs-btn-sm"
+              >
+                {ru ? 'Открыть тренажёр' : 'Mashqni ochish'}
+                <ArrowUpRight size={15} />
+              </button>
+            )}
+            {!doneLocal && (
+              <button
+                type="button"
+                onClick={() => {
+                  setDoneLocal(true)
+                  onComplete()
+                }}
+                className="cs-btn cs-btn-secondary cs-btn-sm"
+              >
+                <CheckCircle2 size={15} />
+                {ru ? 'Отметить пройденным' : 'Yakunlandi deb belgilash'}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    )
   }
 
+  const step = YHQ_CHECKPOINTS[stepIdx]!
+  const isRight = pickedIdx === step.correctIdx
+
   const handleAdvance = () => {
-    if (stepIdx + 1 < CHECKPOINTS.length) {
+    if (stepIdx + 1 < YHQ_CHECKPOINTS.length) {
       setStepIdx((s) => s + 1)
       setPickedIdx(null)
     } else {
@@ -84,79 +130,117 @@ export function CourseInteractiveRunner({
   }
 
   return (
-    <div className="rounded-3xl bg-pcard p-4 sm:p-5 space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(var(--p-primary-rgb)/0.15)] px-3 py-1 text-xs font-bold text-pprimary">
-          <Sparkles size={13} />
-          {ru ? 'Интерактивный разбор' : 'Interaktiv mashq'}
-        </span>
-        <span className="font-mono text-xs font-bold tabular-nums text-pmuted">
-          {doneLocal ? `${CHECKPOINTS.length}/${CHECKPOINTS.length}` : `${stepIdx + 1}/${CHECKPOINTS.length}`}
-        </span>
-      </div>
-
-      {doneLocal ? (
-        <div className="rounded-2xl bg-psurface p-4 text-center space-y-3">
-          <CheckCircle2 size={28} className="mx-auto text-psuccess" />
-          <div>
-            <p className="text-sm font-extrabold text-pfg">
-              {ru ? 'Интерактивный шаг освоен!' : 'Interaktiv mashq muvaffaqiyatli yakunlandi!'}
-            </p>
-            <p className="mt-1 text-xs text-pmuted">{title}</p>
-          </div>
-          {interactiveRef && interactiveRef.startsWith('/') && (
-            <Button variant="secondary" size="sm" onClick={() => navigate(interactiveRef)}>
-              {ru ? 'Открыть полный тренажёр' : 'Kengaytirilgan simulyatorni ochish'}
-              <ArrowUpRight size={14} />
-            </Button>
-          )}
+    <div className="cs-enter p-4 sm:p-5">
+      <div className="cs-surface p-5">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <span className="cs-pill cs-pill-accent">
+            <Sparkles size={12} />
+            {ru ? 'Интерактивная практика' : 'Interaktiv mashq'}
+          </span>
+          <span className="font-mono text-[12px] font-bold" style={{ color: 'var(--cs-muted)' }}>
+            {doneLocal
+              ? `${YHQ_CHECKPOINTS.length} / ${YHQ_CHECKPOINTS.length}`
+              : `${stepIdx + 1} / ${YHQ_CHECKPOINTS.length}`}
+          </span>
         </div>
-      ) : (
-        <>
-          <p className="text-[15px] font-bold leading-snug text-pfg">
-            {ru ? step.promptRu : step.promptUz}
-          </p>
 
-          <div className="flex flex-col gap-2">
-            {(ru ? step.optionsRu : step.optionsUz).map((label, idx) => {
-              const chosen = pickedIdx === idx
-              let cls = 'bg-psurface text-pfg hover:bg-pline'
-              if (chosen) {
-                cls =
-                  idx === step.correctIdx
-                    ? 'bg-[rgb(var(--p-success-rgb)/0.16)] text-psuccess ring-2 ring-psuccess'
-                    : 'bg-[rgb(var(--p-warning-rgb)/0.16)] text-pwarning ring-2 ring-pwarning'
-              }
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handlePick(idx)}
-                  className={`rounded-2xl px-4 py-3 text-left text-sm font-semibold transition-colors ${cls}`}
-                >
-                  {label}
+        {doneLocal ? (
+          <div className="py-4 text-center">
+            <div
+              className="mx-auto mb-3 grid size-14 place-items-center rounded-2xl"
+              style={{ background: 'var(--cs-success-soft)', color: 'var(--cs-success)' }}
+            >
+              <CheckCircle2 size={28} />
+            </div>
+            <h3 className="cs-display text-[19px]">
+              {ru ? 'Практика выполнена' : 'Amaliy mashq yakunlandi'}
+            </h3>
+            <p className="mx-auto mt-1 max-w-xs text-[13px]" style={{ color: 'var(--cs-muted)' }}>
+              {title}
+            </p>
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+              {onNextLesson && (
+                <button type="button" onClick={onNextLesson} className="cs-btn cs-btn-primary cs-btn-sm">
+                  {ru ? 'Следующий урок' : 'Keyingi darsga o‘tish'}
+                  <ArrowRight size={14} />
                 </button>
-              )
-            })}
-          </div>
-
-          {pickedIdx !== null && (
-            <div className="rounded-2xl bg-psurface p-3.5 space-y-3">
-              <p className="text-xs font-medium leading-relaxed text-pfg">
-                {isRight ? '✓ ' : '💡 '}
-                {ru ? step.explainRu : step.explainUz}
-              </p>
-              {isRight && (
-                <Button variant="primary" size="sm" onClick={handleAdvance}>
-                  {stepIdx + 1 < CHECKPOINTS.length
-                    ? (ru ? 'Дальше' : 'Keyingi vaziyat')
-                    : (ru ? 'Завершить практику' : 'Mashqni yakunlash')}
-                </Button>
+              )}
+              {interactiveRef && interactiveRef.startsWith('/') && (
+                <button type="button" onClick={() => navigate(interactiveRef)} className="cs-btn cs-btn-secondary cs-btn-sm">
+                  {ru ? 'Полный тренажёр' : 'To‘liq simulyator'}
+                  <ArrowUpRight size={14} />
+                </button>
               )}
             </div>
-          )}
-        </>
-      )}
+          </div>
+        ) : (
+          <>
+            <p className="mb-4 text-[16px] font-bold leading-snug" style={{ color: 'var(--cs-fg)' }}>
+              {ru ? step.promptRu : step.promptUz}
+            </p>
+
+            <div className="flex flex-col gap-2">
+              {(ru ? step.optionsRu : step.optionsUz).map((label, idx) => {
+                const chosen = pickedIdx === idx
+                const rightChoice = idx === step.correctIdx
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setPickedIdx(idx)}
+                    className="flex w-full cursor-pointer items-start gap-3 rounded-xl px-4 py-3.5 text-left text-[14px] font-semibold transition-all active:scale-[0.99]"
+                    style={{
+                      background: chosen
+                        ? rightChoice ? 'var(--cs-success-soft)' : 'var(--cs-warning-soft)'
+                        : 'var(--cs-surface-2)',
+                      color: chosen
+                        ? rightChoice ? 'var(--cs-success)' : 'var(--cs-warning)'
+                        : 'var(--cs-fg)',
+                      border: chosen
+                        ? `1px solid ${rightChoice ? 'var(--cs-success)' : 'var(--cs-warning)'}`
+                        : '1px solid transparent',
+                    }}
+                  >
+                    <span
+                      className="grid size-6 shrink-0 place-items-center rounded-lg font-mono text-[11px] font-extrabold"
+                      style={{
+                        background: chosen
+                          ? rightChoice ? 'var(--cs-success)' : 'var(--cs-warning)'
+                          : 'var(--cs-surface)',
+                        color: chosen ? '#ffffff' : 'var(--cs-muted)',
+                      }}
+                    >
+                      {String.fromCharCode(65 + idx)}
+                    </span>
+                    <span className="pt-0.5 leading-snug">{label}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {pickedIdx !== null && (
+              <div
+                className="mt-4 flex flex-col gap-3 rounded-xl p-3.5 sm:flex-row sm:items-center sm:justify-between"
+                style={{
+                  background: isRight ? 'var(--cs-success-soft)' : 'var(--cs-surface-2)',
+                }}
+              >
+                <p className="text-[13px] font-medium leading-relaxed" style={{ color: 'var(--cs-fg)' }}>
+                  {ru ? step.explainRu : step.explainUz}
+                </p>
+                {isRight && (
+                  <button type="button" onClick={handleAdvance} className="cs-btn cs-btn-primary cs-btn-sm shrink-0">
+                    {stepIdx + 1 < YHQ_CHECKPOINTS.length
+                      ? ru ? 'Дальше' : 'Keyingi'
+                      : ru ? 'Завершить' : 'Yakunlash'}
+                    <ArrowRight size={14} />
+                  </button>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   )
 }
