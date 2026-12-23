@@ -186,9 +186,10 @@ export function FunctionCurveWidget({
     return `${sign}${num}${suffix}`
   }
 
-  const formula =
-    `y = ${fmtTerm(value.a, 'x²', true)}${fmtTerm(value.b, 'x', value.a === 0)}${fmtTerm(value.c, '', value.a === 0 && value.b === 0)}` ||
-    'y = 0'
+  const rhs =
+    `${fmtTerm(value.a, 'x²', true)}${fmtTerm(value.b, 'x', value.a === 0)}${fmtTerm(value.c, '', value.a === 0 && value.b === 0)}` ||
+    '0'
+  const formula = `y = ${rhs}`
 
   return (
     <BrilliantStageCard checked={checked}>
@@ -209,7 +210,7 @@ export function FunctionCurveWidget({
               x2={toX(gx)}
               y2={H}
               stroke="currentColor"
-              className={gx === 0 ? 'text-pmuted/60' : 'text-pline/45'}
+              className={gx === 0 ? 'text-[rgb(var(--p-muted-rgb)/0.6)]' : 'text-[rgb(var(--p-line-rgb)/0.45)]'}
               strokeWidth={gx === 0 ? 1.6 : 0.9}
             />
           ))}
@@ -221,7 +222,7 @@ export function FunctionCurveWidget({
               x2={W}
               y2={toY(gy)}
               stroke="currentColor"
-              className={gy === 0 ? 'text-pmuted/60' : 'text-pline/45'}
+              className={gy === 0 ? 'text-[rgb(var(--p-muted-rgb)/0.6)]' : 'text-[rgb(var(--p-line-rgb)/0.45)]'}
               strokeWidth={gy === 0 ? 1.6 : 0.9}
             />
           ))}
@@ -343,11 +344,11 @@ export function DerivativeTangentWidget({
               x2={toX(gx)}
               y2={H - padY}
               stroke="currentColor"
-              className={gx === 0 ? 'text-pfg' : 'text-pfg/20'}
+              className={gx === 0 ? 'text-pfg' : 'text-[rgb(var(--p-fg-rgb)/0.2)]'}
               strokeWidth={gx === 0 ? 1.5 : 1}
             />
             {gx !== 0 && (
-              <text x={toX(gx)} y={toY(0) + 16} textAnchor="middle" fontSize={11} fill="currentColor" className="text-pfg/70 font-semibold">
+              <text x={toX(gx)} y={toY(0) + 16} textAnchor="middle" fontSize={11} fill="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.7)] font-semibold">
                 {gx}
               </text>
             )}
@@ -361,11 +362,11 @@ export function DerivativeTangentWidget({
               x2={W - padX}
               y2={toY(gy)}
               stroke="currentColor"
-              className={gy === 0 ? 'text-pfg' : 'text-pfg/20'}
+              className={gy === 0 ? 'text-pfg' : 'text-[rgb(var(--p-fg-rgb)/0.2)]'}
               strokeWidth={gy === 0 ? 1.5 : 1}
             />
             {gy !== 0 && gy % 2 === 0 && (
-              <text x={toX(0) - 10} y={toY(gy) + 4} textAnchor="end" fontSize={10.5} fill="currentColor" className="text-pfg/70 font-semibold">
+              <text x={toX(0) - 10} y={toY(gy) + 4} textAnchor="end" fontSize={10.5} fill="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.7)] font-semibold">
                 {gy}
               </text>
             )}
@@ -379,7 +380,7 @@ export function DerivativeTangentWidget({
           x2={toX(value)}
           y2={toY(0)}
           stroke="currentColor"
-          className="text-pfg/60"
+          className="text-[rgb(var(--p-fg-rgb)/0.6)]"
           strokeWidth={1.2}
           strokeDasharray="4 4"
         />
@@ -473,7 +474,7 @@ export function IntegralRiemannWidget({
 
       <div className="brilliant-canvas-well">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full block">
-          <line x1={padX} y1={toY(0)} x2={W - padX} y2={toY(0)} stroke="currentColor" className="text-pmuted/60" strokeWidth={1.5} />
+          <line x1={padX} y1={toY(0)} x2={W - padX} y2={toY(0)} stroke="currentColor" className="text-[rgb(var(--p-muted-rgb)/0.6)]" strokeWidth={1.5} />
           {rects.map((r, idx) => (
             <rect
               key={idx}
@@ -594,11 +595,11 @@ export function UnitCircleTrigWidget({
         className="w-full block touch-none select-none overflow-visible"
       >
         {/* Circle axes & degree markers */}
-        <line x1={cx - r - 14} y1={cy} x2={cx + r + 14} y2={cy} stroke="currentColor" className="text-pfg/70" strokeWidth={1.5} />
-        <line x1={cx} y1={cy - r - 14} x2={cx} y2={cy + r + 14} stroke="currentColor" className="text-pfg/70" strokeWidth={1.5} />
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="currentColor" className="text-pfg/35" strokeWidth={1.8} />
-        <text x={cx + r + 5} y={cy - 4} fontSize={10} fill="currentColor" className="text-pfg/70 font-semibold">0°</text>
-        <text x={cx - 8} y={cy - r - 7} fontSize={10} fill="currentColor" className="text-pfg/70 font-semibold">90°</text>
+        <line x1={cx - r - 14} y1={cy} x2={cx + r + 14} y2={cy} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.7)]" strokeWidth={1.5} />
+        <line x1={cx} y1={cy - r - 14} x2={cx} y2={cy + r + 14} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.7)]" strokeWidth={1.5} />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.35)]" strokeWidth={1.8} />
+        <text x={cx + r + 5} y={cy - 4} fontSize={10} fill="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.7)] font-semibold">0°</text>
+        <text x={cx - 8} y={cy - r - 7} fontSize={10} fill="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.7)] font-semibold">90°</text>
 
         {/* Filled angle wedge */}
         {wedgePath && <path d={wedgePath} fill="rgba(97,196,184,0.22)" stroke="#61c4b8" strokeWidth={1.4} />}
@@ -609,14 +610,14 @@ export function UnitCircleTrigWidget({
         <line x1={cx} y1={cy} x2={px} y2={py} stroke="#ff8871" strokeWidth={2.5} strokeLinecap="round" />
 
         {/* Wave grid + exact Brilliant Mint-Teal #61c4b8 (2.5px) sine curve */}
-        <line x1={waveX0} y1={cy - r} x2={waveX0 + waveW} y2={cy - r} stroke="currentColor" className="text-pfg/20" strokeWidth={1} />
-        <line x1={waveX0} y1={cy + r} x2={waveX0 + waveW} y2={cy + r} stroke="currentColor" className="text-pfg/20" strokeWidth={1} />
-        <line x1={waveX0} y1={cy} x2={waveX0 + waveW} y2={cy} stroke="currentColor" className="text-pfg/75" strokeWidth={1.5} />
-        <line x1={waveX0} y1={cy - r - 8} x2={waveX0} y2={cy + r + 8} stroke="currentColor" className="text-pfg/75" strokeWidth={1.5} />
+        <line x1={waveX0} y1={cy - r} x2={waveX0 + waveW} y2={cy - r} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.2)]" strokeWidth={1} />
+        <line x1={waveX0} y1={cy + r} x2={waveX0 + waveW} y2={cy + r} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.2)]" strokeWidth={1} />
+        <line x1={waveX0} y1={cy} x2={waveX0 + waveW} y2={cy} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.75)]" strokeWidth={1.5} />
+        <line x1={waveX0} y1={cy - r - 8} x2={waveX0} y2={cy + r + 8} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.75)]" strokeWidth={1.5} />
         <path d={wavePts.join(' ')} fill="none" stroke="#61c4b8" strokeWidth={2.6} strokeLinecap="round" />
 
         {/* Horizontal dashed sync line (Brilliant 1.2px white) */}
-        <line x1={px} y1={py} x2={activeWaveX} y2={activeWaveY} stroke="currentColor" className="text-pfg/60" strokeWidth={1.2} strokeDasharray="4 4" />
+        <line x1={px} y1={py} x2={activeWaveX} y2={activeWaveY} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.6)]" strokeWidth={1.2} strokeDasharray="4 4" />
         <circle cx={activeWaveX} cy={activeWaveY} r={11} fill="rgba(255,136,113,0.25)" />
         <circle cx={activeWaveX} cy={activeWaveY} r={5.5} fill="#ff8871" stroke="#ffffff" strokeWidth={2} />
 
@@ -687,7 +688,7 @@ export function PolarPlaneWidget({
                 r={ring * ringGap}
                 fill="none"
                 stroke="currentColor"
-                className="text-pline/80"
+                className="text-[rgb(var(--p-line-rgb)/0.8)]"
                 strokeWidth={1.1}
               />
               <text x={cx + ring * ringGap - 4} y={cy + 11} fontSize={8.5} fill="currentColor" className="text-pmuted font-bold">
@@ -705,7 +706,7 @@ export function PolarPlaneWidget({
                 x2={cx + Math.cos(a) * maxR * ringGap}
                 y2={cy - Math.sin(a) * maxR * ringGap}
                 stroke="currentColor"
-                className="text-pline/60"
+                className="text-[rgb(var(--p-line-rgb)/0.6)]"
                 strokeWidth={1}
               />
             )
@@ -819,8 +820,8 @@ export function ComplexPlaneWidget({
 
       <div className="brilliant-canvas-well flex justify-center py-1">
         <svg viewBox={`0 0 ${size} ${size}`} className="w-full max-w-[230px] block">
-          <line x1={pad} y1={size / 2} x2={size - pad} y2={size / 2} stroke="currentColor" className="text-pmuted/60" strokeWidth={1.4} />
-          <line x1={size / 2} y1={pad} x2={size / 2} y2={size - pad} stroke="currentColor" className="text-pmuted/60" strokeWidth={1.4} />
+          <line x1={pad} y1={size / 2} x2={size - pad} y2={size / 2} stroke="currentColor" className="text-[rgb(var(--p-muted-rgb)/0.6)]" strokeWidth={1.4} />
+          <line x1={size / 2} y1={pad} x2={size / 2} y2={size - pad} stroke="currentColor" className="text-[rgb(var(--p-muted-rgb)/0.6)]" strokeWidth={1.4} />
           <text x={size - 16} y={size / 2 - 6} fontSize={10} fill="currentColor" className="text-pmuted font-bold">Re</text>
           <text x={size / 2 + 6} y={16} fontSize={10} fill="currentColor" className="text-pmuted font-bold">Im</text>
 
@@ -910,7 +911,7 @@ export function GeometryTransformWidget({
                 x2={toX(n)}
                 y2={size - pad}
                 stroke="currentColor"
-                className={n === 0 ? 'text-pmuted/60' : 'text-pline/45'}
+                className={n === 0 ? 'text-[rgb(var(--p-muted-rgb)/0.6)]' : 'text-[rgb(var(--p-line-rgb)/0.45)]'}
                 strokeWidth={n === 0 ? 1.5 : 0.8}
               />
               <line
@@ -919,7 +920,7 @@ export function GeometryTransformWidget({
                 x2={size - pad}
                 y2={toY(n)}
                 stroke="currentColor"
-                className={n === 0 ? 'text-pmuted/60' : 'text-pline/45'}
+                className={n === 0 ? 'text-[rgb(var(--p-muted-rgb)/0.6)]' : 'text-[rgb(var(--p-line-rgb)/0.45)]'}
                 strokeWidth={n === 0 ? 1.5 : 0.8}
               />
             </g>

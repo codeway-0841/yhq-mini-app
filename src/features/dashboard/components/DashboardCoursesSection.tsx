@@ -123,7 +123,7 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
                       ownedIds.has(c.id) ||
                       ((c.accessMode === 'pro' || c.accessMode === 'pro_or_paid') && hasPro)
                     return unlocked ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-psuccess/15 px-2 py-0.5 text-[10px] font-semibold text-psuccess">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-success-rgb)/0.15)] px-2 py-0.5 text-[10px] font-semibold text-psuccess">
                         <CheckCircle2 size={10} />
                         {c.accessMode === 'free' ? (ru ? 'Бесплатно' : 'Bepul') : (ru ? 'Открыт' : 'Ochilgan')}
                       </span>

@@ -265,8 +265,7 @@ function ThreeStudioPlayer({
 
       {/* Floating Top Frameless Director Header */}
       <header
-        className="pointer-events-none fixed top-0 left-0 right-0 z-20 flex flex-col gap-2 px-3 pb-1"
-        style={{ paddingTop: 'calc(var(--safe-top, env(safe-area-inset-top, 0px)) + 8px)' }}
+        className="pointer-events-none fixed top-[calc(var(--safe-top,0px)+8px)] left-0 right-0 z-20 flex flex-col gap-2 px-3 pb-1"
       >
         <div className="flex items-start justify-between gap-2">
           <div className="pointer-events-auto flex min-w-0 items-start gap-2">
@@ -349,8 +348,7 @@ function ThreeStudioPlayer({
 
       {/* Floating Bottom Cinema-Minimal Director Dock */}
       <footer
-        className="pointer-events-none fixed right-0 bottom-0 left-0 z-20 flex flex-col gap-2 px-3 pt-1"
-        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 10px)' }}
+        className="pointer-events-none fixed right-0 bottom-[calc(var(--safe-bottom,0px)+10px)] left-0 z-20 flex flex-col gap-2 px-3 pt-1"
       >
         <div className="vs-glass-strong pointer-events-auto mx-auto flex w-full max-w-[680px] flex-col gap-2 rounded-3xl p-3">
           {tuneOpen && (
@@ -578,7 +576,7 @@ export default function VisualizeStudioPage() {
                 playSound('assessment-click-option-1')
                 setActiveIdx(idx)
               }}
-              className="flex w-full cursor-pointer items-start gap-3.5 rounded-3xl border border-pline bg-pcard p-4 text-left transition-transform active:scale-[0.985]"
+              className="flex w-full cursor-pointer items-start gap-3.5 rounded-3xl bg-pcard p-4 text-left transition-transform active:scale-[0.985]"
             >
               <span className={cn('grid size-12 shrink-0 place-items-center rounded-2xl', meta.accentBg)}>
                 <Icon size={24} />

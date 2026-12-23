@@ -402,7 +402,7 @@ export default function JumboqPage() {
               haptics.select()
               setLang((l) => (l === 'uz' ? 'ru' : 'uz'))
             }}
-            className="h-9 px-3 rounded-full bg-pcard border border-pline text-xs font-bold text-pfg cursor-pointer active:translate-y-[1px]"
+            className="h-9 px-3 rounded-full bg-pcard text-xs font-bold text-pfg cursor-pointer active:translate-y-[1px]"
           >
             {lang === 'uz' ? 'RU' : 'UZ'}
           </button>
@@ -431,7 +431,7 @@ export default function JumboqPage() {
         </div>
 
         {finished ? (
-          <section className="rounded-3xl bg-pcard border border-pline p-6 flex flex-col items-center text-center gap-4 max-w-md mx-auto w-full">
+          <section className="rounded-3xl bg-pcard p-6 flex flex-col items-center text-center gap-4 max-w-md mx-auto w-full">
             <div className="size-16 rounded-2xl bg-[#29cc57]/15 text-[#29cc57] flex items-center justify-center">
               <Sparkles size={32} />
             </div>
@@ -452,11 +452,11 @@ export default function JumboqPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 w-full">
-              <div className="rounded-2xl bg-psurface border border-pline p-3">
+              <div className="rounded-2xl bg-psurface p-3">
                 <div className="text-xs text-pmuted font-medium">{copy.shotsLabel}</div>
                 <div className="text-2xl font-extrabold tabular-nums mt-0.5">{totalShots}</div>
               </div>
-              <div className="rounded-2xl bg-psurface border border-pline p-3">
+              <div className="rounded-2xl bg-psurface p-3">
                 <div className="text-xs text-pmuted font-medium">{copy.timeLabel}</div>
                 <div className="text-2xl font-extrabold tabular-nums mt-0.5">{elapsedSec}s</div>
               </div>
@@ -595,7 +595,7 @@ export default function JumboqPage() {
             )}
 
             {/* Tactile Control Deck */}
-            <div className="rounded-3xl bg-pcard border border-pline p-4 flex flex-col gap-4">
+            <div className="rounded-3xl bg-pcard p-4 flex flex-col gap-4">
               <div>
                 <div className="flex items-center justify-between text-sm font-bold mb-2">
                   <span>{copy.angle}</span>

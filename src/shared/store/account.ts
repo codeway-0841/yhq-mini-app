@@ -66,6 +66,8 @@ export const ACCOUNT_STORAGE_PREFIXES = [
   'yhq-signs-best-',
   // Test chizmalari sessiya-key bilan saqlanadi; boshqa akkauntga sizmasin.
   'yhq-test-drawing-v2:',
+  // Fan yo'nalishlaridagi qadalgan bo'lim (TopicsPage) boshqa akkauntga o'tmasin.
+  'kivvi-pinned-path:',
 ] as const
 
 /**

@@ -182,14 +182,14 @@ export default function CoursesCatalogPage() {
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-center justify-between gap-2">
                       {unlocked ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-psuccess/15 px-2.5 py-0.5 text-[11px] font-semibold text-psuccess">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-success-rgb)/0.15)] px-2.5 py-0.5 text-[11px] font-semibold text-psuccess">
                           <CheckCircle2 size={12} />
                           {course.accessMode === 'free'
                             ? (ru ? 'Бесплатно' : 'Bepul')
                             : (ru ? 'Открыт' : 'Ochilgan')}
                         </span>
                       ) : course.accessMode === 'pro' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-pprimary/15 px-2.5 py-0.5 text-[11px] font-semibold text-pprimary">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-primary-rgb)/0.15)] px-2.5 py-0.5 text-[11px] font-semibold text-pprimary">
                           <Crown size={12} />
                           Pro
                         </span>

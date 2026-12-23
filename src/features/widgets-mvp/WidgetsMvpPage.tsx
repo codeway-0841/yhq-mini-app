@@ -1335,7 +1335,7 @@ export default function WidgetsMvpPage() {
                 key={demo.id}
                 type="button"
                 onClick={() => launchSingle(demo)}
-                className="flex cursor-pointer items-start gap-3 rounded-2xl border border-pline bg-pcard p-3.5 text-left transition-transform active:scale-[0.98]"
+                className="flex cursor-pointer items-start gap-3 rounded-2xl bg-pcard p-3.5 text-left transition-transform active:scale-[0.98]"
               >
                 <span
                   className={

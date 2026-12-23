@@ -10,6 +10,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AiTestAnswers, AiTestPublicPayload } from '../../../shared/ai-daily-test'
+import { onAccountReset } from '../../shared/lib/account-events'
 
 const EMPTY: AiTestAnswers = { mcq: {}, matching: {}, short: {}, essay: '' }
 
@@ -66,6 +67,11 @@ export const useAiTestStore = create<AiTestSessionState>()(
     { name: 'yhq-ai-test' },
   ),
 )
+
+// Akkaunt almashganda xotiradagi qoralama va esse ham tozalansin
+onAccountReset(() => {
+  useAiTestStore.getState().reset()
+})
 
 /** Javob berilgan topshiriqlar soni (progress "X/45"; matching to'liq tanlanganda hisoblanadi) */
 export function countAnsweredTasks(answers: AiTestAnswers, payload: AiTestPublicPayload): number {

@@ -79,7 +79,7 @@ function MilestonePreviewItem({
             <Check size={8.5} strokeWidth={3.2} className="text-white" />
           </span>
         ) : pct > 0 ? (
-          <span className="absolute -bottom-1 z-20 rounded-full bg-psurface border border-pline px-1.5 py-px text-[9px] font-bold tabular-nums text-pmuted">
+          <span className="absolute -bottom-1 z-20 rounded-full bg-psurface px-1.5 py-px text-[9px] font-bold tabular-nums text-pmuted">
             {pct}%
           </span>
         ) : null}

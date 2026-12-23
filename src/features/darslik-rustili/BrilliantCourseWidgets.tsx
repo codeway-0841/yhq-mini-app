@@ -328,8 +328,8 @@ export function VectorPlaneWidget({
 
           {ticks.map((v) => (
             <g key={v}>
-              <line x1={toX(v)} y1={pad} x2={toX(v)} y2={size - pad} strokeWidth={v === 0 ? 2 : 1} className={v === 0 ? 'stroke-pfg/50' : 'stroke-pline'} />
-              <line x1={pad} y1={toY(v)} x2={size - pad} y2={toY(v)} strokeWidth={v === 0 ? 2 : 1} className={v === 0 ? 'stroke-pfg/50' : 'stroke-pline'} />
+              <line x1={toX(v)} y1={pad} x2={toX(v)} y2={size - pad} strokeWidth={v === 0 ? 2 : 1} className={v === 0 ? 'stroke-[rgb(var(--p-fg-rgb)/0.5)]' : 'stroke-pline'} />
+              <line x1={pad} y1={toY(v)} x2={size - pad} y2={toY(v)} strokeWidth={v === 0 ? 2 : 1} className={v === 0 ? 'stroke-[rgb(var(--p-fg-rgb)/0.5)]' : 'stroke-pline'} />
             </g>
           ))}
 
@@ -472,7 +472,7 @@ export function MatrixInputWidget({
                     className={cn(
                       'flex h-12 w-full items-center justify-center rounded-xl border-2 font-mono text-[17px] font-black transition-all',
                       isFixed
-                        ? 'cursor-default border-transparent bg-pcard/60 text-pmuted'
+                        ? 'cursor-default border-transparent bg-[rgb(var(--p-card-rgb)/0.6)] text-pmuted'
                         : isActive
                           ? 'cursor-pointer border-pprimary bg-[rgb(var(--p-primary-rgb)/0.14)] text-pprimary ring-2 ring-[rgb(var(--p-primary-rgb)/0.25)]'
                           : val
@@ -674,7 +674,7 @@ export function TokenWeightsWidget({
                   style={{ width: `${Math.max(2, Math.min(100, cand.probability))}%` }}
                   className={cn(
                     'h-full rounded-full',
-                    selected ? 'bg-pprimary' : 'bg-pprimary/50',
+                    selected ? 'bg-pprimary' : 'bg-[rgb(var(--p-primary-rgb)/0.5)]',
                   )}
                 />
               </div>
@@ -761,7 +761,7 @@ export function ShapeAreaWidget({
                 className={
                   checked === 'correct'
                     ? 'fill-[#29cc57]/25 stroke-[#29cc57]'
-                    : 'fill-pprimary/20 stroke-pprimary'
+                    : 'fill-[rgb(var(--p-primary-rgb)/0.2)] stroke-pprimary'
                 }
               />
             ) : (
@@ -772,7 +772,7 @@ export function ShapeAreaWidget({
                 className={
                   checked === 'correct'
                     ? 'fill-[#29cc57]/25 stroke-[#29cc57]'
-                    : 'fill-pprimary/20 stroke-pprimary'
+                    : 'fill-[rgb(var(--p-primary-rgb)/0.2)] stroke-pprimary'
                 }
               />
             )}

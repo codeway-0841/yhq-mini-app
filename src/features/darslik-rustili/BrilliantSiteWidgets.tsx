@@ -330,7 +330,7 @@ export function KeypadInputWidget({
                 : checked === 'wrong'
                   ? 'border-[#f59e0b] bg-[#f59e0b] text-white'
                   : 'border-pprimary bg-pcard text-pprimary'
-              : 'border-dashed border-pprimary/60 bg-pcard text-pmuted',
+              : 'border-dashed border-[rgb(var(--p-primary-rgb)/0.6)] bg-pcard text-pmuted',
           )}
         >
           {value || step.placeholder || '?'}
@@ -648,7 +648,7 @@ export function CodeBlocksWidget({
                 )}
                 <div
                   style={{ marginLeft: `${indentPx}px` }}
-                  className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-2xl border-2 border-pprimary/40 bg-pcard px-3 py-2 shadow-[0_3px_0_var(--p-line)]"
+                  className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-2xl border-2 border-[rgb(var(--p-primary-rgb)/0.4)] bg-pcard px-3 py-2 shadow-[0_3px_0_var(--p-line)]"
                 >
                   <button
                     type="button"
@@ -815,7 +815,7 @@ export function BalanceScaleWidget({
       <div className="w-full max-w-[340px] rounded-3xl bg-psurface px-3 py-2">
         <svg viewBox="0 0 320 116" className="h-[112px] w-full" aria-hidden="true">
           <rect x="114" y="98" width="92" height="10" rx="5" className="fill-pline" />
-          <rect x="155" y="34" width="10" height="66" rx="5" className="fill-pmuted/60" />
+          <rect x="155" y="34" width="10" height="66" rx="5" className="fill-[rgb(var(--p-muted-rgb)/0.6)]" />
           <circle
             cx="160"
             cy="32"
@@ -833,7 +833,7 @@ export function BalanceScaleWidget({
             }}
           >
             <rect x="46" y="28" width="228" height="8" rx="4" className="fill-pprimary" />
-            <line x1="72" y1="36" x2="72" y2="66" strokeWidth="3" className="stroke-pprimary/70" />
+            <line x1="72" y1="36" x2="72" y2="66" strokeWidth="3" className="stroke-[rgb(var(--p-primary-rgb)/0.7)]" />
             <path d="M32 66 Q72 80 112 66 Z" className="fill-pprimary" />
             <line x1="248" y1="36" x2="248" y2="66" strokeWidth="3" className="stroke-emerald-500/70" />
             <path d="M208 66 Q248 80 288 66 Z" className="fill-emerald-500" />

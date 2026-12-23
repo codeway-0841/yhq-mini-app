@@ -39,7 +39,7 @@ export function BrilliantReadoutPill({
           ? 'bg-[#f59e0b]/18 text-[#b45309] dark:text-[#fcd34d]'
           : tone === 'rose'
             ? 'bg-[#ef4444]/18 text-[#dc2626] dark:text-[#fca5a5]'
-            : 'bg-pcard text-pfg border border-pline'
+            : 'bg-pcard text-pfg'
 
   return (
     <span
@@ -75,7 +75,7 @@ export function BrilliantSliderRow({
 }) {
   const pct = max > min ? Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100)) : 0
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-pcard px-3.5 py-2.5 border border-pline">
+    <div className="flex items-center gap-3 rounded-2xl bg-pcard px-3.5 py-2.5">
       <span className="min-w-[54px] font-mono text-[12.5px] font-extrabold text-pfg">
         {label}
       </span>

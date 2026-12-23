@@ -56,13 +56,19 @@ describe('Google Play Billing v8 — server-side verification', () => {
   })
 
   it('noma\'lum productId ni 400 INVALID_PRODUCT bilan rad etadi', async () => {
+    const findCourseByProductId = vi.fn().mockResolvedValue(null)
     await expect(
-      verifyAndCompleteGooglePlayPurchase('12345', {
-        productId: 'unknown_sku',
-        purchaseToken: validToken,
-        productType: 'inapp',
-      }),
+      verifyAndCompleteGooglePlayPurchase(
+        '12345',
+        {
+          productId: 'unknown_sku',
+          purchaseToken: validToken,
+          productType: 'inapp',
+        },
+        { findCourseByProductId },
+      ),
     ).rejects.toMatchObject({ statusCode: 400, details: 'INVALID_PRODUCT' })
+    expect(findCourseByProductId).toHaveBeenCalledWith('unknown_sku')
   })
 
   it('Google Play tomonidan tasdiqlanmagan xaridni 402 bilan rad etadi', async () => {

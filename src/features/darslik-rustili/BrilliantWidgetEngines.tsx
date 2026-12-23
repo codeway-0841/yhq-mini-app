@@ -479,7 +479,7 @@ export function OrderSlotsWidget({
                   )}
                 </button>
               ) : (
-                <span className="select-none text-[11px] font-extrabold text-pmuted/60">
+                <span className="select-none text-[11px] font-extrabold text-[rgb(var(--p-muted-rgb)/0.6)]">
                   {slotLabel ? pick(slotLabel) : ''}
                 </span>
               )}
@@ -680,7 +680,7 @@ export function GridToggleWidget({
                           : checked === 'wrong'
                             ? 'border-[#f59e0b] bg-[#f59e0b] text-white shadow-[0_3px_0_#d97706]'
                             : 'border-pprimary bg-pprimary text-white shadow-[0_3px_0_#243fd6]'
-                        : 'border-pline bg-pcard text-transparent shadow-[0_3px_0_var(--p-line)] hover:border-pprimary/50',
+                        : 'border-pline bg-pcard text-transparent shadow-[0_3px_0_var(--p-line)] hover:border-[rgb(var(--p-primary-rgb)/0.5)]',
                     )}
                   >
                     <Check size={18} strokeWidth={3} />

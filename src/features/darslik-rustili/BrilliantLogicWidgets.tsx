@@ -87,7 +87,7 @@ export function TruthToggleWidget({
                   : checked === 'wrong'
                     ? 'border-[#f59e0b]'
                     : isSet
-                      ? 'border-pprimary/60'
+                      ? 'border-[rgb(var(--p-primary-rgb)/0.6)]'
                       : 'border-pline',
               )}
             >

@@ -147,7 +147,7 @@ export function PythonTracerWidget({
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-2 rounded-2xl bg-pcard px-3 py-2.5 border border-pline">
+      <div className="flex items-center justify-between gap-2 rounded-2xl bg-pcard px-3 py-2.5">
         <div className="flex flex-wrap gap-1.5 font-mono text-xs">
           {snap &&
             Object.entries(snap.vars).map(([k, v]) => (
@@ -267,7 +267,7 @@ export function PixelPusherWidget({
             {lang === 'ru' ? 'Цель' : 'Nishon'}
           </div>
           <div
-            className="grid gap-1 rounded-2xl bg-psurface p-2 border-2 border-pprimary/50"
+            className="grid gap-1 rounded-2xl bg-psurface p-2 border-2 border-[rgb(var(--p-primary-rgb)/0.5)]"
             style={{ gridTemplateColumns: `repeat(${cols}, 26px)` }}
           >
             {spec.pixels.map((p, i) => {
@@ -469,7 +469,7 @@ export function RobotGridWidget({
       </svg>
 
       {/* Interactive Command Tape (tap any chip to delete it) */}
-      <div className="flex min-h-[44px] flex-wrap items-center gap-1.5 rounded-2xl bg-psurface/70 px-3 py-2 border border-pline">
+      <div className="flex min-h-[44px] flex-wrap items-center gap-1.5 rounded-2xl bg-[rgb(var(--p-surface-rgb)/0.7)] px-3 py-2">
         {value.length === 0 ? (
           <span className="text-xs font-semibold text-pmuted">
             {lang === 'ru' ? 'Добавьте шаги для робота…' : 'Robot uchun qadamlarni tanlang…'}
@@ -689,13 +689,13 @@ export function RegressionFitterWidget({
       >
         {/* Brilliant 1px subtle grid + 1.5px axes */}
         {[2, 4, 6, 8, 10].map((gx) => (
-          <line key={`gx-${gx}`} x1={toX(gx)} y1={pad} x2={toX(gx)} y2={H - pad} stroke="currentColor" className="text-pfg/15" strokeWidth={1} />
+          <line key={`gx-${gx}`} x1={toX(gx)} y1={pad} x2={toX(gx)} y2={H - pad} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.15)]" strokeWidth={1} />
         ))}
         {[2, 4, 6, 8, 10].map((gy) => (
-          <line key={`gy-${gy}`} x1={pad} y1={toY(gy)} x2={W - pad} y2={toY(gy)} stroke="currentColor" className="text-pfg/15" strokeWidth={1} />
+          <line key={`gy-${gy}`} x1={pad} y1={toY(gy)} x2={W - pad} y2={toY(gy)} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.15)]" strokeWidth={1} />
         ))}
-        <line x1={pad} y1={H - pad} x2={W - pad} y2={H - pad} stroke="currentColor" className="text-pfg/80" strokeWidth={1.6} />
-        <line x1={pad} y1={pad} x2={pad} y2={H - pad} stroke="currentColor" className="text-pfg/80" strokeWidth={1.6} />
+        <line x1={pad} y1={H - pad} x2={W - pad} y2={H - pad} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.8)]" strokeWidth={1.6} />
+        <line x1={pad} y1={pad} x2={pad} y2={H - pad} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.8)]" strokeWidth={1.6} />
 
         {/* Residual error bars (#ff8871 Brilliant Coral) */}
         {spec.points.map((p, i) => {

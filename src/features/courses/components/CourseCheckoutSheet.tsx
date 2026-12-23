@@ -159,7 +159,7 @@ export function CourseCheckoutSheet({ course, lang, onClose, onOrderCreated, onP
               </p>
             )}
             {error && (
-              <p role="alert" className="rounded-xl bg-pdanger/10 px-3.5 py-2.5 text-xs font-semibold text-pdanger">
+              <p role="alert" className="rounded-xl bg-[rgb(var(--p-danger-rgb)/0.12)] px-3.5 py-2.5 text-xs font-semibold text-pdanger">
                 {error}
               </p>
             )}
@@ -209,7 +209,7 @@ export function CourseCheckoutSheet({ course, lang, onClose, onOrderCreated, onP
             </div>
 
             {error && (
-              <p role="alert" className="mt-3 rounded-xl bg-pdanger/10 px-3.5 py-2.5 text-xs font-semibold text-pdanger">
+              <p role="alert" className="mt-3 rounded-xl bg-[rgb(var(--p-danger-rgb)/0.12)] px-3.5 py-2.5 text-xs font-semibold text-pdanger">
                 {error}
               </p>
             )}

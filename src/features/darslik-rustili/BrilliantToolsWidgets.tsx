@@ -354,7 +354,7 @@ export function TruthTableWidget({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-pline/60">
+          <tbody className="divide-y divide-[rgb(var(--p-line-rgb)/0.6)]">
             {spec.rows.map((row, rIdx) => {
               const cell = value[rIdx] ?? null
               return (
@@ -439,7 +439,7 @@ export function SteppableExplanationWidget({
         <h4 className="font-display text-[16px] font-extrabold text-pfg">{frame.title[lang]}</h4>
         <p className="text-[13.5px] font-medium leading-relaxed text-pmuted">{frame.body[lang]}</p>
         {frame.formula && (
-          <div className="rounded-2xl bg-psurface px-3.5 py-2.5 text-center font-mono text-base font-black text-pprimary border border-pline">
+          <div className="rounded-2xl bg-psurface px-3.5 py-2.5 text-center font-mono text-base font-black text-pprimary">
             {frame.formula}
           </div>
         )}

@@ -11,6 +11,7 @@ import { useAppStore }         from '../../../src/shared/store/useAppStore'
 import { useDailyStore }       from '../../../src/shared/store/useDailyStore'
 import { useTestSessionStore } from '../../../src/shared/store/useTestSessionStore'
 import { useServerTestSessionStore } from '../../../src/shared/store/useServerTestSessionStore'
+import { useAiTestStore } from '../../../src/features/ai-test/useAiTestStore'
 import type { ApiUser } from '../../../src/shared/api'
 
 const userA: ApiUser = {
@@ -96,6 +97,20 @@ describe('resetAccountState', () => {
     localStorage.setItem('yhq-test-drawing-v2:session-a', '{"version":2}')
     resetAccountState()
     expect(localStorage.getItem('yhq-test-drawing-v2:session-a')).toBeNull()
+  })
+
+  it('account switch paytida useAiTestStore xotiradagi qoralama/esseni va kivvi-pinned-path prefiksini tozalaydi', () => {
+    useAiTestStore.getState().start(20261223)
+    useAiTestStore.getState().setMcq('q1', 'b')
+    useAiTestStore.getState().setEssay('Maxfiy esse matni')
+    localStorage.setItem('kivvi-pinned-path:matematika', 'algebra-1')
+
+    resetAccountState()
+
+    const aiState = useAiTestStore.getState()
+    expect(aiState.testId).toBeNull()
+    expect(aiState.answers).toEqual({ mcq: {}, matching: {}, short: {}, essay: '' })
+    expect(localStorage.getItem('kivvi-pinned-path:matematika')).toBeNull()
   })
 
   it('localStorage yo\'q muhitda (node) xatosiz ishlaydi', () => {

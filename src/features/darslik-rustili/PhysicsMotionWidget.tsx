@@ -416,7 +416,7 @@ export function PhysicsMotionWidget({
         )}
       >
         {/* Top instrument telemetry bar */}
-        <div className="flex items-center justify-between border-b border-pline/70 bg-pcard/80 px-3 py-2">
+        <div className="flex items-center justify-between border-b border-[rgb(var(--p-line-rgb)/0.7)] bg-[rgb(var(--p-card-rgb)/0.8)] px-3 py-2">
           <div className="flex items-center gap-3">
             {telemetry.map((m) => (
               <div key={m.label} className="flex flex-col leading-none">
@@ -430,7 +430,7 @@ export function PhysicsMotionWidget({
             ))}
           </div>
           {step.formulaHint && (
-            <span className="rounded-lg border border-pline bg-psurface px-2 py-1 font-mono text-[11px] font-extrabold text-pfg">
+            <span className="rounded-lg bg-psurface px-2 py-1 font-mono text-[11px] font-extrabold text-pfg">
               {step.formulaHint}
             </span>
           )}
@@ -790,7 +790,7 @@ export function PhysicsMotionWidget({
         </div>
 
         {/* Narrated step caption + Play / Reset / Audio controls */}
-        <div className="flex flex-col gap-2 border-t border-pline/70 bg-pcard/60 px-3 py-2.5">
+        <div className="flex flex-col gap-2 border-t border-[rgb(var(--p-line-rgb)/0.7)] bg-[rgb(var(--p-card-rgb)/0.6)] px-3 py-2.5">
           <div className="flex items-start justify-between gap-2">
             <p className="text-[12px] font-semibold leading-snug text-pmuted">
               {pick(activeBeat.caption)}
@@ -817,7 +817,7 @@ export function PhysicsMotionWidget({
                   type="button"
                   disabled={locked}
                   onClick={() => applyPreset(pr)}
-                  className="cursor-pointer rounded-lg border border-pline bg-psurface px-2 py-1 text-[10.5px] font-extrabold text-pfg transition-colors hover:border-pprimary active:scale-95"
+                  className="cursor-pointer rounded-lg bg-psurface px-2 py-1 text-[10.5px] font-extrabold text-pfg transition-colors hover:text-pprimary active:scale-95"
                 >
                   {pick(pr.label)}
                 </button>
@@ -838,7 +838,7 @@ export function PhysicsMotionWidget({
                 type="button"
                 onClick={resetSim}
                 aria-label={isRu ? 'Сбросить' : 'Qayta'}
-                className="grid size-7 cursor-pointer place-items-center rounded-full border border-pline bg-pcard text-pfg active:scale-95"
+                className="grid size-7 cursor-pointer place-items-center rounded-full bg-pcard text-pfg active:scale-95"
               >
                 <RotateCcw size={12} />
               </button>

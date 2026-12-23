@@ -217,7 +217,7 @@ export function CoordinatePlaneWidget({
                     x2={px}
                     y2={size - pad}
                     strokeWidth={isAxis ? 2.2 : 1}
-                    className={isAxis ? 'stroke-pfg/55' : 'stroke-pline'}
+                    className={isAxis ? 'stroke-[rgb(var(--p-fg-rgb)/0.55)]' : 'stroke-pline'}
                   />
                   <line
                     x1={pad}
@@ -225,7 +225,7 @@ export function CoordinatePlaneWidget({
                     x2={size - pad}
                     y2={py}
                     strokeWidth={isAxis ? 2.2 : 1}
-                    className={isAxis ? 'stroke-pfg/55' : 'stroke-pline'}
+                    className={isAxis ? 'stroke-[rgb(var(--p-fg-rgb)/0.55)]' : 'stroke-pline'}
                   />
                   {v !== 0 && (
                     <>
@@ -300,7 +300,7 @@ export function CoordinatePlaneWidget({
                           : checked === 'wrong'
                             ? 'size-4 bg-[#f59e0b] ring-4 ring-[#f59e0b]/30'
                             : 'size-4 bg-pprimary ring-4 ring-[rgb(var(--p-primary-rgb)/0.28)]'
-                        : 'size-2 bg-transparent group-hover:bg-pprimary/40',
+                        : 'size-2 bg-transparent group-hover:bg-[rgb(var(--p-primary-rgb)/0.4)]',
                     )}
                   />
                 </button>
@@ -413,7 +413,7 @@ export function FractionBarWidget({
                     : checked === 'wrong'
                       ? 'border-[#f59e0b] bg-[#f59e0b] shadow-[0_3px_0_#d97706]'
                       : 'border-pprimary bg-pprimary shadow-[0_3px_0_#243fd6]'
-                  : 'border-pline bg-pcard hover:border-pprimary/60',
+                  : 'border-pline bg-pcard hover:border-[rgb(var(--p-primary-rgb)/0.6)]',
               )}
             />
           )
@@ -466,7 +466,7 @@ export function VennDiagramWidget({
       ? 'fill-[#29cc57]/45'
       : checked === 'wrong'
         ? 'fill-[#f59e0b]/45'
-        : 'fill-pprimary/40'
+        : 'fill-[rgb(var(--p-primary-rgb)/0.4)]'
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
@@ -517,7 +517,7 @@ export function VennDiagramWidget({
                   ? 'fill-[#29cc57]/70'
                   : checked === 'wrong'
                     ? 'fill-[#f59e0b]/70'
-                    : 'fill-pprimary/70'
+                    : 'fill-[rgb(var(--p-primary-rgb)/0.7)]'
               }
             />
           )}
@@ -895,7 +895,7 @@ export function AngleDialWidget({
             className="stroke-pline"
           />
           {/* Base ray (0 deg) */}
-          <line x1={cx} y1={cy} x2={cx + r} y2={cy} strokeWidth="3.5" strokeLinecap="round" className="stroke-pfg/70" />
+          <line x1={cx} y1={cy} x2={cx + r} y2={cy} strokeWidth="3.5" strokeLinecap="round" className="stroke-[rgb(var(--p-fg-rgb)/0.7)]" />
           {/* Filled wedge arc */}
           {clamped > 0 && (
             <path
@@ -905,7 +905,7 @@ export function AngleDialWidget({
                   ? 'fill-[#29cc57]/25'
                   : checked === 'wrong'
                     ? 'fill-[#f59e0b]/25'
-                    : 'fill-pprimary/20'
+                    : 'fill-[rgb(var(--p-primary-rgb)/0.2)]'
               }
             />
           )}

@@ -296,7 +296,7 @@ export function AnalogCircuitWidget({
           d="M 48 76 L 48 44 Q 48 34 58 34 L 94 34"
           fill="none"
           stroke={isShort ? wireShort : bulbLit ? wireGold : wireIdle}
-          className={isShort || bulbLit ? '' : 'text-pmuted/70'}
+          className={isShort || bulbLit ? '' : 'text-[rgb(var(--p-muted-rgb)/0.7)]'}
           strokeWidth={3.2}
           strokeLinecap="round"
         />
@@ -305,7 +305,7 @@ export function AnalogCircuitWidget({
           d="M 130 34 L 200 34"
           fill="none"
           stroke={isShort ? wireShort : bulbLit ? wireGold : wireIdle}
-          className={isShort || bulbLit ? '' : 'text-pmuted/70'}
+          className={isShort || bulbLit ? '' : 'text-[rgb(var(--p-muted-rgb)/0.7)]'}
           strokeWidth={3.2}
           strokeLinecap="round"
         />
@@ -314,7 +314,7 @@ export function AnalogCircuitWidget({
           d="M 236 34 L 278 34 Q 288 34 288 44 L 288 80"
           fill="none"
           stroke={bulbLit ? wireGold : wireIdle}
-          className={bulbLit ? '' : 'text-pmuted/70'}
+          className={bulbLit ? '' : 'text-[rgb(var(--p-muted-rgb)/0.7)]'}
           strokeWidth={3.2}
           strokeLinecap="round"
         />
@@ -323,7 +323,7 @@ export function AnalogCircuitWidget({
           d="M 288 156 L 288 184 Q 288 194 278 194 L 58 194 Q 48 194 48 184 L 48 158"
           fill="none"
           stroke={bulbLit ? wireGold : wireIdle}
-          className={bulbLit ? '' : 'text-pmuted/70'}
+          className={bulbLit ? '' : 'text-[rgb(var(--p-muted-rgb)/0.7)]'}
           strokeWidth={3.2}
           strokeLinecap="round"
         />
@@ -347,7 +347,7 @@ export function AnalogCircuitWidget({
               x2={166}
               y2={94}
               stroke={isShort ? wireShort : wireIdle}
-              className={isShort ? '' : 'text-pmuted/65'}
+              className={isShort ? '' : 'text-[rgb(var(--p-muted-rgb)/0.65)]'}
               strokeWidth={3}
             />
             <line
@@ -356,7 +356,7 @@ export function AnalogCircuitWidget({
               x2={166}
               y2={194}
               stroke={isShort ? wireShort : wireIdle}
-              className={isShort ? '' : 'text-pmuted/65'}
+              className={isShort ? '' : 'text-[rgb(var(--p-muted-rgb)/0.65)]'}
               strokeWidth={3}
             />
             <circle cx={166} cy={34} r={4} fill={isShort ? wireShort : '#b3b3b3'} />
@@ -471,14 +471,14 @@ export function AnalogCircuitWidget({
                 'flex cursor-pointer items-center justify-between rounded-xl border-[1.6px] px-3 py-2 text-xs font-extrabold transition-all active:scale-95',
                 closed
                   ? 'border-[#f2c85a]/60 bg-[#f2c85a]/14 text-pfg'
-                  : 'border-pline bg-psurface/60 text-pmuted',
+                  : 'border-pline bg-[rgb(var(--p-surface-rgb)/0.6)] text-pmuted',
               )}
             >
               <span>{sw.id.toUpperCase()}</span>
               <span
                 className={cn(
                   'h-2.5 w-2.5 rounded-full',
-                  closed ? 'bg-[#f2c85a] shadow-[0_0_8px_#f2c85a]' : 'bg-pmuted/40',
+                  closed ? 'bg-[#f2c85a] shadow-[0_0_8px_#f2c85a]' : 'bg-[rgb(var(--p-muted-rgb)/0.4)]',
                 )}
               />
             </button>
@@ -567,7 +567,7 @@ export function MechanicsLabWidget({
 
         {/* Brilliant car lane background + dashed road centerline */}
         <rect x={8} y={54} width={324} height={92} rx={16} fill="url(#bril-road-lane)" stroke="rgba(116,145,255,0.28)" strokeWidth={1.5} />
-        <line x1={22} y1={134} x2={318} y2={134} stroke="currentColor" className="text-pfg/25" strokeWidth={2} strokeDasharray="10 8" strokeLinecap="round" />
+        <line x1={22} y1={134} x2={318} y2={134} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.25)]" strokeWidth={2} strokeDasharray="10 8" strokeLinecap="round" />
 
         {/* Opposing friction vector (#ffa95a Brilliant Orange) */}
         <line x1={boxX - 38} y1={98} x2={fricTipX + 8} y2={98} stroke="#ffa95a" strokeWidth={4} strokeLinecap="round" />
@@ -660,8 +660,8 @@ export function SpacetimeDiagramWidget({
           <polygon points={`${half},${half} 10,${size - 10} ${size - 10},${size - 10}`} fill="rgba(245,158,11,0.10)" />
           <line x1={10} y1={10} x2={size - 10} y2={size - 10} stroke="#f59e0b" strokeWidth={2} strokeDasharray="4 3" />
           <line x1={size - 10} y1={10} x2={10} y2={size - 10} stroke="#f59e0b" strokeWidth={2} strokeDasharray="4 3" />
-          <line x1={10} y1={half} x2={size - 10} y2={half} stroke="currentColor" className="text-pmuted/60" strokeWidth={1.3} />
-          <line x1={half} y1={10} x2={half} y2={size - 10} stroke="currentColor" className="text-pmuted/60" strokeWidth={1.3} />
+          <line x1={10} y1={half} x2={size - 10} y2={half} stroke="currentColor" className="text-[rgb(var(--p-muted-rgb)/0.6)]" strokeWidth={1.3} />
+          <line x1={half} y1={10} x2={half} y2={size - 10} stroke="currentColor" className="text-[rgb(var(--p-muted-rgb)/0.6)]" strokeWidth={1.3} />
           <text x={half + 5} y={20} fontSize={10} fill="currentColor" className="text-pmuted font-bold">ct</text>
           <text x={size - 18} y={half - 5} fontSize={10} fill="currentColor" className="text-pmuted font-bold">x</text>
 
@@ -849,9 +849,9 @@ export function QuantumCircuitWidget({
 
         {/* Live Bloch State Circle on right */}
         <g>
-          <circle cx={278} cy={66} r={36} fill="rgba(97,196,184,0.08)" stroke="currentColor" className="text-pfg/30" strokeWidth={1.6} />
-          <line x1={242} y1={66} x2={314} y2={66} stroke="currentColor" className="text-pfg/20" strokeWidth={1} strokeDasharray="3 3" />
-          <line x1={278} y1={30} x2={278} y2={102} stroke="currentColor" className="text-pfg/20" strokeWidth={1} strokeDasharray="3 3" />
+          <circle cx={278} cy={66} r={36} fill="rgba(97,196,184,0.08)" stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.3)]" strokeWidth={1.6} />
+          <line x1={242} y1={66} x2={314} y2={66} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.2)]" strokeWidth={1} strokeDasharray="3 3" />
+          <line x1={278} y1={30} x2={278} y2={102} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.2)]" strokeWidth={1} strokeDasharray="3 3" />
           <text x={278} y={23} textAnchor="middle" fontSize={9.5} fill="currentColor" className="text-pmuted font-bold">|0⟩</text>
           <text x={278} y={116} textAnchor="middle" fontSize={9.5} fill="currentColor" className="text-pmuted font-bold">|1⟩</text>
           <text x={324} y={69} textAnchor="middle" fontSize={9} fill="currentColor" className="text-pmuted font-bold">|+⟩</text>
@@ -863,21 +863,21 @@ export function QuantumCircuitWidget({
 
       {/* Clean dual probability bars */}
       <div className="grid grid-cols-2 gap-2.5 text-xs font-mono font-extrabold">
-        <div className="rounded-2xl bg-psurface/70 p-2.5 border border-pline">
+        <div className="rounded-2xl bg-[rgb(var(--p-surface-rgb)/0.7)] p-2.5">
           <div className="flex justify-between text-pfg">
             <span>P(|0⟩)</span>
             <span>{probZero}%</span>
           </div>
-          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-pline/60">
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[rgb(var(--p-line-rgb)/0.6)]">
             <div className="h-full rounded-full bg-[#7491ff] transition-all duration-300" style={{ width: `${probZero}%` }} />
           </div>
         </div>
-        <div className="rounded-2xl bg-psurface/70 p-2.5 border border-pline">
+        <div className="rounded-2xl bg-[rgb(var(--p-surface-rgb)/0.7)] p-2.5">
           <div className="flex justify-between text-[#61c4b8]">
             <span>P(|1⟩)</span>
             <span>{probOne}%</span>
           </div>
-          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-pline/60">
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[rgb(var(--p-line-rgb)/0.6)]">
             <div className="h-full rounded-full bg-[#61c4b8] transition-all duration-300" style={{ width: `${probOne}%` }} />
           </div>
         </div>
@@ -1027,10 +1027,10 @@ export function ShapeRearrangeWidget({
       >
         {/* Background subtle unit grid */}
         {Array.from({ length: 13 }, (_, i) => 20 + i * 24).map((gx) => (
-          <line key={`gx-${gx}`} x1={gx} y1={18} x2={gx} y2={138} stroke="currentColor" className="text-pfg/12" strokeWidth={1} />
+          <line key={`gx-${gx}`} x1={gx} y1={18} x2={gx} y2={138} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.12)]" strokeWidth={1} />
         ))}
         {Array.from({ length: 6 }, (_, i) => 18 + i * 24).map((gy) => (
-          <line key={`gy-${gy}`} x1={20} y1={gy} x2={308} y2={gy} stroke="currentColor" className="text-pfg/12" strokeWidth={1} />
+          <line key={`gy-${gy}`} x1={20} y1={gy} x2={308} y2={gy} stroke="currentColor" className="text-[rgb(var(--p-fg-rgb)/0.12)]" strokeWidth={1} />
         ))}
 
         {/* Target ghost slot on the right when not yet moved */}

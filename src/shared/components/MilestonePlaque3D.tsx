@@ -247,7 +247,7 @@ export const MilestonePlaque3D = memo(function MilestonePlaque3D({
             viewBox="0 0 280 300"
             className={cn(
               'w-[252px] h-[268px] pointer-events-none transition-opacity duration-300 shrink-0',
-              isCompleted ? 'text-pfg/20 opacity-90' : 'text-pfg/10 opacity-45',
+              isCompleted ? 'text-[rgb(var(--p-fg-rgb)/0.2)] opacity-90' : 'text-[rgb(var(--p-fg-rgb)/0.1)] opacity-45',
             )}
             aria-hidden="true"
           >
