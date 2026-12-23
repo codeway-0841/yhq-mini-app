@@ -109,6 +109,7 @@ export default function AdminCoursesTab({ lang = 'uz' }: { lang?: 'uz' | 'ru' })
   const [lessonTitleUz, setLessonTitleUz] = useState('')
   const [lessonTitleRu, setLessonTitleRu] = useState('')
   const [lessonType, setLessonType] = useState<CourseLessonType>('video')
+  const [videoProvider, setVideoProvider] = useState<'bunny' | 'youtube'>('bunny')
   const [durationSec, setDurationSec] = useState('')
   const [videoProviderId, setVideoProviderId] = useState('')
   const [interactiveRef, setInteractiveRef] = useState('')
@@ -153,6 +154,7 @@ export default function AdminCoursesTab({ lang = 'uz' }: { lang?: 'uz' | 'ru' })
     setLessonTitleUz('')
     setLessonTitleRu('')
     setLessonType('video')
+    setVideoProvider('bunny')
     setDurationSec('')
     setVideoProviderId('')
     setInteractiveRef('')
@@ -380,6 +382,7 @@ export default function AdminCoursesTab({ lang = 'uz' }: { lang?: 'uz' | 'ru' })
     setLessonTitleUz(l.titleUz)
     setLessonTitleRu(l.titleRu)
     setLessonType(l.lessonType)
+    setVideoProvider(l.videoProvider === 'youtube' ? 'youtube' : 'bunny')
     setDurationSec(l.durationSec > 0 ? String(l.durationSec) : '')
     setVideoProviderId(l.videoProviderId ?? '')
     setInteractiveRef(l.interactiveRef ?? '')
@@ -452,6 +455,8 @@ export default function AdminCoursesTab({ lang = 'uz' }: { lang?: 'uz' | 'ru' })
           return
         }
         const trimmedVideoId = videoProviderId.trim()
+        const resolvedVideoProvider =
+          /youtu\.be|youtube\.com/i.test(trimmedVideoId) ? 'youtube' : videoProvider
         const payload = {
           titleUz: lessonTitleUz.trim(),
           titleRu: lessonTitleRu.trim(),
@@ -460,7 +465,7 @@ export default function AdminCoursesTab({ lang = 'uz' }: { lang?: 'uz' | 'ru' })
           durationSec: parsedDuration,
           videoProvider:
             lessonType === 'video'
-              ? (trimmedVideoId ? ('bunny' as const) : null)
+              ? (trimmedVideoId ? resolvedVideoProvider : null)
               : lessonType === 'live_replay'
                 ? ('r2' as const)
                 : null,
@@ -937,7 +942,22 @@ export default function AdminCoursesTab({ lang = 'uz' }: { lang?: 'uz' | 'ru' })
                               className={inputCls}
                             />
                             {lessonType === 'video' && (
-                              <input value={videoProviderId} onChange={(e) => setVideoProviderId(e.target.value)} placeholder="Bunny Video GUID" className={inputCls} />
+                              <>
+                                <select
+                                  value={videoProvider}
+                                  onChange={(e) => setVideoProvider(e.target.value as 'bunny' | 'youtube')}
+                                  className={inputCls}
+                                >
+                                  <option value="bunny">Bunny Stream (Protected HLS)</option>
+                                  <option value="youtube">YouTube (URL / Unlisted ID)</option>
+                                </select>
+                                <input
+                                  value={videoProviderId}
+                                  onChange={(e) => setVideoProviderId(e.target.value)}
+                                  placeholder={videoProvider === 'youtube' ? 'https://youtu.be/zsCGS-Yzjnw yoki ID' : 'Bunny Video GUID'}
+                                  className={inputCls}
+                                />
+                              </>
                             )}
                             {lessonType === 'interactive' && (
                               <input value={interactiveRef} onChange={(e) => setInteractiveRef(e.target.value)} placeholder="/darslik/rus-tili" className={inputCls} />

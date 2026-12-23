@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render } from '@testing-library/react'
 import { VideoLessonPlayer } from '../../../src/features/courses'
 
-describe('VideoLessonPlayer', () => {
-  it('renders mobile video player with speed toggle and UZ/RU aria labels', () => {
+describe('VideoLessonPlayer (KIVVI Custom Cinema Controls)', () => {
+  it('renders custom KIVVI controls, speed toggle, +/-10s skip, and watermark without native browser controls', () => {
     const { getByRole, getByTestId, container } = render(
       <VideoLessonPlayer
         hlsUrl="https://vz-demo.b-cdn.net/v1/playlist.m3u8?token=abc"
@@ -15,9 +15,13 @@ describe('VideoLessonPlayer', () => {
 
     const video = container.querySelector('video')
     expect(video).toBeTruthy()
+    expect(video).not.toHaveAttribute('controls')
     expect(video).toHaveAttribute('playsinline')
     expect(video).toHaveAttribute('controlslist', 'nodownload')
     expect(getByTestId('video-watermark')).toHaveTextContent('KIVVI · 999999999')
+
+    expect(getByRole('button', { name: /10 soniya orqaga/i })).toBeTruthy()
+    expect(getByRole('button', { name: /10 soniya oldinga/i })).toBeTruthy()
 
     const speedBtn = getByRole('button', { name: /Ijro tezligi 1x/i })
     fireEvent.click(speedBtn)
@@ -43,5 +47,26 @@ describe('VideoLessonPlayer', () => {
     video.currentTime = 300
     fireEvent.ended(video)
     expect(onProgress).toHaveBeenCalledWith(300, true)
+  })
+
+  it('renders chromeless shielded YouTube stream under KIVVI custom controls', () => {
+    const { getByTestId, getByRole, container } = render(
+      <VideoLessonPlayer
+        hlsUrl="https://www.youtube.com/embed/zsCGS-Yzjnw?playsinline=1&rel=0&modestbranding=1"
+        title="YouTube video dars"
+        initialWatchedSec={45}
+        watermarkText="KIVVI · 12345"
+        lang="uz"
+      />,
+    )
+
+    const iframe = container.querySelector('iframe')
+    expect(iframe).toBeTruthy()
+    expect(iframe?.className).toContain('pointer-events-none')
+    expect(iframe?.getAttribute('src')).toContain('controls=0')
+    expect(iframe?.getAttribute('src')).toContain('enablejsapi=1')
+    expect(iframe?.getAttribute('src')).toContain('start=45')
+    expect(getByTestId('video-watermark')).toHaveTextContent('KIVVI · 12345')
+    expect(getByRole('button', { name: /Ijro tezligi 1x/i })).toBeTruthy()
   })
 })

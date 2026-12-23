@@ -1,4 +1,5 @@
 export { default as CoursesCatalogPage } from './CoursesCatalogPage'
 export { default as CourseDetailPage } from './CourseDetailPage'
+export { default as CourseLessonPage } from './CourseLessonPage'
 export { VideoLessonPlayer, type VideoLessonPlayerProps } from './components/VideoLessonPlayer'
 export { CourseCheckoutSheet } from './components/CourseCheckoutSheet'

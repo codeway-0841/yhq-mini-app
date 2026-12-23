@@ -1419,7 +1419,7 @@ export const api = {
       lessonType: CourseLessonType
       isFreePreview?: boolean
       durationSec?: number
-      videoProvider?: 'bunny' | 'cloudflare' | 'r2' | null
+      videoProvider?: 'bunny' | 'cloudflare' | 'r2' | 'youtube' | null
       videoProviderId?: string | null
       interactiveRef?: string | null
       quizTopicId?: number | null
@@ -1435,7 +1435,7 @@ export const api = {
       lessonType: CourseLessonType
       isFreePreview: boolean
       durationSec: number
-      videoProvider: 'bunny' | 'cloudflare' | 'r2' | null
+      videoProvider: 'bunny' | 'cloudflare' | 'r2' | 'youtube' | null
       videoProviderId: string | null
       interactiveRef: string | null
       quizTopicId: number | null
@@ -1832,7 +1832,7 @@ export interface AdminCourseItem extends CourseSummaryItem {
 }
 
 export interface AdminCourseLessonItem extends CourseLessonItem {
-  videoProvider: 'bunny' | 'cloudflare' | 'r2' | null
+  videoProvider: 'bunny' | 'cloudflare' | 'r2' | 'youtube' | null
   videoProviderId: string | null
   interactiveRef: string | null
   quizTopicId: number | null

@@ -66,6 +66,7 @@ const libraryReaderChunk   = () => import('./features/library/LibraryReaderPage'
 const liveListChunk        = () => import('./features/live/LivePages')
 const coursesCatalogChunk  = () => import('./features/courses/CoursesCatalogPage')
 const courseDetailChunk    = () => import('./features/courses/CourseDetailPage')
+const courseLessonChunk    = () => import('./features/courses/CourseLessonPage')
 const reviewsChunk         = () => import('./features/reviews/ReviewsPage')
 const mascotStudioChunk = () => import('./features/mascot-studio/MascotStudioPage')
 const riveMvpChunk         = () => import('./features/rive-mvp/BrilliantMvpPage')
@@ -112,6 +113,7 @@ const LiveListPage     = lazy(async () => ({ default: (await liveListChunk()).de
 const LiveRoomPage     = lazy(async () => ({ default: (await liveListChunk()).LiveRoomRoute }))
 const CoursesCatalogPage = lazy(coursesCatalogChunk)
 const CourseDetailPage   = lazy(courseDetailChunk)
+const CourseLessonPage   = lazy(courseLessonChunk)
 const ReviewsPage      = lazy(reviewsChunk)
 const MascotStudioPage = lazy(mascotStudioChunk)
 const BrilliantMvpPage    = lazy(riveMvpChunk)
@@ -131,7 +133,7 @@ const routeChunkPrefetchers = [
   // 1-to'lqin (Core tab-root va birlamchi oqimlar — Data Saver / 2G da faqat shular tortiladi):
   testlarChunk, octagonChunk, modesChunk, testPageChunk, profilChunk, biletlarChunk,
   // 2-to'lqin (Asosiy ta'lim va iqtisodiyot sahifalari):
-  topicsChunk, darslikChunk, coursesCatalogChunk, courseDetailChunk, lessonTransitionHostChunk, xatolarChunk, belgilarChunk, shopChunk, premiumChunk, royaleChunk,
+  topicsChunk, darslikChunk, coursesCatalogChunk, courseDetailChunk, courseLessonChunk, lessonTransitionHostChunk, xatolarChunk, belgilarChunk, shopChunk, premiumChunk, royaleChunk,
   streakChunk, leaderboardChunk, statistikaChunk, flashcardsChunk,
   searchChunk, signsGameChunk, courseMapChunk, literatureMapChunk, libraryChunk, libraryReaderChunk,
   reviewsChunk,
@@ -456,6 +458,7 @@ export default function App() {
             <Route path="/live/:id" element={<LiveRoomPage />} />
             <Route path="/kurslar" element={<CoursesCatalogPage />} />
             <Route path="/kurslar/:slug" element={<CourseDetailPage />} />
+            <Route path="/kurslar/:slug/dars/:lessonId" element={<CourseLessonPage />} />
 
 
 
