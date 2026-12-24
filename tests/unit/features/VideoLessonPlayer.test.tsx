@@ -2,9 +2,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render } from '@testing-library/react'
 import { VideoLessonPlayer } from '../../../src/features/courses'
 
-describe('VideoLessonPlayer (KIVVI Studio Cinema Player)', () => {
-  it('renders custom KIVVI controls, speed toggle, +/-10s skip, and watermark during playback', () => {
-    const { getByRole, getByTestId, queryByTestId, container } = render(
+describe('VideoLessonPlayer (KIVVI Custom Cinema Controls)', () => {
+  it('renders custom KIVVI controls, speed toggle, +/-10s skip, and watermark without native browser controls', () => {
+    const { getByRole, getByTestId, container } = render(
       <VideoLessonPlayer
         hlsUrl="https://vz-demo.b-cdn.net/v1/playlist.m3u8?token=abc"
         title="1-dars: Chorrahalar"
@@ -18,12 +18,6 @@ describe('VideoLessonPlayer (KIVVI Studio Cinema Player)', () => {
     expect(video).not.toHaveAttribute('controls')
     expect(video).toHaveAttribute('playsinline')
     expect(video).toHaveAttribute('controlslist', 'nodownload')
-
-    // Watermark stays hidden before playback so poster stays clean
-    expect(queryByTestId('video-watermark')).toBeNull()
-
-    // Start playback
-    fireEvent.playing(video!)
     expect(getByTestId('video-watermark')).toHaveTextContent('KIVVI · 999999999')
 
     expect(getByRole('button', { name: /10 soniya orqaga/i })).toBeTruthy()
@@ -55,7 +49,7 @@ describe('VideoLessonPlayer (KIVVI Studio Cinema Player)', () => {
     expect(onProgress).toHaveBeenCalledWith(300, true)
   })
 
-  it('lazy-mounts chromeless shielded YouTube stream on click under KIVVI studio controls', () => {
+  it('renders chromeless shielded YouTube stream under KIVVI custom controls', () => {
     const { getByTestId, getByRole, container } = render(
       <VideoLessonPlayer
         hlsUrl="https://www.youtube.com/embed/zsCGS-Yzjnw?playsinline=1&rel=0&modestbranding=1"
@@ -66,18 +60,11 @@ describe('VideoLessonPlayer (KIVVI Studio Cinema Player)', () => {
       />,
     )
 
-    // Pre-play facade: iframe is NOT mounted yet so poster + play trigger never get occluded
-    expect(container.querySelector('iframe')).toBeNull()
-
-    // Click main play trigger to lazily mount chromeless autoplay iframe + activate controls/watermark
-    fireEvent.click(getByRole('button', { name: /Videoni boshlash/i }))
-
     const iframe = container.querySelector('iframe')
     expect(iframe).toBeTruthy()
     expect(iframe?.className).toContain('pointer-events-none')
     expect(iframe?.getAttribute('src')).toContain('controls=0')
     expect(iframe?.getAttribute('src')).toContain('enablejsapi=1')
-    expect(iframe?.getAttribute('src')).toContain('autoplay=1')
     expect(iframe?.getAttribute('src')).toContain('start=45')
     expect(getByTestId('video-watermark')).toHaveTextContent('KIVVI · 12345')
     expect(getByRole('button', { name: /Ijro tezligi 1x/i })).toBeTruthy()

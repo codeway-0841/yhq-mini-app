@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Check, CreditCard, ShieldCheck, Smartphone, Star, Tag, X } from 'lucide-react'
+import { X, CreditCard, Tag, Star, Smartphone } from 'lucide-react'
 import DialogOverlay from '../../../shared/components/DialogOverlay'
+import { Button } from '../../../shared/components/ui/button'
 import { api, type CourseSummaryItem } from '../../../shared/api'
 import { openLink, openTelegramLink } from '../../../platform/telegram'
 import { isNativeApp } from '../../../platform/native'
 import { purchasePlayProduct, finishPlayPurchase, queryPlayProducts } from '../../../platform/play-billing'
 import { useAppStore } from '../../../shared/store/useAppStore'
 import { config } from '../../../shared/config'
-import '../courses.css'
 
 interface Props {
   course: CourseSummaryItem
@@ -22,14 +22,7 @@ function formatUzs(amount: number, lang: 'uz' | 'ru'): string {
   return `${amount.toLocaleString('uz-UZ')} ${lang === 'ru' ? 'сум' : 'so‘m'}`
 }
 
-export function CourseCheckoutSheet({
-  course,
-  lang,
-  onClose,
-  onOrderCreated,
-  onPurchased,
-  onStarsStarted,
-}: Props) {
+export function CourseCheckoutSheet({ course, lang, onClose, onOrderCreated, onPurchased, onStarsStarted }: Props) {
   const ru = lang === 'ru'
   const nativeApp = isNativeApp()
   const userId = useAppStore((s) => s.user?.id)
@@ -50,9 +43,7 @@ export function CourseCheckoutSheet({
         if (details?.formattedPrice) setPlayFormattedPrice(details.formattedPrice)
       })
       .catch(() => {})
-    return () => {
-      active = false
-    }
+    return () => { active = false }
   }, [nativeApp, course.googlePlayProductId])
 
   const title = ru ? course.titleRu : course.titleUz
@@ -69,13 +60,15 @@ export function CourseCheckoutSheet({
         promoCode: promoCode.trim() || undefined,
       })
       onOrderCreated?.(res.orderId)
-      if (res.paymentUrl) openLink(res.paymentUrl)
+      if (res.paymentUrl) {
+        openLink(res.paymentUrl)
+      }
       onClose()
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : ru ? 'Не удалось создать платёж' : 'To‘lov yaratishda xatolik yuz berdi',
+          : (ru ? 'Не удалось создать платёж' : 'To‘lov yaratishda xatolik yuz berdi'),
       )
     } finally {
       setBusy(false)
@@ -100,7 +93,7 @@ export function CourseCheckoutSheet({
       try {
         await finishPlayPurchase({ purchaseToken: purchase.purchaseToken, consume: verified.consume })
       } catch {
-        // Server entitlement already granted
+        // Server entitlement is already granted; Play will re-acknowledge on next sync.
       }
       onPurchased?.()
       onClose()
@@ -108,7 +101,7 @@ export function CourseCheckoutSheet({
       setError(
         err instanceof Error
           ? err.message
-          : ru ? 'Ошибка оплаты Google Play' : 'Google Play to‘lovida xatolik yuz berdi',
+          : (ru ? 'Ошибка оплаты Google Play' : 'Google Play to‘lovida xatolik yuz berdi'),
       )
     } finally {
       setBusy(false)
@@ -122,138 +115,85 @@ export function CourseCheckoutSheet({
   }
 
   return (
-    <DialogOverlay
-      onClose={onClose}
-      labelId="course-checkout-title"
-      position="bottom"
-      swipeToDismiss
-      canDismiss={() => !busy}
-    >
-      <div
-        className="cs-root w-full max-w-md rounded-t-3xl px-5 pt-3 pb-6 shadow-2xl safe-bottom"
-        style={{
-          minHeight: 'auto',
-          background: 'var(--cs-surface)',
-          color: 'var(--cs-fg)',
-        }}
-      >
-        <div
-          className="mx-auto mb-4 h-1 w-9 rounded-full"
-          style={{ background: 'var(--cs-hairline-strong)' }}
-          aria-hidden="true"
-        />
+    <DialogOverlay onClose={onClose} labelId="course-checkout-title" position="bottom" swipeToDismiss canDismiss={() => !busy}>
+      <div className="w-full max-w-md rounded-t-3xl bg-pcard px-5 pb-6 pt-4 shadow-xl safe-bottom">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-plineStrong" aria-hidden="true" />
 
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 id="course-checkout-title" className="text-[18px] font-extrabold tracking-tight">
-              {ru ? 'Открыть полный курс' : 'Kursni sotib olish'}
+          <div>
+            <h2 id="course-checkout-title" className="text-lg font-bold text-pfg">
+              {ru ? 'Покупка курса' : 'Kursni sotib olish'}
             </h2>
-            <p className="mt-0.5 line-clamp-1 text-[13px]" style={{ color: 'var(--cs-muted)' }}>
-              {title}
-            </p>
+            <p className="mt-0.5 text-sm text-pmuted">{title}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             disabled={busy}
             aria-label={ru ? 'Закрыть' : 'Yopish'}
-            className="cs-icon-btn -mr-1.5"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-psurface text-pmuted hover:text-pfg disabled:opacity-40"
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* Summary Price Row */}
-        <div
-          className="mt-4 flex items-center justify-between rounded-2xl p-4"
-          style={{ background: 'var(--cs-surface-2)' }}
-        >
-          <div>
-            <p className="text-[12px] font-medium" style={{ color: 'var(--cs-muted)' }}>
-              {ru ? 'Разовая оплата · доступ навсегда' : 'Bir martalik to‘lov · umrbod kirish'}
-            </p>
-            <p className="mt-0.5 text-[20px] font-extrabold">
-              {nativeApp && playFormattedPrice ? playFormattedPrice : formatUzs(course.priceUzs, lang)}
-            </p>
-          </div>
-          <ShieldCheck size={24} style={{ color: 'var(--cs-success)' }} />
+        <div className="mt-4 flex items-center justify-between rounded-2xl bg-psurface p-4">
+          <span className="text-sm text-pmuted">{ru ? 'Стоимость курса' : 'Kurs narxi'}</span>
+          <span className="text-lg font-bold text-pfg">
+            {nativeApp && playFormattedPrice ? playFormattedPrice : formatUzs(course.priceUzs, lang)}
+          </span>
         </div>
 
         {nativeApp ? (
-          <div className="mt-4 space-y-2.5">
+          <div className="mt-4 space-y-3">
             {course.googlePlayProductId ? (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void handleGooglePlayCheckout()}
-                className="cs-btn cs-btn-primary cs-btn-block"
-              >
-                <Smartphone size={17} />
-                {busy
-                  ? ru ? 'Проверка...' : 'Tekshirilmoqda...'
-                  : ru ? 'Купить через Google Play' : 'Google Play orqali to‘lash'}
-              </button>
+              <Button variant="primary" size="lg" block loading={busy} onClick={() => void handleGooglePlayCheckout()}>
+                <Smartphone size={16} />
+                {ru ? 'Купить через Google Play' : 'Google Play orqali sotib olish'}
+              </Button>
             ) : (
-              <p
-                className="rounded-xl p-3.5 text-center text-[13px]"
-                style={{ background: 'var(--cs-surface-2)', color: 'var(--cs-muted)' }}
-              >
+              <p className="rounded-2xl bg-psurface p-4 text-center text-xs text-pmuted">
                 {ru
-                  ? 'Этот курс скоро станет доступен в Google Play.'
-                  : 'Bu kurs tez orada Google Play orqali ochiladi.'}
+                  ? 'Этот курс скоро станет доступен для покупки в Google Play.'
+                  : 'Bu kurs tez orada Google Play orqali xaridga ochiladi.'}
               </p>
             )}
             {error && (
-              <p
-                role="alert"
-                className="rounded-xl px-3.5 py-2.5 text-[12px] font-semibold"
-                style={{ background: 'var(--cs-danger-soft)', color: 'var(--cs-danger)' }}
-              >
+              <p role="alert" className="rounded-xl bg-[rgb(var(--p-danger-rgb)/0.12)] px-3.5 py-2.5 text-xs font-semibold text-pdanger">
                 {error}
               </p>
             )}
-            <button type="button" onClick={onClose} disabled={busy} className="cs-btn cs-btn-ghost cs-btn-block cs-btn-sm">
+            <Button variant="secondary" size="default" block onClick={onClose} disabled={busy}>
               {ru ? 'Закрыть' : 'Yopish'}
-            </button>
+            </Button>
           </div>
         ) : (
           <>
             <div className="mt-4">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--cs-subtle)' }}>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-pmuted">
                 {ru ? 'Способ оплаты' : 'To‘lov usuli'}
               </p>
               <div className="grid grid-cols-2 gap-2.5">
-                {(['click', 'payme'] as const).map((p) => {
-                  const selected = provider === p
-                  return (
-                    <button
-                      key={p}
-                      type="button"
-                      onClick={() => setProvider(p)}
-                      className="flex cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-[14px] font-bold transition-all"
-                      style={{
-                        background: selected ? 'var(--cs-accent-soft)' : 'var(--cs-surface-2)',
-                        color: selected ? 'var(--cs-accent)' : 'var(--cs-fg)',
-                        border: selected ? '1px solid var(--cs-accent)' : '1px solid transparent',
-                      }}
-                    >
-                      <span className="flex items-center gap-2">
-                        <CreditCard size={15} />
-                        {p === 'click' ? 'Click' : 'Payme'}
-                      </span>
-                      {selected && <Check size={15} strokeWidth={2.8} />}
-                    </button>
-                  )
-                })}
+                {(['click', 'payme'] as const).map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => setProvider(p)}
+                    className={`flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
+                      provider === p
+                        ? 'bg-pprimary text-ponprimary'
+                        : 'bg-psurface text-pfg hover:bg-pline'
+                    }`}
+                  >
+                    <CreditCard size={16} />
+                    {p === 'click' ? 'Click' : 'Payme'}
+                  </button>
+                ))}
               </div>
             </div>
 
             <div className="mt-4">
-              <label
-                htmlFor="course-promo"
-                className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold"
-                style={{ color: 'var(--cs-muted)' }}
-              >
+              <label htmlFor="course-promo" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-pmuted">
                 <Tag size={13} />
                 {ru ? 'Промокод (необязательно)' : 'Promokod (ixtiyoriy)'}
               </label>
@@ -264,46 +204,25 @@ export function CourseCheckoutSheet({
                 onChange={(e) => setPromoCode(e.target.value)}
                 maxLength={30}
                 placeholder={ru ? 'Например: KIVVI20' : 'Masalan: KIVVI20'}
-                className="h-11 w-full rounded-xl px-3.5 text-[14px] font-medium outline-none"
-                style={{
-                  background: 'var(--cs-surface-2)',
-                  color: 'var(--cs-fg)',
-                  border: '1px solid var(--cs-hairline)',
-                }}
+                className="h-11 w-full rounded-2xl bg-psurface px-4 text-sm text-pfg outline-none placeholder:text-pmuted focus:ring-2 focus:ring-pprimary"
               />
             </div>
 
             {error && (
-              <p
-                role="alert"
-                className="mt-3 rounded-xl px-3.5 py-2.5 text-[12px] font-semibold"
-                style={{ background: 'var(--cs-danger-soft)', color: 'var(--cs-danger)' }}
-              >
+              <p role="alert" className="mt-3 rounded-xl bg-[rgb(var(--p-danger-rgb)/0.12)] px-3.5 py-2.5 text-xs font-semibold text-pdanger">
                 {error}
               </p>
             )}
 
-            <div className="mt-5 flex flex-col gap-2">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void handleCheckout()}
-                className="cs-btn cs-btn-primary cs-btn-block"
-              >
-                {busy
-                  ? ru ? 'Создание платежа...' : 'To‘lov yaratilmoqda...'
-                  : ru ? 'Перейти к оплате' : 'To‘lovga o‘tish'}
-              </button>
+            <div className="mt-5 flex flex-col gap-2.5">
+              <Button variant="primary" size="lg" block loading={busy} onClick={() => void handleCheckout()}>
+                {ru ? 'Перейти к оплате' : 'To‘lovga o‘tish'}
+              </Button>
               {course.priceStars > 0 && (
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={handleStarsCheckout}
-                  className="cs-btn cs-btn-secondary cs-btn-block cs-btn-sm"
-                >
-                  <Star size={14} />
-                  {`Telegram Stars · ${course.priceStars} ⭐`}
-                </button>
+                <Button variant="secondary" size="default" block onClick={handleStarsCheckout} disabled={busy}>
+                  <Star size={15} />
+                  {ru ? `Telegram Stars · ${course.priceStars} ⭐` : `Telegram Stars · ${course.priceStars} ⭐`}
+                </Button>
               )}
             </div>
           </>
