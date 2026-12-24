@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { BookOpen, CheckCircle2, Crown, Lock, PlayCircle } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCircle2, Crown, Lock, PlayCircle } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
 import { useAppStore } from '../../shared/store/useAppStore'
@@ -57,6 +57,16 @@ export default function CoursesCatalogPage() {
   )
   const hasPro = Boolean(myData?.hasPro)
 
+  const resumeCourse = useMemo(() => {
+    if (onlyMine || subject !== '' || courses.length === 0) return null
+    const owned = courses.find((c) => ownedIds.has(c.id))
+    if (owned) return owned
+    if ((myData?.progress?.length ?? 0) > 0) {
+      return courses.find((c) => c.accessMode === 'free' || ((c.accessMode === 'pro' || c.accessMode === 'pro_or_paid') && hasPro)) ?? null
+    }
+    return null
+  }, [courses, hasPro, myData?.progress?.length, onlyMine, ownedIds, subject])
+
   const visibleCourses = useMemo(() => {
     if (!onlyMine) return courses
     return courses.filter(
@@ -76,7 +86,7 @@ export default function CoursesCatalogPage() {
         onBack={() => goBack(navigate)}
       />
 
-      <div className="px-4 pb-10">
+      <div className="mx-auto max-w-3xl px-4 pb-10">
         {/* Subject + "My Courses" filter chips */}
         <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-1">
           <button
@@ -111,10 +121,47 @@ export default function CoursesCatalogPage() {
           ))}
         </div>
 
+        {/* Continue Learning quick card */}
+        {!loading && !error && resumeCourse && (
+          <button
+            type="button"
+            onClick={() => navigate(`/kurslar/${resumeCourse.slug}`)}
+            className="mb-4 flex w-full items-center gap-3.5 rounded-2xl bg-pcard p-3 text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
+          >
+            {resumeCourse.coverUrl ? (
+              <img
+                src={resumeCourse.coverUrl}
+                alt={ru ? resumeCourse.titleRu : resumeCourse.titleUz}
+                width={160}
+                height={90}
+                className="aspect-video w-24 shrink-0 rounded-xl object-cover sm:w-28"
+              />
+            ) : (
+              <div className="flex aspect-video w-24 shrink-0 items-center justify-center rounded-xl bg-psurface sm:w-28">
+                <PlayCircle size={26} className="text-pprimary" />
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <span className="text-[11px] font-bold text-pprimary">
+                {ru ? 'Продолжить обучение' : 'O‘qishni davom ettirish'}
+              </span>
+              <p className="mt-0.5 line-clamp-1 text-sm font-bold text-pfg">
+                {ru ? resumeCourse.titleRu : resumeCourse.titleUz}
+              </p>
+              {resumeCourse.instructorName && (
+                <p className="mt-0.5 truncate text-xs text-pmuted">{resumeCourse.instructorName}</p>
+              )}
+            </div>
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-pprimary text-ponprimary">
+              <ArrowRight size={16} />
+            </span>
+          </button>
+        )}
+
         {loading && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-36 animate-pulse rounded-2xl bg-psurface" />
+              <div key={i} className="h-52 animate-pulse rounded-2xl bg-psurface" />
             ))}
           </div>
         )}
@@ -163,21 +210,23 @@ export default function CoursesCatalogPage() {
                   onClick={() => navigate(`/kurslar/${course.slug}`)}
                   className="flex flex-col overflow-hidden rounded-2xl bg-pcard text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
                 >
-                  {course.coverUrl ? (
-                    <img
-                      src={course.coverUrl}
-                      alt={title}
-                      width={640}
-                      height={360}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-video w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex aspect-video w-full items-center justify-center bg-psurface">
-                      <PlayCircle size={40} className="text-pprimary opacity-80" />
-                    </div>
-                  )}
+                  <div className="relative aspect-video w-full bg-psurface">
+                    {course.coverUrl ? (
+                      <img
+                        src={course.coverUrl}
+                        alt={title}
+                        width={640}
+                        height={360}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex size-full items-center justify-center">
+                        <PlayCircle size={40} className="text-pprimary opacity-80" />
+                      </div>
+                    )}
+                  </div>
 
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-center justify-between gap-2">
@@ -206,7 +255,7 @@ export default function CoursesCatalogPage() {
 
                     <h3 className="mt-2 text-base font-bold leading-snug text-pfg">{title}</h3>
                     {subtitle && (
-                      <p className="mt-1 line-clamp-2 text-xs text-pmuted">{subtitle}</p>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-pmuted">{subtitle}</p>
                     )}
                   </div>
                 </button>

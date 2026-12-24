@@ -71,7 +71,6 @@ const reviewsChunk         = () => import('./features/reviews/ReviewsPage')
 const mascotStudioChunk = () => import('./features/mascot-studio/MascotStudioPage')
 const riveMvpChunk         = () => import('./features/rive-mvp/BrilliantMvpPage')
 const widgetsMvpChunk      = () => import('./features/widgets-mvp/WidgetsMvpPage')
-const visualizeStudioChunk = () => import('./features/visualize-studio/VisualizeStudioPage')
 const jumboqChunk          = () => import('./features/jumboq/JumboqPage')
 const lessonTransitionHostChunk = () => import('./features/lessons/LessonTransitionHost')
 
@@ -118,7 +117,6 @@ const ReviewsPage      = lazy(reviewsChunk)
 const MascotStudioPage = lazy(mascotStudioChunk)
 const BrilliantMvpPage    = lazy(riveMvpChunk)
 const WidgetsMvpPage      = lazy(widgetsMvpChunk)
-const VisualizeStudioPage = lazy(visualizeStudioChunk)
 const JumboqPage          = lazy(jumboqChunk)
 
 // NAVIGATSIYA "FLASH" FIX (2026-09-01): react-router v7 joylashuv
@@ -139,7 +137,7 @@ const routeChunkPrefetchers = [
   reviewsChunk,
   // 3-to'lqin (Og'ir AI/Studio vositalar va kam kiriladigan auth/admin sahifalar):
   aiTestHubChunk, aiTestSessionChunk,
-  liveListChunk, mascotStudioChunk, riveMvpChunk, widgetsMvpChunk, visualizeStudioChunk, jumboqChunk, notFoundChunk, onboardingChunk, loginChunk,
+  liveListChunk, mascotStudioChunk, riveMvpChunk, widgetsMvpChunk, jumboqChunk, notFoundChunk, onboardingChunk, loginChunk,
   verifyEmailChunk, resetPasswordChunk, adminChunk,
 ]
 
@@ -362,7 +360,6 @@ export default function App() {
             <Route path="/mvp"         element={<BrilliantMvpPage />} />
             <Route path="/rive-mvp"    element={<BrilliantMvpPage />} />
             <Route path="/widgets-mvp"      element={<WidgetsMvpPage />} />
-            <Route path="/visualize-studio" element={<VisualizeStudioPage />} />
             <Route path="/jumboq"           element={<JumboqPage />} />
             <Route path="*" element={<MascotStudioPage />} />
           </Routes>
@@ -467,7 +464,6 @@ export default function App() {
             <Route path="/mvp"         element={<BrilliantMvpPage />} />
             <Route path="/rive-mvp"    element={<BrilliantMvpPage />} />
             <Route path="/widgets-mvp"      element={<WidgetsMvpPage />} />
-            <Route path="/visualize-studio" element={<VisualizeStudioPage />} />
             <Route path="/jumboq"           element={<JumboqPage />} />
             <Route path="/admin"      element={<AdminPage />} />
             <Route path="*"           element={<NotFound />} />

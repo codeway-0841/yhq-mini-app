@@ -844,13 +844,7 @@ export function BalanceScaleWidget({
       {/* Left / Right Pan Selector Cards */}
       <div className="grid w-full max-w-[360px] grid-cols-2 gap-3">
         <div
-          role="button"
-          tabIndex={0}
-          aria-pressed={activePan === 'left'}
           onClick={() => selectPan('left')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') selectPan('left')
-          }}
           className={cn(
             'flex min-h-[112px] cursor-pointer flex-col rounded-3xl border-2 p-3 transition-colors',
             checked === 'correct'
@@ -860,12 +854,20 @@ export function BalanceScaleWidget({
                 : 'border-pline bg-pcard',
           )}
         >
-          <div className="flex items-center justify-between gap-1">
+          <button
+            type="button"
+            aria-pressed={activePan === 'left'}
+            onClick={(e) => {
+              e.stopPropagation()
+              selectPan('left')
+            }}
+            className="flex w-full cursor-pointer items-center justify-between gap-1 text-left focus-visible:outline-none"
+          >
             <span className="text-[12px] font-extrabold text-pprimary">{leftTitle}</span>
             <span className="rounded-lg bg-psurface px-1.5 py-0.5 font-mono text-[11px] font-black text-pfg">
               {leftTotal}
             </span>
-          </div>
+          </button>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {((step.fixedLeftWeight ?? 0) > 0 || step.fixedLeftLabel) && (
               <span className="rounded-xl bg-psurface px-2.5 py-1 font-mono text-[12.5px] font-black text-pmuted">
@@ -884,7 +886,7 @@ export function BalanceScaleWidget({
                     e.stopPropagation()
                     removeChip('left', id)
                   }}
-                  className="cursor-pointer rounded-xl border border-pprimary bg-pprimary px-2.5 py-1 font-mono text-[13px] font-extrabold text-white"
+                  className="cursor-pointer rounded-xl border border-pprimary bg-pprimary px-2.5 py-1.5 font-mono text-[13px] font-extrabold text-white"
                 >
                   {chip.label}
                 </button>
@@ -894,13 +896,7 @@ export function BalanceScaleWidget({
         </div>
 
         <div
-          role="button"
-          tabIndex={0}
-          aria-pressed={activePan === 'right'}
           onClick={() => selectPan('right')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') selectPan('right')
-          }}
           className={cn(
             'flex min-h-[112px] cursor-pointer flex-col rounded-3xl border-2 p-3 transition-colors',
             checked === 'correct'
@@ -910,14 +906,22 @@ export function BalanceScaleWidget({
                 : 'border-pline bg-pcard',
           )}
         >
-          <div className="flex items-center justify-between gap-1">
+          <button
+            type="button"
+            aria-pressed={activePan === 'right'}
+            onClick={(e) => {
+              e.stopPropagation()
+              selectPan('right')
+            }}
+            className="flex w-full cursor-pointer items-center justify-between gap-1 text-left focus-visible:outline-none"
+          >
             <span className="text-[12px] font-extrabold text-emerald-600 dark:text-emerald-400">
               {rightTitle}
             </span>
             <span className="rounded-lg bg-psurface px-1.5 py-0.5 font-mono text-[11px] font-black text-pfg">
               {rightTotal}
             </span>
-          </div>
+          </button>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {((step.fixedRightWeight ?? 0) > 0 || step.fixedRightLabel) && (
               <span className="rounded-xl bg-psurface px-2.5 py-1 font-mono text-[12.5px] font-black text-pmuted">
@@ -936,7 +940,7 @@ export function BalanceScaleWidget({
                     e.stopPropagation()
                     removeChip('right', id)
                   }}
-                  className="cursor-pointer rounded-xl border border-emerald-500 bg-emerald-500 px-2.5 py-1 font-mono text-[13px] font-extrabold text-white"
+                  className="cursor-pointer rounded-xl border border-emerald-500 bg-emerald-500 px-2.5 py-1.5 font-mono text-[13px] font-extrabold text-white"
                 >
                   {chip.label}
                 </button>

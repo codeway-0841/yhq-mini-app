@@ -4,6 +4,7 @@ import {
   Award,
   Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Crown,
   FileQuestion,
@@ -33,14 +34,19 @@ import { CourseCheckoutSheet } from './components/CourseCheckoutSheet'
 function formatDuration(sec: number, ru: boolean): string {
   if (sec <= 0) return ''
   const mins = Math.max(1, Math.round(sec / 60))
+  if (mins >= 60) {
+    const h = Math.floor(mins / 60)
+    const m = mins % 60
+    return m > 0 ? `${h}${ru ? 'ч' : 's'} ${m}${ru ? 'м' : 'd'}` : `${h}${ru ? 'ч' : 's'}`
+  }
   return `${mins} ${ru ? 'мин' : 'daq'}`
 }
 
 function lessonTypeLabel(type: CourseLessonType, ru: boolean): string {
   if (type === 'interactive') return ru ? 'Интерактив' : 'Interaktiv mashq'
-  if (type === 'quiz') return ru ? 'Проверка (Тест)' : 'Mavzu testi'
-  if (type === 'live_replay') return ru ? 'Запись эфира' : 'Jonli dars yozuvi'
-  return ru ? 'Видеоурок' : 'Video dars'
+  if (type === 'quiz') return ru ? 'Тест' : 'Mavzu testi'
+  if (type === 'live_replay') return ru ? 'Запись эфира' : 'Jonli dars'
+  return ru ? 'Видео' : 'Video dars'
 }
 
 export default function CourseDetailPage() {
@@ -55,6 +61,7 @@ export default function CourseDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [coverBroken, setCoverBroken] = useState(false)
+  const [expandedModules, setExpandedModules] = useState<Record<number, boolean>>({})
 
   const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [certOpen, setCertOpen] = useState(false)
@@ -89,6 +96,7 @@ export default function CourseDetailPage() {
     setCertOpen(false)
     setPendingOrderId(null)
     setAwaitingStarsReturn(false)
+    setExpandedModules({})
     void loadCourse()
   }, [slug, loadCourse])
 
@@ -197,6 +205,26 @@ export default function CourseDetailPage() {
     }
   }, [course, progressMap])
 
+  // Auto-expand active module (or all modules when <= 2)
+  useEffect(() => {
+    if (!course || course.modules.length === 0) return
+    setExpandedModules((prev) => {
+      if (Object.keys(prev).length > 0) return prev
+      const next: Record<number, boolean> = {}
+      if (course.modules.length <= 2) {
+        for (const m of course.modules) next[m.id] = true
+      } else {
+        const targetModId = nextLesson?.moduleId ?? course.modules[0]!.id
+        next[targetModId] = true
+      }
+      return next
+    })
+  }, [course, nextLesson?.moduleId])
+
+  const toggleModule = (moduleId: number) => {
+    setExpandedModules((prev) => ({ ...prev, [moduleId]: !prev[moduleId] }))
+  }
+
   const isCourseUnlocked = useMemo(() => {
     if (!course) return false
     if (course.accessMode === 'free') return true
@@ -225,96 +253,82 @@ export default function CourseDetailPage() {
   const title = course ? (ru ? course.titleRu : course.titleUz) : (ru ? 'Курс' : 'Kurs')
   const subtitle = course ? (ru ? course.subtitleRu : course.subtitleUz) : ''
   const targetResumeLesson = nextLesson ?? firstLesson
+  const showStickyBuyBar = Boolean(
+    !loading &&
+      course &&
+      !isCourseUnlocked &&
+      (course.accessMode === 'paid' || course.accessMode === 'pro_or_paid') &&
+      course.priceUzs > 0,
+  )
 
   let globalStepNumber = 0
 
   return (
     <div className="min-h-dvh bg-pcanvas text-pfg">
       <PageHeader
-        title={ru ? 'Программа курса' : 'Kurs dasturi'}
+        title={ru ? 'Курс' : 'Kurs'}
         subtitle={course?.instructorName || undefined}
         size="md"
         onBack={() => goBack(navigate)}
       />
 
-      <div className="mx-auto max-w-2xl px-4 pt-2 pb-12">
+      <div className={`mx-auto max-w-2xl px-4 pt-2 ${showStickyBuyBar ? 'pb-28' : 'pb-12'}`}>
         {loading && (
           <div className="space-y-4">
-            <div className="h-64 animate-pulse rounded-3xl bg-psurface" />
-            <div className="h-44 animate-pulse rounded-3xl bg-psurface" />
+            <div className="h-52 animate-pulse rounded-2xl bg-psurface" />
+            <div className="h-44 animate-pulse rounded-2xl bg-psurface" />
           </div>
         )}
 
         {!loading && error && (
-          <div className="rounded-3xl bg-pcard p-6 text-center">
+          <div className="rounded-2xl bg-pcard p-6 text-center">
             <p role="alert" className="text-sm font-medium text-pdanger">{error}</p>
           </div>
         )}
 
         {!loading && course && (
           <div className="flex flex-col gap-5">
-            {/* 1. Clean Hero Overview Card */}
-            <section className="overflow-hidden rounded-3xl bg-pcard">
-              <div className="relative aspect-video w-full bg-psurface">
-                {course.coverUrl && !coverBroken ? (
-                  <img
-                    src={course.coverUrl}
-                    alt={title}
-                    onError={() => setCoverBroken(true)}
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <div className="flex size-full flex-col items-center justify-center gap-2 bg-psurface">
-                    <div className="grid size-14 place-items-center rounded-2xl bg-[rgb(var(--p-primary-rgb)/0.15)] text-pprimary">
-                      <PlayCircle size={32} />
-                    </div>
-                  </div>
-                )}
-
-                {/* Meta chips over bottom of cover */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 pt-8 pb-3 text-white">
-                  <div className="flex items-center gap-2 text-[11px] font-bold">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1">
-                      <Layers size={12} />
-                      {totalLessons} {ru ? 'уроков' : 'ta dars'}
-                    </span>
-                    {totalDurationSec > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1">
-                        <Clock size={12} />
-                        {formatDuration(totalDurationSec, ru)}
-                      </span>
+            {/* 1. Adaptive Overview Card: Compact for enrolled learners, rich preview for visitors */}
+            {isCourseUnlocked ? (
+              <section className="rounded-2xl bg-pcard p-4 space-y-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-xl bg-psurface sm:w-32">
+                    {course.coverUrl && !coverBroken ? (
+                      <img
+                        src={course.coverUrl}
+                        alt={title}
+                        onError={() => setCoverBroken(true)}
+                        className="size-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex size-full items-center justify-center">
+                        <PlayCircle size={26} className="text-pprimary" />
+                      </div>
                     )}
                   </div>
 
-                  {isCourseUnlocked ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-success-rgb)/0.25)] px-2.5 py-1 text-[11px] font-extrabold text-[#6ee7a0]">
-                      <CheckCircle2 size={12} />
-                      {course.accessMode === 'free' ? (ru ? 'Бесплатно' : 'Bepul') : (ru ? 'Доступ открыт' : 'Ochilgan')}
-                    </span>
-                  ) : course.accessMode === 'pro' ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-pprimary px-2.5 py-1 text-[11px] font-extrabold text-ponprimary">
-                      <Crown size={12} /> Pro
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="p-4 sm:p-5 space-y-4">
-                <div>
-                  <h1 className="text-lg font-extrabold leading-snug text-pfg sm:text-xl">{title}</h1>
-                  {subtitle && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-pmuted sm:text-sm">{subtitle}</p>
-                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-pmuted">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-success-rgb)/0.15)] px-2 py-0.5 text-psuccess">
+                        <CheckCircle2 size={11} />
+                        {course.accessMode === 'free' ? (ru ? 'Бесплатно' : 'Bepul') : (ru ? 'Открыт' : 'Ochilgan')}
+                      </span>
+                      <span>· {totalLessons} {ru ? 'уроков' : 'ta dars'}</span>
+                      {totalDurationSec > 0 && <span>· {formatDuration(totalDurationSec, ru)}</span>}
+                    </div>
+                    <h1 className="mt-1.5 text-base font-extrabold leading-snug text-pfg sm:text-lg">
+                      {title}
+                    </h1>
+                  </div>
                 </div>
 
-                {/* Progress bar (shown when unlocked or already started) */}
-                {totalLessons > 0 && (isCourseUnlocked || completedLessons > 0) && (
-                  <div className="rounded-2xl bg-psurface p-3">
+                {totalLessons > 0 && (
+                  <div className="rounded-xl bg-psurface p-3">
                     <div className="mb-1.5 flex items-center justify-between text-xs font-bold">
                       <span className="text-pmuted">
                         {ru
-                          ? `Освоено ${completedLessons} из ${totalLessons}`
-                          : `${completedLessons} / ${totalLessons} qadam o‘zlashtirildi`}
+                          ? `Пройдено ${completedLessons} из ${totalLessons}`
+                          : `${completedLessons} / ${totalLessons} dars tugatildi`}
                       </span>
                       <span className="tabular-nums text-pfg">{progressPct}%</span>
                     </div>
@@ -327,30 +341,85 @@ export default function CourseDetailPage() {
                   </div>
                 )}
 
-                {/* ONE Decisive Primary Action */}
-                {isCourseUnlocked ? (
-                  totalLessons > 0 && completedLessons === totalLessons ? (
-                    <div className="flex flex-col gap-2.5 sm:flex-row">
-                      <Button variant="primary" size="lg" block onClick={() => setCertOpen(true)}>
-                        <Award size={17} />
-                        {ru ? 'Получить сертификат' : 'Sertifikatni olish'}
-                      </Button>
-                      {firstLesson && (
-                        <Button variant="secondary" size="lg" block onClick={() => handleSelectLesson(firstLesson)}>
-                          {ru ? 'Повторить курс' : 'Qayta ko‘rish'}
-                        </Button>
-                      )}
-                    </div>
-                  ) : targetResumeLesson ? (
-                    <Button variant="primary" size="lg" block onClick={() => handleSelectLesson(targetResumeLesson)}>
-                      <Play size={16} className="fill-current" />
-                      {completedLessons > 0
-                        ? (ru ? 'Продолжить обучение' : 'O‘qishni davom ettirish')
-                        : (ru ? 'Начать 1-й урок' : '1-darsni boshlash')}
+                {totalLessons > 0 && completedLessons === totalLessons ? (
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <Button variant="primary" size="lg" block onClick={() => setCertOpen(true)}>
+                      <Award size={17} />
+                      {ru ? 'Получить сертификат' : 'Sertifikatni olish'}
                     </Button>
-                  ) : null
-                ) : (
-                  <div className="flex flex-col gap-2.5">
+                    {firstLesson && (
+                      <Button variant="secondary" size="lg" block onClick={() => handleSelectLesson(firstLesson)}>
+                        {ru ? 'Повторить курс' : 'Qayta ko‘rish'}
+                      </Button>
+                    )}
+                  </div>
+                ) : targetResumeLesson ? (
+                  <Button variant="primary" size="lg" block onClick={() => handleSelectLesson(targetResumeLesson)}>
+                    <Play size={16} className="fill-current" />
+                    {completedLessons > 0
+                      ? (ru ? 'Продолжить обучение' : 'O‘qishni davom ettirish')
+                      : (ru ? 'Начать 1-й урок' : '1-darsni boshlash')}
+                  </Button>
+                ) : null}
+              </section>
+            ) : (
+              <section className="overflow-hidden rounded-2xl bg-pcard">
+                <div className="relative aspect-video w-full bg-psurface">
+                  {course.coverUrl && !coverBroken ? (
+                    <img
+                      src={course.coverUrl}
+                      alt={title}
+                      onError={() => setCoverBroken(true)}
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex size-full items-center justify-center bg-psurface">
+                      <PlayCircle size={40} className="text-pprimary opacity-80" />
+                    </div>
+                  )}
+
+                  {firstPreviewLesson && (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectLesson(firstPreviewLesson)}
+                      aria-label={ru ? 'Смотреть бесплатный урок' : 'Bepul darsni ko‘rish'}
+                      className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/35"
+                    >
+                      <span className="inline-flex items-center gap-2 rounded-full bg-pprimary px-4 py-2.5 text-xs font-bold text-ponprimary shadow-lg">
+                        <Play size={14} className="fill-current" />
+                        {ru ? 'Бесплатный урок' : 'Bepul darsni ko‘rish'}
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="p-4 sm:p-5 space-y-3.5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-pmuted">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2.5 py-1 text-pfg">
+                      <Layers size={12} />
+                      {totalLessons} {ru ? 'уроков' : 'ta dars'}
+                    </span>
+                    {totalDurationSec > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2.5 py-1 text-pfg">
+                        <Clock size={12} />
+                        {formatDuration(totalDurationSec, ru)}
+                      </span>
+                    )}
+                    {course.accessMode === 'pro' && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-primary-rgb)/0.15)] px-2.5 py-1 font-bold text-pprimary">
+                        <Crown size={12} /> Pro
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h1 className="text-lg font-extrabold leading-snug text-pfg sm:text-xl">{title}</h1>
+                    {subtitle && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-pmuted sm:text-sm">{subtitle}</p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-2">
                     {(course.accessMode === 'paid' || course.accessMode === 'pro_or_paid') && course.priceUzs > 0 && (
                       <Button
                         variant="primary"
@@ -362,122 +431,126 @@ export default function CourseDetailPage() {
                         }}
                       >
                         {ru
-                          ? `Открыть полный курс · ${course.priceUzs.toLocaleString('uz-UZ')} сум`
-                          : `To‘liq kursni ochish · ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
+                          ? `Открыть курс · ${course.priceUzs.toLocaleString('uz-UZ')} сум`
+                          : `Kursni ochish · ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
                       </Button>
                     )}
 
-                    <div className="flex flex-col gap-2 sm:flex-row">
-                      {firstPreviewLesson && (
-                        <Button variant="secondary" size="default" block onClick={() => handleSelectLesson(firstPreviewLesson)}>
-                          <Play size={15} />
-                          {ru ? 'Бесплатный пробный урок' : '1-darsni bepul ko‘rish'}
-                        </Button>
-                      )}
-                      {(course.accessMode === 'pro' || course.accessMode === 'pro_or_paid') && (
-                        <Button
-                          variant={course.accessMode === 'pro' ? 'primary' : 'secondary'}
-                          size="default"
-                          block
-                          onClick={() => navigate('/premium')}
-                        >
-                          <Crown size={15} />
-                          {ru ? 'Открыть с подпиской Pro' : 'Pro obuna bilan ochish'}
-                        </Button>
-                      )}
-                    </div>
+                    {(course.accessMode === 'pro' || course.accessMode === 'pro_or_paid') && (
+                      <Button
+                        variant={course.accessMode === 'pro' ? 'primary' : 'secondary'}
+                        size="default"
+                        block
+                        onClick={() => navigate('/premium')}
+                      >
+                        <Crown size={15} />
+                        {ru ? 'Открыть с подпиской Pro' : 'Pro obuna bilan ochish'}
+                      </Button>
+                    )}
                   </div>
-                )}
-              </div>
-            </section>
+                </div>
+              </section>
+            )}
 
-            {/* 2. Brilliant Connected Step-Path Syllabus */}
-            <div className="space-y-4">
+            {/* 2. Collapsible Curriculum Accordions (Udemy / Coursera Pattern) */}
+            <section className="space-y-2.5">
+              <div className="flex items-center justify-between px-1">
+                <h2 className="text-sm font-extrabold text-pfg">
+                  {ru ? 'Программа курса' : 'Kurs tarkibi'}
+                </h2>
+                <span className="text-xs font-semibold text-pmuted">
+                  {course.modules.length} {ru ? 'разделов' : 'bo‘lim'} · {totalLessons} {ru ? 'уроков' : 'dars'}
+                </span>
+              </div>
+
               {course.modules.map((mod, modIdx) => {
                 const modDone = mod.lessons.filter((l) => Boolean(progressMap.get(l.id)?.completedAt)).length
+                const isExpanded = Boolean(expandedModules[mod.id])
+                const startStep = globalStepNumber
+                globalStepNumber += mod.lessons.length
+
                 return (
-                  <section key={mod.id} className="rounded-3xl bg-pcard p-4 sm:p-5">
-                    <div className="mb-4 flex items-start justify-between gap-3">
-                      <div>
-                        <span className="font-mono text-[10.5px] font-extrabold uppercase tracking-wider text-pprimary">
-                          {ru ? `МОДУЛЬ ${modIdx + 1}` : `${modIdx + 1}-BO‘LIM`}
+                  <div key={mod.id} className="overflow-hidden rounded-2xl bg-pcard">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => toggleModule(mod.id)}
+                      className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-psurface"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <span className="text-[11px] font-bold text-pprimary">
+                          {ru ? `Раздел ${modIdx + 1}` : `${modIdx + 1}-bo‘lim`}
                         </span>
-                        <h2 className="mt-0.5 text-[15px] font-extrabold leading-snug text-pfg">
+                        <h3 className="mt-0.5 text-sm font-extrabold leading-snug text-pfg">
                           {ru ? mod.titleRu : mod.titleUz}
-                        </h2>
+                        </h3>
                       </div>
-                      <span className="shrink-0 rounded-full bg-psurface px-2.5 py-1 font-mono text-[11px] font-bold tabular-nums text-pmuted">
-                        {modDone}/{mod.lessons.length}
-                      </span>
-                    </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span className="rounded-full bg-psurface px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-pmuted">
+                          {modDone}/{mod.lessons.length}
+                        </span>
+                        <ChevronDown
+                          size={18}
+                          className={`text-pmuted transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
+                        />
+                      </div>
+                    </button>
 
-                    <div className="flex flex-col">
-                      {mod.lessons.map((lesson, idxInMod) => {
-                        globalStepNumber += 1
-                        const stepNum = globalStepNumber
-                        const done = Boolean(progressMap.get(lesson.id)?.completedAt)
-                        const unlocked = lesson.isFreePreview || isCourseUnlocked
-                        const isNextUp = unlocked && !done && nextLesson?.id === lesson.id
-                        const isLastInMod = idxInMod === mod.lessons.length - 1
+                    {isExpanded && (
+                      <div className="flex flex-col gap-1.5 px-3 pb-3">
+                        {mod.lessons.map((lesson, idxInMod) => {
+                          const stepNum = startStep + idxInMod + 1
+                          const done = Boolean(progressMap.get(lesson.id)?.completedAt)
+                          const unlocked = lesson.isFreePreview || isCourseUnlocked
+                          const isNextUp = unlocked && !done && nextLesson?.id === lesson.id
 
-                        const TypeIcon =
-                          lesson.lessonType === 'interactive'
-                            ? Sparkles
-                            : lesson.lessonType === 'quiz'
-                              ? FileQuestion
-                              : lesson.lessonType === 'live_replay'
-                                ? Radio
-                                : Play
+                          const TypeIcon =
+                            lesson.lessonType === 'interactive'
+                              ? Sparkles
+                              : lesson.lessonType === 'quiz'
+                                ? FileQuestion
+                                : lesson.lessonType === 'live_replay'
+                                  ? Radio
+                                  : Play
 
-                        return (
-                          <div key={lesson.id} className="relative flex items-stretch gap-3.5">
-                            {/* Connected step timeline rail */}
-                            <div className="flex flex-col items-center">
-                              <span
-                                className={`grid size-9 shrink-0 place-items-center rounded-full font-mono text-xs font-black transition-colors ${
-                                  done
-                                    ? 'bg-psuccess text-white'
-                                    : isNextUp
-                                      ? 'bg-pprimary text-ponprimary ring-4 ring-[rgb(var(--p-primary-rgb)/0.2)]'
-                                      : unlocked
-                                        ? 'bg-psurface text-pfg'
-                                        : 'bg-psurface text-pmuted'
-                                }`}
-                              >
-                                {done ? (
-                                  <Check size={16} strokeWidth={3} />
-                                ) : !unlocked ? (
-                                  <Lock size={14} />
-                                ) : (
-                                  String(stepNum).padStart(2, '0')
-                                )}
-                              </span>
-                              {!isLastInMod && (
-                                <span
-                                  className={`my-1 w-0.5 flex-1 rounded-full ${
-                                    done ? 'bg-psuccess' : 'bg-pline'
-                                  }`}
-                                />
-                              )}
-                            </div>
-
-                            {/* Lesson card row */}
+                          return (
                             <button
+                              key={lesson.id}
                               type="button"
                               onClick={() => handleSelectLesson(lesson)}
-                              className={`mb-2.5 flex flex-1 items-center justify-between gap-3 rounded-2xl px-3.5 py-3 text-left transition-colors ${
+                              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
                                 isNextUp
                                   ? 'bg-[rgb(var(--p-primary-rgb)/0.14)] hover:bg-[rgb(var(--p-primary-rgb)/0.2)]'
                                   : 'bg-psurface hover:bg-pline'
                               }`}
                             >
+                              <span
+                                className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-xs font-bold ${
+                                  done
+                                    ? 'bg-psuccess text-white'
+                                    : isNextUp
+                                      ? 'bg-pprimary text-ponprimary'
+                                      : unlocked
+                                        ? 'bg-pcard text-pfg'
+                                        : 'bg-pcard text-pmuted'
+                                }`}
+                              >
+                                {done ? (
+                                  <Check size={14} strokeWidth={3} />
+                                ) : !unlocked ? (
+                                  <Lock size={13} />
+                                ) : (
+                                  String(stepNum).padStart(2, '0')
+                                )}
+                              </span>
+
                               <div className="min-w-0 flex-1">
-                                <p className="line-clamp-2 text-sm font-bold leading-snug text-pfg">
+                                <p className="line-clamp-2 text-xs font-bold leading-snug text-pfg sm:text-sm">
                                   {ru ? lesson.titleRu : lesson.titleUz}
                                 </p>
-                                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-pmuted">
+                                <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-medium text-pmuted">
                                   <span className="inline-flex items-center gap-1">
-                                    <TypeIcon size={12} className={isNextUp ? 'text-pprimary' : ''} />
+                                    <TypeIcon size={11} className={isNextUp ? 'text-pprimary' : ''} />
                                     {lessonTypeLabel(lesson.lessonType, ru)}
                                   </span>
                                   {lesson.durationSec > 0 && (
@@ -491,17 +564,44 @@ export default function CourseDetailPage() {
                                 </div>
                               </div>
                             </button>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </section>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
                 )
               })}
-            </div>
+            </section>
           </div>
         )}
       </div>
+
+      {/* Sticky Bottom CTA on mobile for paid locked courses */}
+      {showStickyBuyBar && course && (
+        <div className="fixed inset-x-0 bottom-0 z-30 bg-pcanvas px-4 pt-2.5 pb-[calc(0.75rem+var(--safe-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] sm:hidden">
+          <div className="mx-auto flex max-w-2xl items-center gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-pmuted">{ru ? 'Полный доступ' : 'To‘liq kurs'}</p>
+              <p className="text-sm font-extrabold tabular-nums text-pfg">
+                {course.priceUzs.toLocaleString('uz-UZ')} {ru ? 'сум' : 'so‘m'}
+              </p>
+            </div>
+            <div className="flex-1">
+              <Button
+                variant="primary"
+                size="default"
+                block
+                onClick={() => {
+                  track('course_checkout_open', { courseId: course.id, slug: course.slug })
+                  setCheckoutOpen(true)
+                }}
+              >
+                {ru ? 'Открыть курс' : 'Kursni ochish'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {checkoutOpen && course && (
         <CourseCheckoutSheet

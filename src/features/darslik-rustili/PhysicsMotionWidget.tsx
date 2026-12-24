@@ -380,7 +380,7 @@ export function PhysicsMotionWidget({
       </h2>
 
       {/* Braun/Rams Guided Story Rail (Dim & Illuminate) */}
-      <div className="flex w-full max-w-[360px] items-center justify-between gap-1.5 rounded-2xl bg-psurface p-1.5">
+      <div className="grid w-full max-w-[360px] grid-cols-3 gap-1 rounded-2xl bg-psurface p-1.5">
         {beats.map((b, idx) => {
           const active = idx === beatIdx
           return (
@@ -392,13 +392,13 @@ export function PhysicsMotionWidget({
                 haptics.impact('light')
               }}
               className={cn(
-                'flex-1 cursor-pointer rounded-xl px-2 py-1.5 text-center text-[11px] font-extrabold transition-all',
+                'flex min-h-[36px] cursor-pointer items-center justify-center rounded-xl px-1.5 py-1.5 text-center text-[11px] font-extrabold leading-tight transition-all',
                 active
                   ? 'bg-pcard text-pfg shadow-xs'
                   : 'text-pmuted hover:text-pfg',
               )}
             >
-              {pick(b.title)}
+              <span className="truncate">{pick(b.title)}</span>
             </button>
           )
         })}
@@ -802,22 +802,22 @@ export function PhysicsMotionWidget({
                 haptics.impact('light')
               }}
               aria-label={isRu ? 'Озвучить шаг' : 'Qadamni tinglash'}
-              className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pprimary active:scale-95"
+              className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-psurface text-pprimary active:scale-95"
             >
-              <Volume2 size={14} />
+              <Volume2 size={15} />
             </button>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Preset Morph switchboard */}
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1.5">
               {presets.map((pr) => (
                 <button
                   key={pr.id}
                   type="button"
                   disabled={locked}
                   onClick={() => applyPreset(pr)}
-                  className="cursor-pointer rounded-lg bg-psurface px-2 py-1 text-[10.5px] font-extrabold text-pfg transition-colors hover:text-pprimary active:scale-95"
+                  className="min-h-[34px] cursor-pointer rounded-xl bg-psurface px-2.5 py-1.5 text-[11px] font-extrabold text-pfg transition-colors hover:text-pprimary active:scale-95"
                 >
                   {pick(pr.label)}
                 </button>
@@ -829,7 +829,7 @@ export function PhysicsMotionWidget({
               <button
                 type="button"
                 onClick={togglePlay}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-pprimary px-3 py-1 text-[11.5px] font-extrabold text-white shadow-[0_2px_0_#243fd6] active:translate-y-[1px]"
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full bg-pprimary px-3.5 py-1.5 text-[11.5px] font-extrabold text-white shadow-[0_2px_0_#243fd6] active:translate-y-[1px]"
               >
                 {playing ? <Pause size={12} /> : <Play size={12} />}
                 <span>{playing ? (isRu ? 'Пауза' : 'Pauza') : isRu ? 'Пуск' : 'Start'}</span>
@@ -838,9 +838,9 @@ export function PhysicsMotionWidget({
                 type="button"
                 onClick={resetSim}
                 aria-label={isRu ? 'Сбросить' : 'Qayta'}
-                className="grid size-7 cursor-pointer place-items-center rounded-full bg-pcard text-pfg active:scale-95"
+                className="grid size-9 cursor-pointer place-items-center rounded-full bg-pcard text-pfg active:scale-95"
               >
-                <RotateCcw size={12} />
+                <RotateCcw size={14} />
               </button>
             </div>
           </div>

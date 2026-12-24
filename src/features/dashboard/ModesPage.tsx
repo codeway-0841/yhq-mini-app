@@ -14,8 +14,7 @@ import {
   Radio,
   CarFront,
   Clapperboard,
-
-
+  Blocks,
 } from 'lucide-react'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
@@ -62,9 +61,8 @@ export default function ModesPage() {
     { icon: HeartCrack,    label: tt('mistakes'),      onClick: () => navigate('/xatolar') },
     { icon: GraduationCap, label: tt('lessons'),       onClick: () => navigate(subject.id === 'rustili' ? '/darslik/rus-tili' : subject.id === 'rusadabiyot' ? '/darslik/rus-adabiyot' : '/darslik') },
     { icon: Clapperboard,  label: language === 'ru' ? 'Курсы' : 'Kurslar', onClick: () => navigate('/kurslar') },
-    { icon: Clapperboard,   label: tt('mascotStudioTitle'), onClick: () => navigate('/maskotlar') },
-
-
+    { icon: Clapperboard,  label: tt('mascotStudioTitle'), onClick: () => navigate('/maskotlar') },
+    { icon: Blocks,        label: tt('widgetsMvpTitle'), onClick: () => navigate('/widgets-mvp') },
     { icon: LibraryBig,    label: tt('library'),       onClick: () => navigate('/kutubxona') },
     { icon: Bookmark,      label: tt('saved'),         onClick: goSaved },
     ...(subject.id === 'yhq'

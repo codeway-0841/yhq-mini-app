@@ -395,9 +395,10 @@ export function RobotGridWidget({
           if (isWall) {
             return (
               <g key={idx}>
-                <rect x={x} y={y + 4} width={cell} height={cell - 4} rx={12} fill="#18181c" />
-                <rect x={x} y={y} width={cell} height={cell - 4} rx={12} fill="#343844" stroke="#4b5162" strokeWidth={1.5} />
-                <rect x={x + 8} y={y + 6} width={cell - 16} height={5} rx={2.5} fill="rgba(255,255,255,0.14)" />
+                <rect x={x} y={y + 4} width={cell} height={cell - 4} rx={12} fill="#1e293b" />
+                <rect x={x} y={y} width={cell} height={cell - 4} rx={12} fill="#475569" stroke="#94a3b8" strokeWidth={1.8} />
+                <line x1={x + 12} y1={y + 14} x2={x + cell - 12} y2={y + cell - 18} stroke="rgba(255,255,255,0.28)" strokeWidth={2.2} strokeLinecap="round" />
+                <line x1={x + cell - 12} y1={y + 14} x2={x + 12} y2={y + cell - 18} stroke="rgba(255,255,255,0.28)" strokeWidth={2.2} strokeLinecap="round" />
               </g>
             )
           }
@@ -490,20 +491,21 @@ export function RobotGridWidget({
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <div className="flex gap-2">
+        <div className="flex gap-1.5">
           {(
             [
-              { d: 'L', Icon: ArrowLeft },
-              { d: 'U', Icon: ArrowUp },
-              { d: 'D', Icon: ArrowDown },
-              { d: 'R', Icon: ArrowRight },
+              { d: 'L', Icon: ArrowLeft, uz: 'Chapga yurish', ru: 'Шаг влево' },
+              { d: 'U', Icon: ArrowUp, uz: 'Tepaga yurish', ru: 'Шаг вверх' },
+              { d: 'D', Icon: ArrowDown, uz: 'Pastga yurish', ru: 'Шаг вниз' },
+              { d: 'R', Icon: ArrowRight, uz: 'O‘ngga yurish', ru: 'Шаг вправо' },
             ] as const
-          ).map(({ d, Icon }) => (
+          ).map(({ d, Icon, uz, ru: ruLabel }) => (
             <BrilliantTileButton
               key={d}
               disabled={locked || value.length >= maxSteps}
               onClick={() => pushCmd(d)}
-              className="p-2.5"
+              ariaLabel={lang === 'ru' ? ruLabel : uz}
+              className="grid min-h-[44px] min-w-[44px] place-items-center p-2.5"
             >
               <Icon className="h-4 w-4" />
             </BrilliantTileButton>
@@ -515,7 +517,7 @@ export function RobotGridWidget({
             playSound('click')
             onChange([])
           }}
-          className="px-3 py-2 text-xs text-pmuted"
+          className="min-h-[44px] px-3 py-2 text-xs text-pmuted"
         >
           <RotateCcw className="h-3.5 w-3.5" /> {lang === 'ru' ? 'Сброс' : 'Tozalash'}
         </BrilliantTileButton>

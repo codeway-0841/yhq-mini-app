@@ -1,18 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Blocks,
-  Grid3X3,
-  SlidersHorizontal,
-  ArrowLeftRight,
-  Layers,
-  MousePointerClick,
-  ScanSearch,
-  TextCursorInput,
-  ToggleLeft,
-  Puzzle,
-  Link2,
-  Gauge,
+  Search,
+  X,
   Play,
   CheckSquare,
   Calculator,
@@ -27,7 +18,6 @@ import {
   Compass,
   Sigma,
   Dices,
-  MoveUpRight,
   Table2,
   Binary,
   Sparkles,
@@ -42,10 +32,12 @@ import {
   type InteractiveLessonSpec,
   type InteractiveStepSpec,
 } from '../darslik-rustili'
-import { CATALOG_WIDGET_DEMOS } from './catalogDemos'
+
+type WidgetCategoryId = 'all' | 'math' | 'logic' | 'code'
 
 interface WidgetDemoEntry {
   id: string
+  category: Exclude<WidgetCategoryId, 'all'>
   badge: string
   titleUz: string
   titleRu: string
@@ -55,168 +47,21 @@ interface WidgetDemoEntry {
   step: InteractiveStepSpec
 }
 
+const WIDGET_CATEGORIES: readonly { id: WidgetCategoryId; uz: string; ru: string }[] = [
+  { id: 'all', uz: 'Barchasi', ru: 'Все' },
+  { id: 'logic', uz: 'Mantiq', ru: 'Логика' },
+  { id: 'math', uz: 'Matematika', ru: 'Математика' },
+  { id: 'code', uz: 'Dasturlash & AI', ru: 'Код и ИИ' },
+]
+
+/**
+ * Faqat Brilliant.org uslubidagi sof, jiddiy interaktiv widgetlar (multik, fizika va rus tili demo'larisiz).
+ */
 const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
   {
-    id: 'physics_uniform_accel',
-    badge: 'NEW · FIZIKA 1',
-    titleUz: 'Tekis tezlanuvchan harakat',
-    titleRu: 'Равноускоренное движение',
-    descUz: 'Jonli harakat + x(t) grafigi va tezlik vektori laboratoriyasi',
-    descRu: 'Живая симуляция + график x(t) и вектор скорости',
-    icon: MoveUpRight,
-    step: {
-      kind: 'physics_motion',
-      id: 'mvp-physics-uniform-accel',
-      act: 'discovery',
-      mode: 'uniform_accel',
-      prompt: {
-        uz: 'Avtomobil 4 soniyada aynan 40 m masofaga yetishi uchun tezlanishni sozlang:',
-        ru: 'Подберите ускорение так, чтобы за 4 с машина прошла ровно 40 м:',
-      },
-      formulaHint: 'x = v₀t + ½at²',
-      duration: 4,
-      goal: {
-        metric: 'distance',
-        target: 40,
-        tolerance: 1,
-        unit: 'm',
-        label: { uz: 'Yo‘l (4 s)', ru: 'Путь (4 с)' },
-      },
-      sliders: [
-        {
-          id: 'v0',
-          label: { uz: 'Boshlang‘ich tezlik v₀', ru: 'Начальная скорость v₀' },
-          unit: 'm/s',
-          min: 0,
-          max: 10,
-          step: 1,
-          initial: 2,
-        },
-        {
-          id: 'a',
-          label: { uz: 'Tezlanish a', ru: 'Ускорение a' },
-          unit: 'm/s²',
-          min: 0,
-          max: 8,
-          step: 1,
-          initial: 1,
-        },
-      ],
-      whyTitle: { uz: 'Kinematika aniq ishladi!', ru: 'Точный расчёт!' },
-      why: {
-        uz: 'Masalan v₀ = 2 m/s va a = 4 m/s² bo‘lsa: x = 2·4 + 0.5·4·16 = 8 + 32 = 40 m.',
-        ru: 'Например, при v₀ = 2 м/с и a = 4 м/с²: x = 2·4 + 0.5·4·16 = 8 + 32 = 40 м.',
-      },
-    },
-  },
-  {
-    id: 'physics_free_fall',
-    badge: 'NEW · FIZIKA 2',
-    titleUz: 'Erkin tushish laboratoriyasi',
-    titleRu: 'Лаборатория свободного падения',
-    descUz: 'Balandlik, g va kvadratik strob-izlar bilan tushish vaqti',
-    descRu: 'Высота, g и стробоскоп-точки квадратичного падения',
-    icon: Gauge,
-    step: {
-      kind: 'physics_motion',
-      id: 'mvp-physics-free-fall',
-      act: 'discovery',
-      mode: 'free_fall',
-      prompt: {
-        uz: 'Jism g = 10 m/s² da yerga aynan 3 soniyada tushishi uchun balandlikni tanlang:',
-        ru: 'Выберите высоту, чтобы при g = 10 м/с² тело упало ровно за 3 с:',
-      },
-      formulaHint: 'h = ½gt²',
-      goal: {
-        metric: 'impactTime',
-        target: 3,
-        tolerance: 0.1,
-        unit: 's',
-        label: { uz: 'Tushish vaqti', ru: 'Время падения' },
-      },
-      sliders: [
-        {
-          id: 'h0',
-          label: { uz: 'Balandlik h₀', ru: 'Высота h₀' },
-          unit: 'm',
-          min: 5,
-          max: 80,
-          step: 5,
-          initial: 20,
-        },
-        {
-          id: 'g',
-          label: { uz: 'Erkin tushish tezlanishi g', ru: 'Ускорение g' },
-          unit: 'm/s²',
-          min: 2,
-          max: 20,
-          step: 2,
-          initial: 10,
-        },
-      ],
-      whyTitle: { uz: 'Barakalla!', ru: 'Отлично!' },
-      why: {
-        uz: 'h = ½ · 10 · 3² = 45 m. Vaqt 2 marta oshsa, tushish balandligi 4 marta oshadi!',
-        ru: 'h = ½ · 10 · 3² = 45 м. При росте времени вдвое высота растёт в 4 раза!',
-      },
-    },
-  },
-  {
-    id: 'physics_projectile',
-    badge: 'NEW · FIZIKA 3',
-    titleUz: 'Burchak ostida otilgan jism',
-    titleRu: 'Бросок под углом к горизонту',
-    descUz: 'Parabola trayektoriyasi, burchak va nishonni urish simulyatori',
-    descRu: 'Траектория параболы, угол броска и попадание в цель',
-    icon: Crosshair,
-    step: {
-      kind: 'physics_motion',
-      id: 'mvp-physics-projectile',
-      act: 'practice',
-      mode: 'projectile',
-      prompt: {
-        uz: 'Burchak va tezlikni sozlab, 40 m uzoqlikdagi nishonni uring (g = 10 m/s²):',
-        ru: 'Настройте угол и скорость, чтобы попасть в цель на 40 м (g = 10 м/с²):',
-      },
-      formulaHint: 'R = v₀²sin(2α)/g',
-      gravity: 10,
-      goal: {
-        metric: 'range',
-        target: 40,
-        tolerance: 1.5,
-        unit: 'm',
-        label: { uz: 'Uchish uzoqligi R', ru: 'Дальность R' },
-      },
-      sliders: [
-        {
-          id: 'v0',
-          label: { uz: 'Tezlik v₀', ru: 'Скорость v₀' },
-          unit: 'm/s',
-          min: 10,
-          max: 30,
-          step: 2,
-          initial: 20,
-        },
-        {
-          id: 'angleDeg',
-          label: { uz: 'Burchak α', ru: 'Угол α' },
-          unit: '°',
-          min: 15,
-          max: 75,
-          step: 5,
-          initial: 20,
-        },
-      ],
-      whyTitle: { uz: 'Nishonga aniq tegdi!', ru: 'Точно в цель!' },
-      why: {
-        uz: 'v₀ = 20 m/s va α = 45° da sin(90°) = 1 bo‘lib, maksimal uzoqlik R = 400/10 = 40 m chiqadi.',
-        ru: 'При v₀ = 20 м/с и α = 45°: sin(90°) = 1 и дальность R = 400/10 = 40 м.',
-      },
-    },
-  },
-  {
     id: 'truth_toggle',
-    badge: 'NEW · DEDUCTION',
+    category: 'logic',
+    badge: 'DEDUCTION',
     titleUz: 'Rost / Yolg‘on deduksiya',
     titleRu: 'Дедукция: Правда / Ложь',
     descUz: 'Mantiqiy bayonot kartalari — kim rost, kim yolg‘on gapiryapti?',
@@ -265,11 +110,12 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
   },
   {
     id: 'order_slots',
-    badge: 'NEW · DRAG & TAP',
+    category: 'logic',
+    badge: 'LOGIC',
     titleUz: 'Slotli tartiblash',
     titleRu: 'Порядок в слотах',
-    descUz: 'Brilliant “Enter the code” — surib yoki bosib joylash',
-    descRu: 'Brilliant «Enter the code» — перетаскивание и клик',
+    descUz: 'Ishoralarga qarab elementlarni to‘g‘ri tartibda joylashtirish',
+    descRu: 'Расстановка элементов по порядку на основе подсказок',
     icon: Blocks,
     step: {
       kind: 'order_slots',
@@ -321,402 +167,41 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
     },
   },
   {
-    id: 'grid_toggle',
-    badge: 'NEW · MATRIX',
-    titleUz: 'Mantiqiy jadval',
-    titleRu: 'Логическая сетка',
-    descUz: 'Qator × ustun matritsasi (jins, kelishik, jadval)',
-    descRu: 'Матрица строка × столбец (род, падеж, логика)',
-    icon: Grid3X3,
+    id: 'venn_diagram',
+    category: 'logic',
+    badge: 'VENN',
+    titleUz: 'Venn diagrammasi',
+    titleRu: 'Диаграмма Венна',
+    descUz: 'To‘plamlar kesishmasi va mantiqiy sohalarni tanlash',
+    descRu: 'Выбор областей пересечения и объединения множеств',
+    icon: CircleDot,
     step: {
-      kind: 'grid_toggle',
-      id: 'mvp-grid-toggle',
+      kind: 'venn_diagram',
+      id: 'mvp-venn-diagram',
       act: 'practice',
       prompt: {
-        uz: 'Har bir so‘zning jinsini jadvalda belgilang:',
-        ru: 'Отметьте род каждого слова в таблице:',
+        uz: 'Ham A, ham B to‘plamga kiruvchi (A ∩ B) sohani belgilang:',
+        ru: 'Выберите область, входящую и в A, и в B (A ∩ B):',
       },
-      clues: [
-        { uz: 'Undosh bilan tugagan so‘z — odatda M.r.', ru: 'Слово на согласный — обычно М.р.' },
-        { uz: '-а / -я bilan tugagan so‘z — J.r.', ru: 'Слово на -а / -я — обычно Ж.р.' },
-      ],
-      mode: 'single_per_row',
-      rows: [
-        { id: 'dom', label: { uz: 'дом', ru: 'дом' } },
-        { id: 'kniga', label: { uz: 'книга', ru: 'книга' } },
-        { id: 'okno', label: { uz: 'окно', ru: 'окно' } },
-      ],
-      columns: [
-        { id: 'm', label: { uz: 'M.r', ru: 'М.р' } },
-        { id: 'f', label: { uz: 'J.r', ru: 'Ж.р' } },
-        { id: 'n', label: { uz: 'Sr.r', ru: 'Ср.р' } },
-      ],
-      correctCells: ['dom:m', 'kniga:f', 'okno:n'],
-      whyTitle: { uz: 'To‘liq mos!', ru: 'Точное совпадение!' },
+      leftLabel: { uz: 'A to‘plam', ru: 'Множ. A' },
+      rightLabel: { uz: 'B to‘plam', ru: 'Множ. B' },
+      showOutside: true,
+      correctRegions: ['both'],
+      whyTitle: { uz: 'Kesishma topildi!', ru: 'Пересечение найдено!' },
       why: {
-        uz: 'дом (M.r), книга (J.r), окно (Sr.r).',
-        ru: 'дом (М.р), книга (Ж.р), окно (Ср.р).',
-      },
-    },
-  },
-  {
-    id: 'number_line',
-    badge: 'NEW · SNAP TRACK',
-    titleUz: 'Shkala va nuqtalar',
-    titleRu: 'Шкала с фиксацией',
-    descUz: 'Aniq nuqtalarga yopishuvchi chiziq + jonli karta',
-    descRu: 'Интерактивная шкала с точками и живой карточкой',
-    icon: Gauge,
-    step: {
-      kind: 'number_line',
-      id: 'mvp-number-line',
-      act: 'discovery',
-      prompt: {
-        uz: '«Молоко» so‘zida urg‘u qaysi bo‘g‘inga tushadi?',
-        ru: 'На какой слог падает ударение в слове «молоко»?',
-      },
-      stops: [
-        {
-          value: '1',
-          title: 'МÓ-ло-ко',
-          badge: '[мó-ла-ка]',
-          caption: { uz: '1-bo‘g‘in urg‘uli', ru: 'Ударение на 1-й слог' },
-          speakText: 'молоко',
-        },
-        {
-          value: '2',
-          title: 'мо-ЛÓ-ко',
-          badge: '[ма-лó-ка]',
-          caption: { uz: '2-bo‘g‘in urg‘uli', ru: 'Ударение на 2-й слог' },
-          speakText: 'молоко',
-        },
-        {
-          value: '3',
-          title: 'мо-ло-КÓ',
-          badge: '[ма-ла-кó]',
-          caption: { uz: '3-bo‘g‘in urg‘uli', ru: 'Ударение на 3-й слог' },
-          speakText: 'молоко',
-        },
-      ],
-      initialIndex: 0,
-      correctIndex: 2,
-      whyTitle: { uz: 'To‘g‘ri urg‘u!', ru: 'Верное ударение!' },
-      why: {
-        uz: 'Rus tilida «мо-ло-кó» so‘zida urg‘u oxirgi 3-bo‘g‘inga tushadi.',
-        ru: 'В слове «мо-ло-кó» ударение падает на 3-й слог.',
-      },
-    },
-  },
-  {
-    id: 'toggle_lab',
-    badge: 'LAB',
-    titleUz: 'Holat almashtirgich',
-    titleRu: 'Переключатель состояний',
-    descUz: 'Oldin / keyin laboratoriya + kuzatuv savoli',
-    descRu: 'Лаборатория до/после + вопрос на наблюдение',
-    icon: ToggleLeft,
-    step: {
-      kind: 'toggle_lab',
-      id: 'mvp-toggle-lab',
-      act: 'discovery',
-      metaphor: 'shield',
-      prompt: {
-        uz: 'Ъ belgisini olib tashlasak nima o‘zgaradi?',
-        ru: 'Что изменится, если убрать твёрдый знак Ъ?',
-      },
-      toggleLabel: { uz: 'Ъ belgisini yoq / o‘chir', ru: 'Вкл / выкл знак Ъ' },
-      beforeState: {
-        word: 'СЪЕЛ',
-        phonetic: '[сй’эл]',
-        badge: { uz: 'yeb qo‘ydi', ru: 'съел (покушал)' },
-      },
-      afterState: {
-        word: 'СЕЛ',
-        phonetic: '[с’эл]',
-        badge: { uz: 'o‘tirdi', ru: 'сел (присел)' },
-      },
-      options: [
-        { id: 'merge', label: { uz: 'Talaffuz va so‘z ma’nosi o‘zgaradi', ru: 'Меняются и звучание, и смысл слова' } },
-        { id: 'same', label: { uz: 'Hech narsa o‘zgarmaydi', ru: 'Ничего не меняется' } },
-      ],
-      correctOptionId: 'merge',
-      whyTitle: { uz: 'Aniq kuzatuv!', ru: 'Точное наблюдение!' },
-      why: {
-        uz: 'Ъ ajratuvchi belgi bo‘lib, [й’] tovushini saqlaydi va ma’noni farqlaydi.',
-        ru: 'Ъ разделяет согласный и гласный, сохраняя звук [й’] и смысл.',
-      },
-    },
-  },
-  {
-    id: 'sorter',
-    badge: 'SORT',
-    titleUz: '2 kamerali saralash',
-    titleRu: 'Сортировка в 2 камеры',
-    descUz: 'Plitkalarni ikki toifaga tezkor ajratish',
-    descRu: 'Быстрое распределение плиток по двум группам',
-    icon: Layers,
-    step: {
-      kind: 'sorter',
-      id: 'mvp-sorter',
-      act: 'practice',
-      prompt: {
-        uz: 'Bo‘g‘inlarni ochiq va yopiq turlarga ajrating:',
-        ru: 'Разделите слоги на открытые и закрытые:',
-      },
-      leftChamber: {
-        label: { uz: 'Ochiq bo‘g‘in', ru: 'Открытый слог' },
-        sub: { uz: 'Unli bilan tugaydi', ru: 'Оканчивается на гласный' },
-        tone: 'blue',
-      },
-      rightChamber: {
-        label: { uz: 'Yopiq bo‘g‘in', ru: 'Закрытый слог' },
-        sub: { uz: 'Undosh bilan tugaydi', ru: 'Оканчивается на согласный' },
-        tone: 'violet',
-      },
-      items: [
-        { id: 'vo', label: 'ВО', target: 'left' },
-        { id: 'dom', label: 'ДОМ', target: 'right' },
-        { id: 'ma', label: 'МА', target: 'left' },
-        { id: 'son', label: 'СОН', target: 'right' },
-      ],
-      whyTitle: { uz: 'Barakalla!', ru: 'Молодец!' },
-      why: {
-        uz: 'ВО, МА unli bilan (ochiq), ДОМ, СОН undosh bilan tugaydi (yopiq).',
-        ru: 'ВО, МА — на гласный (открытые), ДОМ, СОН — на согласный (закрытые).',
-      },
-    },
-  },
-  {
-    id: 'morpheme_build',
-    badge: 'BUILDER',
-    titleUz: 'Morfema konstruktori',
-    titleRu: 'Конструктор морфем',
-    descUz: 'So‘zni old qo‘shimcha + o‘zak + qo‘shimchadan yig‘ish',
-    descRu: 'Сборка слова из приставки, корня и суффикса',
-    icon: Puzzle,
-    step: {
-      kind: 'morpheme_build',
-      id: 'mvp-morpheme',
-      act: 'practice',
-      prompt: {
-        uz: '«ПОЕЗДКА» so‘zini qismlardan yig‘ing:',
-        ru: 'Соберите слово «ПОЕЗДКА» по частям:',
-      },
-      meaningCue: { uz: 'sayohat / safar', ru: 'путешествие' },
-      speakWord: 'поездка',
-      slots: [
-        { label: { uz: 'Old qo‘sh.', ru: 'Прист.' }, tone: 'blue' },
-        { label: { uz: 'O‘zak', ru: 'Корень' }, tone: 'emerald' },
-        { label: { uz: 'Suffiks', ru: 'Суфф.' }, tone: 'violet' },
-        { label: { uz: 'Qo‘sh.', ru: 'Оконч.' }, tone: 'amber' },
-      ],
-      bank: [
-        { id: 'k', label: '-к-' },
-        { id: 'po', label: 'по-' },
-        { id: 'a', label: '-а' },
-        { id: 'ezd', label: '-езд-' },
-      ],
-      correctOrder: ['po', 'ezd', 'k', 'a'],
-      whyTitle: { uz: 'So‘z tayyor!', ru: 'Слово собрано!' },
-      why: {
-        uz: 'по- (old qo‘shimcha) + -езд- (o‘zak) + -к- (suffiks) + -а (tugallama).',
-        ru: 'по- (приставка) + -езд- (корень) + -к- (суффикс) + -а (окончание).',
-      },
-    },
-  },
-  {
-    id: 'pair_match',
-    badge: 'MATCH',
-    titleUz: 'Juftlik ulash',
-    titleRu: 'Сопоставление пар',
-    descUz: 'Chap va o‘ng ustundagi mos juftliklarni bog‘lash',
-    descRu: 'Связывание соответствующих пар слева и справа',
-    icon: Link2,
-    step: {
-      kind: 'pair_match',
-      id: 'mvp-pair-match',
-      act: 'practice',
-      prompt: {
-        uz: 'So‘zlarni ma’nosi bilan juftlang:',
-        ru: 'Соедините слова со значением:',
-      },
-      pairs: [
-        { id: 'p1', left: 'книга', right: 'kitob', speakLeft: 'книга' },
-        { id: 'p2', left: 'окно', right: 'deraza', speakLeft: 'окно' },
-        { id: 'p3', left: 'дорога', right: 'yo‘l', speakLeft: 'дорога' },
-      ],
-      rightOrder: ['p3', 'p1', 'p2'],
-      whyTitle: { uz: 'Barcha juftliklar to‘g‘ri!', ru: 'Все пары верны!' },
-      why: {
-        uz: 'книга = kitob, окно = deraza, дорога = yo‘l.',
-        ru: 'книга = kitob, окно = deraza, дорога = yo‘l.',
-      },
-    },
-  },
-  {
-    id: 'slider_lab',
-    badge: 'SLIDER',
-    titleUz: 'Slayder laboratoriya',
-    titleRu: 'Слайдер-лаборатория',
-    descUz: 'Slayderni surib talaffuz va ma’noni jonli ko‘rish',
-    descRu: 'Живое изменение произношения и смысла ползунком',
-    icon: SlidersHorizontal,
-    step: {
-      kind: 'slider_lab',
-      id: 'mvp-slider-lab',
-      act: 'discovery',
-      prompt: {
-        uz: '«Замок» so‘zida «qal’a» ma’nosini beradigan urg‘uni toping:',
-        ru: 'Найдите ударение для значения «крепость» в слове «замок»:',
-      },
-      stops: [
-        {
-          label: '1-bo‘g‘in',
-          word: 'ЗÁМОК',
-          phonetic: '[зá-мак]',
-          meaning: { uz: 'Qal’a / qasr', ru: 'Крепость / дворец' },
-        },
-        {
-          label: '2-bo‘g‘in',
-          word: 'ЗАМÓК',
-          phonetic: '[за-мóк]',
-          meaning: { uz: 'Qulf (eshik qulfi)', ru: 'Дверной замок' },
-        },
-      ],
-      initialIndex: 1,
-      correctIndex: 0,
-      whyTitle: { uz: 'To‘g‘ri!', ru: 'Верно!' },
-      why: {
-        uz: 'ЗÁМОК — qal’a, ЗАМÓК — qulf. Urg‘u ma’noni butunlay o‘zgartiradi.',
-        ru: 'ЗÁМОК — крепость, ЗАМÓК — дверной замок.',
-      },
-    },
-  },
-  {
-    id: 'sentence_pick',
-    badge: 'TOKENS',
-    titleUz: 'Gapdan token tanlash',
-    titleRu: 'Выбор слов в предложении',
-    descUz: 'Gap ichidan kerakli so‘z/bo‘laklarni bosib ajratish',
-    descRu: 'Выделение нужных слов внутри предложения',
-    icon: MousePointerClick,
-    step: {
-      kind: 'sentence_pick',
-      id: 'mvp-sentence-pick',
-      act: 'practice',
-      mode: 'single',
-      prompt: {
-        uz: 'Gapdagi fe’lni (harakatni) bosing:',
-        ru: 'Нажмите на глагол в предложении:',
-      },
-      tokens: ['Ученик', 'быстро', 'читает', 'книгу'],
-      speakText: 'Ученик быстро читает книгу',
-      correctIndices: [2],
-      whyTitle: { uz: 'Aniq!', ru: 'Точно!' },
-      why: {
-        uz: '«читает» (o‘qiyapti) — harakat bildiruvchi fe’l.',
-        ru: '«читает» — глагол, обозначает действие.',
-      },
-    },
-  },
-  {
-    id: 'blank_fill',
-    badge: 'BLANK',
-    titleUz: 'Bo‘sh joyni to‘ldirish',
-    titleRu: 'Заполнение пропуска',
-    descUz: 'So‘z ichidagi bo‘sh katakka kerakli harfni qo‘yish',
-    descRu: 'Вставка нужной буквы прямо в пропуск слова',
-    icon: TextCursorInput,
-    step: {
-      kind: 'blank_fill',
-      id: 'mvp-blank-fill',
-      act: 'practice',
-      prompt: {
-        uz: 'To‘g‘ri harfni joylashtiring:',
-        ru: 'Вставьте правильную букву:',
-      },
-      beforeBlank: 'Ж',
-      afterBlank: 'ЗНЬ',
-      meaningCue: { uz: 'hayot', ru: 'жизнь' },
-      speakWord: 'жизнь',
-      choices: [
-        { id: 'i', label: 'И' },
-        { id: 'y', label: 'Ы' },
-      ],
-      correctChoiceId: 'i',
-      whyTitle: { uz: 'Qoida yodingizda!', ru: 'Правило сработало!' },
-      why: {
-        uz: 'ЖИ-ШИ har doim И bilan yoziladi.',
-        ru: 'ЖИ-ШИ всегда пишется с буквой И.',
-      },
-    },
-  },
-  {
-    id: 'letter_tap',
-    badge: 'SLICER',
-    titleUz: 'Bo‘g‘in kesgich',
-    titleRu: 'Разделитель слогов',
-    descUz: 'Harflar orasiga bosib so‘zni bo‘g‘inlarga bo‘lish',
-    descRu: 'Деление слова на слоги нажатием между буквами',
-    icon: ArrowLeftRight,
-    step: {
-      kind: 'letter_tap',
-      id: 'mvp-letter-tap',
-      act: 'discovery',
-      mode: 'split',
-      prompt: {
-        uz: '«МОЛОКО» so‘zini 3 bo‘g‘inga ajrating:',
-        ru: 'Разделите «МОЛОКО» на 3 слога:',
-      },
-      word: 'МОЛОКО',
-      speakText: 'молоко',
-      correctIndices: [1, 3],
-      whyTitle: { uz: 'Zo‘r!', ru: 'Отлично!' },
-      why: {
-        uz: 'МО | ЛО | КО — 3 ta unli, 3 ta ochiq bo‘g‘in.',
-        ru: 'МО | ЛО | КО — 3 гласных, 3 открытых слога.',
-      },
-    },
-  },
-  {
-    id: 'choice_cards',
-    badge: 'NEW · SITE CARDS',
-    titleUz: '3D Tanlov kartalari',
-    titleRu: '3D Карточки выбора',
-    descUz: 'Saytdagi kabi bitta yoki ko‘p tanlovli 3D tugma-kartalar',
-    descRu: '3D карточки одиночного и множественного выбора как на сайте',
-    icon: CheckSquare,
-    step: {
-      kind: 'choice_cards',
-      id: 'mvp-choice-cards',
-      act: 'discovery',
-      mode: 'multi',
-      columns: 2,
-      prompt: {
-        uz: 'Qaysi harflar rus tilida unli tovush beradi?',
-        ru: 'Какие буквы обозначают гласные звуки?',
-      },
-      options: [
-        { id: 'a', label: { uz: 'А', ru: 'А' }, badge: 'unli' },
-        { id: 'm', label: { uz: 'М', ru: 'М' }, badge: 'undosh' },
-        { id: 'o', label: { uz: 'О', ru: 'О' }, badge: 'unli' },
-        { id: 't', label: { uz: 'Т', ru: 'Т' }, badge: 'undosh' },
-      ],
-      correctIds: ['a', 'o'],
-      whyTitle: { uz: 'To‘g‘ri!', ru: 'Верно!' },
-      why: {
-        uz: 'А va О — unli harflar, М va Т esa undosh harflar.',
-        ru: 'А и О — гласные буквы, а М и Т — согласные.',
+        uz: 'A ∩ B — ikkala aylana ustma-ust tushadigan markaziy soha.',
+        ru: 'A ∩ B — центральная область перекрытия обоих кругов.',
       },
     },
   },
   {
     id: 'keypad_input',
-    badge: 'NEW · KEYPAD',
-    titleUz: 'Taktil raqam klaviaturasi',
+    category: 'math',
+    badge: 'KEYPAD',
+    titleUz: 'Raqamli klaviatura',
     titleRu: 'Цифровая клавиатура',
-    descUz: 'MathLive uslubidagi formula oynasi va 3D klaviatura',
-    descRu: 'Поле формулы в стиле MathLive с 3D-клавиатурой',
+    descUz: 'Ifodaning aniq qiymatini klaviaturada kiritish',
+    descRu: 'Ввод точного числового ответа с клавиатуры',
     icon: Calculator,
     step: {
       kind: 'keypad_input',
@@ -736,78 +221,13 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
     },
   },
   {
-    id: 'graph_nodes',
-    badge: 'NEW · GRAPH',
-    titleUz: 'Interaktiv graf tugunlari',
-    titleRu: 'Интерактивный граф',
-    descUz: 'SVG yo‘nalishli graf tugunlarini bosib tanlash',
-    descRu: 'Выбор узлов на интерактивном направленном графе',
-    icon: Share2,
-    step: {
-      kind: 'graph_nodes',
-      id: 'mvp-graph-nodes',
-      act: 'discovery',
-      mode: 'single',
-      prompt: {
-        uz: 'A nuqtadan 2 qadamda yetib boriladigan yakuniy tugunni tanlang:',
-        ru: 'Выберите конечный узел, достижимый из A за 2 шага:',
-      },
-      nodes: [
-        { id: 'a', x: 65, y: 110, label: 'A', sublabel: { uz: 'Start', ru: 'Старт' } },
-        { id: 'b', x: 170, y: 55, label: 'B' },
-        { id: 'c', x: 170, y: 165, label: 'C' },
-        { id: 'd', x: 275, y: 110, label: 'D', sublabel: { uz: 'Finish', ru: 'Финиш' } },
-      ],
-      edges: [
-        { from: 'a', to: 'b', label: '1', directed: true },
-        { from: 'a', to: 'c', label: '1', directed: true },
-        { from: 'b', to: 'd', label: '2', directed: true },
-      ],
-      correctNodeIds: ['d'],
-      whyTitle: { uz: 'Yo‘l topildi!', ru: 'Путь найден!' },
-      why: {
-        uz: 'A → B (1-qadam) → D (2-qadam) orqali D tuguniga chiqiladi.',
-        ru: 'Путь проходит по рёбрам A → B → D за 2 шага.',
-      },
-    },
-  },
-  {
-    id: 'code_blocks',
-    badge: 'NEW · CODE BLOCKS',
-    titleUz: 'Algoritm bloklari',
-    titleRu: 'Блоки алгоритма',
-    descUz: 'Qator raqamli va indentli kod qatorlarini tartibga solish',
-    descRu: 'Сборка строк кода с отступами и нумерацией строк',
-    icon: Code2,
-    step: {
-      kind: 'code_blocks',
-      id: 'mvp-code-blocks',
-      act: 'practice',
-      prompt: {
-        uz: 'Kvadrat topuvchi funksiyani to‘g‘ri tartibda tering:',
-        ru: 'Соберите функцию вычисления квадрата по порядку:',
-      },
-      blocks: [
-        { id: 'ret', code: 'return res', indent: 1 },
-        { id: 'fn', code: 'function sq(n) {', indent: 0 },
-        { id: 'calc', code: 'const res = n * n', indent: 1 },
-        { id: 'end', code: '}', indent: 0 },
-      ],
-      correctOrder: ['fn', 'calc', 'ret', 'end'],
-      whyTitle: { uz: 'Kod ishga tayyor!', ru: 'Код готов к запуску!' },
-      why: {
-        uz: 'Avval funksiya e’lon qilinadi, keyin hisoblanadi va natija qaytariladi.',
-        ru: 'Сначала объявление функции, затем вычисление, return и закрывающая скобка.',
-      },
-    },
-  },
-  {
     id: 'balance_scale',
-    badge: 'NEW · PHYSICS SCALE',
-    titleUz: 'Fizik tarozi pallalari',
-    titleRu: 'Физические весы',
-    descUz: 'Og‘irlikka qarab spring fizikasi bilan og‘adigan tarozi',
-    descRu: 'Весы с пружинной физикой наклона и набором гирь',
+    category: 'math',
+    badge: 'ALGEBRA',
+    titleUz: 'Tenglama tarozisi',
+    titleRu: 'Алгебраические весы',
+    descUz: 'Toshlarni joylashtirib ikki pallani muvozanatga keltirish',
+    descRu: 'Уравновешивание чаш с помощью набора гирь',
     icon: Scale,
     step: {
       kind: 'balance_scale',
@@ -834,7 +254,8 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
   },
   {
     id: 'coordinate_plane',
-    badge: 'NEW · COORDINATE',
+    category: 'math',
+    badge: 'COORDINATE',
     titleUz: 'Koordinata tekisligi',
     titleRu: 'Координатная плоскость',
     descUz: '(x, y) panjarada nuqtalar belgilash va chiziq chizish',
@@ -862,7 +283,8 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
   },
   {
     id: 'fraction_bar',
-    badge: 'NEW · FRACTIONS',
+    category: 'math',
+    badge: 'FRACTIONS',
     titleUz: 'Kasr va ulush paneli',
     titleRu: 'Полоса дробей и долей',
     descUz: 'Bo‘laklarni bo‘yab kasr va foizni jonli ko‘rish',
@@ -889,94 +311,36 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
     },
   },
   {
-    id: 'venn_diagram',
-    badge: 'NEW · VENN',
-    titleUz: 'Venn diagrammasi',
-    titleRu: 'Диаграмма Венна',
-    descUz: 'To‘plamlar kesishmasi va mantiqiy sohalarni tanlash',
-    descRu: 'Выбор областей пересечения и объединения множеств',
-    icon: CircleDot,
+    id: 'equation_builder',
+    category: 'math',
+    badge: 'FORMULA',
+    titleUz: 'Formula konstruktori',
+    titleRu: 'Конструктор формул',
+    descUz: 'Algebraik ifoda va tenglamani belgilardan yig‘ish',
+    descRu: 'Сборка алгебраических выражений и уравнений из токенов',
+    icon: Sigma,
     step: {
-      kind: 'venn_diagram',
-      id: 'mvp-venn-diagram',
+      kind: 'equation_builder',
+      id: 'mvp-equation-builder',
       act: 'practice',
+      prefix: 'y =',
       prompt: {
-        uz: 'Ham A, ham B to‘plamga kiruvchi (A ∩ B) sohani belgilang:',
-        ru: 'Выберите область, входящую и в A, и в B (A ∩ B):',
+        uz: '«2x + 3» chiziqli ifodasini belgilardan yig‘ing:',
+        ru: 'Соберите линейное выражение «2x + 3» из токенов:',
       },
-      leftLabel: { uz: 'A to‘plam', ru: 'Множ. A' },
-      rightLabel: { uz: 'B to‘plam', ru: 'Множ. B' },
-      showOutside: true,
-      correctRegions: ['both'],
-      whyTitle: { uz: 'Kesishma topildi!', ru: 'Пересечение найдено!' },
+      tokens: ['2', 'x', 'x²', '+', '−', '3', '5'],
+      correctTokens: ['2', 'x', '+', '3'],
+      whyTitle: { uz: 'Formula to‘g‘ri!', ru: 'Формула верна!' },
       why: {
-        uz: 'A ∩ B — ikkala aylana ustma-ust tushadigan markaziy soha.',
-        ru: 'A ∩ B — центральная область перекрытия обоих кругов.',
-      },
-    },
-  },
-  {
-    id: 'logic_circuit',
-    badge: 'NEW · CIRCUIT',
-    titleUz: 'Mantiqiy sxema (AND/XOR)',
-    titleRu: 'Логическая схема (AND/XOR)',
-    descUz: 'Kirish kalitlarini (0/1) bosib mantiqiy lampani yoqish',
-    descRu: 'Переключение входов 0/1 с живым сигналом до выхода',
-    icon: Cpu,
-    step: {
-      kind: 'logic_circuit',
-      id: 'mvp-logic-circuit',
-      act: 'discovery',
-      gate: 'AND',
-      targetOutput: 1,
-      prompt: {
-        uz: 'AND elementi chiqishini 1 (yonish) holatiga keltiring:',
-        ru: 'Сделайте так, чтобы на выходе элемента AND была 1:',
-      },
-      inputs: [
-        { id: 'a', label: 'A', initial: 0 },
-        { id: 'b', label: 'B', initial: 1 },
-      ],
-      whyTitle: { uz: 'Sxema yondi!', ru: 'Схема активирована!' },
-      why: {
-        uz: 'AND elementi faqat barcha kirishlar 1 bo‘lganda 1 qaytaradi (1 AND 1 = 1).',
-        ru: 'Элемент AND даёт 1 только когда оба входа равны 1.',
-      },
-    },
-  },
-  {
-    id: 'bar_chart',
-    badge: 'NEW · HISTOGRAM',
-    titleUz: 'Interaktiv ustunli grafik',
-    titleRu: 'Интерактивная гистограмма',
-    descUz: 'Ustun balandliklarini (+/−) sozlab taqsimot qurish',
-    descRu: 'Настройка высот столбцов для построения распределения',
-    icon: BarChart3,
-    step: {
-      kind: 'bar_chart',
-      id: 'mvp-bar-chart',
-      act: 'practice',
-      maxValue: 5,
-      prompt: {
-        uz: 'Grafikni sozlang: Olma = 3, Banan = 5, Uzum = 2:',
-        ru: 'Настройте график: Яблоко = 3, Банан = 5, Виноград = 2:',
-      },
-      bars: [
-        { id: 'apple', label: 'Olma', initial: 1 },
-        { id: 'banana', label: 'Banan', initial: 1 },
-        { id: 'grape', label: 'Uzum', initial: 1 },
-      ],
-      correctValues: { apple: 3, banana: 5, grape: 2 },
-      whyTitle: { uz: 'Grafik aniq!', ru: 'График построен!' },
-      why: {
-        uz: 'Har bir ustun berilgan chastota qiymatiga to‘liq mos keldi.',
-        ru: 'Все столбцы соответствуют заданным значениям.',
+        uz: 'y = 2x + 3 ko‘rinishidagi chiziqli funksiya to‘g‘ri yig‘ildi.',
+        ru: 'Линейная функция y = 2x + 3 собрана верно.',
       },
     },
   },
   {
     id: 'angle_dial',
-    badge: 'NEW · PROTRACTOR',
+    category: 'math',
+    badge: 'GEOMETRY',
     titleUz: 'Geometrik transportir',
     titleRu: 'Геометрический транспортир',
     descUz: 'Nurni aylantirib burchak gradusini jonli o‘lchash',
@@ -1003,34 +367,70 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
     },
   },
   {
-    id: 'equation_builder',
-    badge: 'NEW · FORMULA',
-    titleUz: 'Formula konstruktori',
-    titleRu: 'Конструктор формул',
-    descUz: 'MathLive uslubida algebraik ifoda va tenglama yig‘ish',
-    descRu: 'Сборка алгебраических выражений и уравнений из токенов',
-    icon: Sigma,
+    id: 'shape_area',
+    category: 'math',
+    badge: 'GEOMETRY',
+    titleUz: 'Shakl va yuza',
+    titleRu: 'Площадь фигур',
+    descUz: 'Eni va bo‘yini o‘zgartirib uchburchak yuzasini hisoblash',
+    descRu: 'Изменение сторон для живого расчёта площади фигуры',
+    icon: Square,
     step: {
-      kind: 'equation_builder',
-      id: 'mvp-equation-builder',
-      act: 'practice',
-      prefix: 'y =',
+      kind: 'shape_area',
+      id: 'mvp-shape-area',
+      act: 'discovery',
+      shape: 'triangle',
+      minDim: 1,
+      maxDim: 8,
+      initialWidth: 2,
+      initialHeight: 2,
+      targetArea: 12,
       prompt: {
-        uz: '«2x + 3» chiziqli ifodasini belgilardan yig‘ing:',
-        ru: 'Соберите линейное выражение «2x + 3» из токенов:',
+        uz: 'Uchburchak yuzasini 12 ga teng qiling (S = eni × bo‘yi ÷ 2):',
+        ru: 'Сделайте площадь треугольника равной 12 (S = ширина × высота ÷ 2):',
       },
-      tokens: ['2', 'x', 'x²', '+', '−', '3', '5'],
-      correctTokens: ['2', 'x', '+', '3'],
-      whyTitle: { uz: 'Formula to‘g‘ri!', ru: 'Формула верна!' },
+      whyTitle: { uz: 'Yuza = 12!', ru: 'Площадь = 12!' },
       why: {
-        uz: 'y = 2x + 3 ko‘rinishidagi chiziqli funksiya to‘g‘ri yig‘ildi.',
-        ru: 'Линейная функция y = 2x + 3 собрана верно.',
+        uz: 'Masalan, 6 × 4 ÷ 2 = 12 yoki 8 × 3 ÷ 2 = 12.',
+        ru: 'Например, 6 × 4 ÷ 2 = 12 или 8 × 3 ÷ 2 = 12.',
+      },
+    },
+  },
+  {
+    id: 'bar_chart',
+    category: 'math',
+    badge: 'DATA',
+    titleUz: 'Ustunli grafik',
+    titleRu: 'Гистограмма',
+    descUz: 'Ustun balandliklarini sozlab ma’lumotlar taqsimotini qurish',
+    descRu: 'Настройка высот столбцов для построения распределения',
+    icon: BarChart3,
+    step: {
+      kind: 'bar_chart',
+      id: 'mvp-bar-chart',
+      act: 'practice',
+      maxValue: 5,
+      prompt: {
+        uz: 'Grafikni sozlang: Olma = 3, Banan = 5, Uzum = 2:',
+        ru: 'Настройте график: Яблоко = 3, Банан = 5, Виноград = 2:',
+      },
+      bars: [
+        { id: 'apple', label: 'Olma', initial: 1 },
+        { id: 'banana', label: 'Banan', initial: 1 },
+        { id: 'grape', label: 'Uzum', initial: 1 },
+      ],
+      correctValues: { apple: 3, banana: 5, grape: 2 },
+      whyTitle: { uz: 'Grafik aniq!', ru: 'График построен!' },
+      why: {
+        uz: 'Har bir ustun berilgan chastota qiymatiga to‘liq mos keldi.',
+        ru: 'Все столбцы соответствуют заданным значениям.',
       },
     },
   },
   {
     id: 'probability_sim',
-    badge: 'NEW · PROBABILITY',
+    category: 'math',
+    badge: 'PROBABILITY',
     titleUz: 'Ehtimollik simulyatori',
     titleRu: 'Симулятор вероятности',
     descUz: 'Tajribalarni (+1× / +10×) yurgizib natija chastotasini kuzatish',
@@ -1063,40 +463,111 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
     },
   },
   {
-    id: 'vector_plane',
-    badge: 'NEW · VECTORS',
-    titleUz: '2D Vektorlar maydoni',
-    titleRu: '2D Поле векторов',
-    descUz: 'Vektorlarni qo‘shish va yo‘nalishini (dx, dy) boshqarish',
-    descRu: 'Сложение векторов и управление смещением (dx, dy)',
-    icon: MoveUpRight,
+    id: 'graph_nodes',
+    category: 'code',
+    badge: 'GRAPH',
+    titleUz: 'Graf tugunlari va yo‘l',
+    titleRu: 'Интерактивный граф',
+    descUz: 'Yo‘nalishli graf tugunlari bo‘ylab qisqa yo‘lni topish',
+    descRu: 'Выбор узлов на интерактивном направленном графе',
+    icon: Share2,
     step: {
-      kind: 'vector_plane',
-      id: 'mvp-vector-plane',
+      kind: 'graph_nodes',
+      id: 'mvp-graph-nodes',
       act: 'discovery',
-      min: -3,
-      max: 3,
-      baseVector: { dx: 1, dy: 1, label: 'a' },
-      initialVector: { dx: 0, dy: 0 },
-      correctVector: { dx: 2, dy: 1 },
+      mode: 'single',
       prompt: {
-        uz: 'Ko‘k vektorni (2, 1) ga sozlab yakuniy nuqtani (3, 2) ga olib boring:',
-        ru: 'Настройте синий вектор на (2, 1), чтобы сумма дала (3, 2):',
+        uz: 'A nuqtadan 2 qadamda yetib boriladigan yakuniy tugunni tanlang:',
+        ru: 'Выберите конечный узел, достижимый из A за 2 шага:',
       },
-      whyTitle: { uz: '(1,1) + (2,1) = (3,2)!', ru: '(1,1) + (2,1) = (3,2)!' },
+      nodes: [
+        { id: 'a', x: 65, y: 110, label: 'A', sublabel: { uz: 'Start', ru: 'Старт' } },
+        { id: 'b', x: 170, y: 55, label: 'B' },
+        { id: 'c', x: 170, y: 165, label: 'C' },
+        { id: 'd', x: 275, y: 110, label: 'D', sublabel: { uz: 'Finish', ru: 'Финиш' } },
+      ],
+      edges: [
+        { from: 'a', to: 'b', label: '1', directed: true },
+        { from: 'a', to: 'c', label: '1', directed: true },
+        { from: 'b', to: 'd', label: '2', directed: true },
+      ],
+      correctNodeIds: ['d'],
+      whyTitle: { uz: 'Yo‘l topildi!', ru: 'Путь найден!' },
       why: {
-        uz: 'Vektorlar qo‘shilganda x va y komponentlar alohida qo‘shiladi.',
-        ru: 'При сложении векторов компоненты x и y складываются отдельно.',
+        uz: 'A → B (1-qadam) → D (2-qadam) orqali D tuguniga chiqiladi.',
+        ru: 'Путь проходит по рёбрам A → B → D за 2 шага.',
+      },
+    },
+  },
+  {
+    id: 'code_blocks',
+    category: 'code',
+    badge: 'CODE',
+    titleUz: 'Algoritm bloklari',
+    titleRu: 'Блоки алгоритма',
+    descUz: 'Funksiya bloklarini to‘g‘ri mantiqiy tartibda yig‘ish',
+    descRu: 'Сборка блоков функции в правильной последовательности',
+    icon: Code2,
+    step: {
+      kind: 'code_blocks',
+      id: 'mvp-code-blocks',
+      act: 'practice',
+      prompt: {
+        uz: 'Kvadrat topuvchi funksiyani to‘g‘ri tartibda tering:',
+        ru: 'Соберите функцию вычисления квадрата по порядку:',
+      },
+      blocks: [
+        { id: 'ret', code: 'return res', indent: 1 },
+        { id: 'fn', code: 'function sq(n) {', indent: 0 },
+        { id: 'calc', code: 'const res = n * n', indent: 1 },
+        { id: 'end', code: '}', indent: 0 },
+      ],
+      correctOrder: ['fn', 'calc', 'ret', 'end'],
+      whyTitle: { uz: 'Kod ishga tayyor!', ru: 'Код готов к запуску!' },
+      why: {
+        uz: 'Avval funksiya e’lon qilinadi, keyin hisoblanadi va natija qaytariladi.',
+        ru: 'Сначала объявление функции, затем вычисление, return и закрывающая скобка.',
+      },
+    },
+  },
+  {
+    id: 'logic_circuit',
+    category: 'code',
+    badge: 'CIRCUIT',
+    titleUz: 'Mantiqiy sxema (AND/XOR)',
+    titleRu: 'Логическая схема (AND/XOR)',
+    descUz: 'Kirish kalitlarini (0/1) bosib mantiqiy chiqishni boshqarish',
+    descRu: 'Переключение входов 0/1 с живым сигналом до выхода',
+    icon: Cpu,
+    step: {
+      kind: 'logic_circuit',
+      id: 'mvp-logic-circuit',
+      act: 'discovery',
+      gate: 'AND',
+      targetOutput: 1,
+      prompt: {
+        uz: 'AND elementi chiqishini 1 (yonish) holatiga keltiring:',
+        ru: 'Сделайте так, чтобы на выходе элемента AND была 1:',
+      },
+      inputs: [
+        { id: 'a', label: 'A', initial: 0 },
+        { id: 'b', label: 'B', initial: 1 },
+      ],
+      whyTitle: { uz: 'Sxema yondi!', ru: 'Схема активирована!' },
+      why: {
+        uz: 'AND elementi faqat barcha kirishlar 1 bo‘lganda 1 qaytaradi (1 AND 1 = 1).',
+        ru: 'Элемент AND даёт 1 только когда оба входа равны 1.',
       },
     },
   },
   {
     id: 'matrix_input',
-    badge: 'NEW · MATRIX / TRUTH',
-    titleUz: 'Matritsa / Haqiqat jadvali',
-    titleRu: 'Матрица / Таблица истинности',
-    descUz: 'Kataklarni tanlab 0/1 yoki sonlar bilan to‘ldirish',
-    descRu: 'Заполнение ячеек матрицы или таблицы истинности',
+    category: 'code',
+    badge: 'TRUTH TABLE',
+    titleUz: 'Haqiqat jadvali',
+    titleRu: 'Таблица истинности',
+    descUz: 'Kataklarni tanlab 0 va 1 qiymatlar bilan to‘ldirish',
+    descRu: 'Заполнение ячеек таблицы истинности значениями 0 и 1',
     icon: Table2,
     step: {
       kind: 'matrix_input',
@@ -1129,7 +600,8 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
   },
   {
     id: 'binary_bits',
-    badge: 'NEW · BINARY',
+    category: 'code',
+    badge: 'BINARY',
     titleUz: 'Ikkilik bitlar (8-4-2-1)',
     titleRu: 'Двоичные биты (8-4-2-1)',
     descUz: 'Bit kalitlarini yoqib o‘nlik sonni jonli yig‘ish',
@@ -1154,11 +626,12 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
   },
   {
     id: 'token_weights',
-    badge: 'NEW · LLM AI',
-    titleUz: 'LLM keyingi token (AI)',
-    titleRu: 'LLM следующий токен (AI)',
-    descUz: 'Neyrotarmoq ehtimollik shkalasi bilan keyingi so‘zni topish',
-    descRu: 'Выбор наиболее вероятного следующего токена нейросети',
+    category: 'code',
+    badge: 'AI / LLM',
+    titleUz: 'LLM keyingi token',
+    titleRu: 'LLM следующий токен',
+    descUz: 'Til modeli ehtimollik shkalasi bilan keyingi so‘zni topish',
+    descRu: 'Выбор наиболее вероятного следующего токена языковой модели',
     icon: Sparkles,
     step: {
       kind: 'token_weights',
@@ -1182,65 +655,6 @@ const WIDGET_DEMOS: readonly WidgetDemoEntry[] = [
       },
     },
   },
-  {
-    id: 'shape_area',
-    badge: 'NEW · GEOMETRY',
-    titleUz: 'Shakl va yuza laboratoriyasi',
-    titleRu: 'Лаборатория площади фигур',
-    descUz: 'Eni va bo‘yini o‘zgartirib to‘rtburchak/uchburchak yuzasini topish',
-    descRu: 'Изменение сторон для живого расчёта площади фигуры',
-    icon: Square,
-    step: {
-      kind: 'shape_area',
-      id: 'mvp-shape-area',
-      act: 'discovery',
-      shape: 'triangle',
-      minDim: 1,
-      maxDim: 8,
-      initialWidth: 2,
-      initialHeight: 2,
-      targetArea: 12,
-      prompt: {
-        uz: 'Uchburchak yuzasini 12 ga teng qiling (S = eni × bo‘yi ÷ 2):',
-        ru: 'Сделайте площадь треугольника равной 12 (S = ширина × высота ÷ 2):',
-      },
-      whyTitle: { uz: 'Yuza = 12!', ru: 'Площадь = 12!' },
-      why: {
-        uz: 'Masalan, 6 × 4 ÷ 2 = 12 yoki 8 × 3 ÷ 2 = 12.',
-        ru: 'Например, 6 × 4 ÷ 2 = 12 или 8 × 3 ÷ 2 = 12.',
-      },
-    },
-  },
-  {
-    id: 'xray_count',
-    badge: 'X-RAY',
-    titleUz: 'Harf / tovush rentgeni',
-    titleRu: 'Рентген букв и звуков',
-    descUz: '2-qatorli raqam klaviaturasi bilan sanash',
-    descRu: 'Подсчёт с двухрядной цифровой клавиатурой',
-    icon: ScanSearch,
-    step: {
-      kind: 'xray_count',
-      id: 'mvp-xray-count',
-      act: 'practice',
-      prompt: {
-        uz: '«ЁЖ» so‘zida nechta harf va nechta tovush bor?',
-        ru: 'Сколько букв и звуков в слове «ЁЖ»?',
-      },
-      word: 'ЁЖ',
-      speakText: 'ёж',
-      leftLabel: { uz: 'Harf', ru: 'Букв' },
-      rightLabel: { uz: 'Tovush', ru: 'Звуков' },
-      correctLeft: 2,
-      correctRight: 3,
-      whyTitle: { uz: 'Aniq rentgen!', ru: 'Точный рентген!' },
-      why: {
-        uz: 'Ё so‘z boshida 2 tovush [й’+о] beradi: 2 harf, 3 tovush.',
-        ru: 'В начале слова Ё даёт 2 звука [й’+о]: 2 буквы, 3 звука.',
-      },
-    },
-  },
-  ...CATALOG_WIDGET_DEMOS,
 ]
 
 export default function WidgetsMvpPage() {
@@ -1248,29 +662,51 @@ export default function WidgetsMvpPage() {
   const language = useAppStore((s) => s.settings.language)
   const isRu = language === 'ru'
   const [activeSpec, setActiveSpec] = useState<InteractiveLessonSpec | null>(null)
+  const [category, setCategory] = useState<WidgetCategoryId>('all')
+  const [query, setQuery] = useState('')
 
-  const launchAll = () => {
+  const categoryCounts = useMemo(() => {
+    const counts: Record<WidgetCategoryId, number> = {
+      all: WIDGET_DEMOS.length,
+      logic: 0,
+      math: 0,
+      code: 0,
+    }
+    for (const d of WIDGET_DEMOS) {
+      counts[d.category] += 1
+    }
+    return counts
+  }, [])
+
+  const filteredDemos = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return WIDGET_DEMOS.filter((d) => {
+      if (category !== 'all' && d.category !== category) return false
+      if (!q) return true
+      const haystack = `${d.titleUz} ${d.titleRu} ${d.descUz} ${d.descRu} ${d.badge}`.toLowerCase()
+      return haystack.includes(q)
+    })
+  }, [category, query])
+
+  const launchFiltered = () => {
+    const list = filteredDemos.length > 0 ? filteredDemos : WIDGET_DEMOS
     setActiveSpec({
-      id: 'widgets-mvp-all',
+      id: `widgets-mvp-${category}`,
       steps: [
-        ...WIDGET_DEMOS.map((d) => d.step),
+        ...list.map((d) => d.step),
         {
           kind: 'summary',
           id: 'mvp-summary',
           act: 'practice',
           metaphor: 'studio',
           title: {
-            uz: `Barcha ${WIDGET_DEMOS.length} ta widget dvigateli sinovdan o‘tdi!`,
-            ru: `Все ${WIDGET_DEMOS.length} виджет-движков пройдены!`,
+            uz: `Barcha ${list.length} ta mashq yakunlandi!`,
+            ru: `Все ${list.length} заданий пройдены!`,
           },
           points: [
             {
-              uz: 'OrderSlots, GridToggle, NumberLine, ChoiceCards, Keypad, Graph, CodeBlocks, BalanceScale — saytdagi barcha widget dvigatellari tayyor.',
-              ru: 'OrderSlots, GridToggle, NumberLine, ChoiceCards, Keypad, Graph, CodeBlocks, BalanceScale — все движки сайта готовы.',
-            },
-            {
-              uz: 'Har bir dvigatel istalgan dars va fanga JSON spetsifikatsiya bilan ulanadi.',
-              ru: 'Каждый движок подключается к любому уроку через спецификацию.',
+              uz: 'Mantiq, matematika va dasturlash bo‘yicha asosiy interaktiv mashqlar muvaffaqiyatli o‘tildi.',
+              ru: 'Основные интерактивные задания по логике, математике и программированию пройдены.',
             },
           ],
         },
@@ -1297,72 +733,123 @@ export default function WidgetsMvpPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-pcanvas">
+    <div className="min-h-dvh bg-pcanvas select-none">
       <PageHeader
-        title={isRu ? 'Виджет-движки MVP' : 'Widget dvigatellari MVP'}
+        title={isRu ? 'Интерактивная лаборатория' : 'Interaktiv laboratoriya'}
+        subtitle={
+          isRu
+            ? `${WIDGET_DEMOS.length} интерактивных тренажёров`
+            : `${WIDGET_DEMOS.length} ta interaktiv mashq`
+        }
         size="lg"
         onBack={() => goBack(navigate)}
         className="mb-3"
       />
 
-      <div className="mx-auto flex max-w-[680px] flex-col gap-4 px-4 pb-10">
-        <div className="rounded-3xl bg-psurface p-4">
-          <p className="text-[14px] font-semibold leading-snug text-pmuted">
-            {isRu
-              ? `${WIDGET_DEMOS.length} интерактивных движков уровня Brilliant.org. Запустите все подряд или откройте любой виджет отдельно.`
-              : `${WIDGET_DEMOS.length} ta Brilliant.org darajasidagi interaktiv widget dvigateli. Hammasini ketma-ket sinang yoki istalganini alohida oching.`}
-          </p>
-          <div className="mt-3.5">
-            <Button
-              variant="primary"
-              className="w-full"
-              onClick={launchAll}
+      <div className="mx-auto flex max-w-[680px] flex-col gap-3.5 px-4 pb-10">
+        {/* Search input */}
+        <div className="relative">
+          <Search
+            size={16}
+            className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-pmuted"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={isRu ? 'Поиск тренажёров…' : 'Mashqlarni qidirish…'}
+            aria-label={isRu ? 'Поиск тренажёров' : 'Mashqlarni qidirish'}
+            className="h-11 w-full rounded-2xl bg-psurface pr-10 pl-10 text-sm font-medium text-pfg placeholder:text-pmuted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label={isRu ? 'Очистить поиск' : 'Qidiruvni tozalash'}
+              className="absolute top-1/2 right-1.5 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-pmuted hover:text-pfg"
             >
-              <Play size={16} className="mr-1.5 inline" />
-              {isRu
-                ? `Запустить все ${WIDGET_DEMOS.length} подряд`
-                : `Barcha ${WIDGET_DEMOS.length} tasini ketma-ket sinash`}
-            </Button>
-          </div>
+              <X size={15} />
+            </button>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {WIDGET_DEMOS.map((demo, idx) => {
-            const Icon = demo.icon
-            const isNew = demo.badge.startsWith('NEW')
+        {/* Category filter chips */}
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5">
+          {WIDGET_CATEGORIES.map((cat) => {
+            const active = category === cat.id
             return (
               <button
-                key={demo.id}
+                key={cat.id}
                 type="button"
-                onClick={() => launchSingle(demo)}
-                className="flex cursor-pointer items-start gap-3 rounded-2xl bg-pcard p-3.5 text-left transition-transform active:scale-[0.98]"
+                onClick={() => setCategory(cat.id)}
+                className={`shrink-0 cursor-pointer rounded-full px-3.5 py-2 text-xs font-bold transition-colors ${
+                  active
+                    ? 'bg-pprimary text-ponprimary'
+                    : 'bg-psurface text-pmuted hover:text-pfg'
+                }`}
               >
-                <span
-                  className={
-                    isNew
-                      ? 'grid size-10 shrink-0 place-items-center rounded-xl bg-pprimary text-white'
-                      : 'grid size-10 shrink-0 place-items-center rounded-xl bg-psurface text-pprimary'
-                  }
-                >
-                  <Icon size={20} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-extrabold tracking-wide text-pprimary">
-                      {idx + 1}. {demo.badge}
-                    </span>
-                  </span>
-                  <span className="mt-0.5 block font-display text-[15px] font-extrabold leading-tight text-pfg">
-                    {isRu ? demo.titleRu : demo.titleUz}
-                  </span>
-                  <span className="mt-1 block text-[12.5px] font-medium leading-snug text-pmuted">
-                    {isRu ? demo.descRu : demo.descUz}
-                  </span>
-                </span>
+                {isRu ? cat.ru : cat.uz} ({categoryCounts[cat.id]})
               </button>
             )
           })}
         </div>
+
+        {/* Quick action: Launch filtered set */}
+        <Button
+          variant="primary"
+          className="w-full"
+          onClick={launchFiltered}
+          disabled={filteredDemos.length === 0}
+        >
+          <Play size={16} className="mr-1.5 inline" />
+          {isRu
+            ? `Запустить (${filteredDemos.length})`
+            : `Ketma-ket sinash (${filteredDemos.length})`}
+        </Button>
+
+        {filteredDemos.length === 0 ? (
+          <div className="rounded-2xl bg-pcard p-8 text-center">
+            <p className="text-sm font-bold text-pfg">
+              {isRu ? 'Ничего не найдено' : 'Hech narsa topilmadi'}
+            </p>
+            <p className="mt-1 text-xs text-pmuted">
+              {isRu ? 'Попробуйте другой запрос или категорию.' : 'Boshqa so‘z yoki bo‘limni tanlab ko‘ring.'}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {filteredDemos.map((demo, idx) => {
+              const Icon = demo.icon
+              const accentClass =
+                demo.category === 'code'
+                  ? 'bg-[rgb(var(--p-success-rgb)/0.14)] text-psuccess'
+                  : 'bg-[rgb(var(--p-primary-rgb)/0.14)] text-pprimary'
+              return (
+                <button
+                  key={demo.id}
+                  type="button"
+                  onClick={() => launchSingle(demo)}
+                  className="flex cursor-pointer items-start gap-3 rounded-2xl bg-pcard p-3.5 text-left transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
+                >
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${accentClass}`}>
+                    <Icon size={20} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[10.5px] font-extrabold tracking-wide text-pprimary">
+                      {idx + 1}. {demo.badge}
+                    </span>
+                    <span className="mt-0.5 block font-display text-[15px] font-extrabold leading-tight text-pfg">
+                      {isRu ? demo.titleRu : demo.titleUz}
+                    </span>
+                    <span className="mt-1 line-clamp-2 block text-[12px] font-medium leading-snug text-pmuted">
+                      {isRu ? demo.descRu : demo.descUz}
+                    </span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        )}
       </div>
     </div>
   )

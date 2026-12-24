@@ -51,6 +51,8 @@ export interface VideoLessonPlayerProps {
   watermarkText?: string
   /** Til ('uz' | 'ru') */
   lang?: 'uz' | 'ru'
+  /** Mobil ekranda chetdan-chetga (Udemy/Coursera uslubi) */
+  edgeToEdge?: boolean
   /** Progress saqlash callback (har 10s, pause va >=90% / ended paytida) */
   onProgress?: (watchedSec: number, completed: boolean) => void
 }
@@ -69,6 +71,7 @@ export function VideoLessonPlayer({
   posterUrl,
   watermarkText,
   lang = 'uz',
+  edgeToEdge = false,
   onProgress,
 }: VideoLessonPlayerProps) {
   const ru = lang === 'ru'
@@ -381,7 +384,9 @@ export function VideoLessonPlayer({
       onPointerMove={() => {
         if (playing) scheduleAutoHide(true)
       }}
-      className="group relative w-full overflow-hidden rounded-3xl bg-black select-none"
+      className={`group relative w-full overflow-hidden bg-black select-none ${
+        edgeToEdge ? 'rounded-none sm:rounded-2xl' : 'rounded-2xl'
+      }`}
     >
       <div className="relative aspect-video w-full overflow-hidden bg-black">
         {isYouTube ? (

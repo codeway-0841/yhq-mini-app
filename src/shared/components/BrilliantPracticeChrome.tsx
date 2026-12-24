@@ -110,7 +110,7 @@ export function BrilliantPracticeHeader({
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-pmuted transition-colors hover:bg-psurface hover:text-pfg"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-pmuted transition-colors hover:bg-psurface hover:text-pfg"
         >
           <X size={21} strokeWidth={2.35} />
         </button>

@@ -131,11 +131,25 @@ export function BrilliantPhase1Shell({
     preloadBrilliantEndstateAssets(['progress-intro'])
   }, [])
 
+  const handleRequestClose = () => {
+    if (stepIndex === 0 && !checked) {
+      onClose()
+      return
+    }
+    setShowExit(true)
+  }
+
   useEffect(() => {
     if (showExit || showWhy) return
     const id = Symbol('brilliant-phase1-shell')
-    return registerModal(id, () => setShowExit(true))
-  }, [showExit, showWhy, setShowExit])
+    return registerModal(id, () => {
+      if (stepIndex === 0 && !checked) {
+        onClose()
+      } else {
+        setShowExit(true)
+      }
+    })
+  }, [showExit, showWhy, setShowExit, stepIndex, checked, onClose])
 
   const handleAdvance = () => {
     playSound(isFinalStep ? 'start-lesson' : 'continue')
@@ -148,13 +162,13 @@ export function BrilliantPhase1Shell({
   }
 
   return (
-    <div data-testid="brilliant-phase1-shell" className="fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
+    <div data-testid="brilliant-phase1-shell" className="fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg select-none">
       <BrilliantPracticeHeader
         currentIndex={0}
         total={totalSteps}
         answeredCount={0}
         outcomes={{}}
-        onClose={() => setShowExit(true)}
+        onClose={handleRequestClose}
         closeLabel={tt('darslikClose')}
         language={lang}
         progressPct={progressPct}
