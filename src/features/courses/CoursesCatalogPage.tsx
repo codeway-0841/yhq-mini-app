@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ArrowRight, BookOpen, CheckCircle2, Crown, Lock, PlayCircle } from 'lucide-react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { ArrowRight, BookOpen, Crown, Lock, PlayCircle } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
 import { useAppStore } from '../../shared/store/useAppStore'
@@ -19,12 +19,34 @@ export default function CoursesCatalogPage() {
   const ru = lang === 'ru'
   const reqIdRef = useRef(0)
 
-  const [subject, setSubject] = useState<string>('')
-  const [onlyMine, setOnlyMine] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const subject = searchParams.get('subject') ?? ''
+  const onlyMine = searchParams.get('mine') === '1'
   const [courses, setCourses] = useState<CourseSummaryItem[]>([])
   const [myData, setMyData] = useState<MyCoursesResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  const setFilters = useCallback(
+    (next: { subject?: string; mine?: boolean }) => {
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev)
+          if (next.subject !== undefined) {
+            if (next.subject) params.set('subject', next.subject)
+            else params.delete('subject')
+          }
+          if (next.mine !== undefined) {
+            if (next.mine) params.set('mine', '1')
+            else params.delete('mine')
+          }
+          return params
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
 
   const load = useCallback(async () => {
     const reqId = ++reqIdRef.current
@@ -91,7 +113,7 @@ export default function CoursesCatalogPage() {
         <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-1">
           <button
             type="button"
-            onClick={() => { setOnlyMine(false); setSubject('') }}
+            onClick={() => setFilters({ mine: false, subject: '' })}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
               !onlyMine && subject === '' ? 'bg-pprimary text-ponprimary' : 'bg-psurface text-pmuted hover:text-pfg'
             }`}
@@ -100,7 +122,7 @@ export default function CoursesCatalogPage() {
           </button>
           <button
             type="button"
-            onClick={() => setOnlyMine((v) => !v)}
+            onClick={() => setFilters({ mine: !onlyMine })}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
               onlyMine ? 'bg-pprimary text-ponprimary' : 'bg-psurface text-pmuted hover:text-pfg'
             }`}
@@ -111,7 +133,7 @@ export default function CoursesCatalogPage() {
             <button
               key={s.id}
               type="button"
-              onClick={() => setSubject(s.id)}
+              onClick={() => setFilters({ subject: s.id })}
               className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                 subject === s.id ? 'bg-pprimary text-ponprimary' : 'bg-psurface text-pmuted hover:text-pfg'
               }`}
@@ -159,9 +181,16 @@ export default function CoursesCatalogPage() {
         )}
 
         {loading && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-52 animate-pulse rounded-2xl bg-psurface" />
+              <div key={i} className="overflow-hidden rounded-2xl bg-pcard animate-pulse">
+                <div className="aspect-video w-full bg-psurface" />
+                <div className="space-y-2 p-4">
+                  <div className="h-3 w-24 rounded bg-psurface" />
+                  <div className="h-4 w-4/5 rounded bg-psurface" />
+                  <div className="h-3 w-3/5 rounded bg-psurface" />
+                </div>
+              </div>
             ))}
           </div>
         )}
@@ -229,31 +258,28 @@ export default function CoursesCatalogPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      {unlocked ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-success-rgb)/0.15)] px-2.5 py-0.5 text-[11px] font-semibold text-psuccess">
-                          <CheckCircle2 size={12} />
-                          {course.accessMode === 'free'
-                            ? (ru ? 'Бесплатно' : 'Bepul')
-                            : (ru ? 'Открыт' : 'Ochilgan')}
-                        </span>
-                      ) : course.accessMode === 'pro' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-primary-rgb)/0.15)] px-2.5 py-0.5 text-[11px] font-semibold text-pprimary">
-                          <Crown size={12} />
-                          Pro
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2.5 py-0.5 text-[11px] font-semibold text-pfg">
-                          <Lock size={12} />
-                          {formatUzs(course.priceUzs, lang)}
-                        </span>
-                      )}
-                      {course.instructorName && (
-                        <span className="truncate text-xs text-pmuted">{course.instructorName}</span>
-                      )}
-                    </div>
+                    {(!unlocked || course.instructorName) && (
+                      <div className="mb-1.5 flex items-center justify-between gap-2">
+                        {!unlocked && (
+                          course.accessMode === 'pro' ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-primary-rgb)/0.15)] px-2.5 py-0.5 text-[11px] font-semibold text-pprimary">
+                              <Crown size={12} />
+                              Pro
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2.5 py-0.5 text-[11px] font-semibold text-pfg">
+                              <Lock size={12} />
+                              {formatUzs(course.priceUzs, lang)}
+                            </span>
+                          )
+                        )}
+                        {course.instructorName && (
+                          <span className="truncate text-xs text-pmuted">{course.instructorName}</span>
+                        )}
+                      </div>
+                    )}
 
-                    <h3 className="mt-2 text-base font-bold leading-snug text-pfg">{title}</h3>
+                    <h3 className="text-base font-bold leading-snug text-pfg">{title}</h3>
                     {subtitle && (
                       <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-pmuted">{subtitle}</p>
                     )}

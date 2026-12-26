@@ -69,7 +69,7 @@ describe('DynamicIsland', () => {
     )
 
     // Should show countdown and continue button
-    expect(screen.getByText(/⏱/)).toBeTruthy()
+    expect(screen.getByText(/\d+:\d{2}/)).toBeTruthy()
     const continueBtn = screen.getByRole('button', { name: /Davom etish/i })
     expect(continueBtn).toBeTruthy()
 

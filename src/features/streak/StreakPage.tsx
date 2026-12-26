@@ -158,7 +158,7 @@ export default function StreakPage() {
               dark={document.body.dataset.theme === 'dark'}
               label="Streak Lightning"
               className="size-full"
-              fallback={<BrilliantStreakIcon size={28} className="text-[#A8D31D]" />}
+              fallback={<BrilliantStreakIcon size={28} className="text-psuccess" />}
             />
           </div>
           <p className="font-display text-[36px] sm:text-[40px] font-bold leading-none tabular-nums text-pfg tracking-tight">
@@ -178,7 +178,7 @@ export default function StreakPage() {
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-psurface text-xs font-bold text-pwarning hover:opacity-85 transition-all cursor-pointer shadow-xs active:scale-95"
             >
-              {lang === 'ru' ? 'Анимация серии ✨' : 'Seriya animatsiyasi ✨'}
+              {lang === 'ru' ? 'Анимация серии' : 'Seriya animatsiyasi'}
             </button>
             <button
               type="button"
@@ -186,9 +186,9 @@ export default function StreakPage() {
                 setModalMode('charge')
                 setShowCelebration(true)
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-psurface text-xs font-bold text-[#A8D31D] hover:opacity-85 transition-all cursor-pointer shadow-xs active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-psurface text-xs font-bold text-psuccess hover:opacity-85 transition-all cursor-pointer shadow-xs active:scale-95"
             >
-              {lang === 'ru' ? 'Заряд серии 🔋' : 'Seriya zaryadi 🔋'}
+              {lang === 'ru' ? 'Заряд серии' : 'Seriya zaryadi'}
             </button>
             <button
               type="button"
@@ -198,7 +198,7 @@ export default function StreakPage() {
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-psurface text-xs font-bold text-pprimary hover:opacity-85 transition-all cursor-pointer shadow-xs active:scale-95"
             >
-              {lang === 'ru' ? 'Урок пройден 💎' : 'Dars yakuni 💎'}
+              {lang === 'ru' ? 'Урок пройден' : 'Dars yakuni'}
             </button>
             <button
               type="button"
@@ -208,7 +208,7 @@ export default function StreakPage() {
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-psurface text-xs font-bold text-psuccess hover:opacity-85 transition-all cursor-pointer shadow-xs active:scale-95"
             >
-              {lang === 'ru' ? 'Проверка уровня 🛡️' : 'Bosqich imtihoni 🛡️'}
+              {lang === 'ru' ? 'Проверка уровня' : 'Bosqich imtihoni'}
             </button>
             <button
               type="button"
@@ -218,7 +218,7 @@ export default function StreakPage() {
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-psurface text-xs font-bold text-pwarning hover:opacity-85 transition-all cursor-pointer shadow-xs active:scale-95"
             >
-              {lang === 'ru' ? 'Оценка и замки ⭐' : 'Baholash ⭐'}
+              {lang === 'ru' ? 'Оценка и замки' : 'Baholash'}
             </button>
           </div>
         )}
@@ -235,7 +235,7 @@ export default function StreakPage() {
             setModalMode('charge')
             setShowCelebration(true)
           }}
-          className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 bg-[rgb(var(--p-primary-rgb)/0.12)] text-[#A8D31D] hover:opacity-85 transition-all cursor-pointer active:scale-95"
+          className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 bg-[rgb(var(--p-success-rgb)/0.12)] text-psuccess hover:opacity-85 transition-all cursor-pointer active:scale-95"
         >
           <BatteryCharging size={14} strokeWidth={2} />
           <span className="text-[11px] sm:text-[11.5px] font-semibold">
@@ -293,7 +293,7 @@ export default function StreakPage() {
           </div>
           <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center">
             {weeks.map((w) => (
-              <p key={w} className="text-[10px] font-semibold text-psubtle uppercase py-0.5">{w}</p>
+              <p key={w} className="text-[11px] font-semibold text-psubtle py-0.5">{w}</p>
             ))}
             {/* Yuklanish skeleti */}
             {!history && cells.map((date, i) =>
@@ -353,7 +353,7 @@ export default function StreakPage() {
                 { icon: Zap,            color: 'text-pwarning bg-[rgb(var(--p-warning-rgb)/0.12)]', t: 'hw1Title', d: 'hw1Desc' },
                 { icon: CalendarCheck2, color: 'text-pprimary  bg-[rgb(var(--p-primary-rgb)/0.12)]',  t: 'hw2Title', d: 'hw2Desc' },
                 { icon: Trophy,         color: 'text-pwarning bg-[rgb(var(--p-warning-rgb)/0.12)]', t: 'hw3Title', d: 'hw3Desc' },
-                { icon: BatteryCharging, color: 'text-[#A8D31D] bg-[rgb(var(--p-primary-rgb)/0.12)]',  t: 'hw4Title', d: 'hw4Desc' },
+                { icon: BatteryCharging, color: 'text-psuccess bg-[rgb(var(--p-success-rgb)/0.12)]',  t: 'hw4Title', d: 'hw4Desc' },
               ] as const).map(({ icon: Icon, color, t: tKey, d: dKey }) => (
                 <div key={tKey} className="flex items-start gap-3 p-3 rounded-2xl bg-psurface">
                   <div className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${color}`}>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Lightbulb, Puzzle } from 'lucide-react'
 import { Button } from '../../../shared/components/ui/button'
 
 interface InteractiveCheckpoint {
@@ -87,7 +87,7 @@ export function CourseInteractiveRunner({
     <div className="rounded-3xl bg-pcard p-4 sm:p-5 space-y-4">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(var(--p-primary-rgb)/0.15)] px-3 py-1 text-xs font-bold text-pprimary">
-          <Sparkles size={13} />
+          <Puzzle size={13} />
           {ru ? 'Интерактивный разбор' : 'Interaktiv mashq'}
         </span>
         <span className="font-mono text-xs font-bold tabular-nums text-pmuted">
@@ -142,10 +142,14 @@ export function CourseInteractiveRunner({
 
           {pickedIdx !== null && (
             <div className="rounded-2xl bg-psurface p-3.5 space-y-3">
-              <p className="text-xs font-medium leading-relaxed text-pfg">
-                {isRight ? '✓ ' : '💡 '}
-                {ru ? step.explainRu : step.explainUz}
-              </p>
+              <div className="flex items-start gap-2 text-xs font-medium leading-relaxed text-pfg">
+                {isRight ? (
+                  <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-psuccess" />
+                ) : (
+                  <Lightbulb size={15} className="mt-0.5 shrink-0 text-pwarning" />
+                )}
+                <p>{ru ? step.explainRu : step.explainUz}</p>
+              </div>
               {isRight && (
                 <Button variant="primary" size="sm" onClick={handleAdvance}>
                   {stepIdx + 1 < CHECKPOINTS.length

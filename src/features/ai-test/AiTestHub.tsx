@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Sparkles, Lock, CheckCircle2 } from 'lucide-react'
+import { BrainCircuit, Lock, CheckCircle2 } from 'lucide-react'
 import { api, type AiTestTodayItem } from '../../shared/api'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useT } from '../../shared/i18n'
@@ -56,7 +56,7 @@ export default function AiTestHub() {
 
       {(error || (tests !== null && tests.length === 0)) && (
         <div className="rounded-2xl bg-pcard p-6 text-center shadow-xs">
-          <Sparkles size={28} strokeWidth={1.75} className="mx-auto mb-2 text-ppurple" />
+          <BrainCircuit size={28} strokeWidth={1.75} className="mx-auto mb-2 text-ppurple" />
           <p className="text-[14px] text-pmuted">{tt('aiTestEmpty')}</p>
         </div>
       )}
@@ -80,25 +80,30 @@ export default function AiTestHub() {
                   ? <Lock size={24} strokeWidth={1.75} />
                   : t.attempted
                     ? <CheckCircle2 size={24} strokeWidth={1.75} className="text-psuccess" />
-                    : <Sparkles size={24} strokeWidth={1.75} className="text-pmuted" />}
+                    : <BrainCircuit size={24} strokeWidth={1.75} className="text-pmuted" />}
               </div>
 
               <div className="flex-1 min-w-0">
                 <p className="text-[16px] font-semibold text-pfg leading-tight truncate">{t.title}</p>
-                <p className="text-[11.5px] text-psubtle mt-0.5 flex items-center gap-1">
-                  <span>{t.taskCount} {tt('aiTestTaskWord')} · ≤{AI_TEST_MAX_COINS}</span>
-                  <CoinIcon size={12} className="inline-block" />
-                </p>
+                <div className="text-[11.5px] text-psubtle mt-0.5 flex items-center gap-2.5">
+                  <span>{t.taskCount} {tt('aiTestTaskWord')}</span>
+                  <span className="inline-flex items-center gap-1">
+                    ≤{AI_TEST_MAX_COINS}
+                    <CoinIcon size={12} className="inline-block" />
+                  </span>
+                </div>
                 {t.attempted ? (
-                  <span className="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-psuccess">
-                    <span className="size-2 rounded-full bg-psuccess" />
-                    {tt('aiTestDone')} · {t.scoreCorrect}/{AI_TEST_GRADED_TASKS} {tt('aiTestCorrectWord').toLowerCase()}
+                  <span className="inline-flex items-center gap-2 mt-2 text-[11px] font-semibold text-psuccess">
+                    <span className="inline-flex items-center gap-1">
+                      <span className="size-2 rounded-full bg-psuccess" />
+                      {tt('aiTestDone')}
+                    </span>
+                    <span className="tabular-nums">{t.scoreCorrect}/{AI_TEST_GRADED_TASKS} {tt('aiTestCorrectWord').toLowerCase()}</span>
                     {t.coinsAwarded != null && (
-                      <>
-                        <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1 tabular-nums">
                         <CoinIcon size={12} className="shrink-0" />
-                        <span className="tabular-nums">+{t.coinsAwarded}</span>
-                      </>
+                        +{t.coinsAwarded}
+                      </span>
                     )}
                   </span>
                 ) : locked ? (

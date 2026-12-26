@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Plus, Ticket, Copy, Check, Trash2, Power, AlertCircle, Loader2, Sparkles, Calendar, Users, Percent } from 'lucide-react'
+import { Plus, Ticket, Copy, Check, Trash2, Power, AlertCircle, Loader2, Shuffle, Calendar, Users, Percent } from 'lucide-react'
 import { PremiumIcon } from '../../../shared/components/PremiumIcon'
 import { api, type AdminPromoCode } from '../../../shared/api'
 import { playSound } from '../../../shared/lib/sounds'
@@ -330,7 +330,7 @@ export default function AdminPromoTab() {
                     onClick={generateRandomCode}
                     className="text-[11px] font-semibold text-ppurple flex items-center gap-1 hover:underline"
                   >
-                    <Sparkles size={11} /> Tasodifiy
+                    <Shuffle size={11} /> Tasodifiy
                   </button>
                 </div>
                 <input

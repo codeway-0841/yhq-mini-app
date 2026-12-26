@@ -7,8 +7,9 @@ import {
   ShoppingBag,
   Trophy,
   LayoutGrid,
-  Sparkles,
+  BookOpen,
   Play,
+  Clock,
 } from 'lucide-react'
 import { BrilliantStreakIcon } from '../../../shared/components/BrilliantStreakIcon'
 import DialogOverlay from '../../../shared/components/DialogOverlay'
@@ -237,8 +238,9 @@ export default function DynamicIsland() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
                 </span>
-                <span className="font-mono text-[13px] font-bold text-emerald-400 tabular-nums">
-                  ⏱ {formattedTime}
+                <span className="inline-flex items-center gap-1 font-mono text-[13px] font-bold text-psuccess tabular-nums">
+                  <Clock size={13} />
+                  {formattedTime}
                 </span>
               </div>
               <div className="h-4 w-[1px] bg-black/10 dark:bg-white/20" />
@@ -280,14 +282,14 @@ export default function DynamicIsland() {
                   className="flex items-center gap-1.5 active:scale-95 transition-transform"
                   title={tt('intizomTitle')}
                 >
-                  <BrilliantStreakIcon size={16} className="text-[#A8D31D]" />
+                  <BrilliantStreakIcon size={16} className="text-psuccess" />
                   <span className="text-[13px] font-bold tracking-tight text-slate-800 dark:text-white">
                     {dailyStreak} {tt('daysWord')}
                   </span>
                 </button>
               ) : (
                 <div className="flex items-center gap-1.5 select-none text-slate-700 dark:text-white/85">
-                  <Sparkles size={15} className="text-pprimary" />
+                  <BookOpen size={15} className="text-pprimary" />
                   <span className="text-[12.5px] font-semibold">
                     {lang === 'ru' ? subject.nameRu : subject.name}
                   </span>

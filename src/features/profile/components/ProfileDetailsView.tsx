@@ -27,15 +27,15 @@ export interface UserExtraProfile {
 const STORAGE_KEY = 'kivvi_user_extra_profile'
 
 const DEFAULT_EXTRA: UserExtraProfile = {
-  firstName: 'Ruslan',
-  lastName: 'Abl',
-  username: '@ddqgrvtrdswe222',
-  age: '28',
-  occupation: 'Ishlayman',
+  firstName: '',
+  lastName: '',
+  username: '',
+  age: '',
+  occupation: '',
   gender: 'male',
   country: 'Uzbekistan',
-  region: 'Buxoro viloyati',
-  district: 'Jondor tumani',
+  region: '',
+  district: '',
 }
 
 const COUNTRIES_LIST = [
@@ -398,13 +398,17 @@ export function ProfileDetailsView({
   }, [extra])
 
   const handleSaveInfo = () => {
+    const trimmedHandle = editUsername.trim()
+    const normalizedHandle = trimmedHandle
+      ? (trimmedHandle.startsWith('@') ? trimmedHandle : `@${trimmedHandle}`)
+      : ''
     const updated: UserExtraProfile = {
       ...extra,
-      firstName: editFirstName.trim() || 'Ruslan',
-      lastName: editLastName.trim() || 'Abl',
-      username: editUsername.trim().startsWith('@') ? editUsername.trim() : `@${editUsername.trim()}`,
-      age: editAge.trim() || '28',
-      occupation: editOccupation.trim() || 'Ishlayman',
+      firstName: editFirstName.trim(),
+      lastName: editLastName.trim(),
+      username: normalizedHandle,
+      age: editAge.trim(),
+      occupation: editOccupation.trim(),
       gender: editGender,
     }
     setExtra(updated)
@@ -424,8 +428,8 @@ export function ProfileDetailsView({
     const updated: UserExtraProfile = {
       ...extra,
       country: editCountry.trim() || 'Uzbekistan',
-      region: editRegion.trim() || 'Buxoro viloyati',
-      district: editDistrict.trim() || 'Jondor tumani',
+      region: editRegion.trim(),
+      district: editDistrict.trim(),
     }
     setExtra(updated)
     saveExtraProfile(updated, user?.id)
@@ -438,16 +442,16 @@ export function ProfileDetailsView({
   const handleResetInfo = () => {
     playSound('click')
     haptics.impact('medium')
-    setEditFirstName(DEFAULT_EXTRA.firstName)
-    setEditLastName(DEFAULT_EXTRA.lastName)
-    setEditUsername(DEFAULT_EXTRA.username)
-    setEditAge(DEFAULT_EXTRA.age)
-    setEditOccupation(DEFAULT_EXTRA.occupation)
-    setEditGender(DEFAULT_EXTRA.gender)
+    setEditFirstName('')
+    setEditLastName('')
+    setEditUsername('')
+    setEditAge('')
+    setEditOccupation('')
+    setEditGender('male')
   }
 
   const currentFullName = `${extra.firstName} ${extra.lastName}`.trim() || name
-  const phoneDisplay = user?.phone || '+998934440841'
+  const phoneDisplay = user?.phone || (ru ? 'Не указан' : 'Kiritilmagan')
 
   // ══════════════════════════════════════════════════════════════════════════
   // VIEW 2: MA'LUMOTLARNI TAHRIRLASH (2-rasm: 100% SCROLLSIZ, DUMALOQ CHEVRON, COMPACT JINS)
@@ -500,7 +504,7 @@ export function ProfileDetailsView({
 
         {/* ── Bitta yaxlit blok (Ismingizdan Jinsgacha) ── */}
         <div className="w-full px-4 pb-24">
-          <div className="overflow-hidden rounded-3xl bg-white dark:bg-pcard border border-[var(--p-line-strong)] divide-y divide-pline shadow-sm">
+          <div className="overflow-hidden rounded-3xl bg-pcard divide-y divide-pline shadow-sm">
             {/* Ismingiz */}
             <div className="px-5 py-3 transition-colors focus-within:bg-[rgb(var(--p-primary-rgb)/0.04)]">
               <label className="block text-[11px] font-medium text-pmuted">
@@ -558,7 +562,7 @@ export function ProfileDetailsView({
                 onChange={(e) => setEditAge(e.target.value)}
                 maxLength={3}
                 className="w-full bg-transparent text-[15px] font-bold text-pfg outline-none leading-tight mt-0.5"
-                placeholder="28"
+                placeholder={ru ? 'Возраст' : 'Yosh'}
               />
             </div>
 
@@ -640,9 +644,9 @@ export function ProfileDetailsView({
               size="default"
               variant="secondary"
               onClick={handleSaveInfo}
-              className="font-black text-[15px] uppercase tracking-wider h-12 shadow-md rounded-full cursor-pointer"
+              className="font-bold text-[15px] h-12 rounded-full cursor-pointer"
             >
-              {ru ? 'СОХРАНИТЬ' : 'SAQLASH'}
+              {ru ? 'Сохранить' : 'Saqlash'}
             </Button>
           </div>
         </div>
@@ -705,9 +709,9 @@ export function ProfileDetailsView({
                     haptics.impact('light')
                     setShowOccupationSheet(false)
                   }}
-                  className="font-black text-[15px] uppercase tracking-wider h-12 shadow-sm"
+                  className="font-bold text-[15px] h-12"
                 >
-                  {ru ? 'ВЫБРАТЬ' : 'TANLASH'}
+                  {ru ? 'Выбрать' : 'Tanlash'}
                 </Button>
               </div>
             </div>
@@ -736,7 +740,7 @@ export function ProfileDetailsView({
 
         {/* Address Fields inside SINGLE rounded card at TOP */}
         <div className="w-full px-4 mt-3 pb-24">
-          <div className="overflow-hidden rounded-3xl bg-white dark:bg-pcard border border-[var(--p-line-strong)] divide-y divide-pline shadow-sm">
+          <div className="overflow-hidden rounded-3xl bg-pcard divide-y divide-pline shadow-sm">
             {/* Mamlakat (Clickable -> Opens Country Sheet) */}
             <button
               type="button"
@@ -775,7 +779,7 @@ export function ProfileDetailsView({
                   {ru ? 'Область' : 'Viloyat'}
                 </span>
                 <span className="mt-0.5 block text-[15px] font-bold text-pfg">
-                  {editRegion}
+                  {editRegion || (ru ? 'Выберите область' : 'Viloyatni tanlang')}
                 </span>
               </div>
               <ChevronDown size={18} className="text-pfg shrink-0" strokeWidth={2.4} />
@@ -797,7 +801,7 @@ export function ProfileDetailsView({
                   {ru ? 'Район' : 'Tuman'}
                 </span>
                 <span className="mt-0.5 block text-[15px] font-bold text-pfg">
-                  {editDistrict}
+                  {editDistrict || (ru ? 'Выберите район' : 'Tumanni tanlang')}
                 </span>
               </div>
               <ChevronDown size={18} className="text-pfg shrink-0" strokeWidth={2.4} />
@@ -813,9 +817,9 @@ export function ProfileDetailsView({
               size="default"
               variant="secondary"
               onClick={handleSaveAddress}
-              className="font-black text-[15px] uppercase tracking-wider h-12 shadow-md rounded-full cursor-pointer"
+              className="font-bold text-[15px] h-12 rounded-full cursor-pointer"
             >
-              {ru ? 'СОХРАНИТЬ' : 'SAQLASH'}
+              {ru ? 'Сохранить' : 'Saqlash'}
             </Button>
           </div>
         </div>
@@ -878,9 +882,9 @@ export function ProfileDetailsView({
                     haptics.impact('light')
                     setShowCountrySheet(false)
                   }}
-                  className="font-black text-[15px] uppercase tracking-wider h-12 shadow-sm"
+                  className="font-bold text-[15px] h-12"
                 >
-                  {ru ? 'ВЫБРАТЬ' : 'TANLASH'}
+                  {ru ? 'Выбрать' : 'Tanlash'}
                 </Button>
               </div>
             </div>
@@ -949,9 +953,9 @@ export function ProfileDetailsView({
                     haptics.impact('light')
                     setShowRegionSheet(false)
                   }}
-                  className="font-black text-[15px] uppercase tracking-wider h-12 shadow-sm"
+                  className="font-bold text-[15px] h-12"
                 >
-                  {ru ? 'ВЫБРАТЬ' : 'TANLASH'}
+                  {ru ? 'Выбрать' : 'Tanlash'}
                 </Button>
               </div>
             </div>
@@ -1016,9 +1020,9 @@ export function ProfileDetailsView({
                     haptics.impact('light')
                     setShowDistrictSheet(false)
                   }}
-                  className="font-black text-[15px] uppercase tracking-wider h-12 shadow-sm"
+                  className="font-bold text-[15px] h-12"
                 >
-                  {ru ? 'ВЫБРАТЬ' : 'TANLASH'}
+                  {ru ? 'Выбрать' : 'Tanlash'}
                 </Button>
               </div>
             </div>
@@ -1047,7 +1051,7 @@ export function ProfileDetailsView({
 
       {/* ── Segment / Tab Switcher (Pill Style, Themes Mos, Silliq) ── */}
       <div className="w-full px-4 mt-1">
-          <div className="grid grid-cols-2 p-1 rounded-full bg-white dark:bg-pcard shadow-sm gap-1">
+          <div className="grid grid-cols-2 p-1 rounded-full bg-pcard shadow-sm gap-1">
             <button
               type="button"
               onClick={() => {
@@ -1120,13 +1124,13 @@ export function ProfileDetailsView({
               </div>
 
               {/* Details Card */}
-              <div className="mt-4 overflow-hidden rounded-3xl bg-white dark:bg-pcard border border-[var(--p-line-strong)] divide-y divide-pline shadow-sm">
+              <div className="mt-4 overflow-hidden rounded-3xl bg-pcard divide-y divide-pline shadow-sm">
                 <div className="flex items-center justify-between px-5 py-3.5">
                   <span className="text-[14px] font-medium text-pmuted">
                     {ru ? 'Возраст:' : 'Yosh:'}
                   </span>
                   <span className="text-[15px] font-bold text-pfg">
-                    {extra.age}
+                    {extra.age || '—'}
                   </span>
                 </div>
 
@@ -1135,7 +1139,7 @@ export function ProfileDetailsView({
                     Username
                   </span>
                   <span className="text-[15px] font-bold text-pfg">
-                    {extra.username}
+                    {extra.username || '—'}
                   </span>
                 </div>
 
@@ -1175,13 +1179,13 @@ export function ProfileDetailsView({
 
             {/* ── SLIDE 2: Manzil ── */}
             <div className="w-1/2 shrink-0 px-4 flex flex-col mt-3">
-              <div className="overflow-hidden rounded-3xl bg-white dark:bg-pcard border border-[var(--p-line-strong)] divide-y divide-pline shadow-sm">
+              <div className="overflow-hidden rounded-3xl bg-pcard divide-y divide-pline shadow-sm">
                 <div className="flex items-center justify-between px-5 py-3.5">
                   <span className="text-[14px] font-medium text-pmuted">
                     {ru ? 'Страна:' : 'Mamlakat:'}
                   </span>
                   <span className="text-[15px] font-bold text-pfg">
-                    {extra.country}
+                    {extra.country || '—'}
                   </span>
                 </div>
 
@@ -1190,7 +1194,7 @@ export function ProfileDetailsView({
                     {ru ? 'Область:' : 'Viloyat:'}
                   </span>
                   <span className="text-[15px] font-bold text-pfg">
-                    {extra.region}
+                    {extra.region || '—'}
                   </span>
                 </div>
 
@@ -1199,7 +1203,7 @@ export function ProfileDetailsView({
                     {ru ? 'Район:' : 'Tuman:'}
                   </span>
                   <span className="text-[15px] font-bold text-pfg">
-                    {extra.district}
+                    {extra.district || '—'}
                   </span>
                 </div>
               </div>
@@ -1207,11 +1211,13 @@ export function ProfileDetailsView({
           </div>
         </div>
 
-      {/* ── Fixed Bottom CTA: TAHRIRLASH (Rasmdagidek toza oq pill) ── */}
+      {/* ── Fixed Bottom CTA: Tahrirlash ── */}
       <div className="fixed bottom-0 inset-x-0 p-4 pb-[max(1rem,var(--safe-bottom,0px))] bg-gradient-to-t from-pcanvas via-[rgb(var(--p-canvas-rgb)/0.95)] to-transparent z-20 pointer-events-auto">
         <div className="w-full max-w-lg mx-auto">
-          <button
-            type="button"
+          <Button
+            block
+            size="lg"
+            variant="secondary"
             onClick={() => {
               playSound('click')
               haptics.impact('light')
@@ -1221,11 +1227,11 @@ export function ProfileDetailsView({
                 setEditMode('address')
               }
             }}
-            className="w-full h-14 rounded-full bg-[#383838] text-white shadow-[0_4px_0_0_#000000] dark:bg-[#f2f2f2] dark:text-[#141414] dark:shadow-[0_4px_0_0_#b3b3b3] active:translate-y-[2px] active:shadow-none hover:brightness-[1.08] dark:hover:brightness-[0.95] font-black text-[15px] uppercase tracking-wider flex items-center justify-center gap-2.5 transition-transform cursor-pointer select-none"
+            className="gap-2 font-bold"
           >
-            <span>{ru ? 'РЕДАКТИРОВАТЬ' : 'TAHRIRLASH'}</span>
-            <SquarePen size={18} strokeWidth={2.2} className="text-current" />
-          </button>
+            <span>{ru ? 'Редактировать' : 'Tahrirlash'}</span>
+            <SquarePen size={18} strokeWidth={2.2} />
+          </Button>
         </div>
       </div>
     </div>

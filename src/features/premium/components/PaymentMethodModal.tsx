@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Sparkles, Loader2, CheckCircle2, CreditCard, Star, ChevronRight } from 'lucide-react'
+import { Crown, Loader2, CheckCircle2, CreditCard, Star, ChevronRight } from 'lucide-react'
 import { type PremiumPlan, formatUzs } from '../../../../shared/premium-plans'
 import { api } from '../../../shared/api'
 import { useAppStore } from '../../../shared/store/useAppStore'
@@ -198,8 +198,8 @@ export default function PaymentMethodModal({
           <div className="relative z-10 pb-2">
             {/* Hero — tarif ikonkasi (App Store "Pro Upgrade" uslubi) */}
             <SpecHero
-              icon={<Sparkles className="size-9 text-white" strokeWidth={1.9} />}
-              iconClassName="bg-[linear-gradient(160deg,#e0a53f,#b8862c)]"
+              icon={<Crown className="size-9 text-white" strokeWidth={1.9} />}
+              iconClassName="bg-[#c9922c]"
               badge={<img src="/stars.svg" alt="" className="size-4" />}
               title={lang === 'ru' ? plan.titleRu : plan.titleUz}
               subtitle={lang === 'ru' ? plan.periodRu : plan.periodUz}
@@ -230,7 +230,7 @@ export default function PaymentMethodModal({
                       tone="blue"
                       icon={<CreditCard />}
                       label="Click"
-                      hint={`Humo / Uzcard · ${formatUzs(plan.priceUzs, lang)}`}
+                      hint={`Humo / Uzcard — ${formatUzs(plan.priceUzs, lang)}`}
                       value={loadingProvider === 'click'
                         ? <Loader2 className="animate-spin text-pblue" />
                         : <ChevronRight />}
@@ -242,8 +242,8 @@ export default function PaymentMethodModal({
                       icon={<Star strokeWidth={2} />}
                       label="Telegram Stars"
                       hint={lang === 'ru'
-                        ? `${plan.stars} Stars · со счёта Telegram`
-                        : `${plan.stars} Stars · Telegram hisobidan`}
+                        ? `${plan.stars} Stars со счёта Telegram`
+                        : `${plan.stars} Stars, Telegram hisobidan`}
                       value={loadingProvider ? <Loader2 className="animate-spin text-psubtle" /> : <ChevronRight />}
                       valueClassName="text-psubtle"
                       onClick={loadingProvider ? undefined : handlePayWithStars}

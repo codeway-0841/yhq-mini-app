@@ -7,7 +7,7 @@
  *  KPI: banner'dagi track('premium_click') saqlanadi.
  */
 import { useState } from 'react'
-import { Sparkles, Palette, HeartCrack, Zap, Check, CheckCircle2, Gift, Star, Ticket } from 'lucide-react'
+import { ShieldCheck, Palette, HeartCrack, Zap, Check, CheckCircle2, Gift, Star, Ticket } from 'lucide-react'
 import { PremiumIcon } from '../../shared/components/PremiumIcon'
 import { useNavigate } from 'react-router-dom'
 import { goBack } from '../../shared/lib/navigation'
@@ -27,7 +27,7 @@ import { useT } from '../../shared/i18n'
 import { Button } from '../../shared/components/ui/button'
 
 const BENEFITS = [
-  { icon: Sparkles,   uz: 'Reklamasiz tajriba',                 ru: 'Без рекламы' },
+  { icon: ShieldCheck, uz: 'Reklamasiz tajriba',                 ru: 'Без рекламы' },
   { icon: Palette,    uz: `${ACCENT_THEMES.filter((t) => t.premium).length} ta eksklyuziv tema`, ru: `${ACCENT_THEMES.filter((t) => t.premium).length} эксклюзивных тем` },
   { icon: HeartCrack, uz: "Xatolar bo'yicha chuqur tahlil",       ru: 'Глубокий анализ ошибок' },
   { icon: Zap,        uz: 'Cheksiz mashq rejimlari',            ru: 'Безлимитные режимы практики' },
@@ -104,13 +104,13 @@ export default function PremiumPage() {
           </div>
         </div>
         {isPremium && (
-          <div className="mt-3 flex items-center gap-1.5 border-t border-pline pt-3 text-[12px]">
-            <Check size={13} strokeWidth={2} className="flex-none text-psuccess" />
-            <span className="font-semibold text-psuccess">
+          <div className="mt-3 flex items-center justify-between gap-2 border-t border-pline pt-3 text-[12px]">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-psuccess">
+              <Check size={13} strokeWidth={2} className="flex-none" />
               {lang === 'ru' ? 'Подписка активна' : 'Obuna faol'}
             </span>
             <span className="text-pmuted">
-              · {user?.premiumUntil
+              {user?.premiumUntil
                 ? (() => {
                     const days = Math.max(0, Math.ceil((new Date(user.premiumUntil).getTime() - Date.now()) / (24 * 60 * 60 * 1000)))
                     if (days === 0) return lang === 'ru' ? 'заканчивается сегодня' : 'bugun tugaydi'
@@ -123,7 +123,7 @@ export default function PremiumPage() {
       </div>
 
       {/* Imkoniyatlar */}
-      <p className="px-5 mt-6 mb-2.5 text-[10px] font-semibold text-psubtle uppercase tracking-[0.14em]">
+      <p className="px-5 mt-6 mb-2.5 text-xs font-semibold text-pmuted">
         {lang === 'ru' ? 'Возможности' : 'Imkoniyatlar'}
       </p>
       <div className="mx-5 rounded-2xl bg-pcard divide-y divide-pline shadow-xs overflow-hidden">
@@ -136,7 +136,7 @@ export default function PremiumPage() {
       </div>
 
       {/* Temalar showcase */}
-      <p className="px-5 mt-6 mb-2.5 text-[10px] font-semibold text-psubtle uppercase tracking-[0.14em]">
+      <p className="px-5 mt-6 mb-2.5 text-xs font-semibold text-pmuted">
         {lang === 'ru' ? 'Эксклюзивные темы' : 'Eksklyuziv temalar'}
       </p>
       <div
@@ -171,8 +171,8 @@ export default function PremiumPage() {
           {trialError && (
             <p className="text-center text-[11.5px] text-pwarning font-medium mt-2">{trialError}</p>
           )}
-          <p className="text-center text-[10.5px] text-psubtle mt-1.5">
-            {lang === 'ru' ? 'Один раз · без оплаты · отмена не нужна' : "Faqat 1 marta · to'lovsiz · bekor qilish shart emas"}
+          <p className="text-center text-xs text-pmuted mt-1.5">
+            {lang === 'ru' ? 'Один раз, без оплаты, отмена не нужна' : 'Faqat 1 marta, to‘lovsiz, bekor qilish shart emas'}
           </p>
         </div>
       )}
@@ -210,7 +210,7 @@ export default function PremiumPage() {
             </div>
           ) : (
             <>
-              <p className="px-5 mt-6 mb-2.5 text-[10px] font-semibold text-psubtle uppercase tracking-[0.14em]">
+              <p className="px-5 mt-6 mb-2.5 text-xs font-semibold text-pmuted">
                 {lang === 'ru' ? 'Выберите тариф' : 'Tarifni tanlang'}
               </p>
               <div className="mx-5 flex flex-col gap-2.5 lg:grid lg:grid-cols-3 lg:items-stretch">
@@ -227,7 +227,7 @@ export default function PremiumPage() {
                         highlight ? 'ring-2 ring-pprimary' : ''
                       } ${isBuying ? 'opacity-70' : ''}`}>
                       {highlight && (
-                        <span className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full bg-pwash px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-pprimary shadow-xs">
+                        <span className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full bg-pwash px-2.5 py-0.5 text-[11px] font-semibold text-pprimary shadow-xs">
                           {lang === 'ru' ? 'Самый популярный' : 'Eng mashhur'}
                         </span>
                       )}

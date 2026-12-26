@@ -69,7 +69,7 @@ export default function FilterSortSheet({
 
         {/* 1. Vaqt oralig'i */}
         <div className="mb-4 relative z-10">
-          <label className="text-[11px] font-bold text-psubtle uppercase tracking-wider block mb-2 px-1">
+          <label className="text-xs font-semibold text-pmuted block mb-2 px-1">
             {lang === 'ru' ? 'Период времени' : 'Vaqt oralig‘i'}
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -85,12 +85,12 @@ export default function FilterSortSheet({
                   }}
                   className={`py-2 px-3 rounded-2xl text-xs font-semibold flex items-center justify-between border transition-all active:scale-95 cursor-pointer ${
                     active
-                      ? 'bg-blue-50 text-blue-600 border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800 shadow-2xs'
+                      ? 'bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border-pprimary shadow-2xs'
                       : 'bg-pcard text-pfg border-pline hover:bg-psurface'
                   }`}
                 >
                   <span>{lang === 'ru' ? tr.labelRu : tr.labelUz}</span>
-                  {active && <Check size={13} className="text-blue-600 stroke-[2.5]" />}
+                  {active && <Check size={13} className="text-pprimary stroke-[2.5]" />}
                 </button>
               )
             })}
@@ -99,7 +99,7 @@ export default function FilterSortSheet({
 
         {/* 2. Saralash */}
         <div className="mb-4 relative z-10">
-          <label className="text-[11px] font-bold text-psubtle uppercase tracking-wider block mb-2 px-1">
+          <label className="text-xs font-semibold text-pmuted block mb-2 px-1">
             {lang === 'ru' ? 'Сортировка' : 'Saralash tartibi'}
           </label>
           <div className="space-y-1.5">
@@ -115,21 +115,21 @@ export default function FilterSortSheet({
                   }}
                   className={`w-full py-2 px-3.5 rounded-2xl text-xs font-semibold flex items-center justify-between border transition-all active:scale-95 cursor-pointer ${
                     active
-                      ? 'bg-blue-50 text-blue-600 border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800 shadow-2xs'
+                      ? 'bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border-pprimary shadow-2xs'
                       : 'bg-pcard text-pfg border-pline hover:bg-psurface'
                   }`}
                 >
                   <span>{lang === 'ru' ? so.labelRu : so.labelUz}</span>
-                  {active && <Check size={13} className="text-blue-600 stroke-[2.5]" />}
+                  {active && <Check size={13} className="text-pprimary stroke-[2.5]" />}
                 </button>
               )
             })}
           </div>
         </div>
 
-        {/* 3. Fan bo'yicha saralash (Professional KIVVI Grid) */}
+        {/* 3. Fan bo'yicha saralash */}
         <div className="mb-5 relative z-10">
-          <label className="text-[11px] font-bold text-psubtle uppercase tracking-wider block mb-2 px-1">
+          <label className="text-xs font-semibold text-pmuted block mb-2 px-1">
             {lang === 'ru' ? 'Предметы' : 'Fanlar'}
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -142,15 +142,15 @@ export default function FilterSortSheet({
               }}
               className={`p-2.5 rounded-2xl border flex items-center justify-between text-xs font-bold transition-all active:scale-95 cursor-pointer ${
                 !selectedSubject
-                  ? 'bg-blue-50 text-blue-600 border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 shadow-2xs'
+                  ? 'bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border-pprimary shadow-2xs'
                   : 'bg-pcard text-pfg border-pline hover:bg-psurface'
               }`}
             >
               <span>{lang === 'ru' ? 'Все предметы' : 'Barcha fanlar'}</span>
-              {!selectedSubject && <Check size={13} className="text-blue-600 stroke-[2.5]" />}
+              {!selectedSubject && <Check size={13} className="text-pprimary stroke-[2.5]" />}
             </button>
 
-            {/* Har bir fan — toza matn, iconsiz */}
+            {/* Har bir fan */}
             {activeSubjects.map((s) => {
               const active = selectedSubject === s.id
               return (
@@ -163,12 +163,12 @@ export default function FilterSortSheet({
                   }}
                   className={`p-2.5 rounded-2xl border flex items-center justify-between text-xs font-bold transition-all active:scale-95 cursor-pointer ${
                     active
-                      ? 'bg-blue-50 text-blue-600 border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 shadow-2xs'
+                      ? 'bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border-pprimary shadow-2xs'
                       : 'bg-pcard text-pfg border-pline hover:bg-psurface'
                   }`}
                 >
                   <span className="truncate">{lang === 'ru' ? s.nameRu : s.name}</span>
-                  {active && <Check size={13} className="text-blue-600 stroke-[2.5] shrink-0 ml-1" />}
+                  {active && <Check size={13} className="text-pprimary stroke-[2.5] shrink-0 ml-1" />}
                 </button>
               )
             })}

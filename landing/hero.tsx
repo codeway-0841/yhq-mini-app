@@ -18,7 +18,7 @@ import { BruteIcon } from './demo'
 /** Hero'dagi jonli demo savol — app'dagi test oqimining miniatyurasi.
  *  HAQIQIY savol bazadan (traffic_rules_db, external_id=1020). */
 const DEMO = {
-  header: { uz: 'YHQ · 1-savol', ru: 'ПДД · Вопрос 1' },
+  header: { uz: 'YHQ — 1-savol', ru: 'ПДД — Вопрос 1' },
   question: {
     uz: 'Maktab va maktabgacha ta’lim tashkilotlari atrofidagi yo‘llarda 300 metrgacha bo‘lgan masofada qanday eng yuqori tezlikda harakatlanishga ruxsat etiladi?',
     ru: 'Какая максимальная скорость разрешена на расстоянии до 300 метров на дорогах вокруг школ и дошкольных учреждений?',
@@ -214,27 +214,15 @@ export function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
-      {/* Fon qatlamlari: grid + glow + noise */}
-      <div className="bg-grid absolute inset-0 pointer-events-none" />
-      <div className="glow-orb w-[720px] h-[480px] left-1/2 -translate-x-1/2 -top-40 bg-[rgba(26,129,252,0.16)]" />
-      <div className="glow-orb w-[420px] h-[420px] right-[-120px] top-1/3 bg-[rgba(139,92,246,0.07)]" />
-
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-10 items-center">
           {/* Chap: matn + CTA */}
           <div className="text-center lg:text-left">
-            <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--l-line)] bg-[rgba(255,255,255,0.03)] px-3.5 py-1.5 mb-7">
-                <span className="pulse-dot inline-block w-1.5 h-1.5 rounded-full bg-[var(--l-blue-bright)]" />
-                <span className="text-[12.5px] font-medium text-[var(--l-muted)]">{t(h.pill, lang)}</span>
-              </div>
-            </Reveal>
-
             <Reveal delay={90}>
               <h1 className="font-display font-bold tracking-[-0.03em] leading-[1.04] text-[42px] sm:text-6xl xl:text-[68px] text-[var(--l-text)] mb-6">
                 {t(h.h1a, lang)}
                 <br />
-                <span className="grad-text">{t(h.h1b, lang)}</span>
+                <span className="text-[var(--l-blue-bright)]">{t(h.h1b, lang)}</span>
               </h1>
             </Reveal>
 
@@ -332,14 +320,11 @@ export function Hero({ lang }: { lang: Lang }) {
                 </div>
 
                 {/* Telefon korpusi */}
-                <div className="phone-glow relative w-[300px] sm:w-[330px] rounded-[2.6rem] border border-[var(--l-line-strong)] bg-gradient-to-b from-[rgba(255,255,255,0.08)] to-[rgba(255,255,255,0.02)] p-2.5">
+                <div className="relative w-[300px] sm:w-[330px] rounded-[2.6rem] border border-[var(--l-line-strong)] bg-[rgba(255,255,255,0.04)] p-2.5">
                   <div className="rounded-[2rem] bg-[#0a0f0e] border border-[var(--l-line)] px-4 py-4 overflow-hidden">
                     <MiniQuiz lang={lang} />
                   </div>
                 </div>
-
-                {/* Telefon ostidagi glow */}
-                <div className="glow-orb w-[300px] h-[120px] left-1/2 -translate-x-1/2 -bottom-10 bg-[rgba(26,129,252,0.22)]" />
 
                 <FloatingChips lang={lang} />
               </div>

@@ -1078,9 +1078,8 @@ export default function LessonRunner({
                     <span className="font-display text-[36px] font-black leading-none text-pfg tabular-nums">
                       {totalLessonXp}
                     </span>
-                    <span className="text-[20px] text-[#21c65b]" aria-hidden="true">✦</span>
                   </div>
-                  <span className="mt-2 text-[11.5px] font-extrabold uppercase tracking-wider text-pmuted">
+                  <span className="mt-2 text-xs font-bold text-pmuted">
                     {isRu ? 'Всего XP' : 'Jami XP'}
                   </span>
                 </div>

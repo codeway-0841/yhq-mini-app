@@ -99,8 +99,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   1: {
     shortTabUz: 'Belgilar',
     shortTabRu: 'Знаки',
-    eyebrowUz: '1-BOSQICH · ASOSIY BAZA',
-    eyebrowRu: 'ЭТАП 1 · БАЗОВЫЙ УРОВЕНЬ',
+    eyebrowUz: '1-bosqich — Asosiy baza',
+    eyebrowRu: 'Этап 1 — Базовый уровень',
     descUz: "Ogohlantiruvchi, imtiyoz va taqiqlovchi yo'l belgilarini vizual o'rganing",
     descRu: 'Освойте дорожные знаки приоритета, запрета и предписания наглядно',
     pathImage: '/brilliant/courses/path-icon-01.png',
@@ -111,8 +111,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   2: {
     shortTabUz: 'Chorraha',
     shortTabRu: 'Перекрёстки',
-    eyebrowUz: '2-BOSQICH · HARAKAT NAVBATI',
-    eyebrowRu: 'ЭТАП 2 · ОЧЕРЕДНОСТЬ ПРОЕЗДА',
+    eyebrowUz: '2-bosqich — Harakat navbati',
+    eyebrowRu: 'Этап 2 — Очередность проезда',
     descUz: "Tartibga solingan va solinmagan chorrahalardan o'tish navbatini yeching",
     descRu: 'Разберите алгоритмы проезда регулируемых и нерегулируемых перекрёстков',
     pathImage: '/brilliant/courses/path-icon-02.png',
@@ -123,8 +123,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   3: {
     shortTabUz: "To'xtash",
     shortTabRu: 'Стоянка',
-    eyebrowUz: '3-BOSQICH · JOYLASHUV QOIDALARI',
-    eyebrowRu: 'ЭТАП 3 · ПРАВИЛА ОСТАНОВКИ',
+    eyebrowUz: '3-bosqich — Joylashuv qoidalari',
+    eyebrowRu: 'Этап 3 — Правила остановки',
     descUz: "To'xtash va to'xtab turish ruxsat etilgan hamda taqiqlangan joylar",
     descRu: 'Определяйте зоны разрешённой и запрещённой остановки и стоянки',
     pathImage: '/brilliant/courses/path-icon-03.png',
@@ -135,8 +135,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   4: {
     shortTabUz: 'Manyovr',
     shortTabRu: 'Манёвры',
-    eyebrowUz: "4-BOSQICH · QUVIB O'TISH",
-    eyebrowRu: 'ЭТАП 4 · МАНЕВРИРОВАНИЕ',
+    eyebrowUz: "4-bosqich — Quvib o‘tish",
+    eyebrowRu: 'Этап 4 — Маневрирование',
     descUz: "Burilish, qayrilib olish va quvib o'tish xavfsizligi qoidalari",
     descRu: 'Правила безопасного перестроения, разворота, обгона и старта',
     pathImage: '/brilliant/courses/path-icon-04.png',
@@ -147,8 +147,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   5: {
     shortTabUz: 'Vaziyatlar',
     shortTabRu: 'Ситуации',
-    eyebrowUz: '5-BOSQICH · MAXSUS HOLATLAR',
-    eyebrowRu: 'ЭТАП 5 · ОСОБЫЕ УСЛОВИЯ',
+    eyebrowUz: '5-bosqich — Maxsus holatlar',
+    eyebrowRu: 'Этап 5 — Особые условия',
     descUz: "Temir yo'l kesishmasi, avtomagistral va yuk tashish qoidalari",
     descRu: 'Железнодорожные переезды, магистрали, буксировка и перевозка грузов',
     pathImage: '/brilliant/courses/path-icon-06.png',
@@ -159,8 +159,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   6: {
     shortTabUz: 'Tezlik',
     shortTabRu: 'Скорость',
-    eyebrowUz: '6-BOSQICH · TEZLIK VA MASOFA',
-    eyebrowRu: 'ЭТАП 6 · СКОРОСТЬ И ДИСТАНЦИЯ',
+    eyebrowUz: '6-bosqich — Tezlik va masofa',
+    eyebrowRu: 'Этап 6 — Скорость и дистанция',
     descUz: "Tezlik chegaralari va xavfsiz oraliq masofani to'g'ri hisoblang",
     descRu: 'Рассчитывайте скоростные режимы и безопасную дистанцию в пути',
     pathImage: '/brilliant/courses/path-icon-13.png',
@@ -171,8 +171,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   7: {
     shortTabUz: 'Piyodalar',
     shortTabRu: 'Пешеходы',
-    eyebrowUz: '7-BOSQICH · ISHTIROKCHILAR',
-    eyebrowRu: 'ЭТАП 7 · УЧАСТНИКИ ДВИЖЕНИЯ',
+    eyebrowUz: '7-bosqich — Ishtirokchilar',
+    eyebrowRu: 'Этап 7 — Участники движения',
     descUz: "Piyodalar, velosipedlar va jamoat transporti ustuvorlik qoidalari",
     descRu: 'Приоритет пешеходов, велосипедистов и маршрутного транспорта',
     pathImage: '/brilliant/courses/path-icon-07.png',
@@ -183,8 +183,8 @@ export const YHQ_BRILLIANT_PATHS: Record<number, {
   8: {
     shortTabUz: 'Xavfsizlik',
     shortTabRu: 'Безопасность',
-    eyebrowUz: '8-BOSQICH · YAKUNIY MODUL',
-    eyebrowRu: 'ЭТАП 8 · ИТОГОВЫЙ МОДУЛЬ',
+    eyebrowUz: '8-bosqich — Yakuniy modul',
+    eyebrowRu: 'Этап 8 — Итоговый модуль',
     descUz: "Texnik nosozliklar, birinchi yordam va haydovchi majburiyatlari",
     descRu: 'Технические неисправности, первая помощь и обязанности водителя',
     pathImage: '/brilliant/courses/path-icon-11.png',
@@ -437,8 +437,8 @@ export function getDarslikBlockPathMeta(
     id: `darslik-block-${block.id}`,
     shortTabUz: custom?.tabUz ?? `${block.id}-blok`,
     shortTabRu: custom?.tabRu ?? `Блок ${block.id}`,
-    eyebrowUz: `${block.id}-BLOK · ${topicCount} MAVZU`,
-    eyebrowRu: `БЛОК ${block.id} · ${topicCount} ТЕМ`,
+    eyebrowUz: `${block.id}-blok, ${topicCount} mavzu`,
+    eyebrowRu: `Блок ${block.id}, ${topicCount} тем`,
     titleUz: custom?.titleUz ?? block.titleUz,
     titleRu: custom?.titleRu ?? block.titleRu,
     descUz: custom?.descUz ?? block.summaryUz,
@@ -549,8 +549,8 @@ export function getRusadabiyotBlockPathMeta(
     id: `lit-block-${block.id}`,
     shortTabUz: custom?.tabUz ?? `${block.id}-davr`,
     shortTabRu: custom?.tabRu ?? `Эпоха ${block.id}`,
-    eyebrowUz: `${block.id}-DAVR · ${topicCount} MAVZU`,
-    eyebrowRu: `ЭПОХА ${block.id} · ${topicCount} ТЕМ`,
+    eyebrowUz: `${block.id}-davr, ${topicCount} mavzu`,
+    eyebrowRu: `Эпоха ${block.id}, ${topicCount} тем`,
     titleUz: custom?.titleUz ?? block.titleUz,
     titleRu: custom?.titleRu ?? block.titleRu,
     descUz: custom?.descUz ?? block.summaryUz,
@@ -594,15 +594,15 @@ export function parseOutlineTopicHeading(rawTitle: string, blockId: number, item
   if (numberedMatch) {
     const code = numberedMatch[1]
     return {
-      shortCode: lang === 'ru' ? `ТЕМА ${code}` : `${code}-MAVZU`,
-      fullEyebrow: lang === 'ru' ? `БЛОК ${blockId} · ТЕМА ${code}` : `${blockId}-BLOK · ${code}-MAVZU`,
+      shortCode: lang === 'ru' ? `Тема ${code}` : `${code}-mavzu`,
+      fullEyebrow: lang === 'ru' ? `Блок ${blockId}, тема ${code}` : `${blockId}-blok, ${code}-mavzu`,
       cleanTitle: formatAllCapsRussianHeading(numberedMatch[2]),
     }
   }
   const code = `${blockId}.${itemIdx + 1}`
   return {
-    shortCode: lang === 'ru' ? `ТЕМА ${code}` : `${code}-MAVZU`,
-    fullEyebrow: lang === 'ru' ? `БЛОК ${blockId} · ТЕМА ${itemIdx + 1}` : `${blockId}-BLOK · ${itemIdx + 1}-MAVZU`,
+    shortCode: lang === 'ru' ? `Тема ${code}` : `${code}-mavzu`,
+    fullEyebrow: lang === 'ru' ? `Блок ${blockId}, тема ${itemIdx + 1}` : `${blockId}-blok, ${itemIdx + 1}-mavzu`,
     cleanTitle: formatAllCapsRussianHeading(trimmed),
   }
 }
@@ -745,8 +745,8 @@ export function getSubjectChapterPathMeta(
       id: `test-${chapterId}`,
       shortTabUz: m.shortUz,
       shortTabRu: m.shortRu,
-      eyebrowUz: `${stepNum}-YO'NALISH · ${topicCount} MAVZU`,
-      eyebrowRu: `КУРС ${stepNum} · ${topicCount} ТЕМ`,
+      eyebrowUz: `${stepNum}-yo‘nalish, ${topicCount} mavzu`,
+      eyebrowRu: `Курс ${stepNum}, ${topicCount} тем`,
       titleUz: m.titleUz,
       titleRu: m.titleRu,
       descUz: m.descUz,
@@ -761,8 +761,8 @@ export function getSubjectChapterPathMeta(
     id: `test-${chapterId}`,
     shortTabUz: labelUz,
     shortTabRu: labelRu,
-    eyebrowUz: `${stepNum}-BO'LIM · ${topicCount} MAVZU`,
-    eyebrowRu: `РАЗДЕЛ ${stepNum} · ${topicCount} ТЕМ`,
+    eyebrowUz: `${stepNum}-bo‘lim, ${topicCount} mavzu`,
+    eyebrowRu: `Раздел ${stepNum}, ${topicCount} тем`,
     titleUz: labelUz,
     titleRu: labelRu,
     descUz: `${labelUz} bo'limi bo'yicha mavzulashtirilgan savollar va mashqlar.`,

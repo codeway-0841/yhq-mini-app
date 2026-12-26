@@ -18,7 +18,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Sparkles, Palette, Image as ImageIcon, Clock,
+  Gift, Palette, Image as ImageIcon, Clock,
 } from 'lucide-react'
 import { CoinIcon } from '../../shared/components/CoinIcon'
 import { useNavigate } from 'react-router-dom'
@@ -346,7 +346,7 @@ export default function ShopPage() {
       {/* ── HERO: "Bugun" vitrinasi (har doim ko'rinadi — do'kon yuzi) ── */}
       {heroCards.length > 0 && (
         <section className="mt-5">
-          <SectionLabel icon={<Sparkles size={11} className="text-pprimary" />}>
+          <SectionLabel icon={<Gift size={12} className="text-pprimary" />}>
             {tt('shopHeroToday')}
           </SectionLabel>
           <ShopHeroCarousel cards={heroCards} />
@@ -390,7 +390,7 @@ export default function ShopPage() {
 
         {seasonalFrameItems.length > 0 && (
           <>
-            <SectionLabel icon={<Sparkles size={11} />} accent>
+            <SectionLabel icon={<Clock size={12} />} accent>
               {tt('shopSeasonalTitle')}
             </SectionLabel>
             <div className="mb-4 grid grid-cols-2 gap-3 px-4 lg:grid-cols-3 xl:grid-cols-4">

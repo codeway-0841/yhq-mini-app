@@ -131,9 +131,7 @@ export default function Dashboard() {
           <div className="max-w-3xl mx-auto space-y-2 lg:px-4">
             <ProgressCard
               summary={learningSummary}
-              streak={dailyStreak}
               lang={settings.language}
-              onStreakPreview={() => previewMilestone(Math.max(dailyStreak, 7))}
             />
 
             <LearningGuide summary={learningSummary} />

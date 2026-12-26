@@ -7,9 +7,7 @@ import type { LearningSummary } from '../../../shared/api'
 // ── Hero: umumiy progress ───────────────────────────────────────────────────
 export const ProgressCard = memo(function ProgressCard({ summary, lang }: {
   summary: LearningSummary
-  streak?: number
   lang: 'uz' | 'ru'
-  onStreakPreview?: () => void
 }) {
   const tt = useT(lang)
   const total = summary.totalQuestions > 0 ? summary.totalQuestions : 0

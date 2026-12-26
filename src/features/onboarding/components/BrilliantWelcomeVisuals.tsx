@@ -373,14 +373,14 @@ export function AnimatedSkillMapStage({
         topLeft: ru ? 'Условия и циклы' : 'Shart va sikllar',
         topRight: ru ? 'Структуры данных' : 'Ma’lumotlar tuzilmasi',
         midLeft: ru ? 'Алгоритмы' : 'Algoritmlar',
-        activeLabel: ru ? 'ДАЛЕЕ В ПЛАНЕ' : 'KEYINGI QADAM',
+        activeLabel: ru ? 'Далее в плане' : 'Keyingi qadam',
         activeTitle: ru ? 'Функции Python' : 'Python funksiyalari',
       }
     : {
         topLeft: ru ? 'Квадратные ур.' : 'Kvadrat tenglamalar',
         topRight: ru ? 'Функции' : 'Funksiyalar',
         midLeft: ru ? 'Графики функций' : 'Kvadrat funksiyalar',
-        activeLabel: ru ? 'ДАЛЕЕ В ПЛАНЕ' : 'KEYINGI QADAM',
+        activeLabel: ru ? 'Далее в плане' : 'Keyingi qadam',
         activeTitle: ru ? 'Линейные функции' : 'Chiziqli funksiyalar',
       }
 
@@ -391,35 +391,25 @@ export function AnimatedSkillMapStage({
           0%, 100% { transform: translate3d(0, 0, 0); }
           50% { transform: translate3d(0, -5px, 0); }
         }
-        @keyframes brMintPulse {
-          0%, 100% { box-shadow: 0 14px 34px rgba(0, 229, 163, 0.22), 0 0 0 1.5px rgba(0, 229, 163, 0.45); }
-          50% { box-shadow: 0 18px 42px rgba(0, 229, 163, 0.36), 0 0 0 2.5px rgba(0, 229, 163, 0.85); }
-        }
       `}</style>
 
       {/* Upper-left background skill card */}
       <div
         style={{ animation: 'brCardPop 360ms 40ms cubic-bezier(0.22,1,0.36,1) both' }}
-        className="absolute top-6 left-10 w-[132px] -rotate-3 rounded-2xl border border-black/[0.06] bg-white p-3 text-left shadow-[0_8px_22px_rgba(15,23,42,0.06)] sm:left-14"
+        className="absolute top-6 left-10 w-[132px] -rotate-3 rounded-2xl bg-[#F7F7F8] p-3 text-left sm:left-14"
       >
-        <span className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-[#d4d4d8] text-[9px] font-black text-white">
-          ✦
-        </span>
-        <div className="mb-2 h-1.5 w-14 rounded-full bg-gradient-to-r from-[#a1a1aa] to-[#e4e4e7]" />
+        <div className="mb-2 h-1.5 w-14 rounded-full bg-[#d4d4d8]" />
         <p className="text-[11.5px] font-extrabold leading-tight text-[#52525b]">{nodes.topLeft}</p>
       </div>
 
       {/* Upper-right background skill card */}
       <div
         style={{ animation: 'brCardPop 360ms 110ms cubic-bezier(0.22,1,0.36,1) both' }}
-        className="absolute top-12 right-6 w-[134px] rotate-2 rounded-2xl border border-black/[0.06] bg-white p-3 text-left shadow-[0_8px_22px_rgba(15,23,42,0.06)] sm:right-10"
+        className="absolute top-12 right-6 w-[134px] rotate-2 rounded-2xl bg-[#F7F7F8] p-3 text-left sm:right-10"
       >
-        <span className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-[#d4d4d8] text-[9px] font-black text-white">
-          ✦
-        </span>
         <div
-          className={`mb-2 h-1.5 w-16 rounded-full bg-gradient-to-r ${
-            isCs ? 'from-[#874DE5] to-[#DDD6FE]' : 'from-[#60A5FA] to-[#DBEAFE]'
+          className={`mb-2 h-1.5 w-16 rounded-full ${
+            isCs ? 'bg-[#874DE5]' : 'bg-[#456DFF]'
           }`}
         />
         <p className="text-[11.5px] font-extrabold leading-tight text-[#52525b]">{nodes.topRight}</p>
@@ -428,35 +418,32 @@ export function AnimatedSkillMapStage({
       {/* Lower-left skill card */}
       <div
         style={{ animation: 'brCardPop 380ms 180ms cubic-bezier(0.22,1,0.36,1) both' }}
-        className="absolute bottom-16 left-5 w-[136px] -rotate-2 rounded-2xl border border-black/[0.06] bg-white p-3.5 text-left shadow-[0_10px_24px_rgba(15,23,42,0.07)] sm:left-8"
+        className="absolute bottom-16 left-5 w-[136px] -rotate-2 rounded-2xl bg-[#F7F7F8] p-3.5 text-left sm:left-8"
       >
-        <div className="mb-2 h-1.5 w-14 rounded-full bg-gradient-to-r from-[#a1a1aa] to-[#e4e4e7]" />
+        <div className="mb-2 h-1.5 w-14 rounded-full bg-[#d4d4d8]" />
         <p className="text-[13px] font-extrabold leading-tight text-[#52525b]">{nodes.midLeft}</p>
       </div>
 
       {/* Live Floating Rive Koji in the heart of the skill map */}
       <div
         style={{ animation: 'brMapFloat 3.2s ease-in-out infinite' }}
-        className="relative z-20 -mt-3 -ml-6 h-[116px] w-[94px] drop-shadow-[0_10px_22px_rgba(16,185,129,0.28)]"
+        className="relative z-20 -mt-3 -ml-6 h-[116px] w-[94px]"
       >
         <KojiMascot mode="tutor" talking={talking} className="size-full" />
       </div>
 
-      {/* Primary Spotlight "NEXT UP" Card */}
+      {/* Primary Spotlight Card */}
       <div
-        style={{
-          animation:
-            'brCardPop 420ms 230ms cubic-bezier(0.22,1,0.36,1) both, brMintPulse 2.8s 650ms ease-in-out infinite',
-        }}
-        className="absolute right-5 bottom-8 z-30 w-[184px] -rotate-1 rounded-2xl bg-white p-4 text-left sm:right-9"
+        style={{ animation: 'brCardPop 420ms 230ms cubic-bezier(0.22,1,0.36,1) both' }}
+        className="absolute right-5 bottom-8 z-30 w-[184px] -rotate-1 rounded-2xl border-2 border-[#14b8a6] bg-white p-4 text-left shadow-[0_12px_28px_rgba(15,23,42,0.1)] sm:right-9"
       >
-        <span className="absolute -top-3 -right-3 grid size-9 place-items-center rounded-full bg-[#3f3f46] text-sm font-black text-white shadow-md">
+        <span className="absolute -top-3 -right-3 grid size-8 place-items-center rounded-full bg-[#27272a] text-xs font-black text-white">
           ✓
         </span>
         <div className="h-2 w-full overflow-hidden rounded-full bg-[#f1f5f9]">
-          <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-[#0d9488] via-[#14b8a6] to-[#99f6e4]" />
+          <div className="h-full w-3/5 rounded-full bg-[#14b8a6]" />
         </div>
-        <p className="mt-2.5 text-[9.5px] font-extrabold tracking-[0.08em] text-[#94a3b8] uppercase">
+        <p className="mt-2.5 text-[11px] font-semibold text-[#64748b]">
           {nodes.activeLabel}
         </p>
         <p className="mt-0.5 text-[16px] font-extrabold leading-tight text-[#141414]">{nodes.activeTitle}</p>
@@ -511,7 +498,7 @@ export function AnimatedPaceLessonStage({
               <button
                 type="button"
                 onClick={() => setRevealed((v) => !v)}
-                className="grid h-12 w-24 cursor-pointer place-items-center rounded-xl border-2 border-[#34D399] bg-[#F3F4F6] font-mono text-lg font-extrabold text-[#141414] shadow-[0_0_22px_rgba(16,185,129,0.35)] transition-transform active:scale-95"
+                className="grid h-12 w-24 cursor-pointer place-items-center rounded-xl border-2 border-[#14b8a6] bg-[#F3F4F6] font-mono text-lg font-extrabold text-[#141414] transition-transform active:scale-95"
               >
                 {revealed ? '8' : '?'}
               </button>
@@ -548,7 +535,7 @@ export function AnimatedPaceLessonStage({
               <button
                 type="button"
                 onClick={() => setRevealed((v) => !v)}
-                className="relative grid h-14 cursor-pointer place-items-center rounded-xl border-2 border-[#34D399] bg-[#D4D4D8]/70 font-sans text-base font-extrabold text-[#141414] shadow-[0_0_24px_rgba(16,185,129,0.4)] transition-transform active:scale-95"
+                className="relative grid h-14 cursor-pointer place-items-center rounded-xl border-2 border-[#14b8a6] bg-[#E4E4E7] font-sans text-base font-extrabold text-[#141414] transition-transform active:scale-95"
               >
                 {revealed ? '15' : '?'}
               </button>
@@ -557,9 +544,9 @@ export function AnimatedPaceLessonStage({
         )}
       </div>
 
-      {/* Overlapping Floating Rive Koji + Mint Speech Bubble (`step_303_shot_3` 1:1) */}
+      {/* Overlapping Floating Rive Koji + Speech Bubble */}
       <div className="-mt-6 flex items-center justify-end gap-1.5 pr-1">
-        <span className="rounded-2xl border border-[#A7F3D0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#141414] shadow-[0_6px_20px_rgba(16,185,129,0.22)]">
+        <span className="rounded-2xl bg-[#F0FDFA] px-3.5 py-1.5 text-xs font-semibold text-[#115E59] shadow-[0_4px_14px_rgba(15,23,42,0.08)]">
           {revealed
             ? isCs
               ? (ru ? 'Верно! 8 больше 5' : 'To‘g‘ri! 8 soni 5 dan katta')
@@ -568,7 +555,7 @@ export function AnimatedPaceLessonStage({
               ? (ru ? 'Найдём этот вывод' : 'Keling, natijani topamiz')
               : (ru ? 'Найдём этот член' : 'Keling, shu hadni topamiz')}
         </span>
-        <div className="h-[88px] w-[72px] shrink-0 drop-shadow-[0_8px_18px_rgba(16,185,129,0.3)]">
+        <div className="h-[88px] w-[72px] shrink-0">
           <KojiMascot mode="tutor" talking={talking} className="size-full" />
         </div>
       </div>
@@ -611,18 +598,18 @@ export function AnimatedGuidedSketchStage({
         }
       `}</style>
 
-      {/* Live Floating Rive Koji overlapping top-left corner (`step_234_shot_3` 1:1) */}
-      <div className="pointer-events-none absolute -top-2 -left-2 z-20 h-[96px] w-[78px] drop-shadow-[0_8px_18px_rgba(16,185,129,0.28)]">
+      {/* Live Floating Rive Koji overlapping top-left corner */}
+      <div className="pointer-events-none absolute -top-2 -left-2 z-20 h-[96px] w-[78px]">
         <KojiMascot mode="tutor" talking={talking} className="size-full" />
       </div>
 
-      <div className="rounded-3xl border border-[#e5e7eb] bg-white p-5 pt-6 shadow-[0_10px_32px_rgba(15,23,42,0.06)]">
+      <div className="rounded-3xl bg-white p-5 pt-6 shadow-[0_10px_32px_rgba(15,23,42,0.08)]">
         <p className="text-center font-mono text-[14.5px] font-bold text-[#141414]">
           {isCs ? 'juft_yigindi([2, 5, 8]) = ?' : '(x + 4)(x + 2) = ?'}
         </p>
 
-        {/* Glowing Mint Sketch Box */}
-        <div className="relative mt-3.5 rounded-2xl border border-[#A7F3D0] bg-white px-3 py-3.5 shadow-[0_0_24px_rgba(16,185,129,0.16)]">
+        {/* Clean Sketch Box (no nested borders or neon glows) */}
+        <div className="relative mt-3.5 rounded-2xl bg-[#F8FAFC] px-3 py-3.5">
           {isCs ? (
             <div className="flex flex-col items-center">
               <div className="font-mono text-[15px] font-bold text-[#141414]">
@@ -769,8 +756,8 @@ export function LearningScienceInterstitial({
             <p className="mt-0.5 text-[8.8px] leading-[11.5px] font-medium text-white/85">
               {isCs
                 ? ru
-                  ? 'Stanford PhD · Алгоритмы, ИИ и компьютерные науки'
-                  : 'Stanford PhD · Algoritmlar, sun’iy intellekt va CS ustozi'
+                  ? 'Stanford PhD, алгоритмы и компьютерные науки'
+                  : 'Stanford PhD, algoritmlar va sun’iy intellekt ustozi'
                 : ru
                   ? 'Harvard math, Stanford PhD, двукратный призёр IMO'
                   : 'Harvard math, Stanford PhD, 2× Xalqaro Matematika Olimpiadasi sovrindori'}
@@ -790,8 +777,8 @@ export function LearningScienceInterstitial({
       </div>
 
       {/* Monochrome Prestigious University Emblems */}
-      <p className="mt-5 text-[9.5px] font-extrabold tracking-[0.14em] text-[#B4B4BC] uppercase">
-        {ru ? 'ЭКСПЕРТЫ МИРОВОГО УРОВНЯ ИЗ' : 'JAHON DARAJASIDAGI USTOZLAR'}
+      <p className="mt-5 text-[12px] font-semibold text-[#9ca3af]">
+        {ru ? 'Эксперты мирового уровня' : 'Jahon darajasidagi ustozlar'}
       </p>
 
       <div className="mt-3 flex flex-col items-center gap-2.5 text-[#A1A1AA]">
@@ -895,7 +882,7 @@ export function DiagnosticCoordinateCard({
       </svg>
 
       {variant === 'diagonal' && (
-        <div className="mt-3 flex items-center justify-center gap-1 rounded-xl border border-[#e5e7eb] bg-[#f8fafc] px-3.5 py-2.5 font-mono text-xs font-extrabold text-[#334155]">
+        <div className="mt-3 flex items-center justify-center gap-1 rounded-xl bg-[#f8fafc] px-3.5 py-2.5 font-mono text-xs font-extrabold text-[#334155]">
           <span>√((</span>
           <span className="inline-block size-5 rounded border border-dashed border-[#94a3b8] bg-white" />
           <span>−</span>
@@ -1007,7 +994,7 @@ export function CsDiagnosticCodeCard({ ru }: { ru: boolean }) {
         </p>
       </div>
 
-      <div className="flex items-center justify-between rounded-xl border border-[#e5e7eb] bg-[#f8fafc] px-4 py-2.5 font-mono text-xs font-extrabold text-[#334155]">
+      <div className="flex items-center justify-between rounded-xl bg-[#f8fafc] px-4 py-2.5 font-mono text-xs font-extrabold text-[#334155]">
         <span>{ru ? 'Результат программы:' : 'Dastur natijasi:'}</span>
         <span className="rounded-lg border border-dashed border-[#874DE5] bg-[#F5F3FF] px-3 py-1 text-sm text-[#6D28D9]">
           ?

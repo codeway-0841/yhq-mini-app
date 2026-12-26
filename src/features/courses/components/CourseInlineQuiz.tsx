@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CheckCircle2, RotateCcw, Sparkles, XCircle } from 'lucide-react'
+import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import { api } from '../../../shared/api'
 import type { DeliveredTestQuestion } from '../../../../shared/test-session'
 import { Button } from '../../../shared/components/ui/button'
@@ -164,7 +164,7 @@ export function CourseInlineQuiz({ subjectId, topicId, lang, onComplete }: Cours
           <CheckCircle2 size={30} />
         </div>
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-wider text-psuccess">
+          <p className="text-xs font-bold text-psuccess">
             {ru ? 'Проверка завершена' : 'Mavzu testi yakunlandi'}
           </p>
           <h3 className="mt-1 text-2xl font-black tabular-nums text-pfg">
@@ -279,7 +279,7 @@ export function CourseInlineQuiz({ subjectId, topicId, lang, onComplete }: Cours
             {currentIdx + 1 >= totalTarget
               ? (ru ? 'Завершить проверку' : 'Testni yakunlash')
               : (ru ? 'Следующий вопрос' : 'Keyingi savol')}
-            <Sparkles size={13} />
+            <ArrowRight size={14} />
           </Button>
         </div>
       )}

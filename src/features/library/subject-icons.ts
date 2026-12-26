@@ -26,7 +26,7 @@ import {
   Palette,
   Scale,
   Shield,
-  Sparkles,
+  Sun,
   Sprout,
   Wrench,
   type LucideIcon,
@@ -59,7 +59,7 @@ const ICONS: Record<string, LucideIcon> = {
   'vatan-tuygusi': Heart,
   chizmachilik: Compass,
   'chaqiruv-tayyorgarlik': Shield,
-  manaviyat: Sparkles,
+  manaviyat: Sun,
 }
 
 export function librarySubjectIcon(id: string): LucideIcon {

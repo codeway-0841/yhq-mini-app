@@ -10,8 +10,8 @@ import {
   FileQuestion,
   Lock,
   Play,
+  Puzzle,
   Radio,
-  Sparkles,
 } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
@@ -353,8 +353,8 @@ export default function CourseLessonPage() {
                 {(course.accessMode === 'paid' || course.accessMode === 'pro_or_paid') && course.priceUzs > 0 ? (
                   <Button variant="primary" size="lg" block onClick={() => setCheckoutOpen(true)}>
                     {ru
-                      ? `Открыть курс · ${course.priceUzs.toLocaleString('uz-UZ')} сум`
-                      : `Kursni ochish · ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
+                      ? `Открыть курс — ${course.priceUzs.toLocaleString('uz-UZ')} сум`
+                      : `Kursni ochish — ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
                   </Button>
                 ) : (
                   <Button variant="primary" size="lg" block onClick={() => navigate('/premium')}>
@@ -379,7 +379,7 @@ export default function CourseLessonPage() {
                       initialWatchedSec={progressMap.get(activeLesson.id)?.watchedSec ?? 0}
                       fallbackDurationSec={activeLesson.durationSec}
                       posterUrl={course.coverUrl ?? undefined}
-                      watermarkText={userId ? `KIVVI · ${userId}` : undefined}
+                      watermarkText={userId ? `KIVVI #${userId}` : undefined}
                       lang={lang}
                       edgeToEdge
                       onProgress={handleVideoProgress}
@@ -435,13 +435,13 @@ export default function CourseLessonPage() {
                     <h1 className="text-base font-extrabold leading-snug text-pfg sm:text-lg">
                       {ru ? activeLesson.titleRu : activeLesson.titleUz}
                     </h1>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-pmuted">
+                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-pmuted">
                       {currentModule && (
                         <span className="truncate">{ru ? currentModule.titleRu : currentModule.titleUz}</span>
                       )}
                       {activeLesson.durationSec > 0 && (
                         <span className="inline-flex items-center gap-1">
-                          · <Clock size={11} /> {formatDuration(activeLesson.durationSec, ru)}
+                          <Clock size={11} /> {formatDuration(activeLesson.durationSec, ru)}
                         </span>
                       )}
                     </div>
@@ -480,8 +480,8 @@ export default function CourseLessonPage() {
                       <Button variant="primary" size="default" block onClick={() => setCheckoutOpen(true)}>
                         <Lock size={14} />
                         {ru
-                          ? `Открыть продолжение · ${course.priceUzs.toLocaleString('uz-UZ')} сум`
-                          : `Davomini ochish · ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
+                          ? `Открыть продолжение — ${course.priceUzs.toLocaleString('uz-UZ')} сум`
+                          : `Davomini ochish — ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
                       </Button>
                     )
                   ) : orderedEntries.length > 0 && completedCount === orderedEntries.length ? (
@@ -595,7 +595,7 @@ export default function CourseLessonPage() {
                                 const unlocked = lesson.isFreePreview || isCourseUnlocked
                                 const Icon =
                                   lesson.lessonType === 'interactive'
-                                    ? Sparkles
+                                    ? Puzzle
                                     : lesson.lessonType === 'quiz'
                                       ? FileQuestion
                                       : lesson.lessonType === 'live_replay'
@@ -627,7 +627,7 @@ export default function CourseLessonPage() {
                                       ) : !unlocked ? (
                                         <Lock size={12} />
                                       ) : (
-                                        String(num).padStart(2, '0')
+                                        num
                                       )}
                                     </span>
 
@@ -635,11 +635,13 @@ export default function CourseLessonPage() {
                                       <p className="line-clamp-1 text-xs font-bold leading-snug text-pfg">
                                         {ru ? lesson.titleRu : lesson.titleUz}
                                       </p>
-                                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-pmuted">
-                                        <Icon size={10} className={isSelected ? 'text-pprimary' : ''} />
-                                        <span>{lessonTypeLabel(lesson.lessonType, ru)}</span>
+                                      <div className="mt-0.5 flex items-center gap-2 text-[11px] text-pmuted">
+                                        <span className="inline-flex items-center gap-1">
+                                          <Icon size={10} className={isSelected ? 'text-pprimary' : ''} />
+                                          <span>{lessonTypeLabel(lesson.lessonType, ru)}</span>
+                                        </span>
                                         {lesson.durationSec > 0 && (
-                                          <span>· {formatDuration(lesson.durationSec, ru)}</span>
+                                          <span>{formatDuration(lesson.durationSec, ru)}</span>
                                         )}
                                       </div>
                                     </div>

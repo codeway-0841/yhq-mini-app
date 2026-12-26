@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import {
   PenLine, Calculator, BookOpen, NotebookPen, Bookmark,
-  Eye, EyeOff, Sparkles, X,
+  Eye, EyeOff, Wrench, X,
 } from 'lucide-react'
 import { useT, type Lang } from '../../../shared/i18n'
 import { haptics } from '../../../platform/haptics'
@@ -181,7 +181,7 @@ export default function TestToolsHub({
               : 'bg-psurface text-pprimary hover:bg-pcard hover:text-pfg'
           }`}
         >
-          {menuOpen ? <X size={20} /> : <Sparkles size={20} className="text-pprimary" />}
+          {menuOpen ? <X size={20} /> : <Wrench size={20} className="text-pprimary" />}
         </button>
 
         {/* Chizib yechish asosiy tugmasi */}

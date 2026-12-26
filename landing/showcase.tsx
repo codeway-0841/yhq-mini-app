@@ -10,14 +10,12 @@ import { DuelDemo, BossDemo, MerchDemo } from './demo'
 
 function ShowRow({
   flip = false,
-  eyebrow,
   title,
   body,
   bullets,
   children,
 }: {
   flip?: boolean
-  eyebrow: string
   title: string
   body: string
   bullets: string[]
@@ -27,7 +25,6 @@ function ShowRow({
     <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center py-14 lg:py-20">
       {/* Matn */}
       <Reveal className={flip ? 'lg:order-2' : ''}>
-        <span className="eyebrow mb-4">{eyebrow}</span>
         <h3 className="font-display font-bold tracking-[-0.02em] text-2xl sm:text-4xl text-[var(--l-text)] mb-4">
           {title}
         </h3>
@@ -49,7 +46,6 @@ function ShowRow({
       {/* Jonli demo */}
       <Reveal delay={140} className={flip ? 'lg:order-1' : ''}>
         <div className="relative">
-          <div className="glow-orb w-[360px] h-[360px] left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-[rgba(26,129,252,0.09)]" />
           <div className="relative">{children}</div>
         </div>
       </Reveal>
@@ -64,7 +60,6 @@ export function Showcase({ lang }: { lang: Lang }) {
     <section id="demo" className="relative py-16 sm:py-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal className="text-center mb-6">
-          <span className="eyebrow mb-4">{t(s.eyebrow, lang)}</span>
           <h2 className="font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl text-[var(--l-text)] mb-4">
             {t(s.title, lang)}
           </h2>
@@ -73,7 +68,6 @@ export function Showcase({ lang }: { lang: Lang }) {
 
         <div className="divide-y divide-[var(--l-line)]">
           <ShowRow
-            eyebrow={t(s.duel.eyebrow, lang)}
             title={t(s.duel.title, lang)}
             body={t(s.duel.body, lang)}
             bullets={lang === 'uz' ? s.duel.bullets.uz : s.duel.bullets.ru}
@@ -83,7 +77,6 @@ export function Showcase({ lang }: { lang: Lang }) {
 
           <ShowRow
             flip
-            eyebrow={t(s.boss.eyebrow, lang)}
             title={t(s.boss.title, lang)}
             body={t(s.boss.body, lang)}
             bullets={lang === 'uz' ? s.boss.bullets.uz : s.boss.bullets.ru}
@@ -92,7 +85,6 @@ export function Showcase({ lang }: { lang: Lang }) {
           </ShowRow>
 
           <ShowRow
-            eyebrow={t(s.shop.eyebrow, lang)}
             title={t(s.shop.title, lang)}
             body={t(s.shop.body, lang)}
             bullets={lang === 'uz' ? s.shop.bullets.uz : s.shop.bullets.ru}

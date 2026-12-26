@@ -240,14 +240,7 @@ export default function LoginPage() {
             {/* min-h viewport-relative: flex zanjirdagi % hisoblash o'rniga aniq fullscreen */}
             <div className="lg:grid lg:min-h-[calc(100dvh-var(--safe-top-body,0px))] lg:grid-cols-2">
               {/* Chap brend panel — FAQAT desktop, to'liq balandlik */}
-              <div
-                className="relative hidden flex-col justify-between gap-10 overflow-hidden p-10 lg:flex xl:p-16"
-                style={{ background: 'linear-gradient(165deg, rgb(var(--p-primary-rgb)/0.28) 0%, rgb(var(--p-primary-rgb)/0.07) 48%, transparent 78%), var(--p-card)' }}
-              >
-                <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full motion-safe:animate-pulse"
-                  style={{ background: 'radial-gradient(circle, rgb(var(--p-primary-rgb)/0.35) 0%, transparent 70%)' }} />
-                <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full"
-                  style={{ background: 'radial-gradient(circle, rgb(var(--p-purple-rgb)/0.22) 0%, transparent 70%)' }} />
+              <div className="relative hidden flex-col justify-between gap-10 overflow-hidden bg-pcard p-10 lg:flex xl:p-16">
                 <header className="relative flex items-center gap-2.5">
                   <img src="/images/brand-badge.webp" alt="" width={36} height={36} className="size-9" />
                   <img src="/images/brand-wordmark.webp" alt="KIVVI" width={96} height={28} className="h-6 w-auto" />
@@ -443,7 +436,7 @@ export default function LoginPage() {
           {/* Phone Form */}
           {config.phoneEmailAuthEnabled && method === 'phone' && step === 'form' && (
             <form onSubmit={submitForm} className="flex flex-col gap-3" noValidate>
-              <label htmlFor="phone" className="text-[11px] font-semibold text-pmuted uppercase tracking-wide -mb-1.5">
+              <label htmlFor="phone" className="text-xs font-semibold text-pmuted -mb-1.5">
                 {tt('authPhone')}
               </label>
               <div className={`${inputCls} flex items-center gap-2 px-3.5`}>
@@ -463,7 +456,7 @@ export default function LoginPage() {
 
               {mode === 'register' && (
                 <>
-                  <label htmlFor="firstName" className="text-[11px] font-semibold text-pmuted uppercase tracking-wide -mb-1.5">
+                  <label htmlFor="firstName" className="text-xs font-semibold text-pmuted -mb-1.5">
                     {tt('authFirstName')}
                   </label>
                   <input
@@ -564,7 +557,7 @@ export default function LoginPage() {
               {/* "YOKI" ajratgichi — faqat yuqorida phone/email formalar ko'rinib turganda kerak */}
               <div className="flex items-center gap-3 my-4">
                 <span className="flex-1 h-px bg-plineStrong" />
-                <span className="text-[11px] font-semibold text-pmuted uppercase">{tt('authOr')}</span>
+                <span className="text-xs font-medium text-pmuted">{tt('authOr')}</span>
                 <span className="flex-1 h-px bg-plineStrong" />
               </div>
               {telegramBlock}

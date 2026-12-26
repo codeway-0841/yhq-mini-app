@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { RotateCcw, Sparkles, Volume2 } from 'lucide-react'
+import { ArrowLeftRight, RotateCcw, Volume2 } from 'lucide-react'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { cn } from '../../shared/lib/cn'
 import { speak, stopSpeaking } from '../../shared/lib/speech'
@@ -1137,7 +1137,7 @@ export function BrilliantInteractiveEngine({
               }}
               className="mt-0.5 inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-pprimary bg-pcard px-4 py-1.5 text-[13px] font-extrabold text-pprimary transition-transform active:scale-95"
             >
-              <Sparkles size={14} />
+              <ArrowLeftRight size={14} />
               <span>{pick(step.toggleLabel)}</span>
             </button>
           </div>

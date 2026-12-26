@@ -14,7 +14,7 @@ function Stat({ value, suffix, label }: { value: number; suffix: string; label: 
     <div className="text-center">
       <div className="font-display font-bold text-4xl sm:text-5xl text-[var(--l-text)] tracking-tight">
         <span ref={ref}>{val.toLocaleString().replace(/,/g, ' ')}</span>
-        <span className="grad-text">{suffix}</span>
+        <span className="text-[var(--l-blue-bright)]">{suffix}</span>
       </div>
       <div className="mt-2 text-sm text-[var(--l-muted)]">{label}</div>
     </div>
@@ -23,15 +23,13 @@ function Stat({ value, suffix, label }: { value: number; suffix: string; label: 
 
 export function Stats({ lang }: { lang: Lang }) {
   const s = copy.stats
-  // 100 000+ — barcha fanlar bo'yicha UMUMIY baza (fanlar bazasi import
-  // qilingani sari to'ldiriladi; alohida fan statistikasi yozilmaydi).
   return (
     <section className="border-y border-[var(--l-line)] bg-[rgba(255,255,255,0.014)]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 grid grid-cols-2 lg:grid-cols-4 gap-10">
-        <Reveal><Stat value={100000} suffix="+" label={t(s.q, lang)} /></Reveal>
-        <Reveal delay={80}><Stat value={8} suffix="" label={t(s.subj, lang)} /></Reveal>
+        <Reveal><Stat value={10000} suffix="+" label={t(s.q, lang)} /></Reveal>
+        <Reveal delay={80}><Stat value={SUBJECT_BASES.length} suffix="" label={t(s.subj, lang)} /></Reveal>
         <Reveal delay={160}><Stat value={24} suffix="/7" label={t(s.pvp, lang)} /></Reveal>
-        <Reveal delay={240}><Stat value={30} suffix={lang === 'uz' ? ' s' : ' с'} label={t(s.reg, lang)} /></Reveal>
+        <Reveal delay={240}><Stat value={4} suffix="" label={t(s.modes, lang)} /></Reveal>
       </div>
     </section>
   )
@@ -43,16 +41,16 @@ export function Process({ lang }: { lang: Lang }) {
   const p = copy.process
   const steps = [
     {
-      n: '01',
+      n: '1',
       icon: <LogIn size={18} />,
       title: { uz: 'Kiring', ru: 'Войдите' },
       body: {
-        uz: 'Telegram Mini App yoki app.kivvi.uz — tez va oson ro‘yxatdan o‘ting, karta talab qilinmaydi.',
-        ru: 'Telegram Mini App или app.kivvi.uz — регистрация за 30 секунд, карта не нужна.',
+        uz: 'Telegram Mini App yoki app.kivvi.uz orqali kiring — karta talab qilinmaydi.',
+        ru: 'Войдите через Telegram Mini App или app.kivvi.uz — карта не нужна.',
       },
     },
     {
-      n: '02',
+      n: '2',
       icon: <PenLine size={18} />,
       title: { uz: 'Mashq qiling', ru: 'Тренируйтесь' },
       body: {
@@ -61,7 +59,7 @@ export function Process({ lang }: { lang: Lang }) {
       },
     },
     {
-      n: '03',
+      n: '3',
       icon: <Trophy size={18} />,
       title: { uz: 'O‘lchang va yuting', ru: 'Измеряйте и побеждайте' },
       body: {
@@ -75,7 +73,6 @@ export function Process({ lang }: { lang: Lang }) {
     <section id="process" className="py-24">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal className="text-center mb-14">
-          <span className="eyebrow mb-4">{t(p.eyebrow, lang)}</span>
           <h2 className="font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl text-[var(--l-text)]">
             {t(p.title, lang)}
           </h2>
@@ -121,7 +118,6 @@ export function Subjects({ lang }: { lang: Lang }) {
     <section id="subjects" className="py-24 border-t border-[var(--l-line)]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal className="text-center mb-14">
-          <span className="eyebrow mb-4">{t(s.eyebrow, lang)}</span>
           <h2 className="font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl text-[var(--l-text)] mb-4">
             {t(s.title, lang)}
           </h2>
@@ -138,19 +134,15 @@ export function Subjects({ lang }: { lang: Lang }) {
                     {img ? (
                       <img src={img} alt={subj.name} className="w-14 h-14 rounded-2xl object-cover" loading="lazy" />
                     ) : (
-                      <span className="w-14 h-14 rounded-2xl bg-[rgba(255,255,255,0.04)] border border-[var(--l-line)] flex items-center justify-center text-2xl">
-                        {subj.icon}
+                      <span className="w-14 h-14 rounded-2xl bg-[rgba(255,255,255,0.04)] border border-[var(--l-line)] flex items-center justify-center text-sm font-bold text-[var(--l-muted)]">
+                        {subj.id.slice(0, 2).toUpperCase()}
                       </span>
                     )}
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full ${
-                        subj.available
-                          ? 'bg-[rgba(77,163,255,0.12)] text-[var(--l-blue-bright)]'
-                          : 'bg-[rgba(255,255,255,0.05)] text-[var(--l-faint)]'
-                      }`}
-                    >
-                      {subj.available ? t(s.active, lang) : t(s.soon, lang)}
-                    </span>
+                    {!subj.available && (
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[rgba(255,255,255,0.05)] text-[var(--l-faint)]">
+                        {t(s.soon, lang)}
+                      </span>
+                    )}
                   </div>
                   <div className="font-semibold text-[15px] text-[var(--l-text)]">
                     {lang === 'uz' ? subj.name : subj.nameRu}
@@ -173,10 +165,8 @@ export function Pricing({ lang }: { lang: Lang }) {
 
   return (
     <section id="pricing" className="py-24 border-t border-[var(--l-line)] relative">
-      <div className="glow-orb w-[460px] h-[400px] right-[-140px] top-0 bg-[rgba(26,129,252,0.07)]" />
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal className="text-center mb-14">
-          <span className="eyebrow mb-4">{t(p.eyebrow, lang)}</span>
           <h2 className="font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl text-[var(--l-text)] mb-4">
             {t(p.title, lang)}
           </h2>
@@ -224,7 +214,7 @@ export function Pricing({ lang }: { lang: Lang }) {
                       {lang === 'uz' ? plan.tierNameUz : plan.tierNameRu}
                     </div>
                     {hot && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-[rgba(77,163,255,0.15)] text-[var(--l-blue-bright)]">
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[rgba(77,163,255,0.15)] text-[var(--l-blue-bright)]">
                         {t(p.popular, lang)}
                       </span>
                     )}
@@ -279,7 +269,6 @@ export function Faq({ lang }: { lang: Lang }) {
     <section id="faq" className="py-24 border-t border-[var(--l-line)]">
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <Reveal className="text-center mb-12">
-          <span className="eyebrow mb-4">{t(f.eyebrow, lang)}</span>
           <h2 className="font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl text-[var(--l-text)]">
             {t(f.title, lang)}
           </h2>
@@ -331,10 +320,6 @@ export function Cta({ lang }: { lang: Lang }) {
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] border border-[rgba(77,163,255,0.25)] px-6 sm:px-14 py-16 sm:py-20 text-center">
-            {/* Ichki glow + grid */}
-            <div className="bg-grid absolute inset-0 pointer-events-none" />
-            <div className="glow-orb w-[560px] h-[300px] left-1/2 -translate-x-1/2 -top-32 bg-[rgba(26,129,252,0.2)]" />
-
             <div className="relative">
               <h2 className="font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl text-[var(--l-text)] mb-4">
                 {t(c.title, lang)}

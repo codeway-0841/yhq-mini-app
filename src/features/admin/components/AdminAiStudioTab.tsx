@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react'
 import {
-  Sparkles,
+  BrainCircuit,
   FileText,
   Lightbulb,
   CheckCircle2,
@@ -290,7 +290,7 @@ export default function AdminAiStudioTab() {
       {/* Header */}
       <div>
         <h2 className="text-base font-semibold text-pfg flex items-center gap-2">
-          <Sparkles size={18} className="text-pwarning" />
+          <BrainCircuit size={18} className="text-pprimary" />
           <span>AI Savol Generatori & Matn Studiyasi</span>
         </h2>
         <p className="text-xs text-pmuted mt-0.5">
@@ -464,7 +464,7 @@ export default function AdminAiStudioTab() {
             </>
           ) : (
             <>
-              <Sparkles size={16} />
+              <BrainCircuit size={16} />
               <span>{count} ta savolni generatsiya qilish</span>
             </>
           )}
@@ -495,7 +495,7 @@ export default function AdminAiStudioTab() {
                   activeLangTab === 'uz' ? 'bg-ppurple text-ponprimary shadow-xs' : 'text-pmuted hover:text-pfg'
                 }`}
               >
-                🇺🇿 O'zbekcha
+                O'zbekcha
               </button>
               <button
                 type="button"
@@ -504,7 +504,7 @@ export default function AdminAiStudioTab() {
                   activeLangTab === 'ru' ? 'bg-ppurple text-ponprimary shadow-xs' : 'text-pmuted hover:text-pfg'
                 }`}
               >
-                🇷🇺 Русский
+                Русский
               </button>
             </div>
           </div>

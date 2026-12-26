@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties } from 'react'
-import { ArrowRight, Check, Sparkles, Trophy, X } from 'lucide-react'
+import { ArrowRight, Check, Trophy, X } from 'lucide-react'
 import { modules } from '../../content/modules'
 import { useT, type Lang } from '../../shared/i18n'
 import Confetti from '../../shared/components/Confetti'
@@ -91,7 +91,6 @@ export default function ModuleComplete({ completion, lang, onContinue, onStay }:
               <span className="module-medal-orbit" />
               <span className="module-medal-face"><Trophy size={42} strokeWidth={1.5} /></span>
               <span className="module-medal-check"><Check size={17} strokeWidth={3} /></span>
-              <Sparkles size={21} className="module-medal-spark" />
             </div>
           }
         >
@@ -116,8 +115,8 @@ export default function ModuleComplete({ completion, lang, onContinue, onStay }:
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-pmuted">
-                  {tt('pathNextModule')} · {next.id}
+                <p className="text-xs font-semibold text-pmuted">
+                  {tt('pathNextModule')} {next.id}
                 </p>
                 <p className="mt-0.5 break-words text-[15px] font-semibold text-pfg">
                   {lang === 'ru' ? next.titleRu : next.title}

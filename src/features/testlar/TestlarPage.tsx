@@ -6,7 +6,7 @@
  */
 
 import { useNavigate } from 'react-router-dom'
-import { Zap, ClipboardCheck, ChevronRight, Search, Sparkles, Lock } from 'lucide-react'
+import { Zap, ClipboardCheck, ChevronRight, Search, BrainCircuit, Lock } from 'lucide-react'
 import { track } from '../../shared/lib/analytics'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
@@ -56,7 +56,7 @@ export default function TestlarPage() {
       : `${p.durationMinutes} ${tt('minWord')}`
     return [{ id: `exam:${p.id}`, iconBox: 'cap' as const, numText: String(p.questionCount),
       titleKey: titleKey as TKey,
-      meta: `${p.questionCount} ${tt('question').toLowerCase()} · ${timeMeta}`, diff: 'hard' as const }]
+      meta: `${p.questionCount} ${tt('question').toLowerCase()}, ${timeMeta}`, diff: 'hard' as const }]
   })
 
   const cards: ModeCard[] = [
@@ -68,7 +68,7 @@ export default function TestlarPage() {
     ...(subjectId === 'yhq'
       ? [
           { id: 'mock',     iconBox: 'cap' as const, danger: true,
-            titleKey: 'mockExam' as const, meta: `20 ${tt('question').toLowerCase()} · 25 ${tt('minWord')} — ${tt('mockFailInfo')}`, diff: 'hard' as const },
+            titleKey: 'mockExam' as const, meta: `20 ${tt('question').toLowerCase()}, 25 ${tt('minWord')} — ${tt('mockFailInfo')}`, diff: 'hard' as const },
           { id: 'marathon', iconBox: 'zap' as const,
             titleKey: 'marathonTitle' as const, meta: tt('marathonDesc'), diff: 'hard' as const },
         ]
@@ -151,7 +151,7 @@ export default function TestlarPage() {
               <div className="flex size-11 shrink-0 items-center justify-center text-pmuted">
                 {m.iconBox === 'zap' && <Zap size={24} strokeWidth={1.75} />}
                 {m.iconBox === 'cap' && <ClipboardCheck size={24} strokeWidth={1.75} />}
-                {m.iconBox === 'ai' && <Sparkles size={24} strokeWidth={1.75} className="text-pmuted" />}
+                {m.iconBox === 'ai' && <BrainCircuit size={24} strokeWidth={1.75} className="text-pmuted" />}
               </div>
 
               {/* Matn */}

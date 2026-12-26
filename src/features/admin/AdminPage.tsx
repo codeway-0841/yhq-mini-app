@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { goBack } from '../../shared/lib/navigation'
-import { Ticket, HelpCircle, Users, BarChart3, ShieldCheck, Send, Sparkles, MessageSquare, Package, Clapperboard } from 'lucide-react'
+import { Ticket, HelpCircle, Users, BarChart3, ShieldCheck, Send, BrainCircuit, MessageSquare, Package, Clapperboard } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { useAppStore } from '../../shared/store/useAppStore'
 import AdminPromoTab from './components/AdminPromoTab'
@@ -35,7 +35,7 @@ export default function AdminPage() {
     { id: 'promos',    label: 'Promokod',   icon: Ticket },
     { id: 'courses',   label: 'Kurslar',    icon: Clapperboard },
     { id: 'questions', label: 'Savollar',   icon: HelpCircle },
-    { id: 'studio',    label: 'AI Studiya', icon: Sparkles },
+    { id: 'studio',    label: 'AI Studiya', icon: BrainCircuit },
     { id: 'users',     label: 'O\'quvchilar', icon: Users },
     { id: 'broadcast', label: 'E\'lonlar',   icon: Send },
     { id: 'sms',       label: 'SMS',        icon: MessageSquare },

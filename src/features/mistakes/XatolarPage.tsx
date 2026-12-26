@@ -12,7 +12,7 @@ import { useState, useMemo, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { goBack } from '../../shared/lib/navigation'
 import { PageHeader } from '../../shared/components/ui/page-header'
-import { HeartCrack, Play, ChevronRight, Flame, Sparkles } from 'lucide-react'
+import { HeartCrack, Play, ChevronRight, Flame, Target } from 'lucide-react'
 import { config } from '../../shared/config'
 import { api } from '../../shared/api'
 import { useAppStore } from '../../shared/store/useAppStore'
@@ -171,14 +171,14 @@ export default function XatolarPage() {
       {/* v2 yuklanish skeleton — bo'sh holat chaqnashini oldini oladi */}
       {loadingV2 && (
         <div className="space-y-3" aria-busy="true">
-          <div className="h-[172px] rounded-3xl border-2 border-pline bg-pcard animate-pulse" />
-          <div className="h-[88px] rounded-3xl border-2 border-pline bg-pcard animate-pulse" />
+          <div className="h-[172px] rounded-3xl bg-pcard animate-pulse" />
+          <div className="h-[88px] rounded-3xl bg-pcard animate-pulse" />
         </div>
       )}
 
       {/* Bo'sh holat */}
       {!loadingV2 && total === 0 && (
-        <div className="rounded-3xl border-2 border-pline bg-pcard p-8 flex flex-col items-center text-center shadow-[0_3px_0_var(--p-line)] dark:shadow-[0_3px_0_rgba(0,0,0,0.5)]">
+        <div className="rounded-3xl bg-pcard p-8 flex flex-col items-center text-center shadow-xs">
           <div className="size-32 flex items-center justify-center mb-2">
             <BrilliantEndstateRive
               kind="review-complete"
@@ -196,10 +196,10 @@ export default function XatolarPage() {
 
       {!loadingV2 && total > 0 && (
         <>
-          {/* Umumiy holat + "Barchasini mashq qilish" (Brilliant 1:1 karta) */}
-          <div className="rounded-3xl border-2 border-pline bg-pcard p-5 mb-4 shadow-[0_3px_0_var(--p-line)] dark:shadow-[0_3px_0_rgba(0,0,0,0.5)]">
+          {/* Umumiy holat + "Barchasini mashq qilish" */}
+          <div className="rounded-3xl bg-pcard p-5 mb-4 shadow-xs">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#e11d48] dark:text-[#fb7185]">
+              <span className="text-xs font-bold text-pdanger">
                 {isRu ? 'Открытые ошибки' : 'Ochiq xatolar'}
               </span>
               <span className="text-[11.5px] font-bold tabular-nums text-pmuted">
@@ -237,14 +237,14 @@ export default function XatolarPage() {
 
           {/* Mavzular kesimi + Top-10 tahlil — PREMIUM funksiya */}
           {!isPremium && (
-            <div className="rounded-3xl border-2 border-pline bg-pcard w-full p-4 mb-4 flex items-center gap-3 shadow-[0_3px_0_var(--p-line)] dark:shadow-[0_3px_0_rgba(0,0,0,0.5)]">
+            <div className="rounded-3xl bg-pcard w-full p-4 mb-4 flex items-center gap-3 shadow-xs">
               <div className="size-14 flex items-center justify-center flex-shrink-0">
                 <BrilliantExtrasRive
                   kind="practice-nudge"
                   dark={typeof document !== 'undefined' && document.body.dataset.theme === 'dark'}
                   label="Personalized Practice Nudge"
                   className="size-full"
-                  fallback={<Sparkles size={22} className="text-pmuted" />}
+                  fallback={<Target size={22} className="text-pmuted" />}
                 />
               </div>
               <div className="flex-1 min-w-0">
@@ -266,8 +266,8 @@ export default function XatolarPage() {
           )}
           {isPremium && activeTopics.length > 0 && (
             <>
-              <p className="text-[11px] font-extrabold text-pmuted uppercase tracking-[0.08em] mb-2 px-0.5">{tt('byTopicsWord')}</p>
-              <div className="rounded-3xl border-2 border-pline bg-pcard overflow-hidden mb-5 shadow-[0_3px_0_var(--p-line)] dark:shadow-[0_3px_0_rgba(0,0,0,0.5)] divide-y divide-pline">
+              <p className="text-xs font-bold text-pmuted mb-2 px-0.5">{tt('byTopicsWord')}</p>
+              <div className="rounded-3xl bg-pcard overflow-hidden mb-5 shadow-xs divide-y divide-pline">
                 {activeTopics.map((g) => {
                   const pct = Math.max(8, Math.round((g.count / maxTopicCount) * 100))
                   return (
@@ -282,14 +282,14 @@ export default function XatolarPage() {
                     >
                       <div className="flex items-center gap-3">
                         <span className="flex-1 text-[14px] font-bold text-pfg truncate">{g.name}</span>
-                        <span className="bg-[#fee2e2] dark:bg-[rgba(248,113,113,0.2)] text-[#dc2626] dark:text-[#fca5a5] text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full flex-shrink-0 tabular-nums">
+                        <span className="bg-[rgb(var(--p-danger-rgb)/0.14)] text-pdanger text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full flex-shrink-0 tabular-nums">
                           {g.count}
                         </span>
                         <span className="text-[12px] font-bold text-pmuted flex-shrink-0">{tt('practiceWord')} ›</span>
                       </div>
                       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-psurface">
                         <div
-                          className="h-full rounded-full bg-[#e11d48] dark:bg-[#fb7185]"
+                          className="h-full rounded-full bg-pdanger"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -303,8 +303,8 @@ export default function XatolarPage() {
           {/* Top-10 eng qiyin savollar */}
           {isPremium && (isV2 ? topHardV2.length > 0 : topHardV1.length > 0) && (
             <>
-              <p className="text-[11px] font-extrabold text-pmuted uppercase tracking-[0.08em] mb-2 px-0.5 flex items-center gap-1.5">
-                <Flame size={13} className="text-[#e11d48] dark:text-[#fb7185]" />
+              <p className="text-xs font-bold text-pmuted mb-2 px-0.5 flex items-center gap-1.5">
+                <Flame size={13} className="text-pdanger" />
                 {tt('topMistakes')}
               </p>
               <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-2 lg:items-start">
@@ -313,7 +313,7 @@ export default function XatolarPage() {
                     <button
                       key={item.launchToken || i}
                       onClick={() => { haptics.impact('light'); startPracticeSingleV2(item.launchToken) }}
-                      className="rounded-2xl border-2 border-pline bg-pcard p-3.5 flex items-center gap-3 text-left shadow-[0_3px_0_var(--p-line)] dark:shadow-[0_3px_0_rgba(0,0,0,0.5)] active:translate-y-[2px] active:shadow-[0_1px_0_var(--p-line)] transition-[transform,box-shadow] cursor-pointer touch-manipulation"
+                      className="rounded-2xl bg-pcard p-3.5 flex items-center gap-3 text-left shadow-xs active:scale-[0.99] transition-transform cursor-pointer touch-manipulation"
                     >
                       <span className="flex size-7 items-center justify-center rounded-full bg-psurface text-[12px] font-extrabold text-pfg flex-shrink-0 tabular-nums">
                         {i + 1}
@@ -335,7 +335,7 @@ export default function XatolarPage() {
                     <button
                       key={q.id}
                       onClick={() => { haptics.impact('light'); startPracticeV1([q.id], tt('topMistakes')) }}
-                      className="rounded-2xl border-2 border-pline bg-pcard p-3.5 flex items-center gap-3 text-left shadow-[0_3px_0_var(--p-line)] dark:shadow-[0_3px_0_rgba(0,0,0,0.5)] active:translate-y-[2px] active:shadow-[0_1px_0_var(--p-line)] transition-[transform,box-shadow] cursor-pointer touch-manipulation"
+                      className="rounded-2xl bg-pcard p-3.5 flex items-center gap-3 text-left shadow-xs active:scale-[0.99] transition-transform cursor-pointer touch-manipulation"
                     >
                       <span className="flex size-7 items-center justify-center rounded-full bg-psurface text-[12px] font-extrabold text-pfg flex-shrink-0 tabular-nums">
                         {i + 1}

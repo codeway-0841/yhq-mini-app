@@ -14,7 +14,7 @@
  * (`rgb(var(--p-*-rgb)/0.10)`) — karta borderless qoidasi saqlanadi.
  */
 import type { CSSProperties, ReactNode } from 'react'
-import { Clock, Gift, Loader2, Sparkles } from 'lucide-react'
+import { Clock, Gift, Loader2, Tag } from 'lucide-react'
 import { CoinIcon } from '../../shared/components/CoinIcon'
 import { formatCoins } from '../../shared/lib/format'
 import { cn } from '../../shared/lib/cn'
@@ -56,12 +56,6 @@ function HeroCardView({ card, index, fullWidth }: { card: HeroCard; index: numbe
       )}
       style={{ '--hero-delay': `${index * 60}ms` } as CSSProperties}
     >
-      {/* Atmosfera washi — juda yumshoq, faqat kontekst uchun */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full"
-        style={{ background: `radial-gradient(circle, rgb(${card.accentRgb} / 0.16), transparent 68%)` }}
-      />
       <div className="relative flex items-center gap-2">
         <span
           className="grid size-8 flex-none place-items-center rounded-xl text-pfg"
@@ -136,7 +130,7 @@ export default function ShopHeroCarousel({ cards }: { cards: HeroCard[] }) {
 
 /** Hero ikonkalari — merchandising ma'nosiga qarab (neytral, aksent washi ichida). */
 export const HERO_ICONS = {
-  seasonal: <Sparkles size={16} strokeWidth={1.9} />,
+  seasonal: <Tag size={16} strokeWidth={1.9} />,
   spin: <Gift size={16} strokeWidth={1.9} />,
   clock: <Clock size={11} strokeWidth={2.1} />,
 } as const

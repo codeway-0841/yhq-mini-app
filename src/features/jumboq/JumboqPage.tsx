@@ -7,7 +7,7 @@ import {
   Flame,
   RotateCcw,
   Share2,
-  Sparkles,
+  Trophy,
   Target,
   Video,
   Wind,
@@ -25,14 +25,14 @@ type StageId = 1 | 2 | 3
 const COPY = {
   uz: {
     pageTitle: '3D Ballistika Jumbog\'i',
-    pageSub: 'Real fizika · 3D interaktiv laboratoriya',
+    pageSub: 'Real fizika, 3D interaktiv laboratoriya',
     stepLabel: (s: StageId) => `${s} / 3`,
     orbitHint: '3D sahnani barmoq bilan aylantiring',
     camOrbit: 'Erkin 3D',
     camTrack: 'Kuzatish',
     stages: {
       1: {
-        badge: '1-JUMBOQ · KASHFIYOT',
+        badge: '1-jumboq — Kashfiyot',
         title: '3D nishonni aniq uring!',
         prompt: 'Nishon 34.6 metrda. To\'pni kerakli burchakka burib oting — formula yodlash shart emas.',
         target: 34.64,
@@ -41,8 +41,8 @@ const COPY = {
         v0: 20,
       },
       2: {
-        badge: '2-JUMBOQ · 90° SIRI',
-        title: 'Xuddi shu nishonni BOSHQA burchakda uring!',
+        badge: '2-jumboq — 90° siri',
+        title: 'Xuddi shu nishonni boshqa burchakda uring!',
         prompt: 'Oltin 3D iz saqlanib qoldi. Endi butunlay boshqa burchak bilan xuddi shu nuqtaga tushiring!',
         target: 34.64,
         tolerance: 1.6,
@@ -50,9 +50,9 @@ const COPY = {
         v0: 20,
       },
       3: {
-        badge: '3-JUMBOQ · SHAMOL TUNNELI',
+        badge: '3-jumboq — Shamol tunneli',
         title: 'Qarshi shamolda nishonni uring!',
-        prompt: 'Qarshi shamol (-2.5 m/s²) trayektoriyani egadi. Burchak VA tezlik (v₀) ni moslab 28 metrga tushiring.',
+        prompt: 'Qarshi shamol (-2.5 m/s²) trayektoriyani egadi. Burchak va tezlik (v₀) ni moslab 28 metrga tushiring.',
         target: 28,
         tolerance: 1.8,
         windAx: -2.5,
@@ -93,14 +93,14 @@ const COPY = {
   },
   ru: {
     pageTitle: '3D Баллистика',
-    pageSub: 'Реальная физика · 3D лаборатория',
+    pageSub: 'Реальная физика, 3D лаборатория',
     stepLabel: (s: StageId) => `${s} / 3`,
     orbitHint: 'Вращайте 3D-сцену пальцем',
     camOrbit: 'Свободно',
     camTrack: 'Слежение',
     stages: {
       1: {
-        badge: 'ЗАГАДКА 1 · ОТКРЫТИЕ',
+        badge: 'Загадка 1 — Открытие',
         title: 'Попади в 3D-мишень!',
         prompt: 'Мишень на 34.6 м. Наведи пушку и выстрели — без зубрёжки формул.',
         target: 34.64,
@@ -109,8 +109,8 @@ const COPY = {
         v0: 20,
       },
       2: {
-        badge: 'ЗАГАДКА 2 · СЕКРЕТ 90°',
-        title: 'Попади в ту же мишень под ДРУГИМ углом!',
+        badge: 'Загадка 2 — Секрет 90°',
+        title: 'Попади в ту же мишень под другим углом!',
         prompt: 'Золотая 3D-траектория осталась в воздухе. Найди второй угол для той же точки!',
         target: 34.64,
         tolerance: 1.6,
@@ -118,7 +118,7 @@ const COPY = {
         v0: 20,
       },
       3: {
-        badge: 'ЗАГАДКА 3 · АЭРОТРУБА',
+        badge: 'Загадка 3 — Аэротруба',
         title: 'Попади против встречного ветра!',
         prompt: 'Встречный ветер (-2.5 м/с²) искривляет траекторию. Подбери угол и скорость (v₀) для 28 м.',
         target: 28,
@@ -433,7 +433,7 @@ export default function JumboqPage() {
         {finished ? (
           <section className="rounded-3xl bg-pcard p-6 flex flex-col items-center text-center gap-4 max-w-md mx-auto w-full">
             <div className="size-16 rounded-2xl bg-[#29cc57]/15 text-[#29cc57] flex items-center justify-center">
-              <Sparkles size={32} />
+              <Trophy size={32} />
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -463,7 +463,7 @@ export default function JumboqPage() {
             </div>
 
             <div className="w-full rounded-2xl bg-[#3557ff]/10 border border-[#3557ff]/25 p-4 text-left">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[#3557ff]">
+              <div className="text-xs font-bold text-[#3557ff]">
                 {copy.lawTitle}
               </div>
               <p className="text-sm font-semibold text-pfg mt-1 leading-relaxed">{copy.lawText}</p>
@@ -489,7 +489,7 @@ export default function JumboqPage() {
             {/* Stage Prompt Header */}
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#3557ff]">
+                <span className="text-xs font-bold text-[#3557ff]">
                   {cfg.badge}
                 </span>
                 {stage === 3 && (

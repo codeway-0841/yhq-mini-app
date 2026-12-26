@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Forward, CheckCircle2, Lock, Sparkles } from 'lucide-react'
+import { Forward, CheckCircle2, Lock, Award } from 'lucide-react'
 import { useAchievementCelebrationStore } from '../store/useAchievementCelebrationStore'
 import { useAppStore } from '../store/useAppStore'
 import { useT } from '../i18n'
@@ -111,9 +111,12 @@ export default function AchievementDetailSheet() {
         </h2>
 
         {/* Reward Subtitle */}
-        <p className="mt-1 inline-flex flex-wrap items-center justify-center gap-1.5 text-[15px] font-semibold text-pprimary sm:text-[16px]">
-          <span className="tabular-nums">+{badge.reward.xp} XP · +{badge.reward.coins}</span>
-          <CoinIcon size={17} />
+        <p className="mt-1 inline-flex flex-wrap items-center justify-center gap-3 text-[15px] font-semibold text-pprimary sm:text-[16px]">
+          <span className="tabular-nums">+{badge.reward.xp} XP</span>
+          <span className="inline-flex items-center gap-1 tabular-nums">
+            +{badge.reward.coins}
+            <CoinIcon size={17} />
+          </span>
         </p>
 
         {/* Description Paragraph */}
@@ -164,7 +167,7 @@ export default function AchievementDetailSheet() {
             }}
             className="mt-4"
           >
-            <Sparkles size={16} className="text-amber-500" />
+            <Award size={16} className="text-pwarning" />
             <span>{tt('achViewCelebration')}</span>
           </Button>
         )}

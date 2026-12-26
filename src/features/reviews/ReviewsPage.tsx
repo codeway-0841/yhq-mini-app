@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Plus, MessageSquare, ChevronLeft, X } from 'lucide-react'
+import { Plus, MessageSquare, ChevronLeft, Star, X } from 'lucide-react'
 import { goBack } from '@/shared/lib/navigation'
 import { useAppStore } from '@/shared/store/useAppStore'
 import { useReviewPromptStore } from '@/shared/store/useReviewPromptStore'
@@ -16,14 +16,9 @@ import FilterSortSheet, { type TimeRange, type SortOrder } from './components/Fi
 
 export type { ReviewItem, ReviewSummary }
 
-const RATING_FILTERS = [
-  { label: 'All', value: undefined },
-  { label: '5 ★', value: 5 },
-  { label: '4 ★', value: 4 },
-  { label: '3 ★', value: 3 },
-  { label: '2 ★', value: 2 },
-  { label: '1 ★', value: 1 },
-] as const
+const RATING_FILTERS = [undefined, 5, 4, 3, 2, 1] as const
+const VALID_TIME_RANGES: readonly TimeRange[] = ['7D', '30D', '90D', '1Y']
+const VALID_SORT_ORDERS: readonly SortOrder[] = ['newest', 'highest', 'helpful']
 
 export default function ReviewsPage() {
   const navigate = useNavigate()
@@ -31,20 +26,60 @@ export default function ReviewsPage() {
   const lang = settings.language
   const tt = useT(lang)
 
+  const [searchParams, setSearchParams] = useSearchParams()
+  const writeRequested = searchParams.get('write') === '1'
+
+  const activeRatingFilter = useMemo(() => {
+    const raw = Number(searchParams.get('rating'))
+    return Number.isInteger(raw) && raw >= 1 && raw <= 5 ? raw : undefined
+  }, [searchParams])
+
+  const selectedSubject = searchParams.get('subject') || undefined
+
+  const timeRange: TimeRange = useMemo(() => {
+    const raw = searchParams.get('range') as TimeRange | null
+    return raw && VALID_TIME_RANGES.includes(raw) ? raw : '7D'
+  }, [searchParams])
+
+  const sortOrder: SortOrder = useMemo(() => {
+    const raw = searchParams.get('sort') as SortOrder | null
+    return raw && VALID_SORT_ORDERS.includes(raw) ? raw : 'newest'
+  }, [searchParams])
+
+  const updateParam = useCallback(
+    (key: string, value: string | undefined) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          if (value) next.set(key, value)
+          else next.delete(key)
+          return next
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
+
+  const setTimeRange = useCallback(
+    (range: TimeRange) => updateParam('range', range === '7D' ? undefined : range),
+    [updateParam],
+  )
+  const setSelectedSubject = useCallback(
+    (subjectId?: string) => updateParam('subject', subjectId),
+    [updateParam],
+  )
+  const setSortOrder = useCallback(
+    (sort: SortOrder) => updateParam('sort', sort === 'newest' ? undefined : sort),
+    [updateParam],
+  )
+
   const [reviews, setReviews] = useState<ReviewItem[]>([])
   const [summary, setSummary] = useState<ReviewSummary | null>(null)
   const [likedIds, setLikedIds] = useState<Set<number>>(new Set())
-  const [activeRatingFilter, setActiveRatingFilter] = useState<number | undefined>(undefined)
-  const [selectedSubject, setSelectedSubject] = useState<string | undefined>(undefined)
-  const [timeRange, setTimeRange] = useState<TimeRange>('7D')
-  const [sortOrder, setSortOrder] = useState<SortOrder>('newest')
   const [loading, setLoading] = useState(true)
   const [showWriteSheet, setShowWriteSheet] = useState(false)
   const [showFilterSheet, setShowFilterSheet] = useState(false)
-
-  // Kontekstli sharh so'rovidan kelgan chuqur havola: /sharhlar?write=1
-  const [searchParams] = useSearchParams()
-  const writeRequested = searchParams.get('write') === '1'
 
   const activeSubjects = useMemo(() => SUBJECTS.filter((s) => s.available), [])
   const currentSubject = useMemo(
@@ -74,7 +109,7 @@ export default function ReviewsPage() {
 
   const handleRatingFilterChange = (rating?: number) => {
     haptics.impact('light')
-    setActiveRatingFilter(rating)
+    updateParam('rating', rating !== undefined ? String(rating) : undefined)
   }
 
   const handleSubjectFilterChange = (subjectId?: string) => {
@@ -154,30 +189,30 @@ export default function ReviewsPage() {
     )
   }, [reviews, sortOrder])
 
-  // Subheader davr yorlig'i — UZ/RU (ilgari qattiq inglizcha edi)
+  // Subheader davr yorlig'i — UZ/RU
   const timeRangeLabel = useMemo(() => {
     const ru = lang === 'ru'
-    if (timeRange === '7D') return ru ? 'ПОСЛЕДНИЕ 7 ДНЕЙ' : "SO'NGGI 7 KUN"
-    if (timeRange === '30D') return ru ? 'ПОСЛЕДНИЕ 30 ДНЕЙ' : "SO'NGGI 30 KUN"
-    if (timeRange === '90D') return ru ? 'ПОСЛЕДНИЕ 90 ДНЕЙ' : "SO'NGGI 90 KUN"
-    return ru ? 'ЗА ВСЁ ВРЕМЯ' : 'BUTUN DAVR'
+    if (timeRange === '7D') return ru ? 'Последние 7 дней' : 'So‘nggi 7 kun'
+    if (timeRange === '30D') return ru ? 'Последние 30 дней' : 'So‘nggi 30 kun'
+    if (timeRange === '90D') return ru ? 'Последние 90 дней' : 'So‘nggi 90 kun'
+    return ru ? 'За всё время' : 'Butun davr'
   }, [timeRange, lang])
 
   return (
-    <div className="w-full max-w-2xl mx-auto flex flex-col min-h-full bg-[#f4f5f9] dark:bg-background text-foreground">
-      {/* ── Top App Bar (1-to-1 Reference Design) ─────────────────────────── */}
-      <header className="sticky top-0 z-30 -mt-[var(--safe-top-body,0px)] pt-[var(--safe-top,0px)] px-4 py-2.5 bg-[#f4f5f9] dark:bg-pcanvas flex items-center justify-between border-b border-black/[0.04] dark:border-white/[0.04]">
+    <div className="w-full max-w-2xl mx-auto flex flex-col min-h-full bg-pcanvas text-pfg">
+      {/* ── Top App Bar ──────────────────────────────────────────────────── */}
+      <header className="sticky top-0 z-30 -mt-[var(--safe-top-body,0px)] pt-[var(--safe-top,0px)] px-4 py-2.5 bg-pcanvas flex items-center justify-between">
         <div className="flex items-center gap-2">
-          {/* Orqaga tugmasi (< aylana) */}
+          {/* Orqaga tugmasi */}
           <button
             onClick={() => goBack(navigate)}
             aria-label={lang === 'ru' ? 'Назад' : 'Orqaga'}
             className="flex size-9 items-center justify-center text-pfg hover:opacity-80 active:scale-90 transition-transform"
           >
-            <ChevronLeft size={20} className="text-slate-800 dark:text-foreground stroke-[2.4]" />
+            <ChevronLeft size={20} className="text-pfg stroke-[2.4]" />
           </button>
 
-          {/* Filter/Sort tugmasi (3 gorizontal chiziqcha) */}
+          {/* Filter/Sort tugmasi */}
           <button
             onClick={() => {
               haptics.impact('light')
@@ -194,7 +229,7 @@ export default function ReviewsPage() {
               stroke="currentColor"
               strokeWidth="2.3"
               strokeLinecap="round"
-              className="text-slate-800 dark:text-foreground"
+              className="text-pfg"
             >
               <line x1="4" y1="6" x2="20" y2="6" />
               <line x1="7" y1="12" x2="17" y2="12" />
@@ -203,21 +238,21 @@ export default function ReviewsPage() {
           </button>
 
           {/* Sarlavha: Sharhlar / Отзывы */}
-          <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-foreground ml-0.5">
+          <h1 className="text-lg font-bold tracking-tight text-pfg ml-0.5">
             {tt('reviewsTitle')}
           </h1>
         </div>
 
-        {/* O'ng tomon: Ilova/Fanlar stack pill tugmasi (bosiladigan interaktiv selektor) */}
+        {/* O'ng tomon: Fanlar selektori */}
         {currentSubject ? (
           <button
             onClick={() => {
               haptics.selection()
               setShowFilterSheet(true)
             }}
-            className="flex items-center gap-1.5 bg-white dark:bg-card px-2.5 py-1 rounded-full shadow-xs border border-blue-200 dark:border-blue-900 active:scale-95 transition-transform"
+            className="flex items-center gap-1.5 bg-pcard px-2.5 py-1 rounded-full shadow-xs active:scale-95 transition-transform"
           >
-            <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 max-w-[100px] truncate">
+            <span className="text-[11px] font-bold text-pprimary max-w-[100px] truncate">
               {lang === 'ru' ? currentSubject.nameRu : currentSubject.name}
             </span>
             <span
@@ -225,7 +260,7 @@ export default function ReviewsPage() {
                 e.stopPropagation()
                 handleSubjectFilterChange(undefined)
               }}
-              className="w-3.5 h-3.5 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-slate-500 hover:text-slate-900"
+              className="w-3.5 h-3.5 rounded-full bg-psurface flex items-center justify-center text-pmuted hover:text-pfg"
             >
               <X size={9} strokeWidth={3} />
             </span>
@@ -236,21 +271,21 @@ export default function ReviewsPage() {
               haptics.selection()
               setShowFilterSheet(true)
             }}
-            aria-label="Fan tanlash"
-            className="flex items-center gap-1.5 bg-white dark:bg-card px-2.5 py-1 rounded-full shadow-xs border border-black/5 dark:border-white/10 active:scale-95 transition-transform"
+            aria-label={lang === 'ru' ? 'Выбрать предмет' : 'Fan tanlash'}
+            className="flex items-center gap-1.5 bg-pcard px-2.5 py-1 rounded-full shadow-xs active:scale-95 transition-transform"
           >
-            <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
+            <span className="text-[11px] font-bold text-pfg">
               {lang === 'ru' ? 'Предметы' : 'Fanlar'}
             </span>
-            <span className="text-[10px] font-bold text-slate-500 bg-slate-100 dark:bg-white/10 px-1.5 py-0.2 rounded-full">
+            <span className="text-[10px] font-bold text-pmuted bg-psurface px-1.5 py-0.2 rounded-full">
               {activeSubjects.length}
             </span>
           </button>
         )}
       </header>
 
-      {/* ── Subheader (davr · oxirgi yangilanish) ─────────────────────────── */}
-      <div className="flex items-center justify-between px-4 pt-2 pb-1 text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-muted-foreground uppercase">
+      {/* ── Subheader ─────────────────────────────────────────────────────── */}
+      <div className="flex items-center justify-between px-4 pt-2 pb-1 text-xs font-medium text-pmuted">
         <span>{timeRangeLabel}</span>
         <span>{lang === 'ru' ? 'Обновлено сейчас' : 'Hozir yangilandi'}</span>
       </div>
@@ -295,21 +330,28 @@ export default function ReviewsPage() {
           </div>
         </div>
 
-        {/* ── 3. Yulduzlar Filtr Tablari (All, 5★, 4★, 3★, 2★, 1★) ─────────── */}
+        {/* ── 3. Yulduzlar Filtr Tablari ───────────────────────────────────── */}
         <div className="flex items-center gap-1.5 px-4 pb-2.5 overflow-x-auto no-scrollbar">
-          {RATING_FILTERS.map((f) => {
-            const isSelected = activeRatingFilter === f.value
+          {RATING_FILTERS.map((val) => {
+            const isSelected = activeRatingFilter === val
             return (
               <button
-                key={f.label}
-                onClick={() => handleRatingFilterChange(f.value)}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all duration-150 active:scale-95 ${
+                key={val ?? 'all'}
+                onClick={() => handleRatingFilterChange(val)}
+                className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all duration-150 active:scale-95 ${
                   isSelected
-                    ? 'bg-[#dcebff] text-[#1a56db] dark:bg-blue-950/60 dark:text-blue-300 shadow-2xs'
-                    : 'bg-white dark:bg-card text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 shadow-2xs hover:bg-slate-50'
+                    ? 'bg-[rgb(var(--p-primary-rgb)/0.14)] text-pprimary'
+                    : 'bg-pcard text-pmuted shadow-2xs hover:text-pfg'
                 }`}
               >
-                {f.value === undefined ? (lang === 'ru' ? 'Все' : 'Hammasi') : f.label}
+                {val === undefined ? (
+                  <span>{lang === 'ru' ? 'Все' : 'Hammasi'}</span>
+                ) : (
+                  <>
+                    <span>{val}</span>
+                    <Star size={11} className="fill-current" />
+                  </>
+                )}
               </button>
             )
           })}

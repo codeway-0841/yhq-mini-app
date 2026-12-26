@@ -10,7 +10,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Sparkles, Lock, AlertTriangle } from 'lucide-react'
+import { CheckCircle2, Lock, AlertTriangle } from 'lucide-react'
 import { api, ApiError } from '../../shared/api'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useT } from '../../shared/i18n'
@@ -186,7 +186,7 @@ export default function AiTestSession() {
         currentKind = task.kind
         out.push(
           <div key={`sec-${task.kind}`} className="mt-5 mb-1 px-1">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-psubtle">{sectionLabel(task.kind)}</p>
+            <p className="text-xs font-bold text-pmuted">{sectionLabel(task.kind)}</p>
           </div>,
         )
       }
@@ -252,7 +252,7 @@ export default function AiTestSession() {
       <div className="px-4 pb-4">
         {result.coinsAwarded > 0 && <Confetti />}
         <PageHeader
-          title={`${tt('aiTestResultTitle')} · ${test.title}`}
+          title={`${tt('aiTestResultTitle')} — ${test.title}`}
           size="lg"
           onBack={() => navigate('/ai-test')}
           backLabel={tt('backWord')}
@@ -265,7 +265,7 @@ export default function AiTestSession() {
             style={{ color: 'var(--p-purple)' }}>
             {g.correctCount}<span className="text-[18px] text-psubtle">/{AI_TEST_GRADED_TASKS}</span>
           </p>
-          <p className="text-[12.5px] text-psubtle mt-1">{tt('aiTestCorrectWord')} · 1–3 {tt('aiTestTaskWord').toLowerCase()}</p>
+          <p className="text-[12.5px] text-psubtle mt-1">{tt('aiTestCorrectWord')} (1–3 {tt('aiTestTaskWord').toLowerCase()})</p>
           <div className="mt-3 flex items-center justify-center gap-4 text-[13px] font-semibold">
             <span className="text-pfg">{tt('aiTestEssayScore')}: {g.essay ? `${g.essayScore}/10` : '—'}</span>
             <span className="inline-flex items-center gap-1" style={{ color: 'var(--p-gold)' }}>
@@ -278,7 +278,7 @@ export default function AiTestSession() {
           )}
         </div>
 
-        <p className="text-[12px] font-bold uppercase tracking-wide text-psubtle mb-2 px-1">{tt('aiTestReviewTitle')}</p>
+        <p className="text-xs font-bold text-pmuted mb-2 px-1">{tt('aiTestReviewTitle')}</p>
         <div className="flex flex-col gap-3">
           {renderTasks(true)}
         </div>
@@ -332,7 +332,7 @@ export default function AiTestSession() {
           disabled={phase === 'submitting'}
           loading={phase === 'submitting'}
         >
-          <Sparkles size={17} strokeWidth={2} />
+          <CheckCircle2 size={17} strokeWidth={2} />
           <span>{tt('aiTestSubmit')}</span>
           {unanswered > 0 && <span className="opacity-75">({answeredCount}/{AI_TEST_TOTAL_TASKS})</span>}
         </Button>

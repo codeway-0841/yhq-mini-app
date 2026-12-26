@@ -53,8 +53,8 @@ function HeadingBlock({ level, text, anchor }: { level: 1 | 2 | 3 | 4; text: str
       <h3
         id={anchor}
         className={cn(
-          'mt-4 scroll-mt-20 border-l-3 border-pprimary pl-3 text-pfg first:mt-0',
-          level === 1 ? 'text-[17px] font-extrabold leading-snug' : 'text-[15.5px] font-bold leading-snug',
+          'mt-4 scroll-mt-20 text-pfg first:mt-0',
+          level === 1 ? 'text-[18px] font-extrabold leading-snug' : 'text-[16px] font-bold leading-snug',
         )}
       >
         <InlineText text={text} />
@@ -134,8 +134,8 @@ function BlockView({ block, anchor }: { block: MdBlock; anchor: string }) {
 
       if (isTrap) {
         return (
-          <div className="my-2 rounded-2xl border-l-4 border-pwarning bg-[rgb(var(--p-warning-rgb)/0.12)] px-4 py-3.5 text-pfg">
-            <div className="mb-1.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-pwarning">
+          <div className="my-2 rounded-2xl bg-[rgb(var(--p-warning-rgb)/0.10)] px-4 py-3.5 text-pfg">
+            <div className="mb-1.5 flex items-center gap-2 text-xs font-bold text-pwarning">
               <AlertTriangle className="size-4 shrink-0 text-pwarning" />
               <span>Ловушка для экзамена</span>
             </div>
@@ -148,8 +148,8 @@ function BlockView({ block, anchor }: { block: MdBlock; anchor: string }) {
 
       if (isTip) {
         return (
-          <div className="my-2 rounded-2xl border-l-4 border-pprimary bg-[rgb(var(--p-primary-rgb)/0.10)] px-4 py-3.5 text-pfg">
-            <div className="mb-1.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-pprimary">
+          <div className="my-2 rounded-2xl bg-[rgb(var(--p-primary-rgb)/0.08)] px-4 py-3.5 text-pfg">
+            <div className="mb-1.5 flex items-center gap-2 text-xs font-bold text-pprimary">
               <Lightbulb className="size-4 shrink-0 text-pprimary" />
               <span>Важная памятка</span>
             </div>
@@ -162,8 +162,8 @@ function BlockView({ block, anchor }: { block: MdBlock; anchor: string }) {
 
       if (isBook) {
         return (
-          <div className="my-2 rounded-2xl border-l-4 border-psuccess bg-[rgb(var(--p-success-rgb)/0.10)] px-4 py-3.5 text-pfg">
-            <div className="mb-1.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-psuccess">
+          <div className="my-2 rounded-2xl bg-[rgb(var(--p-success-rgb)/0.08)] px-4 py-3.5 text-pfg">
+            <div className="mb-1.5 flex items-center gap-2 text-xs font-bold text-psuccess">
               <BookOpen className="size-4 shrink-0 text-psuccess" />
               <span>Разбор произведения</span>
             </div>
@@ -175,7 +175,7 @@ function BlockView({ block, anchor }: { block: MdBlock; anchor: string }) {
       }
 
       return (
-        <blockquote className="rounded-2xl border-l-4 border-pprimary bg-psurface px-4 py-3.5 text-pfg">
+        <blockquote className="rounded-2xl bg-psurface px-4 py-3.5 text-pfg">
           <span className="whitespace-pre-line text-[15.5px] font-semibold leading-[1.68] text-pfg">
             <InlineText text={quoteText} />
           </span>
@@ -290,10 +290,14 @@ function InteractiveQuizBlock({ questions }: { questions: QuizQuestion[] }) {
             <h4 className="text-sm font-bold text-pfg">
               {ru ? 'Интерактивный тест' : 'Interaktiv test'}
             </h4>
-            <p className="text-xs text-pmuted">
-              {answeredCount}/{questions.length} {ru ? 'отвечено' : 'yechildi'}
-              {answeredCount > 0 && ` • ${correctCount} ${ru ? 'правильно' : "to'g'ri"}`}
-            </p>
+            <div className="flex items-center gap-2 text-xs text-pmuted">
+              <span>{answeredCount}/{questions.length} {ru ? 'отвечено' : 'yechildi'}</span>
+              {answeredCount > 0 && (
+                <span className="font-semibold text-psuccess">
+                  {correctCount} {ru ? 'правильно' : "to‘g‘ri"}
+                </span>
+              )}
+            </div>
           </div>
         </div>
         {answeredCount > 0 && (

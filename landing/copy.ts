@@ -20,8 +20,8 @@ export const copy = {
     h1a: { uz: 'Imtihonga tayyorgarlik.', ru: 'Подготовка к экзаменам.' } as Pair,
     h1b: { uz: 'Endi boshqacha.', ru: 'Теперь по-другому.' } as Pair,
     sub: {
-      uz: "Yodlash bilan cheklanib qolmang. Mavzularni tushuning, bilimlaringizni amaliy savollar bilan mustahkamlang va imtihonga o‘xshash muhitda o‘zingizni sinab ko‘ring. Barcha fanlar uchun mashqlar, imtihon simulyatsiyasi va jonli duellar — samarali tayyorgarlik uchun kerak bo‘lgan hamma narsa bir joyda.",
-      ru: 'Не ограничивайтесь зубрёжкой. Понимайте темы, закрепляйте знания практическими вопросами и проверяйте себя в атмосфере реального экзамена. Тренировки по всем предметам, симуляция экзамена и живые дуэли — всё необходимое для эффективной подготовки в одном месте.',
+      uz: "Mavzularni tushuning, amaliy savollar bilan mustahkamlang va imtihon simulyatori hamda jonli duellarda bilimingizni sinab ko‘ring.",
+      ru: 'Понимайте темы, закрепляйте знания на практике и проверяйте себя в симуляторе экзамена и живых дуэлях.',
     } as Pair,
     ctaPrimary: { uz: 'Bepul boshlash', ru: 'Начать бесплатно' } as Pair,
     ctaSecondary: { uz: 'Qanday ishlaydi', ru: 'Как это работает' } as Pair,
@@ -29,10 +29,10 @@ export const copy = {
     demoLabel: { uz: 'Jonli demo — bosing va sinang', ru: 'Живое демо — нажмите и проверьте' } as Pair,
   },
   stats: {
-    q:    { uz: 'savollar bazasi', ru: 'вопросов в базе' } as Pair,
+    q:    { uz: 'rasmiy savollar bazasi', ru: 'официальных вопросов в базе' } as Pair,
     subj: { uz: 'fan bitta platformada', ru: 'предметов на одной платформе' } as Pair,
     pvp:  { uz: 'jonli PvP arena', ru: 'живая PvP-арена' } as Pair,
-    reg:  { uz: "ro'yxatdan o'tish vaqti", ru: 'время регистрации' } as Pair,
+    modes: { uz: 'o‘qish va mashq rejimi', ru: 'режима обучения и практики' } as Pair,
   },
   showcase: {
     eyebrow: { uz: 'Jonli demo', ru: 'Живое демо' } as Pair,
@@ -49,8 +49,8 @@ export const copy = {
         ru: 'Одинаковые вопросы на обоих экранах в реальном времени. 10 раундов по 15 секунд: считаются и скорость, и точность.',
       } as Pair,
       bullets: {
-        uz: ['10 raund · har biri 15 soniya', 'Jonli rejim — hech qanday kechikishsiz', 'Havola yoki PIN orqali taklif'],
-        ru: ['10 раундов · по 15 секунд', 'Живой режим — без задержек', 'Приглашение по ссылке или PIN'],
+        uz: ['10 raund, har biri 15 soniya', 'Jonli rejim — kechikishsiz', 'Havola yoki PIN orqali taklif'],
+        ru: ['10 раундов по 15 секунд', 'Живой режим без задержек', 'Приглашение по ссылке или PIN'],
       },
       demoLabel: { uz: '', ru: '' } as Pair,
     },
@@ -69,7 +69,7 @@ export const copy = {
     },
     shop: {
       eyebrow: { uz: 'Coinlar va merch', ru: 'Монеты и мерч' } as Pair,
-      title: { uz: 'Coin evaziga HAQIQIY sovg‘alar', ru: 'РЕАЛЬНЫЕ подарки за монеты' } as Pair,
+      title: { uz: 'Coin evaziga haqiqiy sovg‘alar', ru: 'Реальные подарки за монеты' } as Pair,
       body: {
         uz: 'To‘g‘ri javoblar, kunlik vazifalar va boss mukofotlari coin keltiradi. Yig‘ilgan coinlarni KIVVI merchiga almashtiring — futbolka, shopper sumka yoki stikerlar to‘plami.',
         ru: 'Верные ответы, ежедневные задания и награды за боссов приносят монеты. Обменивайте их на мерч KIVVI — футболку, шоппер или набор наклеек.',
@@ -176,7 +176,7 @@ export const copy = {
     title: { uz: 'Bilimingizni bugun sinab ko‘ring', ru: 'Проверьте свои знания уже сегодня' } as Pair,
     sub: {
       uz: 'Tez va oson ro‘yxatdan o‘ting — birinchi test bepul, karta talab qilinmaydi.',
-      ru: 'Зарегистрируйтесь за 30 секунд — первый тест бесплатно, карта не нужна.',
+      ru: 'Быстрая регистрация — первый тест бесплатно, карта не нужна.',
     } as Pair,
     button: { uz: 'Bepul boshlash', ru: 'Начать бесплатно' } as Pair,
     bot: { uz: "Telegram'da ochish", ru: 'Открыть в Telegram' } as Pair,

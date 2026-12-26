@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ArrowUp, ChevronLeft, Info, Mic, Plus, Volume2, VolumeX } from 'lucide-react'
+import { ArrowUp, ChevronLeft, Info, Volume2, VolumeX } from 'lucide-react'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
 import { haptics } from '../../platform/haptics'
@@ -719,10 +719,8 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
               <h1 className="text-[23px] font-bold leading-[30px] text-[#141414]">
                 {ru ? 'Какой голос мне выбрать?' : 'Qanday ovozda gaplashay?'}
               </h1>
-              <p className="mt-2.5 text-[15px] font-normal text-[#52525b]">
-                {ru
-                  ? 'Прибавь громкость, если меня не слышно.'
-                  : 'Agar ovozim eshitilmasa, tovushni balandroq qiling.'}
+              <p className="mt-2 text-[15px] font-normal text-[#52525b]">
+                {ru ? 'Включи звук, чтобы послушать.' : 'Tovushni yoqib sinab ko‘ring.'}
               </p>
 
               <div className="relative mt-11 flex items-center justify-center">
@@ -937,10 +935,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   : 'Yana qaysi mavzu ustida birga ishlashimizni xohlaysiz?'}
               </h1>
 
-              <div className="mt-6 flex h-14 w-full max-w-[350px] items-center gap-2 rounded-full border border-[#d4d4d8] bg-white px-3 shadow-xs focus-within:border-[#141414]">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full text-[#52525b]" aria-hidden="true">
-                  <Plus size={18} />
-                </span>
+              <div className="mt-6 flex h-14 w-full max-w-[350px] items-center gap-2 rounded-full border border-[#d4d4d8] bg-white pr-2.5 pl-5 shadow-xs focus-within:border-[#141414]">
                 <input
                   type="text"
                   maxLength={300}
@@ -950,7 +945,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   aria-label={ru ? 'Опишите тему или цель' : 'Mavzu yoki maqsadni yozing'}
                   className="min-w-0 flex-1 bg-transparent text-[14.5px] font-normal text-[#141414] placeholder:text-[#9ca3af] focus:outline-none"
                 />
-                {answers.customGoal.trim().length > 0 ? (
+                {answers.customGoal.trim().length > 0 && (
                   <button
                     type="button"
                     onClick={handleNext}
@@ -959,10 +954,6 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   >
                     <ArrowUp size={16} strokeWidth={2.6} />
                   </button>
-                ) : (
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full text-[#52525b]" aria-hidden="true">
-                    <Mic size={17} />
-                  </span>
                 )}
               </div>
             </div>

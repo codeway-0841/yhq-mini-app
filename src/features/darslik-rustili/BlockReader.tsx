@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, CheckCircle2, ChevronLeft, HelpCircle, Lightbulb, List as ListIcon, Lock, Sparkles, Volume2, X } from 'lucide-react'
+import { ArrowRight, CheckCircle2, ChevronLeft, HelpCircle, Lightbulb, List as ListIcon, Lock, Volume2, X } from 'lucide-react'
 import { getBlockOutline, loadDarslikBlock, type DarslikBlockMeta } from '../../content/darslik-rustili'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useT } from '../../shared/i18n'
@@ -405,8 +405,8 @@ export function BlockReader({
               {currentStep.kind === 'try' ? (
                 <div className="flex flex-col gap-4 rounded-3xl bg-psurface p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-pprimary">
-                      <Sparkles size={14} strokeWidth={2.5} />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-pprimary">
+                      <Lightbulb size={14} strokeWidth={2.5} />
                       {tt('rusQuickTryHint')}
                     </span>
                   </div>

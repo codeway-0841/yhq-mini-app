@@ -162,7 +162,7 @@ describe('TopicsPage Brilliant parity & multi-subject routing', () => {
 
     expect(container.textContent).not.toMatch(/\bGRADES\b/)
     expect(container.textContent).not.toMatch(/\bGR \d+\b/)
-    expect(container.textContent).toMatch(/1-BLOK/)
+    expect(container.textContent).toMatch(/1-blok/i)
     expect(container.querySelectorAll('.br-card-progress-track').length).toBe(0)
     expect(container.querySelector('.br-sticky-top-glow')).toHaveAttribute('data-tone', 'blue')
 
@@ -204,7 +204,7 @@ describe('TopicsPage Brilliant parity & multi-subject routing', () => {
     const { container } = render(<TopicsPage />)
 
     expect(container.textContent).not.toMatch(/\bERA \d+\b/)
-    expect(container.textContent).toMatch(/1-DAVR/)
+    expect(container.textContent).toMatch(/1-davr/i)
 
     // Faqat 1-davr tugallangan — uning kartalarida yashil progress bar ko'rinadi
     const firstSectionTracks = container
@@ -245,8 +245,8 @@ describe('TopicsPage Brilliant parity & multi-subject routing', () => {
 
     expect(container.textContent).not.toMatch(/GRADES 7–9/)
     expect(container.textContent).not.toMatch(/\bGR \d+\b/)
-    expect(container.textContent).toMatch(/1-YO'NALISH/)
-    expect(container.textContent).toMatch(/1-MAVZU/)
+    expect(container.textContent).toMatch(/1-yo‘nalish/i)
+    expect(container.textContent).toMatch(/1-mavzu/i)
 
     // 1 ta mavzuda real progress bor -> faqat 1 ta progress bar ko'rinadi
     expect(container.querySelectorAll('.br-card-progress-track').length).toBe(1)
@@ -274,9 +274,9 @@ describe('TopicsPage Brilliant parity & multi-subject routing', () => {
 
     useSubjectStore.setState({ subjectId: 'rustili' })
     const { container } = render(<TopicsPage />)
-    expect(container.textContent).toMatch(/1-BLOK · 12 MAVZU/)
+    expect(container.textContent).toMatch(/1-blok, 12 mavzu/)
     expect(container.textContent).toMatch(/Fonetika va orfoepiya/)
     expect(container.textContent).toMatch(/Ь и Ъ/)
-    expect(container.textContent).not.toMatch(/1\.7-MAVZU\s+Ь И Ъ/)
+    expect(container.textContent).not.toMatch(/1\.7-mavzu\s+Ь И Ъ/i)
   })
 })

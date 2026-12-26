@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useState } from 'react'
-import { ShieldCheck, Zap, CalendarCheck2, Sparkles } from 'lucide-react'
+import { ShieldCheck, Zap, CalendarCheck2, Trophy } from 'lucide-react'
 import { Button } from './ui/button'
 import ModalShell from './ModalShell'
 import {
@@ -48,19 +48,19 @@ const LESSON_PRESETS: {
   uz: string
   ru: string
 }[] = [
-  { id: 'lesson-check',   trigger: 'kojiFlip', isLevel: false, skillCheckMastered: false, uz: '✅ Dars (Tanga)',   ru: '✅ Урок (Диск)' },
-  { id: 'level-gem',      trigger: 'kojiGem',  isLevel: true,  skillCheckMastered: false, uz: '💎 Daraja (Olmos)', ru: '💎 Уровень (Кристалл)' },
-  { id: 'skill-mastered', trigger: 'koji360',  isLevel: true,  skillCheckMastered: true,  uz: '🏅 Mahorat (Oltin)', ru: '🏅 Мастер (Золото)' },
-  { id: 'lesson-fail',    trigger: 'kojiFail', isLevel: false, skillCheckMastered: false, uz: '🔄 Yiqildi',        ru: '🔄 Не сдал' },
+  { id: 'lesson-check',   trigger: 'kojiFlip', isLevel: false, skillCheckMastered: false, uz: 'Dars (Tanga)',   ru: 'Урок (Диск)' },
+  { id: 'level-gem',      trigger: 'kojiGem',  isLevel: true,  skillCheckMastered: false, uz: 'Daraja (Olmos)', ru: 'Уровень (Кристалл)' },
+  { id: 'skill-mastered', trigger: 'koji360',  isLevel: true,  skillCheckMastered: true,  uz: 'Mahorat (Oltin)', ru: 'Мастер (Золото)' },
+  { id: 'lesson-fail',    trigger: 'kojiFail', isLevel: false, skillCheckMastered: false, uz: 'Yiqildi',        ru: 'Не сдал' },
 ]
 
 type ProgressMode = 'intro' | BrilliantProgressTrigger
 
 const PROGRESS_MODES: { id: ProgressMode; uz: string; ru: string }[] = [
-  { id: 'intro',        uz: '🚀 Kirish (Intro)', ru: '🚀 Старт (Intro)' },
-  { id: 'playMastered', uz: '🏆 100% A’lo',      ru: '🏆 100% Мастер' },
-  { id: 'playPassed',   uz: '✅ O‘tdi',          ru: '✅ Пройден' },
-  { id: 'playPoor',     uz: '🔄 Qayta urinish',  ru: '🔄 Повторить' },
+  { id: 'intro',        uz: 'Kirish',          ru: 'Старт' },
+  { id: 'playMastered', uz: '100% A’lo',       ru: '100% Мастер' },
+  { id: 'playPassed',   uz: 'O‘tdi',           ru: 'Пройден' },
+  { id: 'playPoor',     uz: 'Qayta urinish',   ru: 'Повторить' },
 ]
 
 const PROGRESS_COLORS: { id: number; hex: string; label: string }[] = [
@@ -109,22 +109,22 @@ const RATE_PRESETS: {
   engine: 'endstate' | 'extras'
   hasColor?: boolean
 }[] = [
-  { id: 'rate-app',          uz: '⭐ Baholash',      ru: '⭐ Оценка',      uzTitle: 'Ilova sizga yoqyaptimi?',       ruTitle: 'Нравится приложение?',        uzDesc: 'Sizning 5 yulduzli bahoingiz platformani har kuni yanada yaxshilashga yordam beradi.', ruDesc: 'Ваша оценка 5 звёзд помогает нам развивать платформу каждый день.', engine: 'endstate' },
-  { id: 'premium-lock',      uz: '🔒 Premium qulf',  ru: '🔒 Замок',       uzTitle: 'To‘liq imkoniyatlarni oching',   ruTitle: 'Откройте полный доступ',      uzDesc: 'Premium obuna bilan barcha cheklovlarni olib tashlang va tezroq o‘rganing.',         ruDesc: 'Снимите все ограничения с подпиской Premium и учитесь быстрее.', engine: 'endstate' },
-  { id: 'recommended-level', uz: '💎 Daraja',        ru: '💎 Уровень',     uzTitle: 'Tavsiya etilgan daraja!',       ruTitle: 'Рекомендуемый уровень!',      uzDesc: 'Biz siz uchun eng mos qiyinlik darajasini aniqladik.',                              ruDesc: 'Мы подобрали оптимальный уровень сложности специально для вас.', engine: 'endstate', hasColor: true },
-  { id: 'post-checkout',     uz: '🎉 Obuna',         ru: '🎉 Покупка',     uzTitle: 'Premium faollashdi!',           ruTitle: 'Premium активирован!',        uzDesc: 'Endi barcha kurslar, AI-tutor va mashqlar cheklovsiz ochiq.',                      ruDesc: 'Теперь все курсы, ИИ-тьютор и тренажёры доступны без ограничений.', engine: 'endstate' },
-  { id: 'review-mistakes',   uz: '🛠️ Xatolar',       ru: '🛠️ Ошибки',      uzTitle: 'Xatolarni tahlil qilamiz!',     ruTitle: 'Разберём ошибки!',            uzDesc: 'Qiyin savollarni qayta ko‘rib chiqish bilimingizni mustahkamlaydi.',                 ruDesc: 'Повторный разбор сложных вопросов закрепляет ваши знания.', engine: 'endstate', hasColor: true },
-  { id: 'review-complete',   uz: '✨ Toza natija',   ru: '✨ Без ошибок',  uzTitle: 'Barcha xatolar tozalandi!',     ruTitle: 'Все ошибки исправлены!',      uzDesc: 'Siz barcha murakkab savollarni muvaffaqiyatli yechib chiqdingiz.',                  ruDesc: 'Вы успешно проработали все сложные вопросы.', engine: 'endstate', hasColor: true },
-  { id: 'practice-nudge',    uz: '🏋️ Mashq',         ru: '🏋️ Тренировка',  uzTitle: 'Shaxsiy mashq vaqti!',          ruTitle: 'Время личной практики!',      uzDesc: 'Koji siz uchun zaif mavzular bo‘yicha maxsus mashq tayyorladi.',                     ruDesc: 'Коджи подготовил персональную подборку для закрепления слабых тем.', engine: 'extras' },
-  { id: 'assessment-intro',  uz: '🧭 Diagnostika',   ru: '🧭 Диагностика', uzTitle: 'Bilim darajasini tekshirish',   ruTitle: 'Оценка уровня знаний',        uzDesc: 'Qisqa sinov orqali hozirgi darajangizni aniq belgilab oling.',                       ruDesc: 'Определите свой текущий уровень с помощью короткой проверки.', engine: 'endstate', hasColor: true },
-  { id: 'warm-up',           uz: '🔥 Qizib olish',   ru: '🔥 Разминка',    uzTitle: 'Mashg‘ulotdan oldingi razminka', ruTitle: 'Быстрая разминка перед тестом', uzDesc: 'Asosiy imtihon oldidan tez va yengil savollar bilan tayyorlaning.',                ruDesc: 'Подготовьтесь к основному тесту на лёгких вопросах.', engine: 'endstate', hasColor: true },
-  { id: 'level-insertion',   uz: '🚀 Yangi bob',     ru: '🚀 Новый блок',  uzTitle: 'Yangi bosqich ochildi!',        ruTitle: 'Открыт новый уровень!',       uzDesc: 'Keyingi bobdagi barcha darslar va mashqlar endi siz uchun tayyor.',                 ruDesc: 'Все уроки и задания следующего уровня готовы для прохождения.', engine: 'endstate', hasColor: true },
-  { id: 'lcr-transition',    uz: '🔄 O‘tish',        ru: '🔄 Переход',     uzTitle: 'Keyingi bosqichga o‘tish',      ruTitle: 'Переход к проверке',          uzDesc: 'O‘zlashtirilgan bilimlarni amaliy mashqda sinab ko‘ramiz.',                         ruDesc: 'Закрепим изученный материал на практическом задании.', engine: 'endstate' },
-  { id: 'koji-entrance',     uz: '🤖 Koji kirish',   ru: '🤖 Приветствие', uzTitle: 'KIVVI bilan o‘rganing!',        ruTitle: 'Учитесь вместе с KIVVI!',     uzDesc: 'Har kunlik interaktiv darslar, sun’iy intellekt va aqlli takrorlash.',               ruDesc: 'Ежедневные интерактивные уроки, ИИ-тьютор и умное повторение.', engine: 'endstate' },
-  { id: 'league',            uz: '🏆 Liga',          ru: '🏆 Лига',        uzTitle: 'Haftalik Liga',                 ruTitle: 'Еженедельная лига',           uzDesc: 'Haftalik jadvalda yuqori ligalarga ko‘tariling!',                                   ruDesc: 'Поднимайтесь выше в еженельной таблице лидеров!', engine: 'extras', hasColor: true },
-  { id: 'icp-node',          uz: '👋 Davom tuguni',  ru: '👋 Узел курса',  uzTitle: 'Darsni davom ettiring!',        ruTitle: 'Продолжите курс!',            uzDesc: 'To‘xtagan joyingizdan interaktiv bosqichlarni davom ettiring.',                     ruDesc: 'Продолжите обучение с места, где остановились.', engine: 'endstate', hasColor: true },
-  { id: 'lightning-bolt',    uz: '⚡ Chaqmoq',       ru: '⚡ Молния',      uzTitle: 'Seriya quvvati!',               ruTitle: 'Энергия серии!',              uzDesc: 'Kunlik faolligingizning jonli chaqmoq animatsiyasi.',                                ruDesc: 'Живой разряд вашей ежедневной активности.', engine: 'endstate' },
-  { id: 'ondemand-node',     uz: '⭕ Tugun',         ru: '⭕ Узел',        uzTitle: 'Topshiriq tuguni bajarildi!',   ruTitle: 'Узел задания пройден!',       uzDesc: 'Kurs xaritasidagi har bir bosqich uchun Brilliant tugun animatsiyasi.',             ruDesc: 'Анимация завершения каждого узла на карте курса.', engine: 'extras', hasColor: true },
+  { id: 'rate-app',          uz: 'Baholash',       ru: 'Оценка',       uzTitle: 'Ilova sizga yoqyaptimi?',       ruTitle: 'Нравится приложение?',        uzDesc: 'Sizning 5 yulduzli bahoingiz platformani har kuni yanada yaxshilashga yordam beradi.', ruDesc: 'Ваша оценка 5 звёзд помогает нам развивать платформу каждый день.', engine: 'endstate' },
+  { id: 'premium-lock',      uz: 'Premium qulf',   ru: 'Замок',        uzTitle: 'To‘liq imkoniyatlarni oching',   ruTitle: 'Откройте полный доступ',      uzDesc: 'Premium obuna bilan barcha cheklovlarni olib tashlang va tezroq o‘rganing.',         ruDesc: 'Снимите все ограничения с подпиской Premium и учитесь быстрее.', engine: 'endstate' },
+  { id: 'recommended-level', uz: 'Daraja',         ru: 'Уровень',      uzTitle: 'Tavsiya etilgan daraja!',       ruTitle: 'Рекомендуемый уровень!',      uzDesc: 'Biz siz uchun eng mos qiyinlik darajasini aniqladik.',                              ruDesc: 'Мы подобрали оптимальный уровень сложности специально для вас.', engine: 'endstate', hasColor: true },
+  { id: 'post-checkout',     uz: 'Obuna',          ru: 'Покупка',      uzTitle: 'Premium faollashdi!',           ruTitle: 'Premium активирован!',        uzDesc: 'Endi barcha kurslar, AI-tutor va mashqlar cheklovsiz ochiq.',                      ruDesc: 'Теперь все курсы, ИИ-тьютор и тренажёры доступны без ограничений.', engine: 'endstate' },
+  { id: 'review-mistakes',   uz: 'Xatolar',        ru: 'Ошибки',       uzTitle: 'Xatolarni tahlil qilamiz!',     ruTitle: 'Разберём ошибки!',            uzDesc: 'Qiyin savollarni qayta ko‘rib chiqish bilimingizni mustahkamlaydi.',                 ruDesc: 'Повторный разбор сложных вопросов закрепляет ваши знания.', engine: 'endstate', hasColor: true },
+  { id: 'review-complete',   uz: 'Toza natija',    ru: 'Без ошибок',   uzTitle: 'Barcha xatolar tozalandi!',     ruTitle: 'Все ошибки исправлены!',      uzDesc: 'Siz barcha murakkab savollarni muvaffaqiyatli yechib chiqdingiz.',                  ruDesc: 'Вы успешно проработали все сложные вопросы.', engine: 'endstate', hasColor: true },
+  { id: 'practice-nudge',    uz: 'Mashq',          ru: 'Тренировка',   uzTitle: 'Shaxsiy mashq vaqti!',          ruTitle: 'Время личной практики!',      uzDesc: 'Koji siz uchun zaif mavzular bo‘yicha maxsus mashq tayyorladi.',                     ruDesc: 'Коджи подготовил персональную подборку для закрепления слабых тем.', engine: 'extras' },
+  { id: 'assessment-intro',  uz: 'Diagnostika',    ru: 'Диагностика',  uzTitle: 'Bilim darajasini tekshirish',   ruTitle: 'Оценка уровня знаний',        uzDesc: 'Qisqa sinov orqali hozirgi darajangizni aniq belgilab oling.',                       ruDesc: 'Определите свой текущий уровень с помощью короткой проверки.', engine: 'endstate', hasColor: true },
+  { id: 'warm-up',           uz: 'Qizib olish',    ru: 'Разминка',     uzTitle: 'Mashg‘ulotdan oldingi razminka', ruTitle: 'Быстрая разминка перед тестом', uzDesc: 'Asosiy imtihon oldidan tez va yengil savollar bilan tayyorlaning.',                ruDesc: 'Подготовьтесь к основному тесту на лёгких вопросах.', engine: 'endstate', hasColor: true },
+  { id: 'level-insertion',   uz: 'Yangi bob',      ru: 'Новый блок',   uzTitle: 'Yangi bosqich ochildi!',        ruTitle: 'Открыт новый уровень!',       uzDesc: 'Keyingi bobdagi barcha darslar va mashqlar endi siz uchun tayyor.',                 ruDesc: 'Все уроки и задания следующего уровня готовы для прохождения.', engine: 'endstate', hasColor: true },
+  { id: 'lcr-transition',    uz: 'O‘tish',         ru: 'Переход',      uzTitle: 'Keyingi bosqichga o‘tish',      ruTitle: 'Переход к проверке',          uzDesc: 'O‘zlashtirilgan bilimlarni amaliy mashqda sinab ko‘ramiz.',                         ruDesc: 'Закрепим изученный материал на практическом задании.', engine: 'endstate' },
+  { id: 'koji-entrance',     uz: 'Koji kirish',    ru: 'Приветствие',  uzTitle: 'KIVVI bilan o‘rganing!',        ruTitle: 'Учитесь вместе с KIVVI!',     uzDesc: 'Har kunlik interaktiv darslar, sun’iy intellekt va aqlli takrorlash.',               ruDesc: 'Ежедневные интерактивные уроки, ИИ-тьютор и умное повторение.', engine: 'endstate' },
+  { id: 'league',            uz: 'Liga',           ru: 'Лига',         uzTitle: 'Haftalik Liga',                 ruTitle: 'Еженедельная лига',           uzDesc: 'Haftalik jadvalda yuqori ligalarga ko‘tariling!',                                   ruDesc: 'Поднимайтесь выше в еженельной таблице лидеров!', engine: 'extras', hasColor: true },
+  { id: 'icp-node',          uz: 'Davom tuguni',   ru: 'Узел курса',   uzTitle: 'Darsni davom ettiring!',        ruTitle: 'Продолжите курс!',            uzDesc: 'To‘xtagan joyingizdan interaktiv bosqichlarni davom ettiring.',                     ruDesc: 'Продолжите обучение с места, где остановились.', engine: 'endstate', hasColor: true },
+  { id: 'lightning-bolt',    uz: 'Chaqmoq',        ru: 'Молния',       uzTitle: 'Seriya quvvati!',               ruTitle: 'Энергия серии!',              uzDesc: 'Kunlik faolligingizning jonli chaqmoq animatsiyasi.',                                ruDesc: 'Живой разряд вашей ежедневной активности.', engine: 'endstate' },
+  { id: 'ondemand-node',     uz: 'Tugun',          ru: 'Узел',         uzTitle: 'Topshiriq tuguni bajarildi!',   ruTitle: 'Узел задания пройден!',       uzDesc: 'Kurs xaritasidagi har bir bosqich uchun Brilliant tugun animatsiyasi.',             ruDesc: 'Анимация завершения каждого узла на карте курса.', engine: 'extras', hasColor: true },
 ]
 
 export const BrilliantStreakModal = memo(function BrilliantStreakModal({
@@ -570,7 +570,7 @@ export const BrilliantStreakModal = memo(function BrilliantStreakModal({
                     nonce={riveNonce}
                     label="Brilliant Special Extra"
                     className="mt-[2.5vh] aspect-square w-full max-w-[260px] sm:max-w-[290px] shrink-0"
-                    fallback={<Sparkles size={72} className="text-pwarning" />}
+                    fallback={<Trophy size={72} className="text-pwarning" />}
                   />
                 ) : (
                   <BrilliantEndstateRive
@@ -586,7 +586,7 @@ export const BrilliantStreakModal = memo(function BrilliantStreakModal({
                     onRiveEvent={handleRiveEvent}
                     label="Brilliant Special Endstate"
                     className="mt-[2.5vh] aspect-square w-full max-w-[260px] sm:max-w-[290px] shrink-0"
-                    fallback={<Sparkles size={72} className="text-pwarning" />}
+                    fallback={<Trophy size={72} className="text-pwarning" />}
                   />
                 )}
 
@@ -596,7 +596,7 @@ export const BrilliantStreakModal = memo(function BrilliantStreakModal({
                     className="font-display text-[22px] sm:text-[25px] font-extrabold leading-tight tracking-tight text-pfg"
                   >
                     {ratePreset === 'league'
-                      ? isRu ? `Лига · Уровень ${(progressColor % 10) + 1}` : `Liga · ${(progressColor % 10) + 1}-daraja`
+                      ? isRu ? `Лига — Уровень ${(progressColor % 10) + 1}` : `Liga — ${(progressColor % 10) + 1}-daraja`
                       : isRu ? activeMeta.ruTitle : activeMeta.uzTitle}
                   </h1>
 

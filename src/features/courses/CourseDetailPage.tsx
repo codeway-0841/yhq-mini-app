@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom'
 import {
   Award,
   Check,
-  CheckCircle2,
   ChevronDown,
   Clock,
   Crown,
@@ -12,8 +11,8 @@ import {
   Lock,
   Play,
   PlayCircle,
+  Puzzle,
   Radio,
-  Sparkles,
 } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
@@ -274,9 +273,23 @@ export default function CourseDetailPage() {
 
       <div className={`mx-auto max-w-2xl px-4 pt-2 ${showStickyBuyBar ? 'pb-28' : 'pb-12'}`}>
         {loading && (
-          <div className="space-y-4">
-            <div className="h-52 animate-pulse rounded-2xl bg-psurface" />
-            <div className="h-44 animate-pulse rounded-2xl bg-psurface" />
+          <div className="space-y-4 animate-pulse">
+            <div className="rounded-2xl bg-pcard p-4 space-y-4">
+              <div className="flex items-start gap-3.5">
+                <div className="aspect-video w-24 shrink-0 rounded-xl bg-psurface sm:w-32" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-3 w-28 rounded bg-psurface" />
+                  <div className="h-5 w-4/5 rounded bg-psurface" />
+                </div>
+              </div>
+              <div className="h-12 w-full rounded-xl bg-psurface" />
+              <div className="h-12 w-full rounded-full bg-psurface" />
+            </div>
+            <div className="rounded-2xl bg-pcard p-4 space-y-2.5">
+              <div className="h-4 w-36 rounded bg-psurface" />
+              <div className="h-12 w-full rounded-xl bg-psurface" />
+              <div className="h-12 w-full rounded-xl bg-psurface" />
+            </div>
           </div>
         )}
 
@@ -308,13 +321,9 @@ export default function CourseDetailPage() {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-pmuted">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--p-success-rgb)/0.15)] px-2 py-0.5 text-psuccess">
-                        <CheckCircle2 size={11} />
-                        {course.accessMode === 'free' ? (ru ? 'Бесплатно' : 'Bepul') : (ru ? 'Открыт' : 'Ochilgan')}
-                      </span>
-                      <span>· {totalLessons} {ru ? 'уроков' : 'ta dars'}</span>
-                      {totalDurationSec > 0 && <span>· {formatDuration(totalDurationSec, ru)}</span>}
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-pmuted">
+                      <span>{totalLessons} {ru ? 'уроков' : 'ta dars'}</span>
+                      {totalDurationSec > 0 && <span>{formatDuration(totalDurationSec, ru)}</span>}
                     </div>
                     <h1 className="mt-1.5 text-base font-extrabold leading-snug text-pfg sm:text-lg">
                       {title}
@@ -431,8 +440,8 @@ export default function CourseDetailPage() {
                         }}
                       >
                         {ru
-                          ? `Открыть курс · ${course.priceUzs.toLocaleString('uz-UZ')} сум`
-                          : `Kursni ochish · ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
+                          ? `Открыть курс — ${course.priceUzs.toLocaleString('uz-UZ')} сум`
+                          : `Kursni ochish — ${course.priceUzs.toLocaleString('uz-UZ')} so‘m`}
                       </Button>
                     )}
 
@@ -458,9 +467,10 @@ export default function CourseDetailPage() {
                 <h2 className="text-sm font-extrabold text-pfg">
                   {ru ? 'Программа курса' : 'Kurs tarkibi'}
                 </h2>
-                <span className="text-xs font-semibold text-pmuted">
-                  {course.modules.length} {ru ? 'разделов' : 'bo‘lim'} · {totalLessons} {ru ? 'уроков' : 'dars'}
-                </span>
+                <div className="flex items-center gap-3 text-xs font-semibold text-pmuted">
+                  <span>{course.modules.length} {ru ? 'разделов' : 'bo‘lim'}</span>
+                  <span>{totalLessons} {ru ? 'уроков' : 'dars'}</span>
+                </div>
               </div>
 
               {course.modules.map((mod, modIdx) => {
@@ -506,7 +516,7 @@ export default function CourseDetailPage() {
 
                           const TypeIcon =
                             lesson.lessonType === 'interactive'
-                              ? Sparkles
+                              ? Puzzle
                               : lesson.lessonType === 'quiz'
                                 ? FileQuestion
                                 : lesson.lessonType === 'live_replay'
@@ -540,7 +550,7 @@ export default function CourseDetailPage() {
                                 ) : !unlocked ? (
                                   <Lock size={13} />
                                 ) : (
-                                  String(stepNum).padStart(2, '0')
+                                  stepNum
                                 )}
                               </span>
 
@@ -554,7 +564,7 @@ export default function CourseDetailPage() {
                                     {lessonTypeLabel(lesson.lessonType, ru)}
                                   </span>
                                   {lesson.durationSec > 0 && (
-                                    <span>· {formatDuration(lesson.durationSec, ru)}</span>
+                                    <span>{formatDuration(lesson.durationSec, ru)}</span>
                                   )}
                                   {lesson.isFreePreview && !isCourseUnlocked && (
                                     <span className="rounded-full bg-[rgb(var(--p-success-rgb)/0.15)] px-2 py-0.5 text-[10px] font-bold text-psuccess">
