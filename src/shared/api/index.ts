@@ -64,6 +64,15 @@ export class ApiError extends Error {
  * Timeout signal compatible with older Telegram WebViews
  * (AbortSignal.timeout is not available everywhere).
  */
+function createTimeoutController(timeoutMs: number) {
+  const controller = new AbortController()
+  const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs)
+  return {
+    signal: controller.signal,
+    clear: () => globalThis.clearTimeout(timer),
+  }
+}
+
 async function request<T>(
   method: string,
   path: string,
@@ -91,17 +100,17 @@ async function request<T>(
     sentInitData = true
   }
 
-  const signal = AbortSignal.timeout(timeoutMs)
+  const timeout = createTimeoutController(timeoutMs)
   let res: Response
   try {
     res = await fetch(`${config.apiBaseUrl}${path}`, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
-      signal,
+      signal: timeout.signal,
     })
   } catch (err: any) {
-    if (signal.aborted) {
+    if (timeout.signal.aborted) {
       throw new ApiError(
         408,
         `So'rov vaqti tugadi (${Math.round(timeoutMs / 1000)} soniya). Iltimos, qayta urinib ko'ring.`,
@@ -109,6 +118,8 @@ async function request<T>(
       )
     }
     throw err
+  } finally {
+    timeout.clear()
   }
   if (!res.ok) {
     const text = await res.text().catch(() => res.statusText)
@@ -159,12 +170,12 @@ async function request<T>(
  * post-answer gate'li — unga credential KERAK).
  */
 async function requestPublic<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T> {
-  const signal = AbortSignal.timeout(timeoutMs)
+  const timeout = createTimeoutController(timeoutMs)
   let res: Response
   try {
-    res = await fetch(`${config.apiBaseUrl}${path}`, { signal })
+    res = await fetch(`${config.apiBaseUrl}${path}`, { signal: timeout.signal })
   } catch (err) {
-    if (signal.aborted) {
+    if (timeout.signal.aborted) {
       throw new ApiError(
         408,
         `So'rov vaqti tugadi (${Math.round(timeoutMs / 1000)} soniya). Iltimos, qayta urinib ko'ring.`,
@@ -172,6 +183,8 @@ async function requestPublic<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T
       )
     }
     throw err
+  } finally {
+    timeout.clear()
   }
   if (!res.ok) {
     const text = await res.text().catch(() => res.statusText)

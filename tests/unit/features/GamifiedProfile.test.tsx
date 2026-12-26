@@ -62,7 +62,7 @@ describe('Gamified Profile Components', () => {
     expect(screen.getByText(tt('viewAll'))).toBeTruthy()
 
     fireEvent.click(screen.getByText(tt('viewAll')))
-    expect(onOpenAll).toHaveBeenCalledWith('milestone')
+    expect(onOpenAll).toHaveBeenCalledWith('all')
   })
 
   it('MyCoursesSection mavjud fanlarni render qiladi', () => {

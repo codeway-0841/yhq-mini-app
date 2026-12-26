@@ -124,7 +124,7 @@ describe('CoursesCatalogPage & CourseDetailPage', () => {
 
     await waitFor(() => {
       expect(screen.getByText('100%')).toBeInTheDocument()
-      expect(screen.getByRole('button', { name: 'Sertifikat olish' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Sertifikatni olish' })).toBeInTheDocument()
     })
   })
 

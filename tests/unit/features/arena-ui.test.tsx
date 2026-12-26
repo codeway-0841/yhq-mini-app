@@ -1,4 +1,5 @@
 import React from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { IdleScreen } from '../../../src/features/octagon/components/IdleScreen'
@@ -20,20 +21,20 @@ const props = { tt, user: null, language: 'uz' as const, connFailed: false, onFi
 describe('Arena entry flow', () => {
   it('shows a single connection message with a working retry action', () => {
     const onRetry = vi.fn()
-    render(<><DuelBanners toastMsg="WebSocket connection error" conn="failed" phase="idle" oppWait={null} onRetry={onRetry} /><IdleScreen {...props} connFailed connection="failed" /></>)
+    render(<MemoryRouter><DuelBanners toastMsg="WebSocket connection error" conn="failed" phase="idle" oppWait={null} onRetry={onRetry} /><IdleScreen {...props} connFailed connection="failed" /></MemoryRouter>)
     expect(screen.getAllByText('Aloqa uzildi')).toHaveLength(1)
     expect(screen.queryByText(/Internet aloqasini/)).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Qayta urinish' }))
     expect(onRetry).toHaveBeenCalledTimes(1)
   })
   it('shows connecting instead of a misleading zero online count and disables matchmaking', () => {
-    render(<IdleScreen {...props} connection="connecting" />)
+    render(<MemoryRouter><IdleScreen {...props} connection="connecting" /></MemoryRouter>)
     expect(screen.getByRole('status').textContent).toContain('Ulanmoqda')
     expect((screen.getByRole('button', { name: tt('findOpponent') }) as HTMLButtonElement).disabled).toBe(true)
   })
   it('creates a room through the server callback without exposing a made-up PIN', () => {
     const onCreateRoom = vi.fn()
-    render(<IdleScreen {...props} onCreateRoom={onCreateRoom} connection="open" />)
+    render(<MemoryRouter><IdleScreen {...props} onCreateRoom={onCreateRoom} connection="open" /></MemoryRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Do‘st bilan/ }))
     expect(screen.queryByText(/\d{3} \d{3}/)).toBeNull()
     const buttons = screen.getAllByRole('button', { name: tt('tabCreateRoom') })
@@ -41,7 +42,7 @@ describe('Arena entry flow', () => {
     expect(onCreateRoom).toHaveBeenCalledTimes(1)
   })
   it('keeps room creation disabled while disconnected', () => {
-    render(<IdleScreen {...props} connFailed connection="failed" />)
+    render(<MemoryRouter><IdleScreen {...props} connFailed connection="failed" /></MemoryRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Do‘st bilan/ }))
     const buttons = screen.getAllByRole('button', { name: tt('tabCreateRoom') })
     expect((buttons[buttons.length - 1] as HTMLButtonElement).disabled).toBe(true)
