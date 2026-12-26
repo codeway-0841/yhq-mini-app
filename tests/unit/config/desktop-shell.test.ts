@@ -160,10 +160,10 @@ describe('Desktop App Shell (production, sidebar + responsive container)', () =>
     expect(read('features/admin/AdminPage.tsx')).toContain('lg:max-w-2xl')
   })
 
-  it('batch-6: Onboarding desktop split + var-rang opacity fix (onboarding/login)', () => {
+  it('batch-6: Onboarding desktop 1:1 centered shell + var-rang opacity fix (onboarding/login)', () => {
     const ob = read('features/onboarding/Onboarding.tsx')
-    // Desktop: brend panel + qadam ustuni (2 ustunli split)
-    expect(ob).toContain('lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]')
+    // Desktop: Brilliant.org /welcome/ 1:1 markazlashgan 4-ustunli sahna
+    expect(ob).toContain('md:grid-cols-4')
     expect(ob).not.toContain('bg-pprimary/10')
     expect(ob).not.toContain('bg-pprimary/15')
     const login = read('features/auth/LoginPage.tsx')

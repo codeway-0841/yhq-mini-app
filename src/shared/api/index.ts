@@ -1343,6 +1343,12 @@ export const api = {
       participants: { identity: string; name: string; audioTracks: number; audioMuted: boolean; videoTracks: number; joinedAt: string }[]
     }>('GET', `/live/rooms/${id}/cloud-health`),
 
+  // ── Onboarding Profile (Brilliant 1:1 Welcome) ──────────────────────────
+  getOnboardingProfile: (userId: string) =>
+    request<OnboardingProfileResponse>('GET', `/users/${encodeURIComponent(userId)}/onboarding`),
+  saveOnboardingProfile: (userId: string, data: OnboardingProfileInput) =>
+    request<OnboardingProfileSaveResponse>('PUT', `/users/${encodeURIComponent(userId)}/onboarding`, data),
+
   // ── Reviews ─────────────────────────────────────────────────────────────
   getReviews: (params?: { subjectId?: string; rating?: number; limit?: number; offset?: number }) => {
     const qs = new URLSearchParams()
@@ -1741,6 +1747,32 @@ export interface TournamentSeason {
 
 export type CourseAccessMode = 'free' | 'pro' | 'paid' | 'pro_or_paid'
 export type CourseLessonType = 'video' | 'interactive' | 'quiz' | 'live_replay'
+
+export interface OnboardingProfileInput {
+  subject: string
+  motivation: string
+  voiceStyle: 'melodic' | 'deep'
+  voiceEnabled: boolean
+  age: number | null
+  level: string
+  customGoal: string
+  diagnostics: Record<string, 'no' | 'maybe' | 'yes'>
+}
+
+export interface OnboardingProfileRecord extends OnboardingProfileInput {
+  recommendedLevel: 'beginner' | 'intermediate' | 'advanced'
+}
+
+export interface OnboardingProfileResponse {
+  profile: OnboardingProfileRecord | null
+  completedAt: string | null
+}
+
+export interface OnboardingProfileSaveResponse {
+  ok: true
+  profile: OnboardingProfileRecord
+  completedAt: string
+}
 
 export interface CourseSummaryItem {
   id: number

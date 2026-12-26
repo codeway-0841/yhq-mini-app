@@ -21,6 +21,18 @@ export const themeEnum    = pgEnum('theme',       ['dark', 'light', 'system'])
 export const LEAGUE_ORDER = ['bronze', 'silver', 'gold', 'platinum'] as const
 export type League = typeof LEAGUE_ORDER[number]
 
+export interface OnboardingProfileRecord {
+  subject: string
+  motivation: string
+  voiceStyle: 'melodic' | 'deep'
+  voiceEnabled: boolean
+  age: number | null
+  level: string
+  customGoal: string
+  diagnostics: Record<string, 'no' | 'maybe' | 'yes'>
+  recommendedLevel: 'beginner' | 'intermediate' | 'advanced'
+}
+
 export const users = pgTable('users', {
   /** Canonical user id (text): Telegram userlar uchun Telegram id raqam-string
    *  ('12345...'), telefon+parol akkauntlari uchun 'p_<digits>' ('p_998901234567'),
@@ -54,6 +66,9 @@ export const users = pgTable('users', {
   avatarWebp: text('avatar_webp'),
   /** Cloudflare R2 image key reference (storage pipeline) */
   avatarKey: text('avatar_key'),
+  /** Shaxsiylashtirilgan onboarding profili (Brilliant 1:1 welcome oqimi) */
+  onboardingProfile: jsonb('onboarding_profile').$type<OnboardingProfileRecord | null>(),
+  onboardingCompletedAt: timestamp('onboarding_completed_at'),
   /** Security tracking */
   failedLoginAttempts: integer('failed_login_attempts').default(0).notNull(),
   lockedUntil: timestamp('locked_until'),

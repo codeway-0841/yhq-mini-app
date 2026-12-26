@@ -10,7 +10,7 @@ import { z }                      from 'zod'
 import { usersRepository, referralsRepository, type SlimUserRow } from './users.repository'
 import { REFERRAL_REWARD_DAYS, REFERRAL_MAX_REWARDED } from './referral.constants'
 import { parseUserId }            from '../../utils/parse'
-import { users, progress, userSettings } from '../../schema'
+import { users, progress, userSettings, type OnboardingProfileRecord } from '../../schema'
 
 type UserRow = typeof users.$inferSelect
 
@@ -43,6 +43,7 @@ export function toApiUser(row: UserRow | SlimUserRow, economy: { coins: number; 
     coins:      economy.coins,
     ownedItems: economy.ownedItems,
     avatarFrame: row.avatarFrame ?? null,
+    onboardingCompleted: Boolean(row.onboardingCompletedAt),
   }
 }
 
@@ -117,6 +118,32 @@ export const PhoneSchema = z.object({
  *  JPEG — WebP codec'i yo'q eski WebView'lar uchun client fallback.
  *  Base64 ~1.37x: ~68KB hajm uchun 100k belgi yetarli. */
 export const AVATAR_DATA_URL_RE = /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/
+export const OnboardingProfileSchema = z.object({
+  subject:      z.string().trim().min(1).max(32),
+  motivation:   z.string().trim().min(1).max(32),
+  voiceStyle:   z.enum(['melodic', 'deep']).default('melodic'),
+  voiceEnabled: z.boolean().default(true),
+  age:          z.number().int().min(5).max(120).nullable().default(null),
+  level:        z.string().trim().min(1).max(32),
+  customGoal:   z.string().trim().max(300).default(''),
+  diagnostics:  z.record(z.string().max(32), z.enum(['no', 'maybe', 'yes'])).default({}),
+})
+export type OnboardingProfileInput = z.infer<typeof OnboardingProfileSchema>
+
+export function computeRecommendedLevel(
+  level: string,
+  diagnostics: Record<string, 'no' | 'maybe' | 'yes'>,
+): 'beginner' | 'intermediate' | 'advanced' {
+  const answers = Object.values(diagnostics)
+  const score = answers.reduce((acc, v) => acc + (v === 'yes' ? 2 : v === 'maybe' ? 1 : 0), 0)
+  const isTopLevel = level === 'calculus' || level === 'cs_advanced'
+  const isMidHighLevel = level === 'algebra' || level === 'cs_algorithms'
+  const isEntryLevel = level === 'arithmetic' || level === 'cs_beginner'
+  if (isTopLevel || (isMidHighLevel && score >= 5)) return 'advanced'
+  if (isEntryLevel || score <= 1) return 'beginner'
+  return 'intermediate'
+}
+
 export const DeleteAccountSchema = z.object({
   confirm: z.literal('DELETE'),
 })
@@ -255,6 +282,34 @@ export const usersService = {
     }
     if (!(await usersRepository.findById(userId))) throw new AppError(404, 'User not found')
     return { granted: false, reason: 'already_used', days: 0 }
+  },
+
+  /** Onboarding profilini saqlash va darajani hisoblash. */
+  async saveOnboardingProfile(userId: string, input: OnboardingProfileInput) {
+    const record: OnboardingProfileRecord = {
+      subject: input.subject,
+      motivation: input.motivation,
+      voiceStyle: input.voiceStyle,
+      voiceEnabled: input.voiceEnabled,
+      age: input.age,
+      level: input.level,
+      customGoal: input.customGoal,
+      diagnostics: input.diagnostics,
+      recommendedLevel: computeRecommendedLevel(input.level, input.diagnostics),
+    }
+    const saved = await usersRepository.saveOnboardingProfile(userId, record)
+    if (!saved) throw new AppError(404, 'User not found')
+    return saved
+  },
+
+  /** Saqlangan onboarding profilini o'qish. */
+  async getOnboardingProfile(userId: string) {
+    const user = await usersRepository.findById(userId)
+    if (!user) throw new AppError(404, 'User not found')
+    return {
+      profile: user.onboardingProfile ?? null,
+      completedAt: user.onboardingCompletedAt ?? null,
+    }
   },
 
   /** Foydalanuvchi hisobini o'chirish (in-app account deletion). */

@@ -16,6 +16,7 @@ import {
   payments,
   liveRooms,
   auditLogs,
+  type OnboardingProfileRecord,
 } from '../../schema'
 import { REFERRAL_REWARD_DAYS, REFERRAL_MAX_REWARDED } from './referral.constants'
 
@@ -258,6 +259,8 @@ export const usersRepository = {
       isTeacher:            users.isTeacher,
       avatarFrame:          users.avatarFrame,
       avatarKey:            users.avatarKey,
+      onboardingProfile:    users.onboardingProfile,
+      onboardingCompletedAt: users.onboardingCompletedAt,
       hasAvatar:            sql<boolean>`(${users.avatarWebp} IS NOT NULL)`,
       failedLoginAttempts:  users.failedLoginAttempts,
       lockedUntil:          users.lockedUntil,
@@ -279,6 +282,30 @@ export const usersRepository = {
       .where(eq(users.id, id))
       .returning({ id: users.id })
     return rows.length > 0
+  },
+
+  /** Shaxsiylashtirilgan onboarding profilini saqlash (idempotent). */
+  async saveOnboardingProfile(
+    userId: string,
+    profile: OnboardingProfileRecord,
+  ): Promise<{ profile: OnboardingProfileRecord; completedAt: Date } | null> {
+    const now = new Date()
+    const [row] = await db.update(users)
+      .set({
+        onboardingProfile: profile,
+        onboardingCompletedAt: sql`COALESCE(${users.onboardingCompletedAt}, ${now})`,
+        updatedAt: now,
+      })
+      .where(eq(users.id, userId))
+      .returning({
+        onboardingProfile: users.onboardingProfile,
+        onboardingCompletedAt: users.onboardingCompletedAt,
+      })
+    if (!row || !row.onboardingProfile) return null
+    return {
+      profile: row.onboardingProfile,
+      completedAt: row.onboardingCompletedAt ?? now,
+    }
   },
 
   /** Qo'lda yuklangan avatar (Cloudflare CDN URL yoki legacy data URL) — r2 key bilan */

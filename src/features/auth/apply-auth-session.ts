@@ -5,6 +5,7 @@ import { ensureAccountOwner } from '../../shared/store/account'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useQuestionsStore } from '../../shared/store/useQuestionsStore'
 import { flushOutbox } from '../../shared/lib/outbox'
+import { syncOnboardingProfile } from '../onboarding'
 
 /**
  * Kirish / ro'yxatdan o'tish / ulash muvaffaqiyatining YAGONA hydrate yo'li.
@@ -25,6 +26,7 @@ export function applyAuthSession(data: AuthResponse): void {
     void useQuestionsStore.getState().load(data.settings.language).catch(() => {})
   }
   void flushOutbox(data.user.id)
+  void syncOnboardingProfile(data.user.id)
 
   if (typeof window !== 'undefined') {
     const h = window.location.hash

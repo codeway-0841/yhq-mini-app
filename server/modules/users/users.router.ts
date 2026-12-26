@@ -11,7 +11,7 @@ import { requireSelf }                               from '../../middleware/auth
 import { dbRateLimit }                               from '../../middleware/db-rate-limiter'
 import { identityKey } from '../../middleware/rate-limiter'
 import { parseUserId }                               from '../../utils/parse'
-import { usersService, InitInputSchema, PhoneSchema, AvatarUploadSchema, DeleteAccountSchema, AVATAR_DATA_URL_RE, toApiUser, toApiProgress, toApiSettings } from './users.service'
+import { usersService, InitInputSchema, PhoneSchema, AvatarUploadSchema, DeleteAccountSchema, OnboardingProfileSchema, AVATAR_DATA_URL_RE, toApiUser, toApiProgress, toApiSettings } from './users.service'
 import { issueSession } from '../auth/session-issuer'
 import { referralsRepository }                       from './users.repository'
 import { REFERRAL_REWARD_DAYS, REFERRAL_MAX_REWARDED } from './referral.constants'
@@ -199,6 +199,34 @@ router.put(
     const { image } = req.body as z.infer<typeof AvatarUploadSchema>
     const result = await usersService.updateAvatar(uid, image)
     res.json({ ok: true, ...result })
+  }),
+)
+
+// GET /api/users/:userId/onboarding — shaxsiylashtirilgan onboarding profili
+router.get(
+  '/users/:userId/onboarding',
+  wrap(async (req, res) => {
+    const uid = parseUserId(req.params['userId'])
+    if (!uid) throw new AppError(400, 'Invalid userId')
+    const data = await usersService.getOnboardingProfile(uid)
+    res.set('Cache-Control', 'private, no-store')
+    res.json(data)
+  }),
+)
+
+// PUT /api/users/:userId/onboarding — welcome oqimi javoblarini saqlash
+router.put(
+  '/users/:userId/onboarding',
+  validate({ body: OnboardingProfileSchema }),
+  wrap(async (req, res) => {
+    const uid = parseUserId(req.params['userId'])
+    if (!uid) throw new AppError(400, 'Invalid userId')
+    const saved = await usersService.saveOnboardingProfile(
+      uid,
+      req.body as z.infer<typeof OnboardingProfileSchema>,
+    )
+    res.set('Cache-Control', 'private, no-store')
+    res.json({ ok: true, ...saved })
   }),
 )
 
