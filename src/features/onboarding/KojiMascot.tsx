@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Rive } from '@rive-app/webgl2-course'
 import {
   getBrilliantBuffer,
@@ -58,6 +58,27 @@ export function preloadOnboardingRive(): void {
   }
 }
 
+/** Instant zero-latency Koji vector placeholder shown only until WebGL Rive first frame is ready */
+function KojiInstantFallback() {
+  return (
+    <svg viewBox="0 0 80 80" className="size-3/4 max-h-28 max-w-28" aria-hidden="true">
+      <defs>
+        <linearGradient id="kojiFallbackGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+          <stop offset="0%" stopColor="#1ED760" />
+          <stop offset="62%" stopColor="#4ADE80" />
+          <stop offset="100%" stopColor="#BEF264" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M40 10 C47 10, 51 20, 58 23 C65 26, 70 32, 70 40 C70 48, 65 54, 58 57 C51 60, 47 70, 40 70 C33 70, 29 60, 22 57 C15 54, 10 48, 10 40 C10 32, 15 26, 22 23 C29 20, 33 10, 40 10 Z"
+        fill="url(#kojiFallbackGrad)"
+      />
+      <rect x="28" y="30" width="24" height="19" rx="6" fill="#FFFFFF" />
+      <rect x="36" y="36" width="9" height="11" rx="1.5" fill="#09090B" />
+    </svg>
+  )
+}
+
 /**
  * Brilliant.org /welcome/ 1:1 Rive stage:
  * - `welcome` / `tutor` / `peek` / `voice_active` / `goal` / `celebrate`:
@@ -75,6 +96,7 @@ export function KojiMascot({
 }: KojiMascotProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const vmInstanceRef = useRef<RiveVmInstance | null>(null)
+  const [riveReady, setRiveReady] = useState(false)
   const talkingRef = useRef(talking)
   const modeRef = useRef(mode)
   const subjectRef = useRef(subject)
@@ -88,6 +110,7 @@ export function KojiMascot({
     if (isJsdom) return
     const canvas = canvasRef.current
     if (!canvas) return
+    setRiveReady(false)
 
     const cfg =
       stageKind === 'assessment_intro'
@@ -139,6 +162,7 @@ export function KojiMascot({
           onLoad: () => {
             if (disposed || !rive) return
             resize()
+            setRiveReady(true)
 
             try {
               const vm = rive.viewModelByName(cfg.viewModel) ?? rive.defaultViewModel?.()
@@ -164,6 +188,7 @@ export function KojiMascot({
                 } catch { /* optional */ }
 
                 rafId = requestAnimationFrame(() => {
+                  resize()
                   rafId = requestAnimationFrame(() => {
                     if (disposed) return
                     try { inst.trigger?.('playAssessmentIntro')?.trigger() } catch { /* optional */ }
@@ -171,6 +196,7 @@ export function KojiMascot({
                 })
               } else {
                 rafId = requestAnimationFrame(() => {
+                  resize()
                   rafId = requestAnimationFrame(() => {
                     if (disposed) return
                     try {
@@ -195,6 +221,9 @@ export function KojiMascot({
               // fallback to default autoplay
             }
           },
+          onLoadError: () => {
+            if (!disposed) setRiveReady(false)
+          },
         })
 
         if (typeof ResizeObserver !== 'undefined') {
@@ -202,7 +231,9 @@ export function KojiMascot({
           observer.observe(canvas)
         }
       })
-      .catch(() => undefined)
+      .catch(() => {
+        if (!disposed) setRiveReady(false)
+      })
 
     return () => {
       disposed = true
@@ -247,7 +278,16 @@ export function KojiMascot({
       aria-label="Koji"
       className={`relative flex items-center justify-center select-none ${className}`}
     >
-      <canvas ref={canvasRef} className="block size-full" aria-hidden="true" />
+      {!riveReady && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <KojiInstantFallback />
+        </div>
+      )}
+      <canvas
+        ref={canvasRef}
+        className={`block size-full transition-opacity duration-150 ${riveReady ? 'opacity-100' : 'opacity-0'}`}
+        aria-hidden="true"
+      />
     </div>
   )
 }
