@@ -130,7 +130,7 @@ export function WeeklyActivityCard({ name, xp, streak, tt }: WeeklyActivityCardP
           </p>
           {streak > 0 && (
             <span className="inline-flex items-center gap-1 rounded-full bg-psurface px-2 py-0.5 text-[11px] font-bold text-porange">
-              <BrilliantStreakIcon size={13} className="text-[#A8D31D]" />
+              <BrilliantStreakIcon size={13} className="text-psuccess" />
               {streak}
             </span>
           )}

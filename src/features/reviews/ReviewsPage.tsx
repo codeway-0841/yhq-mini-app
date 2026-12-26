@@ -303,8 +303,8 @@ export default function ReviewsPage() {
               onClick={() => handleSubjectFilterChange(undefined)}
               className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-bold transition-all active:scale-95 ${
                 !selectedSubject
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-white dark:bg-card text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 hover:bg-slate-50'
+                  ? 'bg-pprimary text-ponprimary shadow-xs'
+                  : 'bg-pcard text-pmuted shadow-2xs hover:text-pfg'
               }`}
             >
               {lang === 'ru' ? 'Все предметы' : 'Barcha fanlar'}
@@ -319,8 +319,8 @@ export default function ReviewsPage() {
                   onClick={() => handleSubjectFilterChange(isSelected ? undefined : s.id)}
                   className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-bold transition-all active:scale-95 ${
                     isSelected
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'bg-white dark:bg-card text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 hover:bg-slate-50'
+                      ? 'bg-pprimary text-ponprimary shadow-xs'
+                      : 'bg-pcard text-pmuted shadow-2xs hover:text-pfg'
                   }`}
                 >
                   {lang === 'ru' ? s.nameRu : s.name}
@@ -363,18 +363,18 @@ export default function ReviewsPage() {
             Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="bg-white dark:bg-card rounded-2xl p-5 shadow-xs border border-slate-100 dark:border-white/5 animate-pulse space-y-3"
+                className="bg-pcard rounded-2xl p-5 shadow-xs animate-pulse space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex gap-2">
-                    <div className="h-4 w-20 bg-slate-100 dark:bg-white/10 rounded" />
-                    <div className="h-4 w-14 bg-slate-100 dark:bg-white/10 rounded-full" />
+                    <div className="h-4 w-20 bg-psurface rounded" />
+                    <div className="h-4 w-14 bg-psurface rounded-full" />
                   </div>
-                  <div className="h-4 w-12 bg-slate-100 dark:bg-white/10 rounded" />
+                  <div className="h-4 w-12 bg-psurface rounded" />
                 </div>
-                <div className="h-5 w-2/5 bg-slate-100 dark:bg-white/10 rounded" />
-                <div className="h-4 w-full bg-slate-100 dark:bg-white/10 rounded" />
-                <div className="h-4 w-3/4 bg-slate-100 dark:bg-white/10 rounded" />
+                <div className="h-5 w-2/5 bg-psurface rounded" />
+                <div className="h-4 w-full bg-psurface rounded" />
+                <div className="h-4 w-3/4 bg-psurface rounded" />
               </div>
             ))
           ) : sortedReviews.length === 0 ? (

@@ -15,19 +15,19 @@ interface Props {
 }
 
 const RATING_LABELS_UZ: Record<number, string> = {
-  5: "A'lo darajada! 🌟",
-  4: 'Yaxshi 👍',
-  3: "O'rtacha 😐",
-  2: 'Qoniqarsiz 👎',
-  1: 'Juda yomon ⚠️',
+  5: 'A’lo darajada',
+  4: 'Yaxshi',
+  3: 'O‘rtacha',
+  2: 'Qoniqarsiz',
+  1: 'Juda yomon',
 }
 
 const RATING_LABELS_RU: Record<number, string> = {
-  5: 'Отлично! 🌟',
-  4: 'Хорошо 👍',
-  3: 'Средне 😐',
-  2: 'Плохо 👎',
-  1: 'Ужасно ⚠️',
+  5: 'Отлично',
+  4: 'Хорошо',
+  3: 'Средне',
+  2: 'Плохо',
+  1: 'Ужасно',
 }
 
 export default function WriteReviewSheet({ onClose, onSubmitted }: Props) {
@@ -108,25 +108,25 @@ export default function WriteReviewSheet({ onClose, onSubmitted }: Props) {
                 >
                   <Star
                     size={36}
-                    className={`transition-all duration-200 ${
+                    className={`transition-colors duration-200 ${
                       filled
-                        ? 'fill-[#c7820a] text-[#c7820a] drop-shadow-[0_2px_8px_rgba(199,130,10,0.35)]'
-                        : 'fill-slate-200 text-slate-200 dark:fill-white/10 dark:text-white/10'
+                        ? 'fill-pgold text-pgold'
+                        : 'fill-psurface text-psurface'
                     }`}
                   />
                 </button>
               )
             })}
           </div>
-          <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+          <span className="text-xs font-bold text-pgold">
             {ratingCaption}
           </span>
         </div>
 
-        {/* ── 2. Fan Tanlash (Toza matnli gorizontal pilla, iconsiz) ────────── */}
+        {/* ── 2. Fan Tanlash ───────────────────────────────────────────────── */}
         <div className="mb-3.5 relative z-10">
           <div className="flex items-center justify-between px-1 mb-1.5">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-psubtle">
+            <label className="text-xs font-semibold text-pmuted">
               {lang === 'ru' ? 'О каком предмете отзыв?' : 'Qaysi fan haqida fikr?'}
             </label>
             <span className="text-xs font-semibold text-pprimary">
