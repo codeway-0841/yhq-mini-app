@@ -19,6 +19,93 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'CoFo Brilliant';
+  src: url('/fonts/brilliant/cofo-brilliant-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CoFo Brilliant';
+  src: url('/fonts/brilliant/cofo-brilliant-medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CoFo Brilliant';
+  src: url('/fonts/brilliant/cofo-brilliant-bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CoFo Brilliant';
+  src: url('/fonts/brilliant/cofo-brilliant-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CoFo Brilliant';
+  src: url('/fonts/brilliant/cofo-brilliant-medium-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CoFo Brilliant';
+  src: url('/fonts/brilliant/cofo-brilliant-bold-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CoFo Robert';
+  src: url('/fonts/brilliant/cofo-robert-medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CoFo Robert';
+  src: url('/fonts/brilliant/cofo-robert-medium-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('/fonts/brilliant/source-code-pro-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('/fonts/brilliant/source-code-pro-medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('/fonts/brilliant/source-code-pro-bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('/fonts/brilliant/source-code-pro-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 /* ── Tema tokenlari (v3 "Jade & Stone") ──────────────────────────────────────
    Default: dark (#0e1210 — jade-tomonga iliq grafit; pure black EMAS, navy EMAS,
    GitHub-dark #0d1117 ham EMAS — "tayyor shablon" taassurotini uzoqlashtiradi).
@@ -546,11 +633,42 @@ body[data-no-animation='true'] .splash-screen-exiting {
 }
 .onboarding-float { animation: onboardingFloat 3s ease-in-out infinite; }
 
+/* Joriy Brilliant 1:1 onboarding rang tokenlari — yagona manba.
+   accent temalari artwork tikuvini buzmasligi uchun <main data-theme> ga bog'lanadi. */
+[data-theme='dark'] {
+  --ob-canvas: #141414;
+  --ob-card: #1b1b1d;
+  --ob-card-hover: #222225;
+  --ob-fg: #ffffff;
+  --ob-muted: #a1a1aa;
+  --ob-track: rgba(255, 255, 255, 0.14);
+  --ob-progress: #22c55e;
+  --ob-pill: #1d1d20;
+  --ob-pill-hover: #27272b;
+  --ob-verdict-yes: #22c55e; --ob-verdict-yes-rgb: 34 197 94;
+  --ob-verdict-maybe: #eab308; --ob-verdict-maybe-rgb: 234 179 8;
+  --ob-verdict-no: #ef4444; --ob-verdict-no-rgb: 239 68 68;
+}
+[data-theme='light'] {
+  --ob-canvas: #ffffff;
+  --ob-card: #f7f7f8;
+  --ob-card-hover: #efeff2;
+  --ob-fg: #141414;
+  --ob-muted: #52525b;
+  --ob-track: #e5e5e5;
+  --ob-progress: #22c55e;
+  --ob-pill: #f2f2f5;
+  --ob-pill-hover: #e5e7eb;
+  --ob-verdict-yes: #16a34a; --ob-verdict-yes-rgb: 22 163 74;
+  --ob-verdict-maybe: #ca8a04; --ob-verdict-maybe-rgb: 202 138 4;
+  --ob-verdict-no: #dc2626; --ob-verdict-no-rgb: 220 38 38;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    ONBOARDING — IMG_0928.MOV bilan 1:1 (2026-10-18 kadr tahlili)
    Video taymline (sekund): 8.0 launch → 9.55 welcome → 12.15 blur-out →
    13.0 sync (spinner) → 18.6 fan tanlash → 21.0 makon → 23.3 yakun.
-   Vaqtlar Onboarding.tsx dagi OB_TIMING bilan AYNAN bir xil bo'lishi shart.
+   Eski video taymlayn eslatmasi; joriy oqim OB_TIMING.slide (300ms) bilan sinxron.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* Onboarding foni status bar ortigacha cho'ziladi (video: nur y=0 dan
@@ -1360,8 +1478,8 @@ body[data-theme='light'][data-accent='arctic']   { /* Arctic light o'zi — shar
 :root,
 body,
 body[data-font='default'] {
-  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-display: 'Onest', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans: 'CoFo Brilliant', 'Onest', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: 'CoFo Brilliant', 'Onest', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-family: var(--font-sans);
 }
 body[data-font='jakarta'] {

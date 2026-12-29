@@ -1,42 +1,115 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { OnboardingStep } from './types'
 
 export type KojiVoiceStyle = 'melodic' | 'deep'
 
-const FEMALE_HINTS = /female|woman|samantha|victoria|karen|zira|aria|jenny|sonia|natasha|irina|svetlana|dariya|milena|google русский|yelena|nigora|madina/i
-const MALE_HINTS = /male|man|daniel|alex|david|mark|guy|ryan|dmitry|pavel|yuri|maxim|artem|sardor|otabek/i
-
-function pickBestVoice(langPrefix: 'uz' | 'ru', style: KojiVoiceStyle): SpeechSynthesisVoice | null {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
-  const voices = window.speechSynthesis.getVoices()
-  if (!voices || voices.length === 0) return null
-
-  // Match requested language first; Uzbek falls back cleanly to Turkish/Russian/default Latin reader if uz-UZ isn't installed on OS
-  const exact = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix))
-  const pool =
-    exact.length > 0
-      ? exact
-      : langPrefix === 'uz'
-        ? voices.filter((v) => /^(tr|en)/i.test(v.lang))
-        : voices
-
-  if (pool.length === 0) return voices[0] ?? null
-
-  const genderRegex = style === 'melodic' ? FEMALE_HINTS : MALE_HINTS
-  const naturalPool = pool.filter((v) => /natural|online|neural|google|premium/i.test(v.name))
-  const searchPool = naturalPool.length > 0 ? naturalPool : pool
-
-  return searchPool.find((v) => genderRegex.test(v.name)) ?? searchPool[0] ?? pool[0] ?? null
-}
+export type KojiClipKey =
+  | 'sample'
+  | 'welcome'
+  | 'parent_role'
+  | 'subject'
+  | 'motivation'
+  | 'sub_goal'
+  | 'interstitial_plan'
+  | 'interstitial_tiles'
+  | 'interstitial_area'
+  | 'interstitial_ask'
+  | 'age'
+  | 'level_math'
+  | 'level_cs'
+  | 'goal'
+  | 'diagnostic_intro'
+  | 'diagnostic_1_math'
+  | 'diagnostic_2_math'
+  | 'diagnostic_3_math'
+  | 'diagnostic_1_cs'
+  | 'diagnostic_2_cs'
+  | 'diagnostic_3_cs'
+  | 'complete'
+  | 'daily_goal'
+  | 'daily_routine'
+  | 'notifications'
 
 /**
- * Synchronizes natural spoken TTS with Koji's live Rive `isTalking` property.
- * Never uses synthetic oscillator beeps; gracefully pulses `isTalking` even if OS lacks TTS voices.
+ * Base path for Koji voice MP3 clips.
+ * Currently serves bundled studio-grade Neural English voices (`melodic` / `deep`).
+ * To switch to custom Uzbek recordings later, simply replace the `.mp3` files under
+ * `public/onboarding/audio/{melodic,deep}/` using the exact same clip filenames.
+ */
+export const KOJI_AUDIO_BASE = '/onboarding/audio'
+
+export function getClipUrl(style: KojiVoiceStyle, key: KojiClipKey): string {
+  return `${KOJI_AUDIO_BASE}/${style}/${key}.mp3`
+}
+
+export function getStepAudioKey(
+  step: OnboardingStep,
+  track: 'math' | 'cs',
+): KojiClipKey | null {
+  const isCs = track === 'cs'
+  switch (step) {
+    case 'welcome':
+      return 'welcome'
+    case 'parent_role':
+      return 'parent_role'
+    case 'subject':
+      return 'subject'
+    case 'motivation':
+      return 'motivation'
+    case 'sub_goal':
+      return 'sub_goal'
+    case 'interstitial_plan':
+      return 'interstitial_plan'
+    case 'interstitial_tiles':
+      return 'interstitial_tiles'
+    case 'interstitial_area':
+      return 'interstitial_area'
+    case 'interstitial_ask':
+      return 'interstitial_ask'
+    case 'age':
+      return 'age'
+    case 'level':
+      return isCs ? 'level_cs' : 'level_math'
+    case 'goal':
+      return 'goal'
+    case 'calculus_start':
+      return 'level_math'
+    case 'diagnostic_intro':
+      return 'diagnostic_intro'
+    case 'diagnostic_1':
+      return isCs ? 'diagnostic_1_cs' : 'diagnostic_1_math'
+    case 'diagnostic_2':
+      return isCs ? 'diagnostic_2_cs' : 'diagnostic_2_math'
+    case 'diagnostic_3':
+      return isCs ? 'diagnostic_3_cs' : 'diagnostic_3_math'
+    case 'complete':
+      return 'complete'
+    case 'daily_goal':
+      return 'daily_goal'
+    case 'daily_routine':
+      return 'daily_routine'
+    case 'notifications':
+      return 'notifications'
+    default:
+      return null
+  }
+}
+
+const isJsdom =
+  typeof window !== 'undefined' && Boolean(window.navigator?.userAgent?.includes('jsdom'))
+
+/**
+ * Plays studio-grade bundled Neural MP3 Koji voice clips (`Melodic` & `Deep`),
+ * synchronized 1:1 with Koji's live Rive `isTalking` state and voice gestures.
+ * Works 100% offline inside Capacitor Android APK & desktop browsers with zero robotic Web TTS.
  */
 export function useKojiSpeech() {
   const [isSpeaking, setIsSpeaking] = useState(false)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
   const fallbackTimerRef = useRef<number>(0)
+  const playSeqRef = useRef(0)
 
-  const clearFallbackTimer = useCallback(() => {
+  const clearTimer = useCallback(() => {
     if (fallbackTimerRef.current) {
       window.clearTimeout(fallbackTimerRef.current)
       fallbackTimerRef.current = 0
@@ -44,74 +117,102 @@ export function useKojiSpeech() {
   }, [])
 
   const stop = useCallback(() => {
-    clearFallbackTimer()
+    playSeqRef.current += 1
+    clearTimer()
     setIsSpeaking(false)
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    const audio = audioRef.current
+    if (audio) {
       try {
-        window.speechSynthesis.cancel()
+        audio.pause()
+        audio.currentTime = 0
       } catch {
         // ignore
       }
     }
-  }, [clearFallbackTimer])
+  }, [clearTimer])
 
+  // Pre-warm audio element + preload both S10 voice samples once
   useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-    // Pre-warm OS voice list
-    try {
-      window.speechSynthesis.getVoices()
-    } catch {
-      // ignore
-    }
+    if (isJsdom || typeof window === 'undefined' || typeof Audio === 'undefined') return
+    const preloadMelodic = new Audio(getClipUrl('melodic', 'sample'))
+    preloadMelodic.preload = 'auto'
+    const preloadDeep = new Audio(getClipUrl('deep', 'sample'))
+    preloadDeep.preload = 'auto'
     return () => stop()
   }, [stop])
 
-  const speak = useCallback(
-    (text: string, opts: { ru: boolean; style: KojiVoiceStyle; enabled: boolean }) => {
-      clearFallbackTimer()
-      if (!opts.enabled || !text.trim()) {
+  const speakClip = useCallback(
+    (key: KojiClipKey, opts: { style: KojiVoiceStyle; enabled: boolean }) => {
+      clearTimer()
+      if (!opts.enabled) {
         stop()
         return
       }
 
-      const estimatedMs = Math.min(4200, Math.max(1300, text.length * 52))
-      setIsSpeaking(true)
-      fallbackTimerRef.current = window.setTimeout(() => {
-        setIsSpeaking(false)
-        fallbackTimerRef.current = 0
-      }, estimatedMs)
+      const seq = ++playSeqRef.current
 
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-      if (window.navigator?.userAgent?.includes('jsdom')) return
+      if (isJsdom || typeof window === 'undefined' || typeof Audio === 'undefined') {
+        setIsSpeaking(true)
+        fallbackTimerRef.current = window.setTimeout(() => {
+          if (playSeqRef.current === seq) setIsSpeaking(false)
+        }, 1600)
+        return
+      }
 
       try {
-        window.speechSynthesis.cancel()
-        const utter = new SpeechSynthesisUtterance(text)
-        const voice = pickBestVoice(opts.ru ? 'ru' : 'uz', opts.style)
-        if (voice) {
-          utter.voice = voice
-          utter.lang = voice.lang
-        } else {
-          utter.lang = opts.ru ? 'ru-RU' : 'uz-UZ'
+        if (audioRef.current) {
+          audioRef.current.pause()
+          audioRef.current.onplaying = null
+          audioRef.current.onended = null
+          audioRef.current.onerror = null
         }
-        utter.pitch = opts.style === 'melodic' ? 1.16 : 0.8
-        utter.rate = opts.style === 'melodic' ? 1.02 : 0.94
-        utter.volume = 0.95
-        utter.onend = () => {
-          clearFallbackTimer()
-          setIsSpeaking(false)
+
+        const audio = new Audio(getClipUrl(opts.style, key))
+        audio.preload = 'auto'
+        audio.volume = 1
+        audioRef.current = audio
+
+        setIsSpeaking(true)
+        // Safety cap in case WebView blocks autoplay before user gesture
+        fallbackTimerRef.current = window.setTimeout(() => {
+          if (playSeqRef.current === seq) {
+            setIsSpeaking(false)
+            fallbackTimerRef.current = 0
+          }
+        }, 6500)
+
+        audio.onplaying = () => {
+          if (playSeqRef.current === seq) setIsSpeaking(true)
         }
-        utter.onerror = () => {
-          clearFallbackTimer()
-          setIsSpeaking(false)
+        audio.onended = () => {
+          if (playSeqRef.current === seq) {
+            clearTimer()
+            setIsSpeaking(false)
+          }
         }
-        window.speechSynthesis.speak(utter)
+        audio.onerror = () => {
+          if (playSeqRef.current === seq) {
+            clearTimer()
+            setIsSpeaking(false)
+          }
+        }
+
+        const p = audio.play()
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (playSeqRef.current === seq) {
+              clearTimer()
+              setIsSpeaking(false)
+            }
+          })
+        }
       } catch {
-        // fallback timer handles `isSpeaking` reset
+        clearTimer()
+        setIsSpeaking(false)
       }
     },
-    [clearFallbackTimer, stop],
+    [clearTimer, stop],
   )
 
-  return { isSpeaking, speak, stop }
+  return { isSpeaking, speakClip, stop }
 }

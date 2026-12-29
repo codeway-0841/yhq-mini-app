@@ -14,6 +14,7 @@ import { useQuestionsStore } from '../../../shared/store/useQuestionsStore'
 import { useT } from '../../../shared/i18n'
 import { modules } from '../../../content/modules'
 import { resumeRouteState, selectDailyPlan } from '../next-step'
+import { computeStartingTopicIndex, useOnboardingPreferences } from '../../onboarding'
 import { CourseMapNodeArt } from '../../lessons'
 import type { LearningSummary } from '../../../shared/api'
 import { track } from '../../../shared/lib/analytics'
@@ -77,9 +78,17 @@ export function LearningGuide({ summary, mistakesCount = 0 }: {
         path: '/test/1', complete: questions.filter((q) => q.topicId === t.id).every((q) => answered.has(`${subject.id}:${q.id}`)),
       })).filter((t) => t.state.questionIds.length > 0)
       : []
-  const completedTopics = topicChoices.filter((t) => t.complete)
-  const allComplete = topicChoices.length > 0 && completedTopics.length === topicChoices.length
-  const currentTopic = topicChoices.find((t) => !t.complete)
+  const onboarding = useOnboardingPreferences(userId)
+  // Onboarding diagnostikasi (Ha / Balki / Yo‘q) birinchi tavsiya etiladigan mavzuni belgilaydi.
+  const recommendedIdx = onboarding.diagnostics && topicChoices.length > 1
+    ? Math.min(topicChoices.length - 1, computeStartingTopicIndex('math', onboarding.level, onboarding.diagnostics))
+    : -1
+  const orderedTopicChoices = recommendedIdx > 0
+    ? [topicChoices[recommendedIdx], ...topicChoices.filter((_, i) => i !== recommendedIdx)]
+    : topicChoices
+  const completedTopics = orderedTopicChoices.filter((t) => t.complete)
+  const allComplete = orderedTopicChoices.length > 0 && completedTopics.length === orderedTopicChoices.length
+  const currentTopic = orderedTopicChoices.find((t) => !t.complete)
 
 
   const openMistakes = summary?.unresolvedMistakes ?? mistakesCount
@@ -93,6 +102,7 @@ export function LearningGuide({ summary, mistakesCount = 0 }: {
     dueReviews,
     hasCurrentTopic: !!currentTopic,
     allTopicsComplete: allComplete,
+    dailyGoalMinutes: onboarding.dailyGoalMinutes,
   })
   const hasContinue = !!resume || (!allComplete && completedTopics.length > 0) || (subject.id !== 'yhq' && !!currentTopic && 'questionIds' in currentTopic.state && currentTopic.state.questionIds.some((id) => answered.has(`${subject.id}:${id}`))) || (subject.id === 'yhq' && !!currentTopic && (done?.[currentTopic.id]?.length ?? 0) > 0)
   const title = expired ? tt('guideExpiredTest')

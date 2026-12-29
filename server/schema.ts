@@ -22,14 +22,20 @@ export const LEAGUE_ORDER = ['bronze', 'silver', 'gold', 'platinum'] as const
 export type League = typeof LEAGUE_ORDER[number]
 
 export interface OnboardingProfileRecord {
+  persona?: 'learner' | 'parent_teacher'
+  parentRole?: 'parent' | 'homeschool' | 'teacher' | 'self'
   subject: string
   motivation: string
+  subGoal?: string
   voiceStyle: 'melodic' | 'deep'
   voiceEnabled: boolean
   age: number | null
   level: string
   customGoal: string
   diagnostics: Record<string, 'no' | 'maybe' | 'yes'>
+  dailyGoalMinutes?: 10 | 20 | 30 | 60
+  studyRoutine?: 'morning' | 'afternoon' | 'night' | 'other'
+  notificationsAllowed?: boolean
   recommendedLevel: 'beginner' | 'intermediate' | 'advanced'
 }
 

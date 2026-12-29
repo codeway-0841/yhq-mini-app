@@ -119,14 +119,20 @@ export const PhoneSchema = z.object({
  *  Base64 ~1.37x: ~68KB hajm uchun 100k belgi yetarli. */
 export const AVATAR_DATA_URL_RE = /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/
 export const OnboardingProfileSchema = z.object({
+  persona:      z.enum(['learner', 'parent_teacher']).optional(),
+  parentRole:   z.enum(['parent', 'homeschool', 'teacher', 'self']).optional(),
   subject:      z.string().trim().min(1).max(32),
   motivation:   z.string().trim().min(1).max(32),
+  subGoal:      z.string().trim().max(32).optional(),
   voiceStyle:   z.enum(['melodic', 'deep']).default('melodic'),
   voiceEnabled: z.boolean().default(true),
   age:          z.number().int().min(5).max(120).nullable().default(null),
   level:        z.string().trim().min(1).max(32),
   customGoal:   z.string().trim().max(300).default(''),
   diagnostics:  z.record(z.string().max(32), z.enum(['no', 'maybe', 'yes'])).default({}),
+  dailyGoalMinutes: z.union([z.literal(10), z.literal(20), z.literal(30), z.literal(60)]).optional(),
+  studyRoutine: z.enum(['morning', 'afternoon', 'night', 'other']).optional(),
+  notificationsAllowed: z.boolean().optional(),
 })
 export type OnboardingProfileInput = z.infer<typeof OnboardingProfileSchema>
 
@@ -287,14 +293,20 @@ export const usersService = {
   /** Onboarding profilini saqlash va darajani hisoblash. */
   async saveOnboardingProfile(userId: string, input: OnboardingProfileInput) {
     const record: OnboardingProfileRecord = {
+      persona: input.persona,
+      parentRole: input.parentRole,
       subject: input.subject,
       motivation: input.motivation,
+      subGoal: input.subGoal,
       voiceStyle: input.voiceStyle,
       voiceEnabled: input.voiceEnabled,
       age: input.age,
       level: input.level,
       customGoal: input.customGoal,
       diagnostics: input.diagnostics,
+      dailyGoalMinutes: input.dailyGoalMinutes,
+      studyRoutine: input.studyRoutine,
+      notificationsAllowed: input.notificationsAllowed,
       recommendedLevel: computeRecommendedLevel(input.level, input.diagnostics),
     }
     const saved = await usersRepository.saveOnboardingProfile(userId, record)

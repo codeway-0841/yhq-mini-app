@@ -90,10 +90,10 @@ export default {
       },
       fontFamily: {
         // Dinamik shriftlar — src/index.css dagi --font-sans va --font-display ga bog'langan (body[data-font])
-        sans:    ['var(--font-sans)', 'Onest', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'Onest', '-apple-system', 'system-ui', 'sans-serif'],
-        serif:   ['"Young Serif"', 'serif'],
-        mono:    ['"Share Tech Mono"', 'monospace'],
+        sans:    ['var(--font-sans)', 'CoFo Brilliant', 'Onest', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'CoFo Brilliant', 'Onest', '-apple-system', 'system-ui', 'sans-serif'],
+        serif:   ['"CoFo Robert"', '"Young Serif"', 'Georgia', 'serif'],
+        mono:    ['"Source Code Pro"', '"Share Tech Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
         // v3 ikki bosqichli shkala: boshqaruv 10px · konteyner 18px · sheet 24px

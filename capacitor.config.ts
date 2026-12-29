@@ -22,6 +22,7 @@ const hostCandidates = [
   hostOf(process.env['VITE_API_BASE_URL']),
   hostOf(process.env['VITE_WS_URL']),
   'yhq-mini-app.vercel.app', // prod deploy domeni (server/config deploy.appUrl default'i bilan bir xil)
+  'brilliant.org', // ixtiyoriy WebView onboarding rejimi (?onboardMode=webview)
 ]
 const navigableHosts = Array.from(new Set(hostCandidates.filter((h): h is string => Boolean(h))))
 

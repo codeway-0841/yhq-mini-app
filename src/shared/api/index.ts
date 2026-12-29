@@ -1762,14 +1762,20 @@ export type CourseAccessMode = 'free' | 'pro' | 'paid' | 'pro_or_paid'
 export type CourseLessonType = 'video' | 'interactive' | 'quiz' | 'live_replay'
 
 export interface OnboardingProfileInput {
+  persona?: 'learner' | 'parent_teacher'
+  parentRole?: 'parent' | 'homeschool' | 'teacher' | 'self'
   subject: string
   motivation: string
+  subGoal?: string
   voiceStyle: 'melodic' | 'deep'
   voiceEnabled: boolean
   age: number | null
   level: string
   customGoal: string
   diagnostics: Record<string, 'no' | 'maybe' | 'yes'>
+  dailyGoalMinutes?: 10 | 20 | 30 | 60
+  studyRoutine?: 'morning' | 'afternoon' | 'night' | 'other'
+  notificationsAllowed?: boolean
 }
 
 export interface OnboardingProfileRecord extends OnboardingProfileInput {

@@ -7,7 +7,170 @@ export type FanSubjectId = 'math' | 'cs'
 interface BrilliantSubjectFanProps {
   selected: string | null
   ru: boolean
+  dark?: boolean
+  lang?: 'uz' | 'ru' | 'en'
   onSelect: (id: FanSubjectId) => void
+}
+
+/**
+ * S01 Hero (Brilliant 1:1):
+ * Official looping 60fps slanted floating lesson cards animation video (`hero-cards.mp4`)
+ * with instant WebP poster frame so zero blank flash occurs on load.
+ */
+export function HeroCarouselStage({ ru }: { ru: boolean; dark?: boolean }) {
+  return (
+    <div className="relative mt-2 w-full max-w-[364px] select-none sm:max-w-[440px]">
+      <div className="overflow-hidden rounded-3xl shadow-[0_18px_42px_rgba(0,0,0,0.38)] ring-1 ring-white/[0.08]">
+        <video
+          src="/onboarding/videos/hero-cards.mp4"
+          poster="/onboarding/videos/hero-cards-poster.webp"
+          aria-label={
+            ru
+              ? 'Интерактивные уроки математики и программирования'
+              : 'Matematika va dasturlash interaktiv darslari'
+          }
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="pointer-events-none block aspect-[4/3] w-full object-cover"
+        />
+      </div>
+    </div>
+  )
+}
+
+/**
+ * S05 Sub-goal 3D Icons — Exact match to Brilliant Android `br_app_s05.png`:
+ * - `clipboard` (Keep up in class): Mint magnifying glass with checkmark
+ * - `rocket` (Get ahead): 3 ascending mint bars + silver connected dots
+ * - `books` (Help with homework): Green rounded check block + colorful pencil
+ * - `medal` (Prepare for a test): Cream exam paper with red hand-circled `A+`
+ */
+export function SubGoalIconSvg({
+  kind,
+}: {
+  kind: 'clipboard' | 'rocket' | 'books' | 'medal' | 'briefcase' | 'puzzle' | 'spark' | 'compass'
+}) {
+  if (kind === 'clipboard') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="sgLens" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#CCFBF1" />
+            <stop offset="100%" stopColor="#5EEAD4" />
+          </linearGradient>
+        </defs>
+        <line x1="25" y1="39" x2="13" y2="51" stroke="#2DD4BF" strokeWidth="6" strokeLinecap="round" />
+        <line x1="25" y1="39" x2="15" y2="49" stroke="#115E59" strokeWidth="2.5" strokeLinecap="round" opacity="0.4" />
+        <circle cx="37" cy="27" r="16" fill="#94A3B8" />
+        <circle cx="37" cy="27" r="13" fill="url(#sgLens)" />
+        <path d="M31 27.5 L35.2 31.8 L43.5 22.5" fill="none" stroke="#18181B" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+
+  if (kind === 'rocket') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="sgBar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#BBF7D0" />
+            <stop offset="100%" stopColor="#4ADE80" />
+          </linearGradient>
+        </defs>
+        <rect x="12" y="39" width="12" height="14" rx="2" fill="url(#sgBar)" />
+        <rect x="26" y="32" width="12" height="21" rx="2" fill="url(#sgBar)" />
+        <rect x="40" y="24" width="12" height="29" rx="2" fill="url(#sgBar)" />
+        <line x1="18" y1="28" x2="46" y2="16" stroke="#A1A1AA" strokeWidth="4.2" strokeLinecap="round" />
+        <circle cx="18" cy="28" r="4" fill="#D4D4D8" />
+        <circle cx="32" cy="22" r="4" fill="#D4D4D8" />
+        <circle cx="46" cy="16" r="4" fill="#E4E4E7" />
+      </svg>
+    )
+  }
+
+  if (kind === 'books') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="sgGreenBox" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#86EFAC" />
+            <stop offset="100%" stopColor="#22C55E" />
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-12 30 38)">
+          <rect x="16" y="24" width="26" height="26" rx="6" fill="url(#sgGreenBox)" />
+          <path d="M23 37 L27.5 41.5 L36.5 31.5" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+        <g transform="rotate(24 34 22)">
+          <rect x="20" y="15" width="28" height="8" rx="2" fill="#FBBF24" />
+          <rect x="38" y="15" width="10" height="8" rx="2" fill="#F472B6" />
+          <polygon points="20,15 20,23 13,19" fill="#FDE68A" />
+          <polygon points="15,17.8 15,20.2 13,19" fill="#27272A" />
+        </g>
+      </svg>
+    )
+  }
+
+  if (kind === 'medal') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" aria-hidden="true">
+        <path d="M16 11 H40 L48 19 V53 H16 Z" fill="#EFECE6" />
+        <polygon points="40,11 48,19 40,19" fill="#D6D3CD" />
+        <ellipse cx="32" cy="28" rx="11" ry="9" fill="none" stroke="#F87171" strokeWidth="2.2" transform="rotate(-10 32 28)" />
+        <text x="32" y="32" textAnchor="middle" fill="#EF4444" fontSize="12" fontWeight="800" fontFamily="sans-serif">
+          A+
+        </text>
+        <rect x="21" y="40" width="14" height="2.6" rx="1.3" fill="#CBD5E1" />
+        <rect x="21" y="45" width="20" height="2.6" rx="1.3" fill="#CBD5E1" />
+      </svg>
+    )
+  }
+
+  if (kind === 'briefcase') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.3)]" aria-hidden="true">
+        <rect x="23" y="12" width="18" height="10" rx="3" fill="none" stroke="#94A3B8" strokeWidth="4" />
+        <rect x="10" y="20" width="44" height="32" rx="7" fill="#3B82F6" />
+        <rect x="10" y="20" width="44" height="14" rx="6" fill="#60A5FA" />
+        <rect x="27" y="30" width="10" height="7" rx="2" fill="#FDE047" />
+      </svg>
+    )
+  }
+
+  if (kind === 'puzzle') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.3)]" aria-hidden="true">
+        <rect x="12" y="14" width="20" height="20" rx="5" fill="#A855F7" />
+        <rect x="32" y="14" width="20" height="20" rx="5" fill="#3B82F6" />
+        <rect x="12" y="34" width="20" height="20" rx="5" fill="#14B8A6" />
+        <rect x="32" y="34" width="20" height="20" rx="5" fill="#F59E0B" />
+        <circle cx="32" cy="24" r="4.5" fill="#A855F7" />
+        <circle cx="22" cy="34" r="4.5" fill="#14B8A6" />
+      </svg>
+    )
+  }
+
+  if (kind === 'spark') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.3)]" aria-hidden="true">
+        <circle cx="32" cy="32" r="20" fill="#10B981" />
+        <path d="M35 16 L22 34 H32 L29 48 L42 30 H32 Z" fill="#FEF08A" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 64 64" className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.3)]" aria-hidden="true">
+      <circle cx="32" cy="32" r="21" fill="#334155" />
+      <circle cx="32" cy="32" r="16" fill="#F8FAFC" />
+      <polygon points="32,19 37,32 32,30 27,32" fill="#EF4444" />
+      <polygon points="32,45 37,32 32,34 27,32" fill="#3B82F6" />
+      <circle cx="32" cy="32" r="2.8" fill="#1E293B" />
+    </svg>
+  )
 }
 
 /**
@@ -17,7 +180,7 @@ function MathStarburstSvg() {
   return (
     <svg
       viewBox="0 0 64 64"
-      className="size-14 shrink-0 drop-shadow-[0_6px_10px_rgba(33,60,157,0.18)]"
+      className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(33,60,157,0.3)]"
       aria-hidden="true"
     >
       <defs>
@@ -61,7 +224,7 @@ function CsKnotStylusSvg() {
   return (
     <svg
       viewBox="0 0 64 64"
-      className="size-14 shrink-0 drop-shadow-[0_6px_10px_rgba(90,46,163,0.18)]"
+      className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(90,46,163,0.3)]"
       aria-hidden="true"
     >
       <defs>
@@ -108,277 +271,161 @@ function CsKnotStylusSvg() {
 type FanCardStyle = CSSProperties & {
   '--fan-x': string
   '--fan-y': string
-  '--fan-mx': string
-  '--fan-my': string
   '--fan-rot': string
+  '--mob-x': string
+  '--mob-y': string
+  '--mob-rot': string
 }
 
-/**
- * 3 Fanned Preview Cards behind Math (clearly visible on BOTH mobile 390px and desktop 1280px!)
- */
 function MathFannedCards() {
   return (
     <div className="pointer-events-none" aria-hidden="true">
-      {/* math-1: left (-31deg) */}
       <div
-        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[184px] w-[184px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_12px_30px_rgba(15,23,42,0.1)]"
+        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[104px] w-[104px] overflow-hidden rounded-xl border border-black/[0.08] bg-white p-1.5 shadow-[0_12px_26px_rgba(0,0,0,0.28)] md:h-[168px] md:w-[168px] md:rounded-2xl md:p-2"
         style={
           {
-            '--fan-x': '-138px',
-            '--fan-y': '4px',
-            '--fan-mx': '-76px',
-            '--fan-my': '-8px',
-            '--fan-rot': '-29deg',
-            animationDelay: '55ms',
+            '--mob-x': '-42px',
+            '--mob-y': '-92px',
+            '--mob-rot': '-15deg',
+            '--fan-x': '-118px',
+            '--fan-y': '-6px',
+            '--fan-rot': '-24deg',
+            animationDelay: '45ms',
           } as FanCardStyle
         }
       >
-        <div className="flex items-center justify-between px-2 font-mono text-[10px] font-bold text-[#334155]">
-          <span>x</span>
-          <span>f(x) = x²</span>
-          <span>f(x)</span>
-        </div>
-        <svg viewBox="0 0 150 130" className="mt-1 size-full">
-          <defs>
-            <radialGradient id="m1Glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#7491FF" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#7491FF" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <circle cx="75" cy="70" r="46" fill="url(#m1Glow)" />
-          {['-4', '-3', '3', '4'].map((n, i) => {
-            const y = 20 + i * 22
-            return (
-              <g key={n}>
-                <text x="14" y={y + 4} fontSize="10" fontWeight="700" fill="#64748b" fontFamily="monospace">
-                  {n}
-                </text>
-                <circle cx="28" cy={y} r="2.5" fill="#94a3b8" />
-                <path d={`M31 ${y} C68 ${y}, 82 36, 118 32`} fill="none" stroke="#cbd5e1" strokeWidth="1.4" />
-              </g>
-            )
-          })}
-          <rect x="6" y="98" width="18" height="18" rx="5" fill="#DAE2FF" />
-          <text x="15" y="111" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#375CE3" fontFamily="monospace">
-            5
-          </text>
-          <circle cx="28" cy="107" r="3" fill="#456DFF" />
-          <path d="M31 107 C74 107, 82 54, 118 52" fill="none" stroke="#456DFF" strokeWidth="2.4" />
-          <text x="128" y="24" fontSize="10" fontWeight="700" fill="#334155" fontFamily="monospace">
-            0
-          </text>
-          <text x="128" y="42" fontSize="10" fontWeight="700" fill="#334155" fontFamily="monospace">
-            9
-          </text>
-        </svg>
+        <img src="/onboarding/fan/math-1.svg" alt="" loading="eager" draggable={false} className="size-full object-contain" />
       </div>
-
-      {/* math-2: top (-15deg) */}
       <div
-        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[184px] w-[184px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-3 shadow-[0_12px_30px_rgba(15,23,42,0.1)]"
+        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[104px] w-[104px] overflow-hidden rounded-xl border border-black/[0.08] bg-[#EEF4FF] p-1.5 shadow-[0_12px_26px_rgba(0,0,0,0.28)] md:h-[168px] md:w-[168px] md:rounded-2xl md:p-2"
         style={
           {
-            '--fan-x': '-38px',
-            '--fan-y': '-98px',
-            '--fan-mx': '-14px',
-            '--fan-my': '-102px',
-            '--fan-rot': '-15deg',
+            '--mob-x': '28px',
+            '--mob-y': '-102px',
+            '--mob-rot': '10deg',
+            '--fan-x': '-24px',
+            '--fan-y': '-92px',
+            '--fan-rot': '-11deg',
             animationDelay: '0ms',
           } as FanCardStyle
         }
       >
-        <svg viewBox="0 0 150 150" className="size-full">
-          {[28, 52, 76, 100, 124].map((p) => (
-            <g key={p}>
-              <line x1={p} y1="14" x2={p} y2="130" stroke="#f1f5f9" strokeWidth="1.1" />
-              <line x1="22" y1={p} x2="138" y2={p} stroke="#f1f5f9" strokeWidth="1.1" />
-            </g>
-          ))}
-          <line x1="28" y1="12" x2="28" y2="134" stroke="#334155" strokeWidth="1.4" />
-          <line x1="22" y1="124" x2="140" y2="124" stroke="#334155" strokeWidth="1.4" />
-          {[1, 2, 3, 4].map((n) => (
-            <g key={n}>
-              <text x="17" y={127 - n * 24} fontSize="8.5" fontWeight="700" fill="#64748b">
-                {n}
-              </text>
-              <text x={26 + n * 24} y="137" fontSize="8.5" fontWeight="700" fill="#64748b">
-                {n}
-              </text>
-            </g>
-          ))}
-          <line x1="34" y1="18" x2="108" y2="128" stroke="#456DFF" strokeWidth="2.2" />
-          <line x1="26" y1="118" x2="134" y2="42" stroke="#7491FF" strokeWidth="2" />
-          <circle cx="71" cy="73" r="6" fill="#ffffff" stroke="#456DFF" strokeWidth="2.5" />
-          <circle cx="71" cy="73" r="2.5" fill="#456DFF" />
-          <circle cx="54" cy="98" r="5" fill="#ffffff" stroke="#456DFF" strokeWidth="2.2" />
-          <circle cx="54" cy="98" r="2.2" fill="#456DFF" />
-        </svg>
+        <img src="/onboarding/fan/math-2.svg" alt="" loading="eager" draggable={false} className="size-full object-contain" />
       </div>
-
-      {/* math-3: right (+21deg) */}
       <div
-        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[184px] w-[184px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_12px_30px_rgba(15,23,42,0.1)]"
+        className="br-fan-card absolute top-1/2 left-1/2 z-0 hidden h-[154px] w-[154px] overflow-hidden rounded-2xl border border-black/[0.08] bg-white p-2 shadow-[0_12px_26px_rgba(0,0,0,0.28)] md:block"
         style={
           {
-            '--fan-x': '78px',
-            '--fan-y': '-30px',
-            '--fan-mx': '68px',
-            '--fan-my': '-38px',
-            '--fan-rot': '21deg',
-            animationDelay: '30ms',
+            '--mob-x': '-10px',
+            '--mob-y': '-90px',
+            '--mob-rot': '-4deg',
+            '--fan-x': '-102px',
+            '--fan-y': '78px',
+            '--fan-rot': '-18deg',
+            animationDelay: '80ms',
           } as FanCardStyle
         }
       >
-        <div className="mb-1.5 flex justify-around font-serif text-[11px] font-bold italic text-[#334155]">
-          <span>y</span>
-          <span>3</span>
-        </div>
-        <div className="space-y-1.5 rounded-xl border border-[#e2e8f0] p-2">
-          <div className="grid grid-cols-4 gap-1">
-            {['x', 'x', 'x', 'x'].map((t, i) => (
-              <span
-                key={i}
-                className="grid h-11 place-items-center rounded-md bg-[#ABBDFF] font-serif text-xs font-bold italic text-[#142563]"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="grid grid-cols-4 gap-1">
-            {Array.from({ length: 12 }, (_, i) => (
-              <span key={i} className="h-4 rounded-sm bg-[#d4d4d8]" />
-            ))}
-          </div>
-        </div>
+        <img src="/onboarding/fan/math-3.svg" alt="" loading="eager" draggable={false} className="size-full object-contain" />
+      </div>
+    </div>
+  )
+}
+
+function CsFannedCards() {
+  return (
+    <div className="pointer-events-none" aria-hidden="true">
+      <div
+        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[104px] w-[104px] overflow-hidden rounded-xl border border-black/[0.08] bg-white p-1.5 shadow-[0_12px_26px_rgba(0,0,0,0.28)] md:h-[168px] md:w-[168px] md:rounded-2xl md:p-2"
+        style={
+          {
+            '--mob-x': '-28px',
+            '--mob-y': '-102px',
+            '--mob-rot': '-10deg',
+            '--fan-x': '24px',
+            '--fan-y': '-92px',
+            '--fan-rot': '11deg',
+            animationDelay: '0ms',
+          } as FanCardStyle
+        }
+      >
+        <img src="/onboarding/fan/cs-1.svg" alt="" loading="eager" draggable={false} className="size-full object-contain" />
+      </div>
+      <div
+        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[104px] w-[104px] overflow-hidden rounded-xl border border-black/[0.08] bg-[#F5F0FF] p-1.5 shadow-[0_12px_26px_rgba(0,0,0,0.28)] md:h-[168px] md:w-[168px] md:rounded-2xl md:p-2"
+        style={
+          {
+            '--mob-x': '42px',
+            '--mob-y': '-92px',
+            '--mob-rot': '15deg',
+            '--fan-x': '116px',
+            '--fan-y': '-6px',
+            '--fan-rot': '24deg',
+            animationDelay: '45ms',
+          } as FanCardStyle
+        }
+      >
+        <img src="/onboarding/fan/cs-2.svg" alt="" loading="eager" draggable={false} className="size-full object-contain" />
+      </div>
+      <div
+        className="br-fan-card absolute top-1/2 left-1/2 z-0 hidden h-[154px] w-[154px] overflow-hidden rounded-2xl border border-black/[0.08] bg-white p-2 shadow-[0_12px_26px_rgba(0,0,0,0.28)] md:block"
+        style={
+          {
+            '--mob-x': '10px',
+            '--mob-y': '-90px',
+            '--mob-rot': '4deg',
+            '--fan-x': '102px',
+            '--fan-y': '78px',
+            '--fan-rot': '18deg',
+            animationDelay: '80ms',
+          } as FanCardStyle
+        }
+      >
+        <img src="/onboarding/fan/cs-3.svg" alt="" loading="eager" draggable={false} className="size-full object-contain" />
       </div>
     </div>
   )
 }
 
 /**
- * 3 Mirrored Fanned Preview Cards behind CS (clearly visible on BOTH mobile 390px and desktop 1280px!)
+ * S03 Subject Selector — Brilliant Android 1:1 (`br_app_s03b.png`):
+ * ZERO harsh border rings! Pure borderless `#1B1B1D` cards with luminous corner gradient wash on selection.
  */
-function CsFannedCards() {
-  return (
-    <div className="pointer-events-none" aria-hidden="true">
-      {/* cs-1: left (-21deg) */}
-      <div
-        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[184px] w-[184px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-3.5 text-left shadow-[0_12px_30px_rgba(15,23,42,0.1)]"
-        style={
-          {
-            '--fan-x': '-92px',
-            '--fan-y': '-30px',
-            '--fan-mx': '-68px',
-            '--fan-my': '-38px',
-            '--fan-rot': '-21deg',
-            animationDelay: '30ms',
-          } as FanCardStyle
-        }
-      >
-        <div className="space-y-1.5 font-mono text-[8.5px] font-bold leading-tight text-[#334155]">
-          <p>
-            <span className="text-[#94a3b8]">1 </span>
-            <span className="text-[#7c3aed]">password</span> = &quot;code&quot;
-          </p>
-          <p>
-            <span className="text-[#94a3b8]">2 </span>
-            <span className="text-[#7c3aed]">guess</span> = &quot;node&quot;
-          </p>
-          <p>
-            <span className="text-[#94a3b8]">3 </span>
-            <span className="text-[#2563eb]">for</span> i <span className="text-[#2563eb]">in</span> range(4):
-          </p>
-          <p className="pl-3">
-            <span className="text-[#2563eb]">if</span> guess[i] == password[i]:
-          </p>
-          <p className="pl-6 text-[#16a34a]">match += 1</p>
-          <p className="pl-3">
-            <span className="text-[#2563eb]">else</span>:
-          </p>
-          <p className="pl-6 text-[#874DE5]">skip()</p>
-          <p>
-            <span className="text-[#94a3b8]">8 </span>print(match)
-          </p>
-        </div>
-      </div>
-
-      {/* cs-2: top (+15deg) */}
-      <div
-        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[184px] w-[184px] overflow-hidden rounded-2xl border border-black/[0.06] bg-[#F5F0FF] p-3 shadow-[0_12px_30px_rgba(15,23,42,0.1)]"
-        style={
-          {
-            '--fan-x': '28px',
-            '--fan-y': '-98px',
-            '--fan-mx': '14px',
-            '--fan-my': '-102px',
-            '--fan-rot': '15deg',
-            animationDelay: '0ms',
-          } as FanCardStyle
-        }
-      >
-        <div className="mx-auto grid h-[92px] w-[92px] grid-cols-2 gap-1 rounded-xl bg-white p-1.5 shadow-xs">
-          <div className="rounded-md bg-[#bbf7d0]" />
-          <div className="grid place-items-center rounded-md bg-[#e2e8f0]">
-            <span className="size-3 rounded-full bg-[#22c55e]" />
-          </div>
-          <div className="grid place-items-center rounded-md bg-[#e2e8f0]">
-            <span className="size-3.5 rounded-sm bg-[#874DE5]" />
-          </div>
-          <div className="rounded-md bg-[#bbf7d0]" />
-        </div>
-        <div className="mt-3 rounded-lg bg-[#874DE5] px-2.5 py-1.5 text-center font-mono text-[9.5px] font-extrabold text-white shadow-xs">
-          drive forward
-        </div>
-      </div>
-
-      {/* cs-3: right (+29deg) */}
-      <div
-        className="br-fan-card absolute top-1/2 left-1/2 z-0 h-[184px] w-[184px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_12px_30px_rgba(15,23,42,0.1)]"
-        style={
-          {
-            '--fan-x': '130px',
-            '--fan-y': '4px',
-            '--fan-mx': '76px',
-            '--fan-my': '-8px',
-            '--fan-rot': '29deg',
-            animationDelay: '55ms',
-          } as FanCardStyle
-        }
-      >
-        <div className="flex items-center justify-between text-[9px] font-extrabold text-[#334155]">
-          <span>Bookings</span>
-          <span className="rounded-full bg-[#EBE0FF] px-1.5 py-0.5 text-[#5A2EA3]">0</span>
-        </div>
-        <div className="mt-3 space-y-2.5">
-          <div className="h-3.5 w-3/5 rounded-md bg-[#B689FF]" />
-          <div className="ml-6 h-3.5 w-3/5 rounded-md bg-[#874DE5]" />
-          <div className="ml-12 h-3.5 w-2/5 rounded-md bg-[#5A2EA3]" />
-          <div className="ml-4 h-3.5 w-1/2 rounded-md bg-[#D8B4FE]" />
-        </div>
-      </div>
-    </div>
-  )
-}
-
-export function BrilliantSubjectFan({ selected, ru, onSelect }: BrilliantSubjectFanProps) {
+export function BrilliantSubjectFan({
+  selected,
+  ru,
+  dark = true,
+  lang,
+  onSelect,
+}: BrilliantSubjectFanProps) {
   const mathSelected = selected === 'math'
   const csSelected = selected === 'cs'
+
+  const baseCardCls = dark ? 'bg-[#1B1B1D]' : 'bg-[#F7F7F8]'
+
+  const mathWash = dark
+    ? 'radial-gradient(125% 115% at 96% 100%, rgba(126,158,255,0.88) 0%, rgba(56,93,210,0.48) 44%, rgba(27,27,29,0) 80%)'
+    : 'linear-gradient(155deg, #EFF6FB 0%, #D4E2FF 52%, #7294FF 100%)'
+
+  const csWash = dark
+    ? 'radial-gradient(125% 115% at 96% 100%, rgba(176,125,255,0.88) 0%, rgba(105,53,196,0.48) 44%, rgba(27,27,29,0) 80%)'
+    : 'linear-gradient(155deg, #F6F1FF 0%, #DFD0FF 52%, #A57BFF 100%)'
 
   return (
     <div
       role="radiogroup"
-      aria-label={ru ? 'Направление' : 'Yo‘nalish'}
-      className="relative mt-6 flex w-full items-center justify-center gap-3 pt-14 pb-6 md:mt-12 md:gap-4 md:py-10"
+      aria-label={lang === 'en' ? 'Subject' : ru ? 'Направление' : 'Yo‘nalish'}
+      className="relative mt-14 grid w-full max-w-[364px] grid-cols-2 gap-3.5 md:mt-12 md:flex md:max-w-[540px] md:items-center md:justify-center md:gap-5 md:py-10"
     >
       <style>{`
         @keyframes brFanBurstMobile {
           0% {
             opacity: 0;
-            transform: translate(-50%, -50%) translate3d(0, 10px, 0) scale(0.42) rotate(0deg);
+            transform: translate(-50%, -50%) translate3d(0, 12px, 0) scale(0.55) rotate(0deg);
           }
           100% {
             opacity: 1;
-            transform: translate(-50%, -50%) translate3d(var(--fan-mx), var(--fan-my), 0) scale(0.68) rotate(var(--fan-rot));
+            transform: translate(-50%, -50%) translate3d(var(--mob-x), var(--mob-y), 0) scale(1) rotate(var(--mob-rot));
           }
         }
         @keyframes brFanBurstDesktop {
@@ -392,29 +439,27 @@ export function BrilliantSubjectFan({ selected, ru, onSelect }: BrilliantSubject
           }
         }
         .br-fan-card {
-          animation: brFanBurstMobile 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: brFanBurstMobile 380ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
         }
-        .br-subj-idle { transform: scale(0.97); }
-        .br-subj-math-active { transform: translateX(18px) scale(0.96); }
-        .br-subj-math-shrunk { transform: translateX(8px) scale(0.76); }
-        .br-subj-cs-active { transform: translateX(-18px) scale(0.96); }
-        .br-subj-cs-shrunk { transform: translateX(-8px) scale(0.76); }
-
         @media (min-width: 768px) {
           .br-fan-card {
-            animation: brFanBurstDesktop 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: brFanBurstDesktop 420ms cubic-bezier(0.34, 1.35, 0.64, 1) both;
           }
-          .br-subj-idle { transform: scale(0.95); }
-          .br-subj-math-active { transform: translateX(-36px) scale(1); }
-          .br-subj-math-shrunk { transform: translateX(-36px) scale(0.7); }
-          .br-subj-cs-active { transform: translateX(36px) scale(1); }
-          .br-subj-cs-shrunk { transform: translateX(36px) scale(0.7); }
+        }
+        .br-subj-wash {
+          transform-origin: 96% 100%;
+          transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .br-subj-icon {
+          transition: transform 380ms cubic-bezier(0.34, 1.45, 0.64, 1), filter 320ms ease-out;
+        }
+        .br-subj-btn {
+          transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out;
         }
         @media (prefers-reduced-motion: reduce) {
-          .br-fan-card {
+          .br-fan-card, .br-subj-wash, .br-subj-icon, .br-subj-btn {
             animation: none !important;
-            opacity: 1;
-            transform: translate(-50%, -50%) translate3d(var(--fan-x), var(--fan-y), 0) rotate(var(--fan-rot));
+            transition: none !important;
           }
         }
       `}</style>
@@ -429,34 +474,50 @@ export function BrilliantSubjectFan({ selected, ru, onSelect }: BrilliantSubject
           playSound('assessment-click-option-1')
           onSelect('math')
         }}
-        className={`relative max-w-[162px] flex-1 cursor-pointer select-none transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none md:w-[178px] md:max-w-[178px] md:flex-none ${
-          mathSelected
-            ? 'br-subj-math-active z-20'
-            : csSelected
-              ? 'br-subj-math-shrunk z-10'
-              : 'br-subj-idle z-10'
+        className={`br-subj-btn relative cursor-pointer select-none active:scale-[0.96] focus-visible:outline-none md:w-[196px] ${
+          csSelected
+            ? 'z-10 scale-[0.96] opacity-45'
+            : mathSelected
+              ? 'z-20 -translate-y-1 scale-[1.02] opacity-100'
+              : 'z-10 scale-100 opacity-100'
         }`}
       >
         {mathSelected && <MathFannedCards />}
 
-        <div className="relative z-10 flex h-[216px] w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl bg-[#F7F7F8] px-4 py-6 ring-1 ring-black/[0.035] transition-shadow duration-300 md:h-[228px]">
+        <div
+          className={`relative z-10 flex h-[242px] w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl px-4 py-6 md:h-[252px] ${baseCardCls}`}
+        >
           <span
             aria-hidden="true"
-            style={{
-              backgroundImage: 'linear-gradient(155deg, #EFF6FB 0%, #D4E2FF 52%, #7294FF 100%)',
-            }}
-            className={`pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-500 ease-out ${
-              mathSelected ? 'opacity-100' : 'opacity-0'
+            style={{ backgroundImage: mathWash }}
+            className={`br-subj-wash pointer-events-none absolute inset-0 rounded-2xl ${
+              mathSelected ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
             }`}
           />
           <div className="relative z-10 flex flex-col items-center gap-5">
-            <MathStarburstSvg />
-            <span
-              className={`px-2 text-center text-[15px] font-bold leading-snug transition-colors duration-200 ${
-                mathSelected ? 'text-[#141414]' : 'text-[#52525b]'
+            <div
+              className={`br-subj-icon ${
+                mathSelected
+                  ? '-translate-y-2 scale-[1.12] drop-shadow-[0_12px_24px_rgba(96,165,250,0.48)]'
+                  : csSelected
+                    ? 'scale-95 opacity-85'
+                    : 'scale-100'
               }`}
             >
-              {ru ? 'Математика' : 'Matematika'}
+              <MathStarburstSvg />
+            </div>
+            <span
+              className={`px-1 text-center text-[16px] font-bold leading-snug transition-colors duration-300 ${
+                dark
+                  ? mathSelected
+                    ? 'text-white'
+                    : 'text-[#A1A1AA]'
+                  : mathSelected
+                    ? 'text-[#141414]'
+                    : 'text-[#52525b]'
+              }`}
+            >
+              {lang === 'en' ? 'Math' : ru ? 'Математика' : 'Matematika'}
             </span>
           </div>
         </div>
@@ -472,34 +533,50 @@ export function BrilliantSubjectFan({ selected, ru, onSelect }: BrilliantSubject
           playSound('assessment-click-option-1')
           onSelect('cs')
         }}
-        className={`relative max-w-[162px] flex-1 cursor-pointer select-none transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none md:w-[178px] md:max-w-[178px] md:flex-none ${
-          csSelected
-            ? 'br-subj-cs-active z-20'
-            : mathSelected
-              ? 'br-subj-cs-shrunk z-10'
-              : 'br-subj-idle z-10'
+        className={`br-subj-btn relative cursor-pointer select-none active:scale-[0.96] focus-visible:outline-none md:w-[196px] ${
+          mathSelected
+            ? 'z-10 scale-[0.96] opacity-45'
+            : csSelected
+              ? 'z-20 -translate-y-1 scale-[1.02] opacity-100'
+              : 'z-10 scale-100 opacity-100'
         }`}
       >
         {csSelected && <CsFannedCards />}
 
-        <div className="relative z-10 flex h-[216px] w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl bg-[#F7F7F8] px-4 py-6 ring-1 ring-black/[0.035] transition-shadow duration-300 md:h-[228px]">
+        <div
+          className={`relative z-10 flex h-[242px] w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl px-4 py-6 md:h-[252px] ${baseCardCls}`}
+        >
           <span
             aria-hidden="true"
-            style={{
-              backgroundImage: 'linear-gradient(155deg, #F6F1FF 0%, #DFD0FF 52%, #A57BFF 100%)',
-            }}
-            className={`pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-500 ease-out ${
-              csSelected ? 'opacity-100' : 'opacity-0'
+            style={{ backgroundImage: csWash }}
+            className={`br-subj-wash pointer-events-none absolute inset-0 rounded-2xl ${
+              csSelected ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
             }`}
           />
           <div className="relative z-10 flex flex-col items-center gap-5">
-            <CsKnotStylusSvg />
-            <span
-              className={`px-2 text-center text-[15px] font-bold leading-snug transition-colors duration-200 ${
-                csSelected ? 'text-[#141414]' : 'text-[#52525b]'
+            <div
+              className={`br-subj-icon ${
+                csSelected
+                  ? '-translate-y-2 scale-[1.12] drop-shadow-[0_12px_24px_rgba(167,139,250,0.5)]'
+                  : mathSelected
+                    ? 'scale-95 opacity-85'
+                    : 'scale-100'
               }`}
             >
-              {ru ? 'Информатика и код' : 'Informatika va dasturlash'}
+              <CsKnotStylusSvg />
+            </div>
+            <span
+              className={`px-1 text-center text-[16px] font-bold leading-snug transition-colors duration-300 ${
+                dark
+                  ? csSelected
+                    ? 'text-white'
+                    : 'text-[#A1A1AA]'
+                  : csSelected
+                    ? 'text-[#141414]'
+                    : 'text-[#52525b]'
+              }`}
+            >
+              {lang === 'en' ? 'Computer Science & Coding' : ru ? 'Информатика и код' : 'Informatika va dasturlash'}
             </span>
           </div>
         </div>

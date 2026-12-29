@@ -25,6 +25,13 @@
 
         </activity>
 
+        <!-- Brilliant Android 10.23.0 onboarding WebView + brilliantBridge (faqat ixtiyoriy rejim) -->
+        <activity
+            android:name=".BrilliantOnboardWebViewActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

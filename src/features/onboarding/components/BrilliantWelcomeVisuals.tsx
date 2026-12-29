@@ -1,17 +1,23 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { KojiMascot } from '../KojiMascot'
 
 export type WelcomeTrack = 'math' | 'cs'
 
 /**
- * Screen 3 (Brilliant.org 1:1): 4 glossy 3D-rendered 64x64 inline SVGs
+ * S04 Motivation (Brilliant Android 1:1): 4 glossy 3D-rendered 64x64 inline SVGs
  */
-export function MotivationIconSvg({ id }: { id: 'school' | 'career' | 'sharp' | 'child' }) {
+export function MotivationIconSvg({
+  id,
+  dark = true,
+}: {
+  id: 'school' | 'career' | 'sharp' | 'child'
+  dark?: boolean
+}) {
   if (id === 'school') {
     return (
       <svg
         viewBox="0 0 64 64"
-        className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(15,23,42,0.12)]"
+        className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(15,23,42,0.18)]"
         aria-hidden="true"
       >
         <defs>
@@ -45,7 +51,7 @@ export function MotivationIconSvg({ id }: { id: 'school' | 'career' | 'sharp' | 
     return (
       <svg
         viewBox="0 0 64 64"
-        className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(15,23,42,0.09)]"
+        className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(15,23,42,0.16)]"
         aria-hidden="true"
       >
         <defs>
@@ -59,7 +65,16 @@ export function MotivationIconSvg({ id }: { id: 'school' | 'career' | 'sharp' | 
             <stop offset="100%" stopColor="#5EE287" />
           </linearGradient>
         </defs>
-        <rect x="10" y="13" width="42" height="42" rx="7" fill="url(#grBoard)" stroke="#D4D8DF" strokeWidth="1.4" />
+        <rect
+          x="10"
+          y="13"
+          width="42"
+          height="42"
+          rx="7"
+          fill={dark ? 'none' : 'url(#grBoard)'}
+          stroke={dark ? '#52525B' : '#D4D8DF'}
+          strokeWidth={dark ? '2' : '1.4'}
+        />
         {[0, 1, 2].map((r) =>
           [0, 1, 2].map((c) => (
             <rect
@@ -69,10 +84,10 @@ export function MotivationIconSvg({ id }: { id: 'school' | 'career' | 'sharp' | 
               width="10.8"
               height="10.8"
               rx="2"
-              fill="#FFFFFF"
-              fillOpacity="0.72"
-              stroke="#DCE0E7"
-              strokeWidth="0.9"
+              fill={dark ? 'none' : '#FFFFFF'}
+              fillOpacity={dark ? 0 : 0.72}
+              stroke={dark ? '#52525B' : '#DCE0E7'}
+              strokeWidth={dark ? '1.3' : '0.9'}
             />
           )),
         )}
@@ -111,7 +126,7 @@ export function MotivationIconSvg({ id }: { id: 'school' | 'career' | 'sharp' | 
     return (
       <svg
         viewBox="0 0 64 64"
-        className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(147,51,234,0.14)]"
+        className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(147,51,234,0.22)]"
         aria-hidden="true"
       >
         <defs>
@@ -151,7 +166,7 @@ export function MotivationIconSvg({ id }: { id: 'school' | 'career' | 'sharp' | 
   return (
     <svg
       viewBox="0 0 64 64"
-      className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(15,23,42,0.12)]"
+      className="size-16 shrink-0 drop-shadow-[0_6px_10px_rgba(15,23,42,0.18)]"
       aria-hidden="true"
     >
       <defs>
@@ -204,14 +219,18 @@ export type AnyLevelId =
   | 'cs_advanced'
 
 /**
- * Screen 10 (Brilliant.org 1:1):
- * - 4 exact 110x62 inline Math SVGs (`arithmetic`, `basic_algebra`, `algebra`, `calculus`)
- * - 4 exact 110x62 inline CS & Coding SVGs (`cs_beginner`, `cs_basics`, `cs_algorithms`, `cs_advanced`)
+ * S12 Level Diagrams — Full Dark & Light support (`br_app_s12.png`)
  */
-export function LevelDiagramSvg({ id }: { id: AnyLevelId }) {
+export function LevelDiagramSvg({ id, dark = true }: { id: AnyLevelId; dark?: boolean }) {
+  const ink = dark ? 'text-[#E4E4E7]' : 'text-[#3F3F46]'
+  const bluePillBg = dark ? '#1E3A8A' : '#DAE2FF'
+  const blueAccent = dark ? '#60A5FA' : '#456DFF'
+  const purplePillBg = dark ? '#3B1D73' : '#EBE0FF'
+  const purpleAccent = dark ? '#C084FC' : '#7C3AED'
+
   if (id === 'arithmetic') {
     return (
-      <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0 text-[#3f3f46]" aria-hidden="true">
+      <svg viewBox="0 0 110 62" className={`h-[62px] w-[110px] shrink-0 ${ink}`} aria-hidden="true">
         <text x="17" y="37" fill="currentColor" fontFamily="Georgia, serif" fontSize="19" fontWeight="500">
           5 ×
         </text>
@@ -225,7 +244,7 @@ export function LevelDiagramSvg({ id }: { id: AnyLevelId }) {
         <text x="67" y="36.5" fill="currentColor" fontFamily="Georgia, serif" fontSize="18" fontWeight="500">
           =
         </text>
-        <text x="84" y="38" fill="#456DFF" fontFamily="Georgia, serif" fontSize="21" fontWeight="700">
+        <text x="84" y="38" fill={blueAccent} fontFamily="Georgia, serif" fontSize="21" fontWeight="700">
           ?
         </text>
       </svg>
@@ -234,16 +253,16 @@ export function LevelDiagramSvg({ id }: { id: AnyLevelId }) {
 
   if (id === 'basic_algebra') {
     return (
-      <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0 text-[#3f3f46]" aria-hidden="true">
+      <svg viewBox="0 0 110 62" className={`h-[62px] w-[110px] shrink-0 ${ink}`} aria-hidden="true">
         <text x="55" y="20" textAnchor="middle" fill="currentColor" fontFamily="Georgia, serif" fontSize="16.5" fontWeight="500">
           <tspan fontStyle="italic">x</tspan> − 8 = 10
         </text>
-        <rect x="27" y="28" width="27" height="25" rx="6" fill="#DAE2FF" />
-        <text x="40.5" y="44.5" textAnchor="middle" fill="#456DFF" fontSize="13" fontWeight="700">
+        <rect x="27" y="28" width="27" height="25" rx="6" fill={bluePillBg} />
+        <text x="40.5" y="44.5" textAnchor="middle" fill={blueAccent} fontSize="13" fontWeight="700">
           +8
         </text>
-        <rect x="64" y="28" width="27" height="25" rx="6" fill="#DAE2FF" />
-        <text x="77.5" y="44.5" textAnchor="middle" fill="#456DFF" fontSize="13" fontWeight="700">
+        <rect x="64" y="28" width="27" height="25" rx="6" fill={bluePillBg} />
+        <text x="77.5" y="44.5" textAnchor="middle" fill={blueAccent} fontSize="13" fontWeight="700">
           +8
         </text>
       </svg>
@@ -252,38 +271,37 @@ export function LevelDiagramSvg({ id }: { id: AnyLevelId }) {
 
   if (id === 'algebra') {
     return (
-      <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0 text-[#3f3f46]" aria-hidden="true">
-        <line x1="14" y1="29" x2="96" y2="29" stroke="currentColor" strokeWidth="1.1" />
-        <line x1="25" y1="9" x2="25" y2="54" stroke="currentColor" strokeWidth="1.1" />
-        <circle cx="59" cy="48" r="6.8" fill="#ABBDFF" opacity="0.65" />
-        <path d="M31 12 Q59 84 87 12" fill="none" stroke="#456DFF" strokeWidth="2.1" strokeLinecap="round" />
-        <polygon points="30,9 27,16 34,14.5" fill="#456DFF" />
-        <polygon points="88,9 84,14.5 91,16" fill="#456DFF" />
-        <circle cx="59" cy="48" r="2.6" fill="#456DFF" stroke="currentColor" strokeWidth="1" />
-        <circle cx="38.5" cy="29" r="2.6" fill="#456DFF" stroke="currentColor" strokeWidth="1" />
-        <circle cx="79.5" cy="29" r="2.6" fill="#456DFF" stroke="currentColor" strokeWidth="1" />
+      <svg viewBox="0 0 110 62" className={`h-[62px] w-[110px] shrink-0 ${ink}`} aria-hidden="true">
+        <line x1="14" y1="29" x2="96" y2="29" stroke="currentColor" strokeWidth="1.1" opacity="0.65" />
+        <line x1="25" y1="9" x2="25" y2="54" stroke="currentColor" strokeWidth="1.1" opacity="0.65" />
+        <circle cx="59" cy="48" r="6.8" fill={blueAccent} opacity="0.35" />
+        <path d="M31 12 Q59 84 87 12" fill="none" stroke={blueAccent} strokeWidth="2.1" strokeLinecap="round" />
+        <polygon points="30,9 27,16 34,14.5" fill={blueAccent} />
+        <polygon points="88,9 84,14.5 91,16" fill={blueAccent} />
+        <circle cx="59" cy="48" r="2.6" fill={blueAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="38.5" cy="29" r="2.6" fill={blueAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="79.5" cy="29" r="2.6" fill={blueAccent} stroke="currentColor" strokeWidth="1" />
       </svg>
     )
   }
 
   if (id === 'calculus') {
     return (
-      <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0 text-[#3f3f46]" aria-hidden="true">
-        <path d="M34 49 L34 18.5 C48 11, 63 16, 77 35.5 L77 49 Z" fill="#9BB2FF" opacity="0.72" />
-        <line x1="16" y1="49" x2="95" y2="49" stroke="currentColor" strokeWidth="1.15" />
-        <line x1="21" y1="8" x2="21" y2="54" stroke="currentColor" strokeWidth="1.15" />
-        <line x1="34" y1="18.5" x2="34" y2="49" stroke="currentColor" strokeWidth="1.1" strokeDasharray="2 2" />
-        <line x1="77" y1="35.5" x2="77" y2="49" stroke="currentColor" strokeWidth="1.1" strokeDasharray="2 2" />
-        <path d="M21 31 C35 11, 56 10, 88 53" fill="none" stroke="#456DFF" strokeWidth="2.1" strokeLinecap="round" />
-        <circle cx="34" cy="18.5" r="2.6" fill="#456DFF" stroke="currentColor" strokeWidth="1" />
-        <circle cx="77" cy="35.5" r="2.6" fill="#456DFF" stroke="currentColor" strokeWidth="1" />
-        <circle cx="34" cy="49" r="2.6" fill="#456DFF" stroke="currentColor" strokeWidth="1" />
-        <circle cx="77" cy="49" r="2.6" fill="#456DFF" stroke="currentColor" strokeWidth="1" />
+      <svg viewBox="0 0 110 62" className={`h-[62px] w-[110px] shrink-0 ${ink}`} aria-hidden="true">
+        <path d="M34 49 L34 18.5 C48 11, 63 16, 77 35.5 L77 49 Z" fill={blueAccent} opacity="0.35" />
+        <line x1="16" y1="49" x2="95" y2="49" stroke="currentColor" strokeWidth="1.15" opacity="0.65" />
+        <line x1="21" y1="8" x2="21" y2="54" stroke="currentColor" strokeWidth="1.15" opacity="0.65" />
+        <line x1="34" y1="18.5" x2="34" y2="49" stroke="currentColor" strokeWidth="1.1" strokeDasharray="2 2" opacity="0.65" />
+        <line x1="77" y1="35.5" x2="77" y2="49" stroke="currentColor" strokeWidth="1.1" strokeDasharray="2 2" opacity="0.65" />
+        <path d="M21 31 C35 11, 56 10, 88 53" fill="none" stroke={blueAccent} strokeWidth="2.1" strokeLinecap="round" />
+        <circle cx="34" cy="18.5" r="2.6" fill={blueAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="77" cy="35.5" r="2.6" fill={blueAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="34" cy="49" r="2.6" fill={blueAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="77" cy="49" r="2.6" fill={blueAccent} stroke="currentColor" strokeWidth="1" />
       </svg>
     )
   }
 
-  // CS 1: Block-coding puzzle pieces
   if (id === 'cs_beginner') {
     return (
       <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0" aria-hidden="true">
@@ -291,590 +309,278 @@ export function LevelDiagramSvg({ id }: { id: AnyLevelId }) {
         <text x="55" y="23" textAnchor="middle" fill="#FFFFFF" fontFamily="monospace" fontSize="10" fontWeight="700">
           move →
         </text>
-        <rect x="24" y="33" width="62" height="19" rx="5.5" fill="#EBE0FF" stroke="#B689FF" strokeWidth="1.2" />
-        <text x="55" y="46" textAnchor="middle" fill="#5A2EA3" fontFamily="monospace" fontSize="10" fontWeight="700">
+        <rect x="24" y="33" width="62" height="19" rx="5.5" fill={purplePillBg} stroke="#A78BFA" strokeWidth="1.2" />
+        <text x="55" y="46" textAnchor="middle" fill={purpleAccent} fontFamily="monospace" fontSize="10" fontWeight="700">
           repeat 3
         </text>
       </svg>
     )
   }
 
-  // CS 2: Python if/loop snippet
   if (id === 'cs_basics') {
     return (
-      <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0" aria-hidden="true">
-        <text x="16" y="24" fill="#7C3AED" fontFamily="monospace" fontSize="12.5" fontWeight="700">
-          if <tspan fill="#3F3F46">x &gt; 0:</tspan>
+      <svg viewBox="0 0 110 62" className={`h-[62px] w-[110px] shrink-0 ${ink}`} aria-hidden="true">
+        <text x="16" y="24" fill={purpleAccent} fontFamily="monospace" fontSize="12.5" fontWeight="700">
+          if <tspan fill="currentColor">x &gt; 0:</tspan>
         </text>
-        <rect x="26" y="31" width="64" height="21" rx="5.5" fill="#EBE0FF" />
-        <text x="58" y="45" textAnchor="middle" fill="#6D28D9" fontFamily="monospace" fontSize="11.5" fontWeight="700">
+        <rect x="26" y="31" width="64" height="21" rx="5.5" fill={purplePillBg} />
+        <text x="58" y="45" textAnchor="middle" fill={purpleAccent} fontFamily="monospace" fontSize="11.5" fontWeight="700">
           x += 1
         </text>
       </svg>
     )
   }
 
-  // CS 3: Binary tree / graph structure
   if (id === 'cs_algorithms') {
     return (
-      <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0 text-[#3f3f46]" aria-hidden="true">
+      <svg viewBox="0 0 110 62" className={`h-[62px] w-[110px] shrink-0 ${ink}`} aria-hidden="true">
         <line x1="55" y1="14" x2="33" y2="33" stroke="#A78BFA" strokeWidth="1.8" />
-        <line x1="55" y1="14" x2="77" y2="33" stroke="#874DE5" strokeWidth="2.1" />
-        <line x1="77" y1="33" x2="64" y2="50" stroke="#874DE5" strokeWidth="2.1" />
+        <line x1="55" y1="14" x2="77" y2="33" stroke={purpleAccent} strokeWidth="2.1" />
+        <line x1="77" y1="33" x2="64" y2="50" stroke={purpleAccent} strokeWidth="2.1" />
         <line x1="77" y1="33" x2="90" y2="50" stroke="#A78BFA" strokeWidth="1.8" />
-        <circle cx="77" cy="33" r="8" fill="#DDD6FE" opacity="0.8" />
-        <circle cx="55" cy="14" r="4.5" fill="#874DE5" stroke="currentColor" strokeWidth="1" />
-        <circle cx="33" cy="33" r="4" fill="#EDE9FE" stroke="currentColor" strokeWidth="1" />
-        <circle cx="77" cy="33" r="4.5" fill="#874DE5" stroke="currentColor" strokeWidth="1" />
-        <circle cx="64" cy="50" r="4" fill="#874DE5" stroke="currentColor" strokeWidth="1" />
-        <circle cx="90" cy="50" r="4" fill="#EDE9FE" stroke="currentColor" strokeWidth="1" />
+        <circle cx="77" cy="33" r="8" fill={purpleAccent} opacity="0.28" />
+        <circle cx="55" cy="14" r="4.5" fill={purpleAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="33" cy="33" r="4" fill={purplePillBg} stroke="currentColor" strokeWidth="1" />
+        <circle cx="77" cy="33" r="4.5" fill={purpleAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="64" cy="50" r="4" fill={purpleAccent} stroke="currentColor" strokeWidth="1" />
+        <circle cx="90" cy="50" r="4" fill={purplePillBg} stroke="currentColor" strokeWidth="1" />
       </svg>
     )
   }
 
-  // CS 4: Complexity / Neural Network layers
   return (
-    <svg viewBox="0 0 110 62" className="h-[62px] w-[110px] shrink-0 text-[#3f3f46]" aria-hidden="true">
+    <svg viewBox="0 0 110 62" className={`h-[62px] w-[110px] shrink-0 ${ink}`} aria-hidden="true">
       {[16, 31, 46].map((y1) =>
         [22, 40].map((y2) => (
-          <line key={`${y1}-${y2}`} x1="28" y1={y1} x2="56" y2={y2} stroke="#C4B5FD" strokeWidth="1.3" />
+          <line key={`${y1}-${y2}`} x1="28" y1={y1} x2="56" y2={y2} stroke="#A78BFA" strokeWidth="1.3" opacity="0.7" />
         )),
       )}
-      <line x1="56" y1="22" x2="84" y2="31" stroke="#874DE5" strokeWidth="2" />
-      <line x1="56" y1="40" x2="84" y2="31" stroke="#874DE5" strokeWidth="2" />
-      <circle cx="84" cy="31" r="8.5" fill="#DDD6FE" opacity="0.75" />
+      <line x1="56" y1="22" x2="84" y2="31" stroke={purpleAccent} strokeWidth="2" />
+      <line x1="56" y1="40" x2="84" y2="31" stroke={purpleAccent} strokeWidth="2" />
+      <circle cx="84" cy="31" r="8.5" fill={purpleAccent} opacity="0.3" />
       {[16, 31, 46].map((y) => (
-        <circle key={y} cx="28" cy={y} r="3.5" fill="#EDE9FE" stroke="currentColor" strokeWidth="1" />
+        <circle key={y} cx="28" cy={y} r="3.5" fill={purplePillBg} stroke="currentColor" strokeWidth="1" />
       ))}
       {[22, 40].map((y) => (
         <circle key={y} cx="56" cy={y} r="4" fill="#A78BFA" stroke="currentColor" strokeWidth="1" />
       ))}
-      <circle cx="84" cy="31" r="4.5" fill="#7C3AED" stroke="currentColor" strokeWidth="1" />
+      <circle cx="84" cy="31" r="4.5" fill={purpleAccent} stroke="currentColor" strokeWidth="1" />
     </svg>
   )
 }
 
+export type StudioInterstitialArt =
+  | 'math_area_model'
+  | 'math_homework_scan'
+  | 'math_test_plan'
+  | 'math_skill_map'
+  | 'math_guided_sketch'
+  | 'math_weak_spots'
+  | 'cs_skill_map'
+  | 'cs_python_pace'
+  | 'cs_delivery_map'
+  | 'cs_ai_debug'
+  | 'cs_photo_filter'
+
+const VIDEO_ARTWORKS = new Set<StudioInterstitialArt>([
+  'math_area_model',
+  'math_guided_sketch',
+  'math_homework_scan',
+  'math_test_plan',
+  'cs_ai_debug',
+  'cs_delivery_map',
+  'cs_python_pace',
+])
+
 /**
- * Screen 4 (Brilliant.org 1:1 — `step_153_shot_1.png` / `step_234_shot_2_desktop_s5_pace.png`):
- * Animated Personalized Skill Map with live floating Rive Koji — dynamically adapts to Math vs CS!
+ * Brilliant Android 1:1 Studio Interstitial Stage:
+ * - Plays the official looping 60fps MP4 animation video (with instant WebP poster) for interactive demos
+ * - Renders the official dual-theme (`#141414` / `#FFFFFF`) WebP directly for skill maps & static previews
  */
-export function AnimatedSkillMapStage({
-  track,
-  ru,
-  talking = false,
+export function BrilliantStudioInterstitial({
+  artwork,
+  alt,
+  dark = true,
 }: {
-  track: WelcomeTrack
-  ru: boolean
+  artwork: StudioInterstitialArt
+  alt: string
+  ru?: boolean
+  dark?: boolean
   talking?: boolean
 }) {
-  const isCs = track === 'cs'
-  const nodes = isCs
-    ? {
-        topLeft: ru ? 'Условия и циклы' : 'Shart va sikllar',
-        topRight: ru ? 'Структуры данных' : 'Ma’lumotlar tuzilmasi',
-        midLeft: ru ? 'Алгоритмы' : 'Algoritmlar',
-        activeLabel: ru ? 'Далее в плане' : 'Keyingi qadam',
-        activeTitle: ru ? 'Функции Python' : 'Python funksiyalari',
-      }
-    : {
-        topLeft: ru ? 'Квадратные ур.' : 'Kvadrat tenglamalar',
-        topRight: ru ? 'Функции' : 'Funksiyalar',
-        midLeft: ru ? 'Графики функций' : 'Kvadrat funksiyalar',
-        activeLabel: ru ? 'Далее в плане' : 'Keyingi qadam',
-        activeTitle: ru ? 'Линейные функции' : 'Chiziqli funksiyalar',
-      }
-
-  return (
-    <div className="relative flex h-[320px] w-full max-w-[380px] items-center justify-center sm:h-[350px]">
-      <style>{`
-        @keyframes brMapFloat {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(0, -5px, 0); }
-        }
-      `}</style>
-
-      {/* Upper-left background skill card */}
+  if (VIDEO_ARTWORKS.has(artwork)) {
+    return (
       <div
-        style={{ animation: 'brCardPop 360ms 40ms cubic-bezier(0.22,1,0.36,1) both' }}
-        className="absolute top-6 left-10 w-[132px] -rotate-3 rounded-2xl bg-[#F7F7F8] p-3 text-left sm:left-14"
+        role="img"
+        aria-label={alt}
+        data-artwork={artwork}
+        className={`relative mt-3 flex h-[364px] w-full max-w-[344px] items-center justify-center overflow-hidden rounded-3xl ${
+          dark
+            ? 'shadow-[0_18px_42px_rgba(0,0,0,0.45)] ring-1 ring-white/[0.08]'
+            : 'shadow-[0_14px_34px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.06]'
+        }`}
       >
-        <div className="mb-2 h-1.5 w-14 rounded-full bg-[#d4d4d8]" />
-        <p className="text-[11.5px] font-extrabold leading-tight text-[#52525b]">{nodes.topLeft}</p>
-      </div>
-
-      {/* Upper-right background skill card */}
-      <div
-        style={{ animation: 'brCardPop 360ms 110ms cubic-bezier(0.22,1,0.36,1) both' }}
-        className="absolute top-12 right-6 w-[134px] rotate-2 rounded-2xl bg-[#F7F7F8] p-3 text-left sm:right-10"
-      >
-        <div
-          className={`mb-2 h-1.5 w-16 rounded-full ${
-            isCs ? 'bg-[#874DE5]' : 'bg-[#456DFF]'
-          }`}
+        <video
+          key={artwork}
+          src={`/onboarding/videos/${artwork}.mp4`}
+          poster={`/onboarding/videos/${artwork}-poster.webp`}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="pointer-events-none block size-full object-cover"
         />
-        <p className="text-[11.5px] font-extrabold leading-tight text-[#52525b]">{nodes.topRight}</p>
       </div>
+    )
+  }
 
-      {/* Lower-left skill card */}
-      <div
-        style={{ animation: 'brCardPop 380ms 180ms cubic-bezier(0.22,1,0.36,1) both' }}
-        className="absolute bottom-16 left-5 w-[136px] -rotate-2 rounded-2xl bg-[#F7F7F8] p-3.5 text-left sm:left-8"
-      >
-        <div className="mb-2 h-1.5 w-14 rounded-full bg-[#d4d4d8]" />
-        <p className="text-[13px] font-extrabold leading-tight text-[#52525b]">{nodes.midLeft}</p>
-      </div>
-
-      {/* Live Floating Rive Koji in the heart of the skill map */}
-      <div
-        style={{ animation: 'brMapFloat 3.2s ease-in-out infinite' }}
-        className="relative z-20 -mt-3 -ml-6 h-[116px] w-[94px]"
-      >
-        <KojiMascot mode="tutor" talking={talking} className="size-full" />
-      </div>
-
-      {/* Primary Spotlight Card */}
-      <div
-        style={{ animation: 'brCardPop 420ms 230ms cubic-bezier(0.22,1,0.36,1) both' }}
-        className="absolute right-5 bottom-8 z-30 w-[184px] -rotate-1 rounded-2xl border-2 border-[#14b8a6] bg-white p-4 text-left shadow-[0_12px_28px_rgba(15,23,42,0.1)] sm:right-9"
-      >
-        <span className="absolute -top-3 -right-3 grid size-8 place-items-center rounded-full bg-[#27272a] text-xs font-black text-white">
-          ✓
-        </span>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-[#f1f5f9]">
-          <div className="h-full w-3/5 rounded-full bg-[#14b8a6]" />
-        </div>
-        <p className="mt-2.5 text-[11px] font-semibold text-[#64748b]">
-          {nodes.activeLabel}
-        </p>
-        <p className="mt-0.5 text-[16px] font-extrabold leading-tight text-[#141414]">{nodes.activeTitle}</p>
-      </div>
-    </div>
-  )
-}
-
-/**
- * Screen 5 (Brilliant.org 1:1 — `step_303_shot_3_desktop_s5_pace.png`):
- * Interactive Lesson Preview at Learner's Pace + Live Floating Rive Koji + Mint Speech Pill
- * Dynamically switches between Math `(x + 5)(y + 3)` Area Model and CS Python Loop Stepper!
- */
-export function AnimatedPaceLessonStage({
-  track,
-  ru,
-  talking = false,
-}: {
-  track: WelcomeTrack
-  ru: boolean
-  talking?: boolean
-}) {
-  const [revealed, setRevealed] = useState(false)
-  const isCs = track === 'cs'
-
-  useEffect(() => {
-    setRevealed(false)
-  }, [track])
+  const src = dark
+    ? `/onboarding/visuals/${artwork}.webp`
+    : `/onboarding/visuals/${artwork}_light.webp`
 
   return (
-    <div className="relative w-full max-w-[344px] pt-1 pb-6">
-      <div className="rounded-3xl border border-[#e5e7eb] bg-white p-5 pb-8 shadow-[0_10px_32px_rgba(15,23,42,0.06)]">
-        {isCs ? (
-          <div>
-            <div className="rounded-2xl bg-[#F8F7FC] p-3.5 text-left font-mono text-[12.5px] font-bold leading-relaxed text-[#334155]">
-              <p>
-                <span className="text-[#7C3AED]">nums</span> = [3, <span className="rounded bg-[#EDE9FE] px-1 text-[#6D28D9]">8</span>, 2]
-              </p>
-              <p>
-                <span className="text-[#2563EB]">for</span> x <span className="text-[#2563EB]">in</span> nums:
-              </p>
-              <p className="pl-4">
-                <span className="text-[#2563EB]">if</span> x &gt; 5:
-              </p>
-              <p className="pl-8 text-[#0F766E]">natija = x</p>
-            </div>
-
-            <div className="mt-3.5 flex items-center justify-between gap-2 px-1">
-              <span className="font-mono text-xs font-extrabold text-[#64748b]">
-                {ru ? 'Вывод print(natija):' : 'Ekrandagi natija:'}
-              </span>
-              <button
-                type="button"
-                onClick={() => setRevealed((v) => !v)}
-                className="grid h-12 w-24 cursor-pointer place-items-center rounded-xl border-2 border-[#14b8a6] bg-[#F3F4F6] font-mono text-lg font-extrabold text-[#141414] transition-transform active:scale-95"
-              >
-                {revealed ? '8' : '?'}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <>
-            <p className="mb-3.5 text-center font-serif text-[18px] font-medium text-[#141414]">
-              (<span className="rounded bg-[#FEE2E2] px-1 italic">x</span> + 5)(
-              <span className="rounded bg-[#FEF3C7] px-1 italic">y</span> + 3)
-            </p>
-
-            <div className="grid grid-cols-[20px_1fr_1fr] items-center gap-2 font-serif">
-              <span />
-              <span className="border-b border-[#e5e7eb] pb-1 text-center text-xs font-bold italic text-[#52525b]">
-                x
-              </span>
-              <span className="border-b border-[#e5e7eb] pb-1 text-center text-xs font-bold text-[#52525b]">
-                5
-              </span>
-
-              <span className="pr-1 text-right text-xs font-bold italic text-[#52525b]">y</span>
-              <div className="grid h-14 place-items-center rounded-xl bg-gradient-to-br from-[#FDBA74] to-[#FB923C] font-sans text-sm font-extrabold text-[#431407]">
-                yx
-              </div>
-              <div className="grid h-14 place-items-center rounded-xl bg-gradient-to-br from-[#FDE047] to-[#FACC15] font-sans text-sm font-extrabold text-[#422006]">
-                5y
-              </div>
-
-              <span className="pr-1 text-right text-xs font-bold text-[#52525b]">3</span>
-              <div className="grid h-14 place-items-center rounded-xl bg-gradient-to-br from-[#FDA4AF] to-[#FB7185] font-sans text-sm font-extrabold text-[#4C0519]">
-                3x
-              </div>
-              <button
-                type="button"
-                onClick={() => setRevealed((v) => !v)}
-                className="relative grid h-14 cursor-pointer place-items-center rounded-xl border-2 border-[#14b8a6] bg-[#E4E4E7] font-sans text-base font-extrabold text-[#141414] transition-transform active:scale-95"
-              >
-                {revealed ? '15' : '?'}
-              </button>
-            </div>
-          </>
-        )}
-      </div>
-
-      {/* Overlapping Floating Rive Koji + Speech Bubble */}
-      <div className="-mt-6 flex items-center justify-end gap-1.5 pr-1">
-        <span className="rounded-2xl bg-[#F0FDFA] px-3.5 py-1.5 text-xs font-semibold text-[#115E59] shadow-[0_4px_14px_rgba(15,23,42,0.08)]">
-          {revealed
-            ? isCs
-              ? (ru ? 'Верно! 8 больше 5' : 'To‘g‘ri! 8 soni 5 dan katta')
-              : (ru ? 'Верно! 3 × 5 = 15' : 'To‘g‘ri! 3 × 5 = 15')
-            : isCs
-              ? (ru ? 'Найдём этот вывод' : 'Keling, natijani topamiz')
-              : (ru ? 'Найдём этот член' : 'Keling, shu hadni topamiz')}
-        </span>
-        <div className="h-[88px] w-[72px] shrink-0">
-          <KojiMascot mode="tutor" talking={talking} className="size-full" />
-        </div>
-      </div>
+    <div className="relative mt-2 flex h-[380px] w-full max-w-[356px] items-center justify-center">
+      <img
+        src={src}
+        alt={alt}
+        data-artwork={artwork}
+        loading="eager"
+        decoding="async"
+        draggable={false}
+        className="pointer-events-none block max-h-full max-w-full select-none object-contain"
+      />
     </div>
   )
 }
 
 /**
- * Screen 6 (Brilliant.org 1:1 — `step_234_shot_3_desktop_s6_sketch.png`):
- * Live On-Screen Sketching + Self-Drawing Mint Arrow + Animated Gliding Pointer Cursor + Floating Rive Koji
- * Dynamically switches between Math `(x+4)(x+2)=?` and CS `def juft_yigindi(a):`!
+ * Brilliant Android 1:1 Educators / Learning Science Trust Stage:
+ * Renders the official track-specific (`math` / `cs`) and theme-specific (`dark` / `light`)
+ * 3-portrait educators + university logos visual seamlessly on `#141414` / `#FFFFFF`.
  */
-export function AnimatedGuidedSketchStage({
-  track,
-  talking = false,
-}: {
-  track: WelcomeTrack
-  ru: boolean
-  talking?: boolean
-}) {
-  const isCs = track === 'cs'
-  const tiles = isCs ? ['8', '5', '10', '2', '7', '0'] : ['2x', '4x', '8x', '2', '4', '8']
-  const [picked, setPicked] = useState<string | null>(null)
-
-  useEffect(() => {
-    setPicked(null)
-  }, [track])
-
-  return (
-    <div className="relative w-full max-w-[352px] pt-3">
-      <style>{`
-        @keyframes brSketchDraw {
-          0% { stroke-dashoffset: 140; opacity: 0.3; }
-          45%, 100% { stroke-dashoffset: 0; opacity: 1; }
-        }
-        @keyframes brCursorDemo {
-          0%, 15% { transform: translate3d(0, 44px, 0) scale(1); }
-          45% { transform: translate3d(-58px, 44px, 0) scale(0.92); }
-          80%, 100% { transform: translate3d(-26px, -6px, 0) scale(1); }
-        }
-      `}</style>
-
-      {/* Live Floating Rive Koji overlapping top-left corner */}
-      <div className="pointer-events-none absolute -top-2 -left-2 z-20 h-[96px] w-[78px]">
-        <KojiMascot mode="tutor" talking={talking} className="size-full" />
-      </div>
-
-      <div className="rounded-3xl bg-white p-5 pt-6 shadow-[0_10px_32px_rgba(15,23,42,0.08)]">
-        <p className="text-center font-mono text-[14.5px] font-bold text-[#141414]">
-          {isCs ? 'juft_yigindi([2, 5, 8]) = ?' : '(x + 4)(x + 2) = ?'}
-        </p>
-
-        {/* Clean Sketch Box (no nested borders or neon glows) */}
-        <div className="relative mt-3.5 rounded-2xl bg-[#F8FAFC] px-3 py-3.5">
-          {isCs ? (
-            <div className="flex flex-col items-center">
-              <div className="font-mono text-[15px] font-bold text-[#141414]">
-                [<span className="rounded-md bg-[#D1FAE5] px-1.5 py-0.5 text-[#065F46] ring-2 ring-[#34D399]">2</span>, 5,{' '}
-                <span className="rounded-md bg-[#D1FAE5] px-1.5 py-0.5 text-[#065F46] ring-2 ring-[#34D399]">8</span>]
-              </div>
-              <svg viewBox="0 0 130 22" className="h-5 w-28" aria-hidden="true">
-                <path
-                  d="M22 3 L22 13 L106 13 L106 3"
-                  fill="none"
-                  stroke="#34D399"
-                  strokeWidth="2.2"
-                  strokeDasharray="140"
-                  style={{ animation: 'brSketchDraw 2.6s ease-out infinite' }}
-                />
-                <polygon points="64,20 59,13 69,13" fill="#34D399" />
-              </svg>
-              <div className="mt-1 flex items-center justify-center gap-1.5 font-mono text-[14px] font-bold text-[#141414]">
-                <span>= 2 +</span>
-                <span className="grid h-8 min-w-[38px] place-items-center rounded-lg border-2 border-dashed border-[#34D399] bg-[#ECFDF5] px-2 text-xs font-extrabold text-[#065F46]">
-                  {picked ?? '8'}
-                </span>
-                <span>= 10</span>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center">
-              <div className="font-serif text-[17px] font-medium text-[#141414]">
-                (<span className="rounded-md bg-[#D1FAE5] px-1.5 py-0.5 italic ring-2 ring-[#34D399]">x</span> + 4)(
-                <span className="italic">x</span> +{' '}
-                <span className="rounded-md bg-[#D1FAE5] px-1.5 py-0.5 ring-2 ring-[#34D399]">2</span>)
-              </div>
-              <svg viewBox="0 0 130 22" className="h-5 w-28" aria-hidden="true">
-                <path
-                  d="M20 2 L20 12 L108 12 L108 2"
-                  fill="none"
-                  stroke="#34D399"
-                  strokeWidth="2.2"
-                  strokeDasharray="140"
-                  style={{ animation: 'brSketchDraw 2.6s ease-out infinite' }}
-                />
-                <polygon points="52,19 47,12 57,12" fill="#34D399" />
-              </svg>
-              <div className="mt-1 flex items-center justify-center gap-1.5 font-serif text-[15px] font-medium text-[#141414]">
-                <span>
-                  = <span className="rounded bg-[#E0E7FF] px-1 italic">x</span>² +
-                </span>
-                <span className="grid h-8 min-w-[36px] place-items-center rounded-lg border-2 border-dashed border-[#34D399] bg-[#ECFDF5] px-1.5 font-sans text-xs font-extrabold text-[#065F46]">
-                  {picked ?? '2x'}
-                </span>
-                <span>+</span>
-                <span className="h-8 w-8 rounded-lg border border-dashed border-[#cbd5e1] bg-[#f8fafc]" />
-                <span>+</span>
-                <span className="h-8 w-8 rounded-lg border border-dashed border-[#cbd5e1] bg-[#f8fafc]" />
-              </div>
-            </div>
-          )}
-
-          {/* Animated Black Pointer Cursor (`step_234_shot_3` 1:1) */}
-          <svg
-            viewBox="0 0 28 28"
-            style={{ animation: 'brCursorDemo 3.2s ease-in-out infinite' }}
-            className="pointer-events-none absolute right-10 -bottom-3 size-7 drop-shadow-[0_4px_8px_rgba(0,0,0,0.22)]"
-            aria-hidden="true"
-          >
-            <polygon
-              points="4,3 4,23 10,17.5 15,24 18.5,22 13.5,15.5 22,15.5"
-              fill="#141414"
-              stroke="#FFFFFF"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-
-        {/* 6-Tile Answer Tray */}
-        <div className="mt-4 grid grid-cols-6 gap-1.5 rounded-2xl bg-[#F8FAFC] p-2">
-          {tiles.map((t) => {
-            const active = picked === t
-            return (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setPicked(t)}
-                className={`h-8 cursor-pointer rounded-lg border text-xs font-extrabold transition-all active:translate-y-0.5 ${
-                  active
-                    ? 'border-[#456DFF] bg-[#DAE2FF] text-[#142563]'
-                    : 'border-[#d4d4d8] bg-white text-[#141414] shadow-[0_1.5px_0_#d4d4d8]'
-                }`}
-              >
-                {t}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/**
- * Screen 7 (Brilliant.org 1:1 — `step_234_shot_4_desktop_s7_science.png`):
- * 3 overlapping photorealistic educator portrait cards + authentic Stanford / MIT / Harvard / Cornell / Caltech emblems!
- */
-export function LearningScienceInterstitial({
-  ru,
+export function EducatorsTrustStage({
   track = 'math',
+  ru,
+  dark = true,
 }: {
-  ru: boolean
   track?: WelcomeTrack
+  ru: boolean
+  dark?: boolean
 }) {
-  const isCs = track === 'cs'
+  const src = dark
+    ? `/onboarding/visuals/educators_${track}.webp`
+    : `/onboarding/visuals/educators_${track}_light.webp`
+
   return (
-    <div className="flex w-full max-w-[400px] flex-col items-center">
-      <div className="relative flex h-[222px] w-full items-center justify-center">
-        {/* Left photorealistic educator portrait card */}
-        <div className="relative -mr-4 h-[174px] w-[118px] shrink-0 overflow-hidden rounded-2xl border border-black/[0.06] bg-[#E5E0D5] shadow-[0_8px_20px_rgba(15,23,42,0.09)]">
-          <img
-            src="/onboarding/educator-left.jpg"
-            alt=""
-            loading="eager"
-            className="size-full object-cover object-top"
-          />
-        </div>
-
-        {/* Center elevated spotlight portrait card */}
-        <div className="relative z-10 flex h-[212px] w-[156px] shrink-0 flex-col justify-end overflow-hidden rounded-2xl border border-black/[0.08] bg-[#27272A] shadow-[0_18px_38px_rgba(15,23,42,0.22)]">
-          <img
-            src="/onboarding/educator-center.jpg"
-            alt="Dr. Isidora Milin"
-            loading="eager"
-            className="absolute inset-0 size-full object-cover object-top"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(9,9,11,0) 42%, rgba(9,9,11,0.74) 74%, rgba(9,9,11,0.94) 100%)',
-            }}
-          />
-          <div className="relative z-10 px-3 pb-3 text-center text-white">
-            <p className="text-[11px] font-extrabold tracking-tight">Isidora Milin</p>
-            <p className="mt-0.5 text-[8.8px] leading-[11.5px] font-medium text-white/85">
-              {isCs
-                ? ru
-                  ? 'Stanford PhD, алгоритмы и компьютерные науки'
-                  : 'Stanford PhD, algoritmlar va sun’iy intellekt ustozi'
-                : ru
-                  ? 'Harvard math, Stanford PhD, двукратный призёр IMO'
-                  : 'Harvard math, Stanford PhD, 2× Xalqaro Matematika Olimpiadasi sovrindori'}
-            </p>
-          </div>
-        </div>
-
-        {/* Right photorealistic educator portrait card */}
-        <div className="relative -ml-4 h-[174px] w-[118px] shrink-0 overflow-hidden rounded-2xl border border-black/[0.06] bg-[#ECEEF1] shadow-[0_8px_20px_rgba(15,23,42,0.09)]">
-          <img
-            src="/onboarding/educator-right.jpg"
-            alt=""
-            loading="eager"
-            className="size-full object-cover object-top"
-          />
-        </div>
-      </div>
-
-      {/* Monochrome Prestigious University Emblems */}
-      <p className="mt-5 text-[12px] font-semibold text-[#9ca3af]">
-        {ru ? 'Эксперты мирового уровня' : 'Jahon darajasidagi ustozlar'}
-      </p>
-
-      <div className="mt-3 flex flex-col items-center gap-2.5 text-[#A1A1AA]">
-        <div className="flex items-center justify-center gap-6">
-          <span className="font-serif text-[18px] font-bold tracking-tight text-[#A1A1AA]">Stanford</span>
-
-          <svg viewBox="0 0 54 28" className="h-[19px] w-auto fill-current" aria-label="MIT">
-            <rect x="0" y="2" width="5.5" height="24" />
-            <rect x="9" y="2" width="5.5" height="16" />
-            <rect x="18" y="2" width="5.5" height="24" />
-            <rect x="27" y="2" width="5.5" height="5" />
-            <rect x="27" y="10" width="5.5" height="16" />
-            <rect x="36" y="2" width="16" height="5" />
-            <rect x="36" y="10" width="5.5" height="16" />
-          </svg>
-
-          <div className="flex items-center gap-1.5">
-            <svg viewBox="0 0 20 22" className="size-4 fill-none stroke-current" strokeWidth="1.6" aria-hidden="true">
-              <path d="M3 2.5 H17 V11 C17 16, 10 19.5, 10 19.5 C10 19.5, 3 16, 3 11 Z" />
-              <line x1="6" y1="7" x2="9" y2="7" />
-              <line x1="11" y1="7" x2="14" y2="7" />
-              <line x1="8.5" y1="12" x2="11.5" y2="12" />
-            </svg>
-            <div className="flex flex-col text-left font-serif leading-none">
-              <span className="text-[11px] font-bold tracking-[0.08em]">HARVARD</span>
-              <span className="mt-0.5 text-[6.5px] font-semibold tracking-[0.14em]">UNIVERSITY</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-center gap-6">
-          <div className="flex items-center gap-1.5">
-            <svg viewBox="0 0 20 20" className="size-4 fill-none stroke-current" strokeWidth="1.4" aria-hidden="true">
-              <circle cx="10" cy="10" r="8" />
-              <circle cx="10" cy="10" r="5" />
-            </svg>
-            <span className="font-serif text-[12px] font-semibold tracking-tight">Cornell University</span>
-          </div>
-
-          <span className="font-sans text-[16px] font-bold tracking-tight text-[#A1A1AA]">Caltech</span>
-        </div>
-      </div>
+    <div className="mt-4 flex h-[368px] w-full max-w-[356px] flex-col items-center justify-center">
+      <img
+        src={src}
+        alt={
+          ru
+            ? 'Преподаватели из Stanford, MIT, Harvard, Cornell University и Caltech'
+            : 'Stanford, MIT, Harvard, Cornell University va Caltech ekspertlari'
+        }
+        loading="eager"
+        decoding="async"
+        draggable={false}
+        className="pointer-events-none block max-h-full max-w-full select-none object-contain"
+      />
+      <span className="sr-only">Stanford, MIT, Harvard, Cornell University, Caltech</span>
     </div>
   )
 }
 
 /**
- * Math Diagnostics (Screens 13–15 when `subject !== 'cs'`)
+ * S09 Ask Koji Chat Composer Showcase (Brilliant Android 1:1):
+ * Renders the official dual-theme Ask Koji showcase asset (`ask_koji_dark.webp` / `ask_koji_light.webp`)
+ * seamlessly on `#141414` / `#FFFFFF`.
+ */
+export function AskKojiChatStage({
+  ru,
+  dark = true,
+}: {
+  track: WelcomeTrack
+  ru: boolean
+  dark?: boolean
+  talking?: boolean
+}) {
+  return (
+    <div className="mt-2 flex h-[340px] w-full max-w-[356px] items-center justify-center">
+      <img
+        src={dark ? '/onboarding/visuals/ask_koji_dark.webp' : '/onboarding/visuals/ask_koji_light.webp'}
+        alt={ru ? 'Спроси Коджи о любой задаче' : 'Kojidan istalgan savolni so‘rang'}
+        loading="eager"
+        decoding="async"
+        draggable={false}
+        className="pointer-events-none block max-h-full max-w-full select-none object-contain"
+      />
+    </div>
+  )
+}
+
+/**
+ * Math Diagnostics (Brilliant Android 1:1 — frameless directly on `#121212`, ZERO outer card box!)
  */
 export function DiagnosticCoordinateCard({
   variant,
+  dark = true,
 }: {
   variant: 'vertical' | 'diagonal'
   ru: boolean
+  dark?: boolean
 }) {
+  const axisStroke = dark ? '#F4F4F5' : '#27272A'
+  const gridStroke = dark ? '#262629' : '#E5E7EB'
+  const labelFill = dark ? '#F4F4F5' : '#141414'
+
   return (
-    <div className="flex h-[320px] w-full max-w-[353px] flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-[0_4px_20px_rgba(17,24,39,0.06)] sm:h-[353px]">
-      <svg viewBox="0 0 230 175" className="mx-auto h-[185px] w-full max-w-[240px]" aria-hidden="true">
-        {[25, 55, 85, 115, 145].map((y) => (
-          <line key={`h-${y}`} x1="20" y1={y} x2="210" y2={y} stroke="#f1f5f9" strokeWidth="1.1" />
+    <div className="flex w-full max-w-[348px] flex-col items-center justify-center py-2">
+      <svg
+        viewBox="0 0 240 200"
+        style={{
+          maskImage: 'radial-gradient(ellipse 88% 88% at 50% 50%, black 66%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 88% 88% at 50% 50%, black 66%, transparent 100%)',
+        }}
+        className="mx-auto h-[228px] w-full max-w-[274px]"
+        aria-hidden="true"
+      >
+        {[24, 48, 72, 96, 120, 144, 168, 192, 216].map((x) => (
+          <line key={`v${x}`} x1={x} y1="12" x2={x} y2="188" stroke={gridStroke} strokeWidth="1" />
         ))}
-        {[45, 80, 115, 150, 185].map((x) => (
-          <line key={`v-${x}`} x1={x} y1="12" x2={x} y2="162" stroke="#f1f5f9" strokeWidth="1.1" />
+        {[20, 44, 68, 92, 116, 140, 164, 188].map((y) => (
+          <line key={`h${y}`} x1="12" y1={y} x2="228" y2={y} stroke={gridStroke} strokeWidth="1" />
         ))}
-        <line x1="20" y1="92" x2="210" y2="92" stroke="#64748b" strokeWidth="1.5" />
-        <line x1="115" y1="12" x2="115" y2="162" stroke="#64748b" strokeWidth="1.5" />
-        <text x="204" y="85" fill="#64748b" fontSize="10.5" fontWeight="700">
-          x
-        </text>
-        <text x="122" y="21" fill="#64748b" fontSize="10.5" fontWeight="700">
-          y
-        </text>
 
         {variant === 'vertical' ? (
           <>
-            <line x1="68" y1="46" x2="68" y2="136" stroke="#f97316" strokeWidth="2.6" strokeDasharray="4 4" />
-            <circle cx="68" cy="46" r="5" fill="#f97316" />
-            <circle cx="68" cy="136" r="5" fill="#f97316" />
-            <text x="58" y="49" textAnchor="end" fill="#141414" fontSize="11" fontWeight="800" fontFamily="monospace">
-              (-17, 3)
+            <line x1="18" y1="100" x2="222" y2="100" stroke={axisStroke} strokeWidth="1.6" />
+            <polygon points="227,100 219,95.5 219,104.5" fill={axisStroke} />
+            <line x1="120" y1="184" x2="120" y2="16" stroke={axisStroke} strokeWidth="1.6" />
+            <polygon points="120,11 115.5,19 124.5,19" fill={axisStroke} />
+
+            <circle cx="54" cy="80" r="4.5" fill="#A1A1AA" />
+            <circle cx="54" cy="152" r="4.5" fill="#A1A1AA" />
+            <text x="54" y="69" textAnchor="middle" fill={labelFill} fontSize="11.5" fontWeight="600" fontFamily="monospace">
+              (−17, 3)
             </text>
-            <text x="58" y="140" textAnchor="end" fill="#141414" fontSize="11" fontWeight="800" fontFamily="monospace">
-              (-17, -14)
+            <text x="54" y="141" textAnchor="middle" fill={labelFill} fontSize="11.5" fontWeight="600" fontFamily="monospace">
+              (−17, −14)
             </text>
           </>
         ) : (
           <>
-            <line x1="134" y1="34" x2="182" y2="74" stroke="#456DFF" strokeWidth="2.6" />
-            <line x1="134" y1="34" x2="134" y2="74" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="3 3" />
-            <line x1="134" y1="74" x2="182" y2="74" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="3 3" />
-            <circle cx="134" cy="34" r="5" fill="#f97316" />
-            <circle cx="182" cy="74" r="5" fill="#f97316" />
-            <text x="142" y="30" fill="#141414" fontSize="11" fontWeight="800" fontFamily="monospace">
+            <line x1="28" y1="148" x2="218" y2="148" stroke={axisStroke} strokeWidth="1.6" />
+            <polygon points="223,148 215,143.5 215,152.5" fill={axisStroke} />
+            <line x1="72" y1="184" x2="72" y2="18" stroke={axisStroke} strokeWidth="1.6" />
+            <polygon points="72,13 67.5,21 76.5,21" fill={axisStroke} />
+
+            <circle cx="96" cy="54" r="4.6" fill="#F97316" />
+            <circle cx="164" cy="124" r="4.6" fill="#F97316" />
+            <text x="98" y="42" textAnchor="middle" fill={labelFill} fontSize="11.5" fontWeight="600" fontFamily="monospace">
               (1, 5)
             </text>
-            <text x="166" y="108" fill="#141414" fontSize="11" fontWeight="800" fontFamily="monospace">
+            <text x="164" y="112" textAnchor="middle" fill={labelFill} fontSize="11.5" fontWeight="600" fontFamily="monospace">
               (4, 1)
             </text>
           </>
@@ -882,44 +588,65 @@ export function DiagnosticCoordinateCard({
       </svg>
 
       {variant === 'diagonal' && (
-        <div className="mt-3 flex items-center justify-center gap-1 rounded-xl bg-[#f8fafc] px-3.5 py-2.5 font-mono text-xs font-extrabold text-[#334155]">
-          <span>√((</span>
-          <span className="inline-block size-5 rounded border border-dashed border-[#94a3b8] bg-white" />
-          <span>−</span>
-          <span className="inline-block size-5 rounded border border-dashed border-[#94a3b8] bg-white" />
-          <span>)² + (</span>
-          <span className="inline-block size-5 rounded border border-dashed border-[#94a3b8] bg-white" />
-          <span>−</span>
-          <span className="inline-block size-5 rounded border border-dashed border-[#94a3b8] bg-white" />
-          <span>)²) = ?</span>
+        <div
+          className={`mt-3 w-full max-w-[272px] overflow-hidden rounded-xl border ${
+            dark ? 'border-white/[0.15] bg-[#161618] text-[#F4F4F5]' : 'border-[#D4D4D8] bg-[#F8FAFC] text-[#141414]'
+          }`}
+        >
+          <div className="flex items-center justify-center gap-1 px-3 py-2.5 font-serif text-sm">
+            <span>√((</span>
+            <span className={`inline-block size-5 rounded border border-dashed ${dark ? 'border-white/30 bg-[#262629]' : 'border-[#94A3B8] bg-white'}`} />
+            <span>−</span>
+            <span className={`inline-block size-5 rounded border border-dashed ${dark ? 'border-white/30 bg-[#262629]' : 'border-[#94A3B8] bg-white'}`} />
+            <span>)² + (</span>
+            <span className={`inline-block size-5 rounded border border-dashed ${dark ? 'border-white/30 bg-[#262629]' : 'border-[#94A3B8] bg-white'}`} />
+            <span>−</span>
+            <span className={`inline-block size-5 rounded border border-dashed ${dark ? 'border-white/30 bg-[#262629]' : 'border-[#94A3B8] bg-white'}`} />
+            <span>)²)</span>
+          </div>
+          <div
+            className={`flex items-center justify-center gap-1.5 border-t py-1.5 text-xs font-semibold ${
+              dark ? 'border-white/[0.1] text-[#A1A1AA]' : 'border-[#E5E7EB] text-[#64748B]'
+            }`}
+          >
+            <span>=</span>
+            <span className={`grid size-5 place-items-center rounded text-[11px] font-bold ${dark ? 'bg-[#262629] text-white' : 'bg-[#E5E7EB] text-[#141414]'}`}>
+              ?
+            </span>
+          </div>
         </div>
       )}
     </div>
   )
 }
 
-export function DiagnosticEquationCard({ ru }: { ru: boolean }) {
+export function DiagnosticEquationCard({ ru, dark = true }: { ru: boolean; dark?: boolean }) {
   const options = ru
     ? ['Одно решение', 'Бесконечно много решений', 'Нет решений']
     : ['Bitta yechim', 'Cheksiz ko‘p yechim', 'Yechimi yo‘q']
+
   return (
-    <div className="flex h-[320px] w-full max-w-[353px] flex-col justify-center rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-[0_4px_20px_rgba(17,24,39,0.06)] sm:h-[353px]">
-      <div className="mb-5 flex items-center justify-center gap-1 font-serif text-[21px] font-bold text-[#141414]">
+    <div className="flex w-full max-w-[332px] flex-col justify-center py-4">
+      <div className={`mb-7 flex items-center justify-center gap-1.5 font-sans text-[22px] font-semibold ${dark ? 'text-white' : 'text-[#141414]'}`}>
         <span>6</span>
-        <span className="rounded-lg bg-[#DAE2FF] px-2 py-0.5 font-sans text-[18px] font-extrabold text-[#456DFF]">
+        <span className="rounded bg-[#1E3A8A] px-2 py-0.5 text-[17px] font-bold text-[#93C5FD]">
           x
         </span>
-        <span>+ 4 = 2(3</span>
-        <span className="rounded-lg bg-[#DAE2FF] px-2 py-0.5 font-sans text-[18px] font-extrabold text-[#456DFF]">
+        <span>+ 4 = 2 ( 3</span>
+        <span className="rounded bg-[#1E3A8A] px-2 py-0.5 text-[17px] font-bold text-[#93C5FD]">
           x
         </span>
-        <span>− 4)</span>
+        <span>− 4 )</span>
       </div>
       <div className="flex flex-col gap-2.5">
         {options.map((label) => (
           <div
             key={label}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-left text-[13.5px] font-semibold text-[#374151]"
+            className={`rounded-xl border px-4 py-3.5 text-left text-[14.5px] font-medium ${
+              dark
+                ? 'border-white/[0.14] bg-[#18181A] text-[#E4E4E7]'
+                : 'border-[#D4D4D8] bg-white text-[#27272A]'
+            }`}
           >
             {label}
           </div>
@@ -930,113 +657,218 @@ export function DiagnosticEquationCard({ ru }: { ru: boolean }) {
 }
 
 /**
- * CS & Coding Diagnostics (Screens 13–15 when `subject === 'cs'`)
+ * REAL Brilliant Android 7-Rung Adaptive Math Diagnostic Ladder (captured directly from org.brilliant.android!):
+ * - Rung 0: Integer counter chips `-6 + 2 = ?` (`B7_arith_d2_after_no.png`)
+ * - Rung 1: Point coordinates `(-3, 2)` (`B7_arith_d1.png`) — Arithmetic starts here
+ * - Rung 2: Plot a point on `y = 4` (`B7_arith_d2.png`)
+ * - Rung 3: Vertical distance `(-17, 3)` ↔ `(-17, -14)` (`B7_arith_d3.png`) — Basic Algebra & Algebra start here
+ * - Rung 4: Straight-line distance `(1, 5)` ↔ `(4, 1)` (`B9_basicalg_d2.png`) — Advanced Algebra starts here
+ * - Rung 5: Circle equation `[ ]² + [ ]² = [ ]` (`B9_basicalg_d3.png`)
+ * - Rung 6: Number of solutions `6x + 4 = 2(3x - 4)` (`br_app_s17.png`)
  */
-export function CsDiagnosticRobotCard({ ru }: { ru: boolean }) {
-  const cells = [
-    'wall', 'empty', 'goal',
-    'empty', 'empty', 'wall',
-    'robot', 'empty', 'empty',
-  ] as const
-
-  return (
-    <div className="flex h-[320px] w-full max-w-[353px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-[0_4px_20px_rgba(17,24,39,0.06)] sm:h-[353px]">
-      <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F5F3FF] p-2.5">
-        {cells.map((cell, idx) => (
-          <div
-            key={idx}
-            className={`grid size-12 place-items-center rounded-xl text-base font-black ${
-              cell === 'wall'
-                ? 'bg-[#CBD5E1]'
-                : cell === 'goal'
-                  ? 'bg-[#DCFCE7] text-[#16A34A]'
-                  : cell === 'robot'
-                    ? 'bg-[#EDE9FE] text-[#7C3AED]'
-                    : 'bg-white'
-            }`}
-          >
-            {cell === 'goal' ? '★' : cell === 'robot' ? '▲' : null}
-          </div>
-        ))}
-      </div>
-
-      <div className="flex w-full max-w-[230px] flex-col gap-1.5 font-mono text-xs font-extrabold">
-        <div className="rounded-lg bg-[#874DE5] px-3 py-1.5 text-white">
-          1. {ru ? 'шаг вперёд' : 'oldiga 1 qadam'}
-        </div>
-        <div className="rounded-lg bg-[#7C3AED] px-3 py-1.5 text-white">
-          2. {ru ? 'поворот направо' : 'o‘ngga burilish'}
-        </div>
-        <div className="rounded-lg bg-[#874DE5] px-3 py-1.5 text-white">
-          3. {ru ? 'шаг вперёд' : 'oldiga 1 qadam'}
-        </div>
-      </div>
-    </div>
-  )
+/** Brilliant VerdictRow: har bir javob keyingi qadamga alohida ta'sir qiladi. */
+export function getDiagnosticDelta(confidence: 'no' | 'maybe' | 'yes'): -1 | 0 | 1 {
+  if (confidence === 'yes') return 1
+  if (confidence === 'no') return -1
+  return 0
 }
 
-export function CsDiagnosticCodeCard({ ru }: { ru: boolean }) {
-  return (
-    <div className="flex h-[320px] w-full max-w-[353px] flex-col justify-center gap-4 rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-[0_4px_20px_rgba(17,24,39,0.06)] sm:h-[353px]">
-      <div className="rounded-2xl bg-[#F8F7FC] p-4 text-left font-mono text-[13.5px] font-bold leading-relaxed text-[#334155]">
-        <p>
-          <span className="text-[#7C3AED]">jami</span> = 0
-        </p>
-        <p>
-          <span className="text-[#2563EB]">for</span> n <span className="text-[#2563EB]">in</span> [2, 5, 3, 6]:
-        </p>
-        <p className="pl-4">
-          <span className="text-[#2563EB]">if</span> n &gt; 3:
-        </p>
-        <p className="pl-8 text-[#0F766E]">jami = jami + n</p>
-        <p className="mt-1">
-          print(<span className="text-[#7C3AED]">jami</span>)
-        </p>
-      </div>
+export function getMathDiagnosticRung(
+  level: string | null | undefined,
+  stepNum: 1 | 2 | 3,
+  diagnostics: Record<string, 'no' | 'maybe' | 'yes'> = {},
+): number {
+  const start =
+    level === 'arithmetic'
+      ? 1
+      : level === 'calculus'
+        ? 4
+        : 3 // basic_algebra & algebra
 
-      <div className="flex items-center justify-between rounded-xl bg-[#f8fafc] px-4 py-2.5 font-mono text-xs font-extrabold text-[#334155]">
-        <span>{ru ? 'Результат программы:' : 'Dastur natijasi:'}</span>
-        <span className="rounded-lg border border-dashed border-[#874DE5] bg-[#F5F3FF] px-3 py-1 text-sm text-[#6D28D9]">
-          ?
+  let rung = start
+  if (stepNum >= 2) {
+    rung = Math.max(0, Math.min(6, rung + getDiagnosticDelta(diagnostics.diagnostic_1 ?? 'maybe')))
+  }
+  if (stepNum >= 3) {
+    rung = Math.max(0, Math.min(6, rung + getDiagnosticDelta(diagnostics.diagnostic_2 ?? 'maybe')))
+  }
+  return rung
+}
+
+export function getMathDiagnosticQuestion(rung: number, ru: boolean): string {
+  switch (rung) {
+    case 0:
+      return ru ? 'Сможешь найти сумму?' : 'Yig‘indini topa olasizmi?'
+    case 1:
+      return ru ? 'Сможешь записать координаты этой точки?' : 'Bu nuqtaning koordinatalarini yoza olasizmi?'
+    case 2:
+      return ru ? 'Сможешь отметить точку на прямой y = 4?' : 'y = 4 to‘g‘ri chizig‘ida nuqta belgilay olasizmi?'
+    case 3:
+      return ru ? 'Сможешь найти расстояние между точками?' : 'Ikki nuqta orasidagi masofani topa olasizmi?'
+    case 4:
+      return ru ? 'Сможешь найти расстояние по прямой?' : 'Nuqtalar orasidagi to‘g‘ri masofani topa olasizmi?'
+    case 5:
+      return ru ? 'Сможешь найти область определения этой функции?' : 'Bu funksiyaning aniqlanish sohasini topa olasizmi?'
+    default:
+      return ru ? 'Сможешь определить число решений?' : 'Nechta yechimi borligini aniqlay olasizmi?'
+  }
+}
+
+
+
+export function MathLadderDiagnosticCard({
+  rung,
+  ru,
+  dark = true,
+  onChoice,
+}: {
+  rung: number
+  ru: boolean
+  dark?: boolean
+  onChoice?: (confidence: 'no' | 'maybe' | 'yes') => void
+}) {
+  // Brilliant web NUX final diagnostic (`6x + 4 = 2(3x − 4)`): real multiple-choice options.
+  if (rung === 6 && onChoice) {
+    const options: readonly { labelUz: string; labelRu: string; verdict: 'no' | 'maybe' | 'yes' }[] = [
+      { labelUz: 'Bitta yechim', labelRu: 'Одно решение', verdict: 'yes' },
+      { labelUz: 'Cheksiz ko‘p yechim', labelRu: 'Бесконечно много решений', verdict: 'maybe' },
+      { labelUz: 'Yechim yo‘q', labelRu: 'Нет решений', verdict: 'no' },
+    ]
+    return (
+      <div className="flex w-full max-w-[348px] flex-col items-center gap-4">
+        <div className={`flex items-center justify-center gap-1 font-mono text-[20px] ${dark ? 'text-[#A1A1AA]' : 'text-[#52525B]'}`}>
+          <span>6</span>
+          <span className="rounded border border-[#4F75FF]/60 bg-[#1E2A5E] px-1.5 py-0.5 text-[15px] font-bold text-[#93B4FF]">x</span>
+          <span>+ 4 = 2(3</span>
+          <span className="rounded border border-[#4F75FF]/60 bg-[#1E2A5E] px-1.5 py-0.5 text-[15px] font-bold text-[#93B4FF]">x</span>
+          <span>− 4)</span>
+        </div>
+        <div className="flex w-full flex-col gap-2.5">
+          {options.map((opt) => (
+            <button
+              key={opt.verdict}
+              type="button"
+              onClick={() => onChoice(opt.verdict)}
+              className={`h-[56px] w-full cursor-pointer rounded-2xl border px-4 text-left text-[15px] font-medium transition-colors active:scale-[0.99] ${
+                dark
+                  ? 'border-white/[0.14] bg-transparent text-white/80 hover:border-white/40 hover:bg-white/[0.05]'
+                  : 'border-[#D4D4D8] bg-transparent text-[#141414]/80 hover:border-[#141414]/40 hover:bg-[#F4F4F5]'
+              }`}
+            >
+              {ru ? opt.labelRu : opt.labelUz}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  // Official alpha-transparent dual-theme Brilliant diagnostic graphics for rungs 0..4 and 6
+  if (rung !== 5) {
+    const clampedRung = Math.max(0, Math.min(6, rung))
+    const suffix = dark ? 'dark' : 'light'
+    return (
+      <div className="flex h-[284px] w-full max-w-[336px] items-center justify-center">
+        <img
+          src={`/onboarding/diagnostics/rung${clampedRung}_${suffix}.webp`}
+          alt={getMathDiagnosticQuestion(clampedRung, ru)}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className="pointer-events-none block max-h-full max-w-full select-none object-contain"
+        />
+      </div>
+    )
+  }
+
+  const axisStroke = dark ? '#F4F4F5' : '#27272A'
+  const gridStroke = dark ? '#242427' : '#E5E7EB'
+  const tickFill = dark ? '#D4D4D8' : '#52525B'
+
+  // Rung 5: Exact Brilliant Android Domain of `f(x) = √(x + 3)` frameless graph with radial edge fade!
+  // Grid: center (140, 140), step = 28px per unit (-4..+4)
+  const ticks = [-4, -3, -2, -1, 1, 2, 3, 4]
+  // y = sqrt(x + 3) from x = -3 to x = 4.6
+  const pts: string[] = []
+  for (let x = -3; x <= 4.6; x += 0.15) {
+    const y = Math.sqrt(Math.max(0, x + 3))
+    const sx = 140 + x * 28
+    const sy = 140 - y * 28
+    pts.push(`${pts.length === 0 ? 'M' : 'L'}${sx.toFixed(1)} ${sy.toFixed(1)}`)
+  }
+  const curvePath = pts.join(' ')
+
+  return (
+    <div className="flex w-full max-w-[348px] flex-col items-center">
+      {/* Formula header: blue slash + f([x]) = √([x] + 3) */}
+      <div className={`mb-5 flex items-center justify-center gap-2 font-mono text-[16px] ${dark ? 'text-white' : 'text-[#141414]'}`}>
+        <span className="inline-block h-0.5 w-3.5 -rotate-45 rounded-full bg-[#4F75FF]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-0.5">
+          <span className={`rounded border px-1.5 py-0.5 text-[14px] ${dark ? 'border-white/15 bg-[#1A1A1E]' : 'border-black/15 bg-[#F4F4F5]'}`}>
+            f
+          </span>
+          <span>(</span>
+          <span className="rounded border border-[#4F75FF]/60 bg-[#1E2A5E] px-1.5 py-0.5 text-[13px] font-bold text-[#93B4FF]">
+            x
+          </span>
+          <span>)</span>
+        </span>
+        <span className="mx-0.5">=</span>
+        <span className="inline-flex items-center">
+          <span className="text-[19px] leading-none">√</span>
+          <span className={`inline-flex items-center gap-1 border-t px-1.5 pt-1 ${dark ? 'border-white/75' : 'border-black/75'}`}>
+            <span className="rounded border border-[#4F75FF]/60 bg-[#1E2A5E] px-1 py-0.5 text-[12px] font-bold leading-none text-[#93B4FF]">
+              x
+            </span>
+            <span className="text-[14px]">+ 3</span>
+          </span>
         </span>
       </div>
-    </div>
-  )
-}
 
-export function CsDiagnosticSearchCard({ ru }: { ru: boolean }) {
-  const nums = [2, 5, 9, 14, 21, 30, 42]
-  const options = ru
-    ? ['Не более 3 проверок (бинарный поиск)', 'Всегда нужно проверить все 7 чисел', 'Невозможно определить']
-    : ['Ko‘pi bilan 3 ta tekshiruv (ikkilik qidiruv)', 'Har doim 7 ta sonni tekshirish shart', 'Aniqlab bo‘lmaydi']
+      {/* Edge-faded frameless coordinate grid (-4..4) */}
+      <svg
+        viewBox="0 0 280 280"
+        style={{
+          maskImage: 'radial-gradient(ellipse 88% 88% at 50% 50%, black 62%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 88% 88% at 50% 50%, black 62%, transparent 100%)',
+        }}
+        className="h-[268px] w-[268px] sm:h-[280px] sm:w-[280px]"
+        aria-hidden="true"
+      >
+        {[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((n) => {
+          const p = 140 + n * 28
+          return (
+            <g key={n}>
+              <line x1={p} y1="12" x2={p} y2="268" stroke={gridStroke} strokeWidth="1" />
+              <line x1="12" y1={p} x2="268" y2={p} stroke={gridStroke} strokeWidth="1" />
+            </g>
+          )
+        })}
+        {/* Main white axes */}
+        <line x1="12" y1="140" x2="268" y2="140" stroke={axisStroke} strokeWidth="1.5" />
+        <line x1="140" y1="12" x2="140" y2="268" stroke={axisStroke} strokeWidth="1.5" />
 
-  return (
-    <div className="flex h-[320px] w-full max-w-[353px] flex-col justify-center rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_4px_20px_rgba(17,24,39,0.06)] sm:h-[353px]">
-      <div className="mb-4 flex items-center justify-center gap-1">
-        {nums.map((n) => (
-          <span
-            key={n}
-            className={`grid h-9 w-9 place-items-center rounded-lg font-mono text-xs font-extrabold ${
-              n === 14
-                ? 'bg-[#EBE0FF] text-[#6D28D9] ring-2 ring-[#874DE5]'
-                : 'border border-[#e5e7eb] bg-[#f8fafc] text-[#334155]'
-            }`}
-          >
-            {n}
-          </span>
-        ))}
-      </div>
+        {/* Tick marks and numeric labels */}
+        {ticks.map((n) => {
+          const x = 140 + n * 28
+          const y = 140 - n * 28
+          return (
+            <g key={`t${n}`}>
+              <line x1={x} y1="136" x2={x} y2="144" stroke={axisStroke} strokeWidth="1.3" />
+              <text x={x} y="158" textAnchor="middle" fill={tickFill} fontSize="11.5" fontWeight="500">
+                {n < 0 ? `−${Math.abs(n)}` : n}
+              </text>
+              <line x1="136" y1={y} x2="144" y2={y} stroke={axisStroke} strokeWidth="1.3" />
+              <text x="130" y={y + 4} textAnchor="end" fill={tickFill} fontSize="11.5" fontWeight="500">
+                {n < 0 ? `−${Math.abs(n)}` : n}
+              </text>
+            </g>
+          )
+        })}
 
-      <div className="flex flex-col gap-2">
-        {options.map((label) => (
-          <div
-            key={label}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3.5 py-2.5 text-left text-[12.5px] font-semibold text-[#374151]"
-          >
-            {label}
-          </div>
-        ))}
-      </div>
+        {/* Smooth Royal Blue √(x+3) curve */}
+        <path d={curvePath} fill="none" stroke="#4F75FF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </div>
   )
 }
@@ -1047,6 +879,8 @@ interface CloudTopic {
   color: 'orange' | 'pink' | 'blue' | 'purple' | 'teal' | 'gold'
   x: number
   y: number
+  /** Clean non-overlapping 3-column subset on narrow mobile screens (< 640px) */
+  mobile?: boolean
 }
 
 const PILL_GRADIENTS: Record<CloudTopic['color'], string> = {
@@ -1059,97 +893,152 @@ const PILL_GRADIENTS: Record<CloudTopic['color'], string> = {
 }
 
 const MATH_CLOUD_TOPICS: readonly CloudTopic[] = [
-  { uz: 'Manfiy sonlar', ru: 'Отрицательные числа', color: 'orange', x: -34, y: -42 },
+  { uz: 'Manfiy sonlar', ru: 'Отрицательные числа', color: 'orange', x: -36, y: -44, mobile: true },
   { uz: 'Darajalar', ru: 'Степени', color: 'orange', x: -16, y: -40 },
-  { uz: 'Ildizlar', ru: 'Корни', color: 'orange', x: 1, y: -43 },
+  { uz: 'Ildizlar', ru: 'Корни', color: 'orange', x: 0, y: -44, mobile: true },
   { uz: 'Foizlar', ru: 'Проценты', color: 'orange', x: 18, y: -40 },
-  { uz: 'Qonuniyatlar', ru: 'Паттерны', color: 'purple', x: 33, y: -42 },
-  { uz: 'To‘plamlar', ru: 'Множества', color: 'teal', x: 45, y: -41 },
+  { uz: 'Qonuniyatlar', ru: 'Паттерны', color: 'purple', x: 36, y: -44, mobile: true },
+  { uz: 'To‘plamlar', ru: 'Множества', color: 'teal', x: 46, y: -41 },
 
   { uz: 'Kasrlar', ru: 'Дроби', color: 'orange', x: -43, y: -25 },
-  { uz: 'Sonli ifodalar', ru: 'Числовые выражения', color: 'orange', x: -24, y: -24 },
-  { uz: 'O‘zgaruvchilar', ru: 'Переменные', color: 'blue', x: -6, y: -24 },
-  { uz: 'Proporsiyalar', ru: 'Пропорции', color: 'purple', x: 13, y: -24 },
-  { uz: 'Funksiyalar', ru: 'Функции', color: 'purple', x: 30, y: -23 },
-  { uz: 'Ketma-ketliklar', ru: 'Ряды', color: 'gold', x: 44, y: -22 },
+  { uz: 'Sonli ifodalar', ru: 'Числовые выражения', color: 'orange', x: -34, y: -24, mobile: true },
+  { uz: 'O‘zgaruvchilar', ru: 'Переменные', color: 'blue', x: 0, y: -24, mobile: true },
+  { uz: 'Proporsiyalar', ru: 'Пропорции', color: 'purple', x: 15, y: -24 },
+  { uz: 'Funksiyalar', ru: 'Функции', color: 'purple', x: 34, y: -24, mobile: true },
+  { uz: 'Ketma-ketliklar', ru: 'Ряды', color: 'gold', x: 45, y: -22 },
 
   { uz: 'Sonlar o‘qi', ru: 'Числовая прямая', color: 'orange', x: -44, y: -6 },
-  { uz: 'Tengsizliklar', ru: 'Неравенства', color: 'blue', x: -21, y: -4 },
-  { uz: 'Chiziqli funksiyalar', ru: 'Линейные функции', color: 'purple', x: 21, y: -4 },
-  { uz: 'Ehtimollar', ru: 'Вероятность', color: 'teal', x: 42, y: -5 },
+  { uz: 'Tengsizliklar', ru: 'Неравенства', color: 'blue', x: -34, y: -4, mobile: true },
+  { uz: 'Chiziqli funksiyalar', ru: 'Линейные функции', color: 'purple', x: 32, y: -4, mobile: true },
+  { uz: 'Ehtimollar', ru: 'Вероятность', color: 'teal', x: 44, y: -5 },
 
   { uz: 'Koordinata tekisligi', ru: 'Координаты', color: 'pink', x: -42, y: 14 },
-  { uz: 'Tenglamalar sistemasi', ru: 'Системы уравнений', color: 'blue', x: -20, y: 16 },
-  { uz: 'Kvadrat funksiyalar', ru: 'Квадратичные функции', color: 'blue', x: 19, y: 16 },
-  { uz: 'Limitlar', ru: 'Пределы', color: 'gold', x: 40, y: 15 },
+  { uz: 'Tenglamalar sistemasi', ru: 'Системы уравнений', color: 'blue', x: -34, y: 16, mobile: true },
+  { uz: 'Kvadrat funksiyalar', ru: 'Квадратичные функции', color: 'blue', x: 32, y: 16, mobile: true },
+  { uz: 'Limitlar', ru: 'Пределы', color: 'gold', x: 44, y: 15 },
 
-  { uz: 'Geometriya', ru: 'Геометрия', color: 'pink', x: -38, y: 31 },
+  { uz: 'Geometriya', ru: 'Геометрия', color: 'pink', x: -36, y: 34, mobile: true },
   { uz: 'Kompleks sonlar', ru: 'Комплексные числа', color: 'pink', x: -18, y: 32 },
-  { uz: 'Ko‘phadlar', ru: 'Многочлены', color: 'purple', x: 3, y: 33 },
+  { uz: 'Ko‘phadlar', ru: 'Многочлены', color: 'purple', x: 0, y: 34, mobile: true },
   { uz: 'Logarifmlar', ru: 'Логарифмы', color: 'purple', x: 23, y: 32 },
-  { uz: 'Integrallar', ru: 'Интегралы', color: 'gold', x: 41, y: 32 },
+  { uz: 'Integrallar', ru: 'Интегралы', color: 'gold', x: 36, y: 34, mobile: true },
 
-  { uz: 'Vektor va matritsa', ru: 'Векторы и матрицы', color: 'pink', x: -27, y: 46 },
-  { uz: 'Trigonometriya', ru: 'Тригонометрия', color: 'purple', x: -1, y: 47 },
-  { uz: 'Hosilalar', ru: 'Производные', color: 'gold', x: 27, y: 46 },
+  { uz: 'Vektor va matritsa', ru: 'Векторы и матрицы', color: 'pink', x: -32, y: 48, mobile: true },
+  { uz: 'Trigonometriya', ru: 'Тригонометрия', color: 'purple', x: 0, y: 48 },
+  { uz: 'Hosilalar', ru: 'Производные', color: 'gold', x: 32, y: 48, mobile: true },
 ]
 
 const CS_CLOUD_TOPICS: readonly CloudTopic[] = [
-  { uz: 'Python asoslari', ru: 'Основы Python', color: 'purple', x: -34, y: -42 },
+  { uz: 'Python asoslari', ru: 'Основы Python', color: 'purple', x: -36, y: -44, mobile: true },
   { uz: 'O‘zgaruvchilar', ru: 'Переменные', color: 'blue', x: -15, y: -40 },
-  { uz: 'Mantiq', ru: 'Логика', color: 'orange', x: 2, y: -43 },
+  { uz: 'Mantiq', ru: 'Логика', color: 'orange', x: 0, y: -44, mobile: true },
   { uz: 'Sikllar', ru: 'Циклы', color: 'purple', x: 18, y: -40 },
-  { uz: 'Funksiyalar', ru: 'Функции', color: 'teal', x: 33, y: -42 },
-  { uz: 'Satrlar', ru: 'Строки', color: 'gold', x: 45, y: -41 },
+  { uz: 'Funksiyalar', ru: 'Функции', color: 'teal', x: 36, y: -44, mobile: true },
+  { uz: 'Satrlar', ru: 'Строки', color: 'gold', x: 46, y: -41 },
 
   { uz: 'Shart operatorlari', ru: 'Условия if/else', color: 'orange', x: -42, y: -25 },
-  { uz: 'Massivlar', ru: 'Массивы и списки', color: 'blue', x: -22, y: -24 },
-  { uz: 'Lug‘atlar', ru: 'Словари', color: 'purple', x: -5, y: -24 },
-  { uz: 'Xesh-jadvallar', ru: 'Хеш-таблицы', color: 'purple', x: 13, y: -24 },
-  { uz: 'Rekursiya', ru: 'Рекурсия', color: 'teal', x: 31, y: -23 },
-  { uz: 'O(n log n)', ru: 'Сложность O(n)', color: 'gold', x: 44, y: -22 },
+  { uz: 'Massivlar', ru: 'Массивы и списки', color: 'blue', x: -34, y: -24, mobile: true },
+  { uz: 'Lug‘atlar', ru: 'Словари', color: 'purple', x: 0, y: -24, mobile: true },
+  { uz: 'Xesh-jadvallar', ru: 'Хеш-таблицы', color: 'purple', x: 15, y: -24 },
+  { uz: 'Rekursiya', ru: 'Рекурсия', color: 'teal', x: 34, y: -24, mobile: true },
+  { uz: 'O(n log n)', ru: 'Сложность O(n)', color: 'gold', x: 45, y: -22 },
 
   { uz: 'Stek va navbat', ru: 'Стек и очередь', color: 'pink', x: -43, y: -6 },
-  { uz: 'Ikkilik qidiruv', ru: 'Бинарный поиск', color: 'blue', x: -21, y: -4 },
-  { uz: 'Saralash', ru: 'Сортировка', color: 'purple', x: 21, y: -4 },
-  { uz: 'Ehtimollar va AI', ru: 'Вероятность в ИИ', color: 'teal', x: 42, y: -5 },
+  { uz: 'Ikkilik qidiruv', ru: 'Бинарный поиск', color: 'blue', x: -34, y: -4, mobile: true },
+  { uz: 'Saralash', ru: 'Сортировка', color: 'purple', x: 32, y: -4, mobile: true },
+  { uz: 'Ehtimollar va AI', ru: 'Вероятность в ИИ', color: 'teal', x: 44, y: -5 },
 
   { uz: 'Bog‘langan ro‘yxat', ru: 'Связные списки', color: 'pink', x: -41, y: 14 },
-  { uz: 'Ikkilik daraxtlar', ru: 'Деревья поиска', color: 'blue', x: -19, y: 16 },
-  { uz: 'Graflar', ru: 'Алгоритмы на графах', color: 'purple', x: 19, y: 16 },
-  { uz: 'Neyron tarmoqlar', ru: 'Нейросети', color: 'gold', x: 40, y: 15 },
+  { uz: 'Ikkilik daraxtlar', ru: 'Деревья поиска', color: 'blue', x: -34, y: 16, mobile: true },
+  { uz: 'Graflar', ru: 'Алгоритмы на графах', color: 'purple', x: 32, y: 16, mobile: true },
+  { uz: 'Neyron tarmoqlar', ru: 'Нейросети', color: 'gold', x: 44, y: 15 },
 
-  { uz: 'OOP va klasslar', ru: 'ООП и классы', color: 'pink', x: -38, y: 31 },
+  { uz: 'OOP va klasslar', ru: 'ООП и классы', color: 'pink', x: -36, y: 34, mobile: true },
   { uz: 'Ochko‘z algoritm', ru: 'Жадные алгоритмы', color: 'blue', x: -17, y: 32 },
-  { uz: 'Dinamik dasturlash', ru: 'Динамическое прог.', color: 'purple', x: 5, y: 33 },
+  { uz: 'Dinamik dasturlash', ru: 'Динамическое прог.', color: 'purple', x: 0, y: 34, mobile: true },
   { uz: 'Ma’lumotlar bazasi', ru: 'Базы данных', color: 'teal', x: 26, y: 32 },
-  { uz: 'LLM va promptlar', ru: 'LLM и ИИ', color: 'gold', x: 42, y: 32 },
+  { uz: 'LLM va promptlar', ru: 'LLM и ИИ', color: 'gold', x: 36, y: 34, mobile: true },
 
-  { uz: 'Kriptografiya', ru: 'Криптография', color: 'pink', x: -27, y: 46 },
-  { uz: 'Tizim arxitekturasi', ru: 'Архитектура систем', color: 'purple', x: 0, y: 47 },
-  { uz: 'Mashinali o‘qitish', ru: 'Машинное обучение', color: 'gold', x: 28, y: 46 },
+  { uz: 'Kriptografiya', ru: 'Криптография', color: 'pink', x: -32, y: 48, mobile: true },
+  { uz: 'Tizim arxitekturasi', ru: 'Архитектура систем', color: 'purple', x: 0, y: 48 },
+  { uz: 'Mashinali o‘qitish', ru: 'Машинное обучение', color: 'gold', x: 32, y: 48, mobile: true },
 ]
 
 /**
- * Screen 16 (Brilliant.org 1:1 Finale — `final_step_117.png`, ZERO edge clipping, UZ/RU, Math & CS):
- * Live Rive celebrating Koji in the center + 28 radially blooming Brilliant gradient-bar topic nodes!
+ * Compute personalized starting topic index in `MATH_CLOUD_TOPICS` / `CS_CLOUD_TOPICS`
+ * from BOTH S12 `level` AND S15–S17 `diagnostics` (`no=0`, `maybe=1`, `yes=2`, total `0..6`).
+ * Every returned index is guaranteed `mobile: true` for zero-overlap landing on mobile & desktop!
+ */
+export function computeStartingTopicIndex(
+  track: WelcomeTrack,
+  level: string | null | undefined,
+  diagnostics: Record<string, 'no' | 'maybe' | 'yes'> = {},
+): number {
+  const score = Object.values(diagnostics).reduce(
+    (acc, v) => acc + (v === 'yes' ? 2 : v === 'maybe' ? 1 : 0),
+    0,
+  )
+  const tier = score <= 1 ? 0 : score <= 4 ? 1 : 2
+
+  if (track === 'cs') {
+    if (level === 'cs_beginner') return [0, 2, 4][tier] ?? 0
+    if (level === 'cs_algorithms') return [13, 14, 18][tier] ?? 14
+    if (level === 'cs_advanced') return [18, 22, 27][tier] ?? 22
+    return [4, 7, 10][tier] ?? 7
+  }
+
+  if (level === 'arithmetic') return [0, 7, 8][tier] ?? 7
+  if (level === 'basic_algebra') return [7, 8, 13][tier] ?? 8
+  if (level === 'calculus') return [22, 24, 27][tier] ?? 24
+  // algebra (default)
+  return [13, 14, 18][tier] ?? 14
+}
+
+/** Brilliant web NUX summary: "Based on your answers, we'll start with <topic>." */
+export function getStartingTopicLabel(
+  track: WelcomeTrack,
+  level: string | null | undefined,
+  diagnostics: Record<string, 'no' | 'maybe' | 'yes'>,
+  ru: boolean,
+): string {
+  const topics = track === 'cs' ? CS_CLOUD_TOPICS : MATH_CLOUD_TOPICS
+  const topic = topics[computeStartingTopicIndex(track, level, diagnostics)] ?? topics[0]
+  return ru ? topic.ru : topic.uz
+}
+
+/**
+ * S18a -> S18b Finale (Brilliant Android 1:1 — `s18a.png` -> `br_app_s18b.png`):
+ * Phase 1 (`showMap=false`): solo centered Koji ("Siz uchun hamma narsa tayyor.")
+ * Phase 2 (`showMap=true`, `landed=true`): constellation blooms out AND Koji glides onto the real computed starting node!
  */
 export function KnowledgeGraphBloomStage({
   track,
   ru,
+  dark = true,
+  showMap = true,
+  landed = false,
+  level,
+  diagnostics,
   talking = false,
 }: {
   track: WelcomeTrack
   ru: boolean
+  dark?: boolean
+  showMap?: boolean
+  landed?: boolean
+  level?: string | null
+  diagnostics?: Record<string, 'no' | 'maybe' | 'yes'>
   talking?: boolean
 }) {
   const topics = track === 'cs' ? CS_CLOUD_TOPICS : MATH_CLOUD_TOPICS
+  const targetIdx = computeStartingTopicIndex(track, level, diagnostics)
+  const targetNode = topics[targetIdx] ?? topics[14]
 
   return (
     <div
       role="img"
       aria-label={ru ? 'Карта тем обучения' : 'O‘quv mavzulari xaritasi'}
-      className="relative mt-2 flex h-[360px] w-full max-w-[780px] items-center justify-center sm:h-[430px]"
+      className="relative -mx-5 mt-4 flex h-[380px] w-[calc(100%+40px)] max-w-[780px] items-center justify-center overflow-hidden sm:mx-0 sm:h-[420px] sm:w-full"
     >
       <style>{`
         @keyframes brTopicBloom {
@@ -1168,14 +1057,24 @@ export function KnowledgeGraphBloomStage({
         .br-topic-node {
           left: 50%;
           top: 50%;
-          --tx: calc(var(--nx) * 3.2px);
-          --ty: calc(var(--ny) * 3.2px);
+          --tx: calc(var(--nx) * 3.55px);
+          --ty: calc(var(--ny) * 3.45px);
           animation: brTopicBloom 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .br-koji-lander {
+          transform: translate3d(0, 0, 0) scale(1);
+          transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .br-koji-lander-active {
+          transform: translate3d(calc(var(--lx) * 3.55px), calc(var(--ly) * 3.45px - 30px), 0) scale(0.84);
         }
         @media (min-width: 640px) {
           .br-topic-node {
-            --tx: calc(var(--nx) * 7.1px);
-            --ty: calc(var(--ny) * 4.1px);
+            --tx: calc(var(--nx) * 6.8px);
+            --ty: calc(var(--ny) * 4px);
+          }
+          .br-koji-lander-active {
+            transform: translate3d(calc(var(--lx) * 6.8px), calc(var(--ly) * 4px - 34px), 0) scale(0.86);
           }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -1187,11 +1086,13 @@ export function KnowledgeGraphBloomStage({
         }
       `}</style>
 
-      {/* Radial Topic-Cloud Pills (100% unclipped on both 390px mobile & 1280px desktop!) */}
-      {topics.map((item, idx) => {
+      {/* Wide Unclipped Topic Constellation (`s18a.png` hidden -> `br_app_s18b.png` blooms!) */}
+      {showMap &&
+        topics.map((item, idx) => {
         const dist = Math.hypot(item.x, item.y)
         const delayMs = Math.round(80 + dist * 9)
-        const hideOnNarrowMobile = idx % 2 === 1 && Math.abs(item.x) > 34
+        const isTarget = idx === targetIdx
+        const dotOnlyOnMobile = !isTarget && !item.mobile
         return (
           <div
             key={item.uz}
@@ -1202,26 +1103,886 @@ export function KnowledgeGraphBloomStage({
                 animationDelay: `${delayMs}ms`,
               } as CSSProperties
             }
-            className={`br-topic-node pointer-events-none absolute z-10 flex flex-col items-start text-left ${
-              hideOnNarrowMobile ? 'hidden sm:flex' : 'flex'
-            }`}
+            className={`br-topic-node pointer-events-none absolute flex flex-col items-start text-left transition-all duration-500 ${
+              isTarget && landed ? 'z-20' : 'z-10'
+            } ${landed && !isTarget ? 'opacity-50' : 'opacity-100'}`}
           >
-            <span
-              aria-hidden="true"
-              style={{ backgroundImage: PILL_GRADIENTS[item.color] }}
-              className="mb-1 h-[3.5px] w-7 rounded-full sm:h-1 sm:w-9"
-            />
-            <span className="max-w-[82px] text-[9px] font-extrabold leading-[11px] text-[#141414] sm:max-w-[108px] sm:text-[11px] sm:leading-[13px]">
-              {ru ? item.ru : item.uz}
-            </span>
+            {dotOnlyOnMobile ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundImage: PILL_GRADIENTS[item.color] }}
+                  className="size-2 rounded-full opacity-80 sm:mb-1 sm:h-1 sm:w-9"
+                />
+                <span
+                  className={`hidden max-w-[110px] text-[11px] font-bold leading-[13px] sm:block ${
+                    dark ? 'text-[#E4E4E7]' : 'text-[#141414]'
+                  }`}
+                >
+                  {ru ? item.ru : item.uz}
+                </span>
+              </>
+            ) : (
+              <>
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundImage: PILL_GRADIENTS[item.color] }}
+                  className={`mb-1 rounded-full transition-all duration-500 ${
+                    isTarget && landed ? 'h-1.5 w-12 shadow-[0_0_16px_rgba(255,255,255,0.65)]' : 'h-1 w-9 sm:w-10'
+                  }`}
+                />
+                <span
+                  className={`max-w-[96px] font-bold leading-[12.5px] transition-colors sm:max-w-[116px] sm:leading-[13.5px] ${
+                    isTarget && landed
+                      ? dark
+                        ? 'text-[11px] text-white sm:text-[12px]'
+                        : 'text-[11px] text-[#141414] sm:text-[12px]'
+                      : dark
+                        ? 'text-[10px] text-[#D4D4D8] sm:text-[11px]'
+                        : 'text-[10px] text-[#27272A] sm:text-[11px]'
+                  }`}
+                >
+                  {ru ? item.ru : item.uz}
+                </span>
+              </>
+            )}
           </div>
         )
       })}
 
-      {/* Live Rive Celebrating Koji in Center */}
-      <div className="relative z-20 h-[108px] w-[86px] sm:h-[126px] sm:w-[100px]">
-        <KojiMascot mode="celebrate" talking={talking} className="size-full" />
+      {/* Live Rive Koji gliding smoothly directly onto the recommended starting node (`br_app_s18b.png`) */}
+      <div
+        style={
+          {
+            '--lx': targetNode.x,
+            '--ly': targetNode.y,
+          } as CSSProperties
+        }
+        className={`br-koji-lander relative z-30 h-[108px] w-[88px] sm:h-[124px] sm:w-[98px] ${
+          landed ? 'br-koji-lander-active' : ''
+        }`}
+      >
+        <KojiMascot mode="celebrate" dark={dark} talking={talking} className="size-full" />
       </div>
     </div>
+  )
+}
+
+/**
+ * S19 Push Notification Pre-Prompt Card (Brilliant Android 1:1 — `br_app_s19.png` & `cs_fit_1.png`):
+ * - Live Koji peeking directly over dark/light OS notification card
+ * - Standalone tilted 3D lavender-blue (Math) or purple (CS) bell
+ */
+export function NotificationPrePromptCard({
+  ru,
+  dark = true,
+  track = 'math',
+  talking = false,
+}: {
+  ru: boolean
+  dark?: boolean
+  track?: WelcomeTrack
+  talking?: boolean
+}) {
+  const isCs = track === 'cs'
+  const cardBg = dark
+    ? 'bg-[#1B1B1D] border border-white/[0.06]'
+    : 'bg-white border border-black/[0.08] shadow-[0_10px_28px_rgba(15,23,42,0.08)]'
+
+  return (
+    <div className="relative flex w-full max-w-[336px] flex-col items-center pt-14">
+      {/* Live Rive Koji peeking cleanly right above the top-center edge of the notification card */}
+      <div className="pointer-events-none absolute -top-1 left-1/2 z-10 -ml-[52px] h-[104px] w-[104px]">
+        <KojiMascot mode="peek" dark={dark} talking={talking} className="size-full" />
+      </div>
+
+      {/* OS-style Push Notification Card */}
+      <div className={`relative z-20 flex w-full items-center gap-3.5 rounded-2xl px-4 py-4 text-left ${cardBg}`}>
+        {/* Standalone Tilted 3D Periwinkle-Blue (Math) / Purple (CS) Bell */}
+        <svg
+          viewBox="0 0 48 48"
+          className={`size-11 shrink-0 ${
+            isCs
+              ? 'drop-shadow-[0_6px_12px_rgba(167,139,250,0.34)]'
+              : 'drop-shadow-[0_6px_12px_rgba(124,147,248,0.34)]'
+          }`}
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={isCs ? 'brBellGradCs' : 'brBellGrad'} x1="0.1" y1="0" x2="0.9" y2="1">
+              <stop offset="0%" stopColor={isCs ? '#D8B4FE' : '#96AEFF'} />
+              <stop offset="55%" stopColor={isCs ? '#A78BFA' : '#7C93F8'} />
+              <stop offset="100%" stopColor={isCs ? '#8B5CF6' : '#647DEE'} />
+            </linearGradient>
+          </defs>
+          <g transform="rotate(14 24 24)">
+            <circle cx="24" cy="9" r="3" fill={isCs ? '#7C3AED' : '#6366F1'} />
+            <path
+              d="M24 10 C16 10, 12 16, 12 24 V31 L8.5 35.5 C7.8 36.4, 8.4 37.8, 9.6 37.8 H38.4 C39.6 37.8, 40.2 36.4, 39.5 35.5 L36 31 V24 C36 16, 32 10, 24 10 Z"
+              fill={`url(#${isCs ? 'brBellGradCs' : 'brBellGrad'})`}
+            />
+            <ellipse cx="24" cy="39" rx="4.5" ry="3.2" fill={isCs ? '#EDE9FE' : '#E0E7FF'} />
+          </g>
+        </svg>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <p className={`truncate text-[14.5px] font-bold ${dark ? 'text-white' : 'text-[#141414]'}`}>
+              {ru ? 'Ты почти на новом уровне!' : 'Darajangiz oshishiga oz qoldi!'}
+            </p>
+            <span className={`shrink-0 text-[11.5px] font-medium ${dark ? 'text-[#71717A]' : 'text-[#9CA3AF]'}`}>
+              {ru ? 'сейчас' : 'hozir'}
+            </span>
+          </div>
+          <p className={`mt-1 text-[13px] font-normal leading-snug ${dark ? 'text-[#A1A1AA]' : 'text-[#52525B]'}`}>
+            {isCs
+              ? (ru ? '1 шаг до Уровня 4: Проектирование программ' : '4-daraja: Dastur loyihalashga 1 qadam')
+              : (ru ? 'Остался 1 шаг до 4-го уровня' : '4-darajagacha atigi 1 qadam qoldi')}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Parent/Teacher Role Icons (Brilliant Android 1:1 — `b_parent_2.png`):
+ * Gold 3D Star (`parent`), Mint Notebook (`homeschool`), Coral-Gold Apple (`teacher`), Purple Target (`self`).
+ */
+export function ParentRoleIconSvg({
+  id,
+  dark = true,
+}: {
+  id: 'parent' | 'homeschool' | 'teacher' | 'self'
+  dark?: boolean
+}) {
+  if (id === 'homeschool') {
+    return <MotivationIconSvg id="school" dark={dark} />
+  }
+  if (id === 'self') {
+    return <MotivationIconSvg id="sharp" dark={dark} />
+  }
+  if (id === 'parent') {
+    return (
+      <svg
+        viewBox="0 0 64 64"
+        className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(234,179,8,0.28)]"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="prStarGold" x1="0.2" y1="0" x2="0.85" y2="1">
+            <stop offset="0%" stopColor="#FEF08A" />
+            <stop offset="50%" stopColor="#FACC15" />
+            <stop offset="100%" stopColor="#CA8A04" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M32 7.5 L38.6 21.3 L53.8 23.3 L42.7 33.9 L45.5 49 L32 41.7 L18.5 49 L21.3 33.9 L10.2 23.3 L25.4 21.3 Z"
+          fill="#A16207"
+          transform="translate(0, 2.2)"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M32 7.5 L38.6 21.3 L53.8 23.3 L42.7 33.9 L45.5 49 L32 41.7 L18.5 49 L21.3 33.9 L10.2 23.3 L25.4 21.3 Z"
+          fill="url(#prStarGold)"
+          stroke="#FDE047"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M27 23 L32 13 L35 21"
+          fill="none"
+          stroke="#FEF9C3"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+      </svg>
+    )
+  }
+
+  // `teacher`: Glossy coral-to-gold 3D Apple (`b_parent_2.png`)
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(249,115,22,0.26)]"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="prAppleGrad" x1="0.1" y1="0.1" x2="0.9" y2="0.95">
+          <stop offset="0%" stopColor="#FB7185" />
+          <stop offset="55%" stopColor="#FB923C" />
+          <stop offset="100%" stopColor="#FDE047" />
+        </linearGradient>
+      </defs>
+      {/* Stem */}
+      <path d="M32 20 C32 14, 34 11, 36.5 9.5" fill="none" stroke="#92400E" strokeWidth="3.2" strokeLinecap="round" />
+      {/* Leaf */}
+      <path d="M33.5 14 C39 11, 44 12.5, 44.5 16.5 C40 18.5, 35.5 17.5, 33.5 14 Z" fill="#4ADE80" />
+      {/* Apple body */}
+      <path
+        d="M32 22 C24 17, 13 22, 13.5 34.5 C14 46.5, 22 54.5, 28 54.5 C30 54.5, 31 53.3, 32 53.3 C33 53.3, 34 54.5, 36 54.5 C42 54.5, 50 46.5, 50.5 34.5 C51 22, 40 17, 32 22 Z"
+        fill="url(#prAppleGrad)"
+      />
+      <path
+        d="M20 27 C17.5 31, 17.5 36.5, 19.5 41"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+    </svg>
+  )
+}
+
+/**
+ * Parent Trust Reviews Carousel (Brilliant Android 1:1 — `b_parent_3.png`):
+ * - Mobile-visible left & right peeking review cards + swipe/tap navigation
+ * - Koji tucked cleanly behind the top-right edge of the center review card
+ * - 5 rounded golden stars + real photographic parent portraits + official SVG laurel awards
+ */
+export function ParentTrustCarousel({
+  ru,
+  dark = true,
+  talking = false,
+}: {
+  ru: boolean
+  dark?: boolean
+  talking?: boolean
+}) {
+  const [idx, setIdx] = useState(1)
+  const trackRef = useRef<HTMLDivElement | null>(null)
+  const slideRefs = useRef<Array<HTMLDivElement | null>>([])
+
+  const reviews = ru
+    ? [
+        {
+          quote: 'Я не могу объяснить функции, а Коджи может. Теперь и мой ребёнок понимает.',
+          name: 'Шерзод,',
+          line2: 'папа',
+          line3: '15-летнего сына',
+          avatar: '/onboarding/avatars/parent-2.webp',
+        },
+        {
+          quote: 'Она застрянет на задаче, а потом кричит: «Мам, я сама решила!» Это бесценно.',
+          name: 'Малика,',
+          line2: 'мама',
+          line3: '10-летней дочки',
+          avatar: '/onboarding/avatars/parent-1.webp',
+        },
+        {
+          quote: 'Раньше он боялся сложных задач. Теперь просто спрашивает Коджи и идёт дальше.',
+          name: 'Дилноза,',
+          line2: 'мама',
+          line3: '10-летнего сына',
+          avatar: '/onboarding/avatars/parent-3.webp',
+        },
+      ]
+    : [
+        {
+          quote: 'Funksiyalarni men tushuntira olmasdim, lekin Koji tushuntirdi. Endi bolam ham tushunadi.',
+          name: 'Sherzod,',
+          line2: '15 yoshli',
+          line3: 'o‘quvchi otasi',
+          avatar: '/onboarding/avatars/parent-2.webp',
+        },
+        {
+          quote: 'Masalada to‘xtab qoladi-da, keyin: «Oyi, o‘zim topdim!» deb xursand bo‘ladi. Zo‘r emasmi?',
+          name: 'Malika,',
+          line2: '10 yoshli',
+          line3: 'farzand onasi',
+          avatar: '/onboarding/avatars/parent-1.webp',
+        },
+        {
+          quote: 'Avval qiyin misollardan qo‘rqardi. Endi shunchaki Kojidan so‘rab, davom etib ketaveradi.',
+          name: 'Dilnoza,',
+          line2: '10 yoshli',
+          line3: 'o‘quvchi onasi',
+          avatar: '/onboarding/avatars/parent-3.webp',
+        },
+      ]
+
+  const scrollToSlide = useCallback((targetIndex: number, behavior: ScrollBehavior = 'smooth') => {
+    const track = trackRef.current
+    const slide = slideRefs.current[targetIndex]
+    if (!track || !slide) {
+      setIdx(targetIndex)
+      return
+    }
+    const left = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2
+    if (typeof track.scrollTo === 'function') {
+      track.scrollTo({ left: Math.max(0, left), behavior })
+    } else {
+      track.scrollLeft = Math.max(0, left)
+    }
+    setIdx(targetIndex)
+  }, [])
+
+  // Center the middle review card (index 1) on mount so both side cards visibly peek
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      scrollToSlide(1, 'auto')
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [scrollToSlide])
+
+  const handleTrackScroll = useCallback(() => {
+    const track = trackRef.current
+    if (!track) return
+    const centerX = track.scrollLeft + track.clientWidth / 2
+    let closest = 0
+    let minDist = Number.POSITIVE_INFINITY
+    slideRefs.current.forEach((slide, i) => {
+      if (!slide) return
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2
+      const dist = Math.abs(slideCenter - centerX)
+      if (dist < minDist) {
+        minDist = dist
+        closest = i
+      }
+    })
+    setIdx((prev) => (prev === closest ? prev : closest))
+  }, [])
+
+  const activeCardBg = dark
+    ? 'border-white/[0.12] bg-[#1A1A1C] text-white'
+    : 'border-black/[0.08] bg-white text-[#141414] shadow-[0_8px_28px_rgba(15,23,42,0.08)]'
+  const inactiveCardBg = dark
+    ? 'border-white/[0.07] bg-[#161618] text-white/75'
+    : 'border-black/[0.06] bg-[#F4F4F5] text-[#52525B]'
+  const muted = dark ? 'text-[#71717A]' : 'text-[#52525B]'
+
+  return (
+    <div className="flex w-full flex-col items-center">
+      {/* Native horizontal scroll-snap block carousel — entire review cards glide smoothly under touch */}
+      <div
+        ref={trackRef}
+        onScroll={handleTrackScroll}
+        role="region"
+        aria-label={ru ? 'Отзывы родителей' : 'Ota-onalar sharhlari'}
+        style={{ WebkitOverflowScrolling: 'touch' }}
+        className="-mx-5 mt-2 flex w-[calc(100%+40px)] max-w-[440px] snap-x snap-mandatory gap-3 overflow-x-auto px-[11%] pt-12 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {reviews.map((review, i) => {
+          const active = i === idx
+          return (
+            <div
+              key={review.name}
+              ref={(el) => {
+                slideRefs.current[i] = el
+              }}
+              onClick={() => {
+                if (!active) scrollToSlide(i, 'smooth')
+              }}
+              className={`relative w-[78%] max-w-[292px] shrink-0 snap-center transition-[transform,opacity] duration-200 ease-out ${
+                active ? 'scale-100 opacity-100' : 'cursor-pointer scale-[0.95] opacity-55'
+              }`}
+            >
+              {/* Live Koji tucked behind the active card's top-right edge so it moves with the block */}
+              {active && (
+                <div className="pointer-events-none absolute -top-[48px] right-3 z-10 h-[78px] w-[78px]">
+                  <KojiMascot mode="peek" dark={dark} talking={talking} className="size-full" />
+                </div>
+              )}
+
+              <div
+                className={`relative z-20 flex min-h-[268px] flex-col justify-between rounded-2xl border px-5 py-6 text-left transition-colors duration-200 ${
+                  active ? activeCardBg : inactiveCardBg
+                }`}
+              >
+                <div>
+                  {/* 5 Crisp Rounded Golden Stars */}
+                  <div className="flex items-center gap-1.5 text-[#FACC15]" aria-label="5 stars">
+                    {[0, 1, 2, 3, 4].map((s) => (
+                      <svg key={s} viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+                        <path
+                          d="M12 2.4l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.5l-5.5 2.9 1.05-6.15L3.1 8.9l6.15-.9L12 2.4z"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+
+                  <p className="mt-4 text-[15.5px] font-medium leading-[23px]">
+                    {review.quote}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex items-center gap-3.5">
+                  <img
+                    src={review.avatar}
+                    alt={review.name}
+                    loading="eager"
+                    draggable={false}
+                    className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-white/15"
+                  />
+                  <div className={`text-[13.5px] leading-[18px] ${muted}`}>
+                    <p>{review.name}</p>
+                    <p>{review.line2}</p>
+                    <p>{review.line3}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* 3 Pagination Dots */}
+      <div className="mt-5 flex items-center justify-center gap-2.5">
+        {reviews.map((r, i) => (
+          <button
+            key={r.name}
+            type="button"
+            aria-label={`Review ${i + 1}`}
+            onClick={() => scrollToSlide(i, 'smooth')}
+            className={`size-2 cursor-pointer rounded-full transition-all ${
+              i === idx
+                ? dark
+                  ? 'scale-110 bg-white/85'
+                  : 'scale-110 bg-[#141414]'
+                : dark
+                  ? 'bg-white/25'
+                  : 'bg-black/20'
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* Official App Store & Google Play Laurel Award Badges */}
+      <div className="mt-7 flex items-center justify-center gap-4">
+        <img
+          src="/onboarding/icons/apple-editor-choice.svg"
+          alt={ru ? 'Выбор редакции App Store' : 'App Store muharrir tanlovi'}
+          loading="eager"
+          draggable={false}
+          className="h-10 w-auto opacity-85"
+        />
+        <img
+          src="/onboarding/icons/android-best-app.svg"
+          alt={ru ? 'Лучшие для учёбы Google Play' : 'Google Play eng yaxshi ilova'}
+          loading="eager"
+          draggable={false}
+          className="h-10 w-auto opacity-85"
+        />
+      </div>
+
+      <p className={`mt-4 text-[14px] font-semibold ${muted}`}>
+        {ru ? 'Более 100 000 5-звёздочных отзывов!' : '100 000+ 5 yulduzli sharhlar!'}
+      </p>
+    </div>
+  )
+}
+
+/**
+ * CS Level Minimal Monospace Python Snippets (Brilliant Android 1:1 — `cs_level.png`).
+ */
+export function CsLevelSnippet({
+  id,
+  dark = true,
+}: {
+  id: 'cs_beginner' | 'cs_basics' | 'cs_algorithms' | 'cs_advanced'
+  dark?: boolean
+}) {
+  const base = dark ? 'text-[#E4E4E7]' : 'text-[#27272A]'
+  const accent = dark ? 'text-[#C084FC]' : 'text-[#7C3AED]'
+
+  if (id === 'cs_beginner') {
+    return (
+      <div className={`flex h-[62px] items-center justify-center font-mono text-[13px] font-medium ${base}`}>
+        <span>print(</span>
+        <span className={accent}>&quot;hello&quot;</span>
+        <span>)</span>
+      </div>
+    )
+  }
+
+  if (id === 'cs_basics') {
+    return (
+      <div className={`flex h-[62px] flex-col items-start justify-center font-mono text-[12.5px] leading-snug ${base}`}>
+        <p>
+          if <span className={accent}>b</span> &gt; a:
+        </p>
+        <p className="pl-3">
+          print <span className={accent}>b</span>
+        </p>
+      </div>
+    )
+  }
+
+  if (id === 'cs_algorithms') {
+    return (
+      <div className={`flex h-[62px] items-center justify-center font-mono text-[11.5px] font-medium ${base}`}>
+        <span>for </span>
+        <span className={`mx-1 ${accent}`}>i</span>
+        <span>in range(</span>
+        <span className={accent}>5</span>
+        <span>):</span>
+      </div>
+    )
+  }
+
+  return (
+    <div className={`flex h-[62px] items-center justify-center font-mono text-[12px] font-medium ${base}`}>
+      <span>def circle(</span>
+      <span className={accent}>size</span>
+      <span>):</span>
+    </div>
+  )
+}
+
+/**
+ * Daily Learning Goal 3D Metallic Stopwatches (Brilliant Android 1:1 — `cs_n2.png`):
+ * 10 min (1/6 purple sector), 20 min (1/3), 30 min (1/2), 60 min (full purple dial).
+ */
+export function DailyGoalStopwatchSvg({ minutes }: { minutes: 10 | 20 | 30 | 60 }) {
+  const sectorPath =
+    minutes === 10
+      ? 'M32 34 L32 18 A16 16 0 0 1 45.85 26 Z'
+      : minutes === 20
+        ? 'M32 34 L32 18 A16 16 0 0 1 45.85 42 Z'
+        : minutes === 30
+          ? 'M32 34 L32 18 A16 16 0 0 1 32 50 Z'
+          : null
+
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="size-16 shrink-0 drop-shadow-[0_6px_12px_rgba(168,85,247,0.22)]"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={`swRim-${minutes}`} x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0%" stopColor="#E4E4E7" />
+          <stop offset="50%" stopColor="#A1A1AA" />
+          <stop offset="100%" stopColor="#52525B" />
+        </linearGradient>
+        <linearGradient id={`swPurple-${minutes}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#E9D5FF" />
+          <stop offset="55%" stopColor="#C084FC" />
+          <stop offset="100%" stopColor="#9333EA" />
+        </linearGradient>
+      </defs>
+      {/* Top stopwatch crown button */}
+      <rect x="27" y="7" width="10" height="4.5" rx="2" fill="#A1A1AA" />
+      <rect x="30" y="11" width="4" height="3.5" fill="#71717A" />
+      {/* Outer 3D metallic ring */}
+      <circle cx="32" cy="34" r="21" fill={`url(#swRim-${minutes})`} />
+      {/* White face */}
+      <circle cx="32" cy="34" r="16" fill="#F8FAFC" />
+      {/* Purple proportional sector */}
+      {sectorPath ? (
+        <path d={sectorPath} fill={`url(#swPurple-${minutes})`} />
+      ) : (
+        <circle cx="32" cy="34" r="16" fill={`url(#swPurple-${minutes})`} />
+      )}
+      {/* Center pin & gloss */}
+      <circle cx="32" cy="34" r="2.2" fill="#FFFFFF" stroke="#7C3AED" strokeWidth="1.2" />
+      <path
+        d="M21 24 A14 14 0 0 1 39 20"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.65"
+      />
+    </svg>
+  )
+}
+
+/**
+ * Daily Routine 3D Sky Icons (Brilliant Android 1:1 — `cs_after_daily_2.png`):
+ * Morning mountains+sun, Afternoon sun, Night purple crescent moon+stars, Other moon+sun.
+ */
+export function DailyRoutineIconSvg({
+  id,
+}: {
+  id: 'morning' | 'afternoon' | 'night' | 'other'
+}) {
+  if (id === 'morning') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+        <defs>
+          <linearGradient id="drSun1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FDE047" />
+            <stop offset="100%" stopColor="#FB7185" />
+          </linearGradient>
+        </defs>
+        {/* Rising sun rays */}
+        {[
+          [38, 12, 38, 16],
+          [26, 16, 29, 19],
+          [49, 16, 46, 19],
+          [53, 27, 49, 27],
+        ].map(([x1, y1, x2, y2], i) => (
+          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#FB923C" strokeWidth="2.8" strokeLinecap="round" />
+        ))}
+        <circle cx="38" cy="29" r="9.5" fill="url(#drSun1)" />
+        {/* Mountains */}
+        <polygon points="10,48 27,23 43,48" fill="#A1A1AA" />
+        <polygon points="28,48 42,30 54,48" fill="#71717A" />
+      </svg>
+    )
+  }
+
+  if (id === 'afternoon') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+        <defs>
+          <linearGradient id="drSun2" x1="0.1" y1="0" x2="0.9" y2="1">
+            <stop offset="0%" stopColor="#FDE047" />
+            <stop offset="55%" stopColor="#FB923C" />
+            <stop offset="100%" stopColor="#F43F5E" />
+          </linearGradient>
+        </defs>
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+          <line
+            key={deg}
+            x1="32"
+            y1="10"
+            x2="32"
+            y2="15"
+            stroke="#FB923C"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            transform={`rotate(${deg} 32 32)`}
+          />
+        ))}
+        <circle cx="32" cy="32" r="12.5" fill="url(#drSun2)" />
+      </svg>
+    )
+  }
+
+  if (id === 'night') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+        <defs>
+          <linearGradient id="drMoon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#93C5FD" />
+            <stop offset="55%" stopColor="#A78BFA" />
+            <stop offset="100%" stopColor="#7C3AED" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M39 45 C29 45, 22 38, 22 28 C22 23, 24.5 18.5, 28.5 16 C20 17, 14 24.5, 14 33.5 C14 43.5, 22 51.5, 32 51.5 C39.5 51.5, 46 47, 48.5 40.5 C45.8 43.3, 42.5 45, 39 45 Z"
+          fill="url(#drMoon)"
+        />
+        <path d="M41 16 L43 22 L49 24 L43 26 L41 32 L39 26 L33 24 L39 22 Z" fill="#D4D4D8" />
+        <path d="M16 44 L17.3 47.5 L21 48.8 L17.3 50 L16 53.5 L14.7 50 L11 48.8 L14.7 47.5 Z" fill="#A1A1AA" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+      <defs>
+        <linearGradient id="drSunMix" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FDE047" />
+          <stop offset="100%" stopColor="#FB7185" />
+        </linearGradient>
+        <linearGradient id="drMoonMix" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#93C5FD" />
+          <stop offset="100%" stopColor="#8B5CF6" />
+        </linearGradient>
+      </defs>
+      {[0, 45, 90, 135, 180, 225].map((deg) => (
+        <line
+          key={deg}
+          x1="36"
+          y1="14"
+          x2="36"
+          y2="18.5"
+          stroke="#FB923C"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          transform={`rotate(${deg} 36 35)`}
+        />
+      ))}
+      <circle cx="36" cy="35" r="11" fill="url(#drSunMix)" />
+      <path
+        d="M28 38 C22.5 38, 18.5 34, 18.5 28.5 C18.5 25.5, 20 22.8, 22.2 21.3 C17.2 22, 13.5 26.4, 13.5 31.8 C13.5 37.8, 18.3 42.6, 24.3 42.6 C28.6 42.6, 32.3 40, 33.8 36.2 C32.2 37.4, 30.2 38, 28 38 Z"
+        fill="url(#drMoonMix)"
+      />
+    </svg>
+  )
+}
+
+/**
+ * Parent Tools Screen (Brilliant Android 1:1 — `A3_homeschool_2.png`):
+ * 4 crisp feature rows: Koji (`Shaxsiy ustoz`), Rocket (`Tizimli dars rejasi`),
+ * Purple 4-point Sparkle (`Moslashuvchan o‘qish`), Green Graph (`Ota-ona hisoboti`).
+ */
+export function ParentToolsList({ ru, dark = true }: { ru: boolean; dark?: boolean }) {
+  const titleCls = dark ? 'text-white' : 'text-[#141414]'
+  const bodyCls = dark ? 'text-[#A1A1AA]' : 'text-[#52525B]'
+
+  const items = ru
+    ? [
+        {
+          id: 'tutor',
+          title: 'Персональный тьютор',
+          body: 'Коджи задаёт правильные вопросы, пока ребёнок не поймёт суть, а не заучит.',
+        },
+        {
+          id: 'plans',
+          title: 'Пошаговые планы уроков',
+          body: 'Сотни уроков, которые растут вместе с ребёнком и укрепляют базу.',
+        },
+        {
+          id: 'adaptive',
+          title: 'Адаптивное обучение',
+          body: 'Точная стартовая точка и наглядный рост прогресса каждую неделю.',
+        },
+        {
+          id: 'reports',
+          title: 'Отчёты для родителей',
+          body: 'Понятный обзор того, что изучает ребёнок и что будет дальше.',
+        },
+      ]
+    : [
+        {
+          id: 'tutor',
+          title: 'Shaxsiy ustoz',
+          body: 'Koji yodlatmaydi — farzandingiz mohiyatni tushunguncha to‘g‘ri savollar beradi.',
+        },
+        {
+          id: 'plans',
+          title: 'Tizimli dars rejalari',
+          body: 'Farzandingiz bilan birga o‘sadigan va poydevorni mustahkamlaydigan darslar.',
+        },
+        {
+          id: 'adaptive',
+          title: 'Moslashuvchan o‘qish',
+          body: 'Aniq boshlang‘ich darajani toping va natijalar o‘sishini kuzating.',
+        },
+        {
+          id: 'reports',
+          title: 'Ota-ona hisobotlari',
+          body: 'Farzandingiz nimalarni o‘rganyapti va keyingi mavzu nima — doim ko‘rinib turadi.',
+        },
+      ]
+
+  return (
+    <div className="mt-7 flex w-full max-w-[344px] flex-col gap-6 text-left">
+      {items.map((item) => (
+        <div key={item.id} className="flex items-start gap-4">
+          <div className="grid size-12 shrink-0 place-items-center pt-0.5">
+            <img
+              src={
+                item.id === 'tutor'
+                  ? '/onboarding/icons/icon-koji.svg'
+                  : item.id === 'plans'
+                    ? '/onboarding/icons/icon-structured-lessons.svg'
+                    : item.id === 'adaptive'
+                      ? '/onboarding/icons/icon-adaptive-learning.svg'
+                      : '/onboarding/icons/icon-parent-reports.svg'
+              }
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              draggable={false}
+              className="size-11 shrink-0 object-contain"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className={`text-[16px] font-bold leading-snug ${titleCls}`}>{item.title}</p>
+            <p className={`mt-1 text-[13.5px] font-normal leading-relaxed ${bodyCls}`}>{item.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Calculus Start Choice Diagrams (Brilliant Android 1:1 — `B8_calc_d1.png`):
+ * `advanced_algebra` (sine wave + unit circle) vs `calculus` (area under curve).
+ */
+export function CalculusStartDiagramSvg({
+  id,
+  dark = true,
+}: {
+  id: 'advanced_algebra' | 'calculus'
+  dark?: boolean
+}) {
+  if (id === 'calculus') {
+    return <LevelDiagramSvg id="calculus" dark={dark} />
+  }
+  const axis = dark ? '#E4E4E7' : '#3F3F46'
+  return (
+    <svg viewBox="0 0 116 64" className="h-[64px] w-[116px] shrink-0" aria-hidden="true">
+      {/* Sine wave on left */}
+      <line x1="8" y1="32" x2="62" y2="32" stroke={axis} strokeWidth="1.2" />
+      <line x1="14" y1="12" x2="14" y2="52" stroke={axis} strokeWidth="1.2" />
+      <path d="M14 32 Q24 8 34 32 T54 32" fill="none" stroke="#6E8CFF" strokeWidth="2.1" />
+      <circle cx="34" cy="32" r="2.8" fill="#6E8CFF" stroke={axis} strokeWidth="1" />
+      <circle cx="44" cy="44" r="3" fill="#6E8CFF" stroke={axis} strokeWidth="1" />
+      {/* Unit circle on right */}
+      <circle cx="88" cy="32" r="18" fill="none" stroke="#6E8CFF" strokeWidth="1.9" />
+      <line x1="66" y1="32" x2="110" y2="32" stroke={axis} strokeWidth="1.1" strokeDasharray="2 2" />
+      <line x1="88" y1="10" x2="88" y2="54" stroke={axis} strokeWidth="1.1" strokeDasharray="2 2" />
+      <circle cx="101" cy="20" r="2.8" fill="#6E8CFF" />
+    </svg>
+  )
+}
+
+/**
+ * CS School Sub-Goal Icons (Brilliant Android 1:1 — `C1_cs_school_next.png`):
+ * `keep_up` (book + green check), `get_ahead` (3 ascending mint bars), `improve_grades` (red circled 100), `learn_new` (lightbulb).
+ */
+export function CsSubGoalIconSvg({
+  kind,
+}: {
+  kind: 'keep_up' | 'get_ahead' | 'improve_grades' | 'learn_new'
+}) {
+  if (kind === 'keep_up') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+        <rect x="12" y="30" width="40" height="20" rx="4" fill="#B45309" />
+        <rect x="15" y="33" width="30" height="14" rx="2" fill="#F8FAFC" />
+        <rect x="22" y="13" width="20" height="20" rx="5" fill="#4ADE80" />
+        <path d="M27 23 L30.5 26.5 L37.5 19" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  if (kind === 'get_ahead') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+        <rect x="13" y="38" width="11" height="14" rx="2" fill="#86EFAC" />
+        <rect x="26" y="31" width="11" height="21" rx="2" fill="#4ADE80" />
+        <rect x="39" y="23" width="11" height="29" rx="2" fill="#22C55E" />
+        <path d="M18 30 L31 24 L45 16" fill="none" stroke="#A1A1AA" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="18" cy="30" r="3.5" fill="#71717A" />
+        <circle cx="31" cy="24" r="3.5" fill="#71717A" />
+        <circle cx="45" cy="16" r="3.5" fill="#A1A1AA" />
+      </svg>
+    )
+  }
+  if (kind === 'improve_grades') {
+    return (
+      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+        <ellipse cx="32" cy="32" rx="22" ry="18" transform="rotate(-14 32 32)" fill="none" stroke="#FB7185" strokeWidth="3.5" />
+        <text x="32" y="37" textAnchor="middle" fill="#FB7185" fontSize="19" fontWeight="900" fontStyle="italic">
+          100
+        </text>
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+      <defs>
+        <radialGradient id="csBulbGrad" cx="45%" cy="35%" r="60%">
+          <stop offset="0%" stopColor="#FEFCE8" />
+          <stop offset="60%" stopColor="#FDE047" />
+          <stop offset="100%" stopColor="#EAB308" />
+        </radialGradient>
+      </defs>
+      <path d="M32 10 C22 10, 16 17, 16 26 C16 33, 21 37, 24 42 H40 C43 37, 48 33, 48 26 C48 17, 42 10, 32 10 Z" fill="url(#csBulbGrad)" />
+      <rect x="25" y="43" width="14" height="4" rx="1.5" fill="#A1A1AA" />
+      <rect x="26.5" y="48" width="11" height="4" rx="2" fill="#71717A" />
+    </svg>
   )
 }

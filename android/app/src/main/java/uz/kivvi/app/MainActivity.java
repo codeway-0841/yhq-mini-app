@@ -41,6 +41,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(PictureInPicturePlugin.class);
         registerPlugin(PlayBillingPlugin.class);
+        registerPlugin(BrilliantOnboardPlugin.class);
         super.onCreate(savedInstanceState);
         initPlayInAppUpdate();
     }

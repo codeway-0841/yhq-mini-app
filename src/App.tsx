@@ -14,6 +14,10 @@ import AchievementCelebrationModal from './shared/components/AchievementCelebrat
 import AchievementDetailSheet from './shared/components/AchievementDetailSheet'
 import { checkAppUpdate, useUpdateStore, type UpdateStatus, type AppVersionInfo } from './platform/version-check'
 import { config } from './shared/config'
+import { canUseWebViewOnboarding } from './features/onboarding/bridge/BrilliantOnboardBridge'
+import { BrilliantWebViewOnboarding } from './features/onboarding/bridge/BrilliantWebViewOnboarding'
+import { isOriginalOnboardingRequested } from './features/onboarding/original/original-nux'
+import { OriginalOnboarding } from './features/onboarding/original/OriginalOnboarding'
 
 // Lazy-loaded pages — each becomes its own chunk (code splitting)
 // Dashboard — 100% userlar ko'radigan yagona sahifa. Uning chunk'i splash
@@ -198,6 +202,9 @@ export default function App() {
       ;(window as any).__kivviSplashReady()
     }
   }, [initialized])
+
+  // WebView onboarding xato bersa, standart React onboarding'ga tushish uchun
+  const [webViewFallback, setWebViewFallback] = useState(false)
 
   // Onboarding faqat birinchi kirishda ko'rsatiladi
   const [onboarded, setOnboarded] = useState(() => {
@@ -394,6 +401,48 @@ export default function App() {
           </Routes>
         </Suspense>
       </HashRouter>
+    )
+  } else if (
+    import.meta.env.DEV &&
+    (pathname.startsWith('/onboarding') ||
+      hash.startsWith('#/onboarding') ||
+      (typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).has('onboarding')))
+  ) {
+    content = (
+      <Suspense fallback={<PageLoader />}>
+        <Onboarding
+          onDone={() => {
+            if (window.location.hash.startsWith('#/onboarding')) {
+              window.location.hash = '#/'
+            } else {
+              finishOnboarding()
+            }
+          }}
+          authed={false}
+        />
+      </Suspense>
+    )
+  // IXTIYORIY: «Original 1:1 (English)» — 253 ta asl NUX matni + 9 savol sxemasi
+  // (`?onboardMode=original` yoki VITE_ONBOARD_ORIGINAL=1). Standart o'zbekcha
+  // onboarding o'zgarmaydi.
+  } else if (!onboarded && isOriginalOnboardingRequested()) {
+    content = <OriginalOnboarding onDone={finishOnboarding} />
+  // IXTIYORIY: Brilliant Android 10.23.0 WebView + `brilliantBridge` rejimi
+  // (`?onboardMode=webview` yoki VITE_ONBOARD_WEBVIEW=1, faqat nativ Capacitor).
+  // Plugin bo'lmasa yoki xato bersa, standart React onboarding'ga qaytadi.
+  } else if (
+    !onboarded &&
+    !webViewFallback &&
+    canUseWebViewOnboarding() &&
+    (bypassLocalAuth ||
+      new URLSearchParams(window.location.search).has('previewOnboarding'))
+  ) {
+    content = (
+      <BrilliantWebViewOnboarding
+        onDone={finishOnboarding}
+        onFallback={() => setWebViewFallback(true)}
+      />
     )
   // ONBOARDING BIRINCHI (2026-10 oqim o'zgarishi): 3-qadam Telegram orqali
   // KIRISH. Shuning uchun auth'dan oldin ko'rsatiladi — login sahifasi faqat

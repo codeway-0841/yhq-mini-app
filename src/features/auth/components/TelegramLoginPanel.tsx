@@ -23,7 +23,17 @@ function isMobileBrowser() {
  * `onAuthed()` chaqiriladi. UI ona ekranning uslubiga moslab joylashtiriladi
  * (bu komponent faqat tugma/spinner/QR qatlamini chizadi).
  */
-export function TelegramLoginPanel({ onAuthed }: { onAuthed: () => void }) {
+export function TelegramLoginPanel({
+  onAuthed,
+  variant = 'default',
+  dark = true,
+  label,
+}: {
+  onAuthed: () => void
+  variant?: 'default' | 'brilliant' | 'brilliant-outline'
+  dark?: boolean
+  label?: string
+}) {
   const language = useAppStore((s) => s.settings.language)
   const tt = useT(language)
 
@@ -94,13 +104,42 @@ export function TelegramLoginPanel({ onAuthed }: { onAuthed: () => void }) {
     }
   }
 
+  const isBrilliant = variant === 'brilliant'
+  const isBrilliantOutline = variant === 'brilliant-outline'
+  const isThemed = isBrilliant || isBrilliantOutline
+  const primaryBtnCls = isBrilliantOutline
+    ? dark
+      ? 'flex h-[54px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-[#333336] bg-[#121212] px-5 text-[15.5px] font-bold text-white transition-colors duration-150 hover:bg-[#1C1C1F] active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40'
+      : 'flex h-[54px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-[#D4D4D8] bg-white px-5 text-[15.5px] font-bold text-[#141414] transition-colors duration-150 hover:bg-[#F7F7F8] active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20'
+    : isBrilliant
+      ? 'flex h-[54px] w-full -translate-y-1 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#2AABEE] px-5 text-[16px] font-bold text-white shadow-[0_4px_0_0_#1982BA] transition-all duration-100 ease-out hover:bg-[#34B4F5] active:translate-y-0 active:shadow-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AABEE]/60'
+      : 'flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[17px] font-semibold text-black transition-transform duration-150 active:scale-[0.97] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
+  const secondaryQrCls = isThemed
+    ? dark
+      ? 'flex h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#262629] px-5 text-[15px] font-bold text-white ring-1 ring-white/[0.1] transition-transform duration-150 active:scale-[0.97]'
+      : 'flex h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F2F2F5] px-5 text-[15px] font-bold text-[#141414] transition-transform duration-150 active:scale-[0.97]'
+    : 'flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-white/[0.16] px-5 text-[17px] font-semibold text-white transition-transform duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40'
+  const statusTextCls = isThemed && !dark
+    ? 'flex items-center justify-center gap-2 text-[13px] font-medium text-[#52525B]'
+    : 'flex items-center justify-center gap-2 text-[13px] font-medium text-white/70'
+  const tgGlyphFill = isBrilliant ? 'fill-white' : 'fill-[#229ED9]'
+  const spinnerCls = isBrilliant
+    ? 'border-white/30 border-t-white'
+    : isBrilliantOutline && dark
+      ? 'border-white/30 border-t-white'
+      : 'border-black/25 border-t-black'
+
   if (code && url) {
     return (
       <div className="flex w-full flex-col gap-2.5" role="status" aria-live="polite">
-        <div className="flex items-center justify-center gap-2 text-[13px] font-medium text-white/70">
+        <div className={statusTextCls}>
           <span
             aria-hidden="true"
-            className="size-4 rounded-full border-2 border-white/30 border-t-white motion-safe:animate-spin"
+            className={`size-4 rounded-full border-2 motion-safe:animate-spin ${
+              isBrilliant && !dark
+                ? 'border-black/20 border-t-[#141414]'
+                : 'border-white/30 border-t-white'
+            }`}
           />
           {tt('obTgWait')}
         </div>
@@ -109,9 +148,9 @@ export function TelegramLoginPanel({ onAuthed }: { onAuthed: () => void }) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[17px] font-semibold text-black transition-transform duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+          className={primaryBtnCls}
         >
-          <TelegramGlyph className="size-[18px] fill-[#229ED9]" />
+          <TelegramGlyph className={`size-[20px] ${tgGlyphFill}`} />
           {tt('authQrOpenBot')}
         </a>
 
@@ -119,7 +158,7 @@ export function TelegramLoginPanel({ onAuthed }: { onAuthed: () => void }) {
           <button
             type="button"
             onClick={() => setQrOpen(true)}
-            className="flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-white/[0.16] px-5 text-[17px] font-semibold text-white transition-transform duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            className={secondaryQrCls}
           >
             <QrCode size={18} strokeWidth={2.5} />
             {tt('authQrTitle')}
@@ -143,17 +182,17 @@ export function TelegramLoginPanel({ onAuthed }: { onAuthed: () => void }) {
         onClick={start}
         disabled={busy}
         aria-busy={busy}
-        className="flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[17px] font-semibold text-black transition-transform duration-150 active:scale-[0.97] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+        className={primaryBtnCls}
       >
         {busy ? (
           <span
             aria-hidden="true"
-            className="size-5 rounded-full border-2 border-black/25 border-t-black motion-safe:animate-spin"
+            className={`size-5 rounded-full border-2 motion-safe:animate-spin ${spinnerCls}`}
           />
         ) : (
-          <TelegramGlyph className="size-[18px] fill-[#229ED9]" />
+          <TelegramGlyph className={`size-[20px] ${tgGlyphFill}`} />
         )}
-        {tt('authTelegramLogin')}
+        {label ?? tt('authTelegramLogin')}
       </button>
     </div>
   )
