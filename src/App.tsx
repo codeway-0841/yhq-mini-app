@@ -403,22 +403,23 @@ export default function App() {
       </HashRouter>
     )
   } else if (
-    import.meta.env.DEV &&
-    (pathname.startsWith('/onboarding') ||
-      hash.startsWith('#/onboarding') ||
-      (typeof window !== 'undefined' &&
-        new URLSearchParams(window.location.search).has('onboarding')))
+    pathname.startsWith('/onboarding') ||
+    hash.startsWith('#/onboarding') ||
+    (typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).has('onboarding'))
   ) {
+    const exitOnboardingPreview = () => {
+      if (window.location.hash.startsWith('#/onboarding')) {
+        window.location.hash = '#/rejimlar'
+      } else {
+        finishOnboarding()
+      }
+    }
     content = (
       <Suspense fallback={<PageLoader />}>
         <Onboarding
-          onDone={() => {
-            if (window.location.hash.startsWith('#/onboarding')) {
-              window.location.hash = '#/'
-            } else {
-              finishOnboarding()
-            }
-          }}
+          onDone={exitOnboardingPreview}
+          onExitPreview={onboarded || isAuthed ? exitOnboardingPreview : undefined}
           authed={false}
         />
       </Suspense>

@@ -15,12 +15,14 @@ import {
   CarFront,
   Clapperboard,
   Blocks,
+  Sparkles,
 } from 'lucide-react'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
 import { useToast } from '../../shared/components/ToastContainer'
 import { useT } from '../../shared/i18n'
 import { PageHeader } from '../../shared/components/ui/page-header'
+import { clearOnboardingDraft } from '../onboarding'
 import { ModeGridCard } from './components/GridCards'
 
 export default function ModesPage() {
@@ -54,6 +56,11 @@ export default function ModesPage() {
     navigate('/test/1', { state: { mode: m, title } })
   }
 
+  const openOnboardingPreview = useCallback(() => {
+    clearOnboardingDraft()
+    window.location.hash = '#/onboarding'
+  }, [])
+
   const items = [
     { icon: BookOpen,      label: tt('topics'),        onClick: () => navigate('/mavzular') },
     { icon: Ticket,        label: tt('tickets'),       onClick: () => navigate('/biletlar') },
@@ -63,6 +70,7 @@ export default function ModesPage() {
     { icon: Clapperboard,  label: language === 'ru' ? 'Курсы' : 'Kurslar', onClick: () => navigate('/kurslar') },
     { icon: Clapperboard,  label: tt('mascotStudioTitle'), onClick: () => navigate('/maskotlar') },
     { icon: Blocks,        label: tt('widgetsMvpTitle'), onClick: () => navigate('/widgets-mvp') },
+    { icon: Sparkles,      label: language === 'ru' ? 'Онбординг' : 'Onboarding', onClick: openOnboardingPreview },
     { icon: LibraryBig,    label: tt('library'),       onClick: () => navigate('/kutubxona') },
     { icon: Bookmark,      label: tt('saved'),         onClick: goSaved },
     ...(subject.id === 'yhq'

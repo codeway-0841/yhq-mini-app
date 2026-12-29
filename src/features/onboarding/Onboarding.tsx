@@ -104,6 +104,8 @@ function resolveDarkTheme(theme: 'dark' | 'light' | 'system'): boolean {
 export interface OnboardingProps {
   onDone: () => void
   authed?: boolean
+  /** Preview mode (e.g. opened from Rejimlar while logged in): shows a clean top-left close button on Hero. */
+  onExitPreview?: () => void
 }
 
 const LIGHT_MINT_WASH = 'linear-gradient(155deg, #EEF1FD 0%, #D6ECF2 48%, #9FE2D7 100%)'
@@ -377,7 +379,7 @@ const INITIAL_ONBOARDING_STATE: OnboardingState = {
   notificationsAllowed: false,
 }
 
-export default function Onboarding({ onDone, authed = false }: OnboardingProps) {
+export default function Onboarding({ onDone, authed = false, onExitPreview }: OnboardingProps) {
   const instant = useMemo(() => isUnitTest || prefersReducedMotion(), [])
   const lang = useAppStore((s) => s.settings.language)
   const themeSetting = useAppStore((s) => s.settings.theme)
@@ -974,6 +976,21 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
               <ChevronLeft size={24} strokeWidth={2} />
             </button>
             {muteButton}
+          </header>
+        ) : currentStep === 'hero' && onExitPreview ? (
+          <header className="mx-auto flex w-full max-w-[780px] shrink-0 items-center justify-between px-3 pt-[calc(var(--safe-top,0px)+14px)] pb-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection()
+                stopKojiSpeech()
+                onExitPreview()
+              }}
+              aria-label={ru ? 'Закрыть' : 'Yopish'}
+              className={`-ml-1 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-colors active:scale-95 ${iconBtnCls}`}
+            >
+              <X size={22} strokeWidth={2} />
+            </button>
           </header>
         ) : (
           <div className="pt-[calc(var(--safe-top,0px)+14px)]" />

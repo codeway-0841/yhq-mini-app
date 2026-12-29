@@ -304,6 +304,17 @@ describe('Onboarding — senior quality invariants', () => {
     expect(mascot).toContain('glowSolidIntentsity')
   })
 
+  it('renders a clean close button on Hero only when opened in preview mode (`onExitPreview`)', () => {
+    const onExit = vi.fn()
+    const { rerender } = render(<Onboarding onDone={vi.fn()} authed={false} />)
+    expect(screen.queryByRole('button', { name: /Yopish/i })).not.toBeInTheDocument()
+
+    rerender(<Onboarding onDone={vi.fn()} authed={false} onExitPreview={onExit} />)
+    const closeBtn = screen.getByRole('button', { name: /Yopish/i })
+    fireEvent.click(closeBtn)
+    expect(onExit).toHaveBeenCalledTimes(1)
+  })
+
   it('clears the draft on account reset', async () => {
     saveOnboardingDraft({ step: 'level', answers: baseAnswers, cameFromSignIn: false })
     const { emitAccountReset } = await import('../../../src/shared/lib/account-events')
