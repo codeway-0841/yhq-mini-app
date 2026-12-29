@@ -17,25 +17,167 @@ interface BrilliantSubjectFanProps {
  * Official looping 60fps slanted floating lesson cards animation video (`hero-cards.mp4`)
  * with instant WebP poster frame so zero blank flash occurs on load.
  */
+/**
+ * S01 Hero (Brilliant Android 1:1 — `ev_01_hero.png`):
+ * Full-bleed (`100vw`) 60fps floating slanted lesson cards drifting seamlessly directly
+ * over transparent `#141414` (dark) / `#FFFFFF` (light) with ZERO boxed frame!
+ */
+function HeroLessonCard({ kind }: { kind: 'area' | 'marbles' | 'gems' | 'sine' | 'code' }) {
+  if (kind === 'area') {
+    return (
+      <div className="flex size-full flex-col justify-between bg-white p-3 text-left text-[#18181B]">
+        <p className="text-[7.5px] font-medium text-[#71717A]">Complete the expression.</p>
+        <svg viewBox="0 0 110 82" className="mx-auto h-[84px] w-[104px]" aria-hidden="true">
+          <text x="44" y="10" textAnchor="middle" fill="#52525B" fontSize="8" fontWeight="700">z</text>
+          <text x="82" y="10" textAnchor="middle" fill="#52525B" fontSize="8" fontWeight="700">2</text>
+          <text x="14" y="38" textAnchor="middle" fill="#52525B" fontSize="8" fontWeight="700">z</text>
+          <text x="14" y="68" textAnchor="middle" fill="#52525B" fontSize="8" fontWeight="700">1</text>
+          <rect x="22" y="16" width="44" height="42" rx="3" fill="#FACC15" />
+          <rect x="69" y="16" width="16" height="42" rx="3" fill="#E4E4E7" />
+          <rect x="87" y="16" width="16" height="42" rx="3" fill="#E4E4E7" />
+          <rect x="22" y="61" width="44" height="14" rx="3" fill="#FDE047" />
+          <rect x="69" y="61" width="16" height="14" rx="3" fill="#F4F4F5" />
+          <rect x="87" y="61" width="16" height="14" rx="3" fill="#F4F4F5" />
+          <text x="44" y="40" textAnchor="middle" fill="#18181B" fontSize="8.5" fontWeight="800">z²</text>
+          <text x="77" y="40" textAnchor="middle" fill="#52525B" fontSize="7.5" fontWeight="700">z</text>
+          <text x="95" y="40" textAnchor="middle" fill="#52525B" fontSize="7.5" fontWeight="700">z</text>
+          <text x="44" y="70" textAnchor="middle" fill="#18181B" fontSize="7.5" fontWeight="700">z</text>
+        </svg>
+        <div className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-1.5 text-center font-serif text-[8.5px] font-semibold">
+          <div>(z + 2)(z + 1)</div>
+          <div className="mt-0.5 flex items-center justify-center gap-1">
+            <span>= z² +</span>
+            <span className="inline-block h-3 w-4 rounded border border-dashed border-[#A1A1AA] bg-white" />
+            <span>+ 2</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (kind === 'marbles') {
+    return (
+      <div className="flex size-full flex-col justify-between bg-white p-3 text-left text-[#18181B]">
+        <p className="text-[7.2px] font-medium leading-tight text-[#71717A]">
+          How many marbles make a total volume of 40?
+        </p>
+        <img
+          src="/onboarding/diagnostics/rung4_light.webp"
+          alt=""
+          loading="eager"
+          draggable={false}
+          className="mx-auto h-[132px] w-full object-contain"
+        />
+      </div>
+    )
+  }
+
+  if (kind === 'gems') {
+    return (
+      <div className="flex size-full flex-col justify-between bg-white p-3 text-left text-[#18181B]">
+        <p className="text-[7.5px] font-medium text-[#71717A]">Collect the gems.</p>
+        <div className="rounded-lg bg-[#0B1026] p-2">
+          <div className="mx-auto grid size-[68px] grid-cols-4 gap-1 rounded border border-[#3B82F6]/50 p-1">
+            {Array.from({ length: 16 }).map((_, idx) => (
+              <div key={idx} className="grid place-items-center rounded-[2px] bg-[#172554]/60">
+                {(idx === 2 || idx === 7 || idx === 9 || idx === 14) && (
+                  <span className="size-2 rounded-full bg-[#A855F7] shadow-[0_0_4px_#C084FC]" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="space-y-1 font-mono text-[6.8px] font-bold">
+          <div className="rounded bg-[#F4F4F5] px-1.5 py-0.5 text-[#16A34A]">
+            while <span className="text-[#18181B]">gems_remain():</span>
+          </div>
+          <div className="ml-2 rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[#2563EB]">move_forward()</div>
+          <div className="ml-2 rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[#2563EB]">collect_gem()</div>
+        </div>
+      </div>
+    )
+  }
+
+  if (kind === 'sine') {
+    return (
+      <div className="flex size-full flex-col justify-between bg-white p-3 text-left text-[#18181B]">
+        <p className="text-[7.2px] font-medium leading-tight text-[#71717A]">
+          When is sin(x) = 0 for the 2nd time?
+        </p>
+        <img
+          src="/onboarding/diagnostics/adv-algebra-3d_light.png"
+          alt=""
+          loading="eager"
+          draggable={false}
+          className="mx-auto h-[132px] w-full object-contain"
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex size-full flex-col justify-between bg-white p-3 text-left text-[#18181B]">
+      <p className="text-[7.5px] font-medium text-[#71717A]">Trace the recursive call.</p>
+      <div className="flex-1 my-1.5 rounded-lg bg-[#18181B] p-2 font-mono text-[7px] leading-relaxed text-[#E4E4E7]">
+        <div className="text-[#C084FC]">def <span className="text-[#60A5FA]">coins</span>(n):</div>
+        <div className="pl-2">if n == 0:</div>
+        <div className="pl-4 text-[#4ADE80]">return 1</div>
+        <div className="pl-2">total = coins(n - 1)</div>
+        <div className="pl-2 text-[#FBBF24]">print(f&quot;Total: &#123;total&#125;&quot;)</div>
+      </div>
+      <div className="rounded-md bg-[#F4F4F5] px-2 py-1 font-mono text-[7px] font-bold text-[#52525B]">
+        ▶ Output: Total: 5
+      </div>
+    </div>
+  )
+}
+
+const HERO_CARDS_ORDER = ['code', 'area', 'marbles', 'gems', 'sine'] as const
+
 export function HeroCarouselStage({ ru }: { ru: boolean; dark?: boolean }) {
   return (
-    <div className="relative mt-2 w-full max-w-[364px] select-none sm:max-w-[440px]">
-      <div className="overflow-hidden rounded-3xl shadow-[0_18px_42px_rgba(0,0,0,0.38)] ring-1 ring-white/[0.08]">
-        <video
-          src="/onboarding/videos/hero-cards.mp4"
-          poster="/onboarding/videos/hero-cards-poster.webp"
-          aria-label={
-            ru
-              ? 'Интерактивные уроки математики и программирования'
-              : 'Matematika va dasturlash interaktiv darslari'
+    <div
+      role="img"
+      aria-label={
+        ru
+          ? 'Интерактивные уроки математики и программирования'
+          : 'Matematika va dasturlash interaktiv darslari'
+      }
+      className="ob-hero-marquee relative -mx-5 flex h-[236px] w-[calc(100%+40px)] select-none items-center overflow-hidden sm:mx-0 sm:w-full sm:max-w-[640px] sm:[mask-image:linear-gradient(90deg,transparent_0%,black_8%,black_92%,transparent_100%)]"
+    >
+      <style>{`
+        @keyframes brHeroRibbon {
+          0% { transform: rotate(7deg) translate3d(0, 0, 0); }
+          100% { transform: rotate(7deg) translate3d(-50%, 0, 0); }
+        }
+        .br-hero-ribbon-track {
+          display: flex;
+          width: max-content;
+          gap: 14px;
+          animation: brHeroRibbon 26s linear infinite;
+          will-change: transform;
+        }
+        @media (max-height: 700px) {
+          .ob-hero-marquee { height: 184px; }
+          .ob-hero-card-item { width: 126px !important; height: 164px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .br-hero-ribbon-track {
+            animation: none !important;
+            transform: rotate(7deg) translate3d(-12%, 0, 0);
           }
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="pointer-events-none block aspect-[4/3] w-full object-cover"
-        />
+        }
+      `}</style>
+
+      <div className="br-hero-ribbon-track -ml-10">
+        {[...HERO_CARDS_ORDER, ...HERO_CARDS_ORDER].map((kind, i) => (
+          <div
+            key={`${kind}-${i}`}
+            className="ob-hero-card-item h-[198px] w-[148px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-[0_14px_32px_rgba(0,0,0,0.42)] ring-1 ring-black/[0.06]"
+          >
+            <HeroLessonCard kind={kind} />
+          </div>
+        ))}
       </div>
     </div>
   )
@@ -401,7 +543,9 @@ export function BrilliantSubjectFan({
   const mathSelected = selected === 'math'
   const csSelected = selected === 'cs'
 
-  const baseCardCls = dark ? 'bg-[#1B1B1D]' : 'bg-[#F7F7F8]'
+  const baseCardCls = dark
+    ? 'bg-[#1B1B1D] border border-white/[0.06]'
+    : 'bg-[#F7F7F8] border border-black/[0.05]'
 
   const mathWash = dark
     ? 'radial-gradient(125% 115% at 96% 100%, rgba(126,158,255,0.88) 0%, rgba(56,93,210,0.48) 44%, rgba(27,27,29,0) 80%)'
@@ -474,15 +618,15 @@ export function BrilliantSubjectFan({
           playSound('assessment-click-option-1')
           onSelect('math')
         }}
-        className={`br-subj-btn relative cursor-pointer select-none active:scale-[0.96] focus-visible:outline-none md:w-[196px] ${
-          csSelected
-            ? 'z-10 scale-[0.96] opacity-45'
-            : mathSelected
-              ? 'z-20 -translate-y-1 scale-[1.02] opacity-100'
-              : 'z-10 scale-100 opacity-100'
+        className={`br-subj-btn relative cursor-pointer select-none active:scale-[0.98] focus-visible:outline-none md:w-[196px] ${
+          mathSelected ? 'z-20' : 'z-10'
         }`}
       >
-        {mathSelected && <MathFannedCards />}
+        {mathSelected && (
+          <div className="hidden md:block">
+            <MathFannedCards />
+          </div>
+        )}
 
         <div
           className={`relative z-10 flex h-[242px] w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl px-4 py-6 md:h-[252px] ${baseCardCls}`}
@@ -498,10 +642,8 @@ export function BrilliantSubjectFan({
             <div
               className={`br-subj-icon ${
                 mathSelected
-                  ? '-translate-y-2 scale-[1.12] drop-shadow-[0_12px_24px_rgba(96,165,250,0.48)]'
-                  : csSelected
-                    ? 'scale-95 opacity-85'
-                    : 'scale-100'
+                  ? 'drop-shadow-[0_10px_20px_rgba(96,165,250,0.42)]'
+                  : 'scale-100'
               }`}
             >
               <MathStarburstSvg />
@@ -511,7 +653,7 @@ export function BrilliantSubjectFan({
                 dark
                   ? mathSelected
                     ? 'text-white'
-                    : 'text-[#A1A1AA]'
+                    : 'text-[#D4D4D8]'
                   : mathSelected
                     ? 'text-[#141414]'
                     : 'text-[#52525b]'
@@ -533,15 +675,15 @@ export function BrilliantSubjectFan({
           playSound('assessment-click-option-1')
           onSelect('cs')
         }}
-        className={`br-subj-btn relative cursor-pointer select-none active:scale-[0.96] focus-visible:outline-none md:w-[196px] ${
-          mathSelected
-            ? 'z-10 scale-[0.96] opacity-45'
-            : csSelected
-              ? 'z-20 -translate-y-1 scale-[1.02] opacity-100'
-              : 'z-10 scale-100 opacity-100'
+        className={`br-subj-btn relative cursor-pointer select-none active:scale-[0.98] focus-visible:outline-none md:w-[196px] ${
+          csSelected ? 'z-20' : 'z-10'
         }`}
       >
-        {csSelected && <CsFannedCards />}
+        {csSelected && (
+          <div className="hidden md:block">
+            <CsFannedCards />
+          </div>
+        )}
 
         <div
           className={`relative z-10 flex h-[242px] w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl px-4 py-6 md:h-[252px] ${baseCardCls}`}
@@ -557,10 +699,8 @@ export function BrilliantSubjectFan({
             <div
               className={`br-subj-icon ${
                 csSelected
-                  ? '-translate-y-2 scale-[1.12] drop-shadow-[0_12px_24px_rgba(167,139,250,0.5)]'
-                  : mathSelected
-                    ? 'scale-95 opacity-85'
-                    : 'scale-100'
+                  ? 'drop-shadow-[0_10px_20px_rgba(167,139,250,0.45)]'
+                  : 'scale-100'
               }`}
             >
               <CsKnotStylusSvg />
@@ -570,7 +710,7 @@ export function BrilliantSubjectFan({
                 dark
                   ? csSelected
                     ? 'text-white'
-                    : 'text-[#A1A1AA]'
+                    : 'text-[#D4D4D8]'
                   : csSelected
                     ? 'text-[#141414]'
                     : 'text-[#52525b]'

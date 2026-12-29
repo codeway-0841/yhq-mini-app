@@ -71,19 +71,19 @@ export interface OnboardingState {
 }
 
 /**
- * 100%-verified Brilliant Android decision tree (captured from org.brilliant.android):
+ * 100%-verified Brilliant Android decision tree (live ADB screenrecord + DOM audit):
  * 1) Parent or Homeschool (`parent_role` = parent | homeschool):
- *    hero -> welcome -> parent_role -> parent_trust -> parent_tools -> parent_ready -> signup ("Create your parent profile")
+ *    hero -> welcome -> parent_role -> parent_trust -> parent_tools -> parent_ready -> signup
  * 2) Teacher or Learning for myself (`parent_role` = teacher | self):
- *    hero -> welcome -> parent_role -> subject -> [SKIPS motivation & sub_goal!] -> 4 interstitials -> voice -> age -> level -> ...
+ *    hero -> welcome -> parent_role -> subject -> [SKIPS motivation & sub_goal!] -> 4 interstitials -> voice -> level -> ...
  * 3) Learner -> Motivation === 'child' (Math OR CS):
- *    hero -> welcome -> subject -> motivation -> parent_trust -> parent_tools -> parent_ready -> signup ("Create your parent profile")
- * 4) Learner -> Motivation === 'school': shows subject-specific `sub_goal`; Career / Staying sharp skip `sub_goal`.
- * 5) CS (ALL 4 levels): level -> complete -> daily_goal -> daily_routine -> notifications -> signup (ZERO diagnostics).
- * 6) Math (aligned with Brilliant web NUX — daily goal & routine apply to both subjects):
- *    - level === 'calculus': goal -> calculus_start -> (Calculus => complete | Advanced Algebra => diagnostic_intro..3 -> complete)
- *    - level !== 'calculus': goal -> diagnostic_intro -> diagnostic_1..3 -> complete
- *    -> daily_goal -> daily_routine -> notifications -> signup
+ *    hero -> welcome -> subject -> motivation -> parent_trust -> parent_tools -> parent_ready -> signup
+ * 4) Learner -> Motivation === 'school': shows `sub_goal`; Career / Staying sharp skip `sub_goal`.
+ * 5) 4 Interstitials -> Voice -> Level (live Brilliant Android has NO `educators` interstitial and NO `age` step).
+ * 6) CS (ALL 4 levels): level -> complete -> daily_goal -> daily_routine -> notifications -> signup (ZERO diagnostics).
+ * 7) Math:
+ *    - level === 'calculus': goal -> calculus_start -> (Calculus => complete | Advanced Algebra => diagnostic_intro..3 -> summary|complete) -> notifications -> signup
+ *    - level !== 'calculus': goal -> diagnostic_intro -> diagnostic_1..3 -> (summary | complete) -> notifications -> signup
  */
 export function getActiveOnboardingSteps(
   state: Pick<
@@ -91,7 +91,7 @@ export function getActiveOnboardingSteps(
     'persona' | 'parentRole' | 'subject' | 'motivation' | 'level' | 'calculusStart' | 'diagnostics'
   >,
 ): OnboardingStep[] {
-  // 1) Short 7-screen Parent / Homeschool branch (`A3_homeschool_1..4`, `A5_p1..4`)
+  // 1) Short 7-screen Parent / Homeschool branch
   if (
     state.persona === 'parent_teacher' &&
     (state.parentRole === 'parent' || state.parentRole === 'homeschool')
@@ -107,7 +107,7 @@ export function getActiveOnboardingSteps(
     ]
   }
 
-  // 2) Learner picking "Helping my child learn" jumps straight into Parent Trust flow (`B3_math_child_next`, `C4_cs_child_next`)
+  // 2) Learner picking "Helping my child learn" jumps straight into Parent Trust flow
   if (state.persona === 'learner' && state.motivation === 'child') {
     return [
       'hero',
@@ -124,7 +124,7 @@ export function getActiveOnboardingSteps(
   const steps: OnboardingStep[] = ['hero', 'welcome']
 
   if (state.persona === 'parent_teacher') {
-    // Teacher / Learning for myself -> skips Motivation & Sub-goal (`A2_teacher_1`, `A4_self_1..2`)
+    // Teacher / Learning for myself -> skips Motivation & Sub-goal
     steps.push('parent_role', 'subject')
   } else {
     steps.push('subject', 'motivation')
@@ -136,30 +136,32 @@ export function getActiveOnboardingSteps(
   steps.push(
     'interstitial_plan',
     'interstitial_tiles',
-    'educators',
     'interstitial_area',
     'interstitial_ask',
     'voice',
-    'age',
     'level',
   )
 
-  if (state.subject !== 'cs') {
-    steps.push('goal')
-    if (state.level === 'calculus') {
-      steps.push('calculus_start')
-      if (state.calculusStart !== 'calculus') {
-        steps.push('diagnostic_intro', 'diagnostic_1', 'diagnostic_2', 'diagnostic_3')
-      }
-    } else {
-      steps.push('diagnostic_intro', 'diagnostic_1', 'diagnostic_2', 'diagnostic_3')
-    }
-    if (shouldShowDiagnosticSummary(state.diagnostics ?? {})) {
-      steps.push('diagnostic_summary')
+  if (state.subject === 'cs') {
+    steps.push('complete', 'daily_goal', 'daily_routine', 'notifications', 'signup')
+    return steps
+  }
+
+  steps.push('goal')
+  if (state.level === 'calculus') {
+    steps.push('calculus_start')
+    if (state.calculusStart === 'calculus') {
+      steps.push('complete', 'notifications', 'signup')
+      return steps
     }
   }
 
-  steps.push('complete', 'daily_goal', 'daily_routine', 'notifications', 'signup')
+  steps.push('diagnostic_intro', 'diagnostic_1', 'diagnostic_2', 'diagnostic_3')
+  steps.push(
+    shouldShowDiagnosticSummary(state.diagnostics ?? {}) ? 'diagnostic_summary' : 'complete',
+    'notifications',
+    'signup',
+  )
   return steps
 }
 
@@ -181,56 +183,63 @@ const HIDDEN_PROGRESS_STEPS = new Set<OnboardingStep>([
   'signup',
 ])
 
-export function isProgressHeaderHidden(step: OnboardingStep): boolean {
-  return HIDDEN_PROGRESS_STEPS.has(step)
+export function isProgressHeaderHidden(step: OnboardingStep, subject?: string | null): boolean {
+  if (HIDDEN_PROGRESS_STEPS.has(step)) return true
+  // Live ADB verified: Math notifications shows `<` Go back ONLY; CS notifications keeps the 3-segment bar + mute.
+  if (step === 'notifications' && subject !== 'cs') return true
+  return false
 }
 
 /**
- * Derive the 3-segment progress bar directly from the active decision tree.
- * No hardcoded per-step percentages: adding/removing a step keeps progress monotonic.
- * - Segment 0: intake steps before `level` (for short parent flows: all progress steps)
- * - Segment 1: `level` through `goal` (Math) or the last step (CS)
- * - Segment 2: Math diagnostics/calculus choice through `notifications` (empty for CS/parent)
+ * Live ADB frame-verified 3-segment progress bar values.
+ * Key invariant: tapping radio cards on the current step NEVER causes the current step's
+ * progress bar to jump or shrink (`vid2_sheet02` t=12s..23s), while progressing forward
+ * remains strictly monotonic across every branch.
  */
+const STEP_SEGMENTS_BASE: Partial<Record<OnboardingStep, [number, number, number]>> = {
+  parent_role: [12, 0, 0],
+  subject: [16, 0, 0],
+  motivation: [28, 0, 0],
+  sub_goal: [38, 0, 0],
+  parent_trust: [48, 0, 0],
+  interstitial_plan: [48, 0, 0],
+  interstitial_tiles: [60, 0, 0],
+  educators: [68, 0, 0],
+  interstitial_area: [72, 0, 0],
+  parent_tools: [82, 0, 0],
+  interstitial_ask: [84, 0, 0],
+  voice: [92, 0, 0],
+  age: [96, 0, 0],
+  level: [100, 34, 0],
+  goal: [100, 68, 0],
+  calculus_start: [100, 88, 0],
+  diagnostic_intro: [100, 100, 14],
+  diagnostic_1: [100, 100, 38],
+  diagnostic_2: [100, 100, 62],
+  diagnostic_3: [100, 100, 84],
+  diagnostic_summary: [100, 100, 95],
+}
+
 export function getOnboardingSegments(
   step: OnboardingStep,
   activeSteps: OnboardingStep[],
 ): [number, number, number] {
-  if (isProgressHeaderHidden(step)) return [0, 0, 0]
+  const isCs = !activeSteps.includes('goal') && activeSteps.includes('daily_goal')
+  if (isProgressHeaderHidden(step, isCs ? 'cs' : 'math')) return [0, 0, 0]
+  if (!activeSteps.includes(step)) return [0, 0, 0]
 
-  const visible = activeSteps.filter((s) => !isProgressHeaderHidden(s))
-  const levelIdx = visible.indexOf('level')
-  const currentIdx = visible.indexOf(step)
-  if (currentIdx < 0) return [0, 0, 0]
-
-  // Short Parent / Homeschool flow: no `level` — single progress segment.
-  if (levelIdx < 0) {
-    return [Math.round(((currentIdx + 1) / Math.max(1, visible.length)) * 100), 0, 0]
+  if (isCs) {
+    if (step === 'complete') return [100, 56, 0]
+    if (step === 'daily_goal') return [100, 76, 0]
+    if (step === 'daily_routine') return [100, 94, 0]
+    if (step === 'notifications') return [100, 100, 92]
+  } else {
+    if (step === 'complete') return [100, 100, 95]
+    if (step === 'daily_goal') return [100, 100, 97]
+    if (step === 'daily_routine') return [100, 100, 99]
   }
 
-  const seg0 = visible.slice(0, levelIdx)
-  const remainder = visible.slice(levelIdx)
-  const phase3Idx = remainder.findIndex(
-    (s) => s === 'calculus_start' || s === 'diagnostic_intro' || s === 'diagnostic_1',
-  )
-  const hasPhase3 = phase3Idx >= 0
-  const seg1 = hasPhase3 ? remainder.slice(0, phase3Idx) : remainder
-  const seg2 = hasPhase3 ? remainder.slice(phase3Idx) : []
-
-  const fill = (segment: OnboardingStep[], indexInSegment: number): number => {
-    if (segment.length === 0 || indexInSegment < 0) return 0
-    if (indexInSegment >= segment.length - 1) return 100
-    return Math.min(100, Math.round(((indexInSegment + 1) / segment.length) * 100))
-  }
-
-  if (currentIdx < levelIdx) {
-    return [fill(seg0, currentIdx), 0, 0]
-  }
-  const idx1 = currentIdx - levelIdx
-  if (!hasPhase3 || idx1 < phase3Idx) {
-    return [100, fill(seg1, idx1), 0]
-  }
-  return [100, 100, fill(seg2, idx1 - phase3Idx)]
+  return STEP_SEGMENTS_BASE[step] ?? [100, 100, 95]
 }
 
 export const ONBOARDING_STORAGE_KEY = 'kivvi-onboarding-profile'

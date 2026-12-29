@@ -20,6 +20,7 @@ import {
 } from './koji-speech'
 import {
   type AnyLevelId,
+  type FinaleBloomStage,
   type WelcomeTrack,
   AskKojiChatStage,
   BrilliantStudioInterstitial,
@@ -29,8 +30,8 @@ import {
   DailyGoalStopwatchSvg,
   DailyRoutineIconSvg,
   EducatorsTrustStage,
-  getMathDiagnosticQuestion,
-  getMathDiagnosticRung,
+  getMathDiagnosticNode,
+  getMathDiagnosticPrompt,
   getStartingTopicLabel,
   KnowledgeGraphBloomStage,
   LevelDiagramSvg,
@@ -105,8 +106,11 @@ export interface OnboardingProps {
   authed?: boolean
 }
 
+const LIGHT_MINT_WASH = 'linear-gradient(155deg, #EEF1FD 0%, #D6ECF2 48%, #9FE2D7 100%)'
 const LIGHT_BLUE_WASH = 'linear-gradient(155deg, #EFF6FB 0%, #D4E2FF 52%, #7294FF 100%)'
 const LIGHT_PURPLE_WASH = 'linear-gradient(155deg, #F6F1FF 0%, #DFD0FF 52%, #A57BFF 100%)'
+const DARK_MINT_WASH =
+  'radial-gradient(125% 115% at 96% 100%, rgba(162,226,218,0.88) 0%, rgba(76,141,138,0.46) 46%, rgba(27,27,29,0) 82%)'
 const DARK_BLUE_WASH =
   'radial-gradient(125% 115% at 96% 100%, rgba(126,158,255,0.85) 0%, rgba(56,93,210,0.45) 44%, rgba(27,27,29,0) 80%)'
 const DARK_PURPLE_WASH =
@@ -132,14 +136,14 @@ const MATH_SCHOOL_SUB_GOALS: readonly {
 ]
 
 const CS_SCHOOL_SUB_GOALS: readonly {
-  id: 'keep_up' | 'get_ahead' | 'improve_grades' | 'learn_new'
+  id: 'keep_up' | 'get_ahead' | 'learn_new' | 'exam'
   uz: string
   ru: string
 }[] = [
   { id: 'keep_up', uz: 'Darsdan qolib ketmaslik', ru: 'Успевать на уроках' },
   { id: 'get_ahead', uz: 'Oldinga o‘tib ketish', ru: 'Идти на опережение' },
-  { id: 'improve_grades', uz: 'Baholarni yaxshilash', ru: 'Улучшить оценки' },
   { id: 'learn_new', uz: 'Yangi narsa o‘rganish', ru: 'Узнать что-то новое' },
+  { id: 'exam', uz: 'Imtihonga tayyorlanish', ru: 'Подготовка к экзамену' },
 ]
 
 const CALCULUS_START_CARDS: readonly {
@@ -259,12 +263,12 @@ const CS_LEVEL_CARDS: readonly {
   },
 ]
 
-/** Brilliant Android 1:1 Borderless Radio Card (Dark #1B1B1D / Light #F7F7F8 + luminous corner glow, ZERO harsh ring!) */
+/** Brilliant Android 1:1 Borderless Radio Card (Stationary siblings, contextual mint/blue/purple corner glow, ZERO harsh ring!) */
 export function BrilliantOptionCard({
   selected,
-  dimmed = false,
   dark,
   isCs,
+  washTone,
   onClick,
   delayMs = 0,
   className = '',
@@ -274,18 +278,24 @@ export function BrilliantOptionCard({
   dimmed?: boolean
   dark: boolean
   isCs: boolean
+  washTone?: 'mint' | 'blue' | 'purple'
   onClick: () => void
   delayMs?: number
   className?: string
   children: React.ReactNode
 }) {
+  const tone = washTone ?? (isCs ? 'purple' : 'blue')
   const wash = dark
-    ? isCs
-      ? DARK_PURPLE_WASH
-      : DARK_BLUE_WASH
-    : isCs
-      ? LIGHT_PURPLE_WASH
-      : LIGHT_BLUE_WASH
+    ? tone === 'mint'
+      ? DARK_MINT_WASH
+      : tone === 'purple'
+        ? DARK_PURPLE_WASH
+        : DARK_BLUE_WASH
+    : tone === 'mint'
+      ? LIGHT_MINT_WASH
+      : tone === 'purple'
+        ? LIGHT_PURPLE_WASH
+        : LIGHT_BLUE_WASH
 
   return (
     <button
@@ -294,8 +304,14 @@ export function BrilliantOptionCard({
       aria-checked={selected}
       onClick={onClick}
       style={{ animationDelay: `${delayMs}ms` }}
-      className={`br-card-pop group relative flex h-[232px] cursor-pointer flex-col items-center overflow-hidden rounded-2xl bg-[var(--ob-card)] px-4 py-6 text-center transition-[transform,opacity,background-color] duration-250 ease-out hover:bg-[var(--ob-card-hover)] active:scale-[0.96] focus-visible:outline-none md:h-[234px] md:w-[178px] ${
-        selected ? '-translate-y-0.5 scale-[1.015] opacity-100' : dimmed ? 'scale-[0.97] opacity-50' : 'scale-100 opacity-100'
+      className={`br-card-pop group relative flex h-[232px] cursor-pointer flex-col items-center overflow-hidden rounded-2xl border bg-[var(--ob-card)] px-4 py-6 text-center transition-[transform,background-color,border-color] duration-200 ease-out hover:bg-[var(--ob-card-hover)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary md:h-[234px] md:w-[178px] ${
+        dark
+          ? selected
+            ? 'border-white/[0.14]'
+            : 'border-white/[0.06]'
+          : selected
+            ? 'border-black/[0.12]'
+            : 'border-black/[0.05]'
       } ${className}`}
     >
       <span
@@ -309,19 +325,14 @@ export function BrilliantOptionCard({
           selected ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
         }`}
       />
-      <div
-        style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }}
-        className={`relative z-10 flex h-full w-full flex-col items-center justify-between transition-transform duration-300 ${
-          selected ? '-translate-y-0.5 scale-[1.03]' : 'scale-100'
-        }`}
-      >
+      <div className="relative z-10 flex h-full w-full flex-col items-center justify-between">
         {children}
       </div>
     </button>
   )
 }
 
-/** KIVVI 3D CTA — ko‘k primary yo‘q: barcha asosiy harakatlar `secondary` (qora/3D) tugmada. */
+/** Brilliant Android 1:1 Continue CTA — inverted 3D active pill + opaque flat dark/gray disabled pill. */
 export function BrilliantCtaButton({
   disabled,
   className = '',
@@ -340,7 +351,7 @@ export function BrilliantCtaButton({
       disabled={disabled}
       onClick={onClick}
       block
-      className={`mx-auto h-[52px] max-w-[356px] text-[16px] ${className}`}
+      className={`ob-cta-btn mx-auto h-[52px] max-w-[356px] text-[16px] disabled:opacity-100 disabled:shadow-none ${className}`}
     >
       {children}
     </Button>
@@ -397,7 +408,10 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
   const [animating, setAnimating] = useState(false)
   const [showAgeInfo, setShowAgeInfo] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const [finalePhase, setFinalePhase] = useState<'initial' | 'fading' | 'second' | 'fading2' | 'third'>('initial')
+  const [finaleStage, setFinaleStage] = useState<FinaleBloomStage>(() =>
+    instant ? 'constellation' : 'solo',
+  )
+  const [finaleFading, setFinaleFading] = useState(false)
   const [diagnosticSummaryPhase, setDiagnosticSummaryPhase] = useState<'reviewing' | 'ready'>('reviewing')
   const [kojiGesture, setKojiGesture] = useState<{ kind: KojiGesture; seq: number }>({
     kind: 'yesAnd',
@@ -440,20 +454,23 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
     [activeSteps, currentStep],
   )
 
-  // Header visibility matches Brilliant Android 1:1 across EVERY branch:
-  // - hero / parent_ready: no header (`A3_03_subj.png` has no back or bar!)
-  // - signin / welcome / signup (and Math notifications): `<` back button ONLY
-  // - CS notifications (`cs_fit_1.png`) & all progress screens: `<` back + 3-segment green bar
+  // Header visibility matches Brilliant Android 1:1 across EVERY branch (ADB-verified):
+  // - hero / parent_ready / signup (after normal intake): no header!
+  // - signin / welcome / Math notifications / signup (from Sign In): `<` back button ONLY
+  // - CS notifications & all progress screens: `<` back + 3-segment green bar (+ mute from `level` onward)
   const showBackOnlyHeader =
     currentStep === 'signin' ||
     currentStep === 'welcome' ||
-    currentStep === 'signup'
-  const showProgressHeader = !isProgressHeaderHidden(currentStep)
-  const ageIdx = activeSteps.indexOf('age')
-  // Audio plays through the final notification prompt on BOTH Math and CS branches.
-  const muteEndIdx = Math.max(activeSteps.indexOf('complete'), activeSteps.indexOf('notifications'))
+    (currentStep === 'notifications' && !isCs) ||
+    (currentStep === 'signup' && cameFromSignIn)
+  const showProgressHeader = !isProgressHeaderHidden(currentStep, answers.subject)
+  const muteStartIdx = activeSteps.indexOf('level')
   const showMuteBtn =
-    currentIdx >= 0 && ageIdx >= 0 && currentIdx >= ageIdx && currentIdx <= muteEndIdx
+    currentIdx >= 0 &&
+    muteStartIdx >= 0 &&
+    currentIdx >= muteStartIdx &&
+    currentStep !== 'signup' &&
+    (currentStep !== 'notifications' || isCs)
 
   const triggerKojiGesture = useCallback((kind: KojiGesture) => {
     setKojiGesture((g) => ({ kind, seq: g.seq + 1 }))
@@ -519,22 +536,35 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
     return () => window.clearTimeout(t)
   }, [currentStep, instant])
 
-  // Brilliant Android 3-beat finale (ADB-verified):
-  // "We have everything you need." -> "I know where we should start." -> "There's no limit to how far you can go."
+  // Brilliant Android 4-stage knowledge-graph finale (ADB-verified `ev_08_complete_4stage_bloom.png`):
+  // 1) `solo` ("We have everything you need.") -> 2) `topics` (labeled bars bloom) ->
+  // 3) `stars` ("I know where we should start." + starfield + ringed target star) ->
+  // 4) `constellation` ("There's no limit to how far you can go." + glowing SVG graph network)
   useEffect(() => {
     if (currentStep !== 'complete') {
-      setFinalePhase('initial')
+      setFinaleStage(instant ? 'constellation' : 'solo')
+      setFinaleFading(false)
       return
     }
     if (instant) {
-      setFinalePhase('third')
+      setFinaleStage('constellation')
+      setFinaleFading(false)
       return
     }
+    setFinaleStage('solo')
+    setFinaleFading(false)
     const timers = [
-      window.setTimeout(() => setFinalePhase('fading'), 1350),
-      window.setTimeout(() => setFinalePhase('second'), 1650),
-      window.setTimeout(() => setFinalePhase('fading2'), 3050),
-      window.setTimeout(() => setFinalePhase('third'), 3350),
+      window.setTimeout(() => setFinaleStage('topics'), 1100),
+      window.setTimeout(() => setFinaleFading(true), 2200),
+      window.setTimeout(() => {
+        setFinaleStage('stars')
+        setFinaleFading(false)
+      }, 2480),
+      window.setTimeout(() => setFinaleFading(true), 3650),
+      window.setTimeout(() => {
+        setFinaleStage('constellation')
+        setFinaleFading(false)
+      }, 3920),
     ]
     return () => timers.forEach((t) => window.clearTimeout(t))
   }, [currentStep, instant])
@@ -809,10 +839,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
 
   const isDiagnosticStep =
     currentStep === 'diagnostic_1' || currentStep === 'diagnostic_2' || currentStep === 'diagnostic_3'
-  const diagnosticStepNum = currentStep === 'diagnostic_1' ? 1 : currentStep === 'diagnostic_2' ? 2 : 3
-  const isMultipleChoiceDiagnostic =
-    isDiagnosticStep &&
-    getMathDiagnosticRung(answers.level, diagnosticStepNum as 1 | 2 | 3, answers.diagnostics) === 6
+  const isAiScanning = currentStep === 'diagnostic_summary' && diagnosticSummaryPhase === 'reviewing'
 
   const canvasBg = 'bg-[var(--ob-canvas)] text-[var(--ob-fg)]'
   const headingCls = 'text-[var(--ob-fg)]'
@@ -854,41 +881,47 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
           0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
           100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
+        @keyframes brAiScanPulse {
+          0%, 100% { opacity: 0.72; }
+          50% { opacity: 1; }
+        }
         .br-stage-in { animation: brFadeRise 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
         .br-card-pop { animation: brCardPop 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .br-voice-koji-peek {
-          transform: translate3d(78px, -46px, 0) scale(0.84);
+        .br-ai-scan-frame { animation: brAiScanPulse 1.5s ease-in-out infinite; }
+        [data-theme='dark'] .ob-cta-btn:disabled {
+          background-color: #222225 !important;
+          color: #636369 !important;
+          box-shadow: 0 3px 0 0 #17171A !important;
         }
-        .br-voice-koji-melodic {
-          transform: translate3d(-78px, 34px, 0) scale(1);
-        }
-        .br-voice-koji-deep {
-          transform: translate3d(78px, 34px, 0) scale(1);
-        }
-        @media (min-width: 768px) {
-          .br-voice-koji-peek {
-            transform: translate3d(86px, -48px, 0) scale(0.86);
-          }
-          .br-voice-koji-melodic {
-            transform: translate3d(-86px, 34px, 0) scale(1);
-          }
-          .br-voice-koji-deep {
-            transform: translate3d(86px, 34px, 0) scale(1);
-          }
+        [data-theme='light'] .ob-cta-btn:disabled {
+          background-color: #EBEBEF !important;
+          color: #9CA3AF !important;
+          box-shadow: 0 3px 0 0 #D8D8DE !important;
         }
         @media (prefers-reduced-motion: reduce) {
-          .br-stage-in, .br-card-pop { animation: none !important; }
+          .br-stage-in, .br-card-pop, .br-ai-scan-frame { animation: none !important; }
         }
         /* 360x640 va undan past ekranlarda hero + 2 CTA + kirish havolasi
            document scroll yaratmasdan bitta viewport'ga sig'ishi uchun. */
         @media (max-height: 700px) {
-          .ob-hero-video { max-width: 210px; }
+          .ob-hero-video-el { max-height: 186px; }
           .ob-hero-title { font-size: 25px; line-height: 31px; }
           .ob-hero-sub { font-size: 13.5px; margin-top: 8px; }
           .ob-hero-cta, .ob-compact-cta { height: 46px; }
           .ob-notif-title { margin-top: 20px; }
         }
       `}</style>
+
+      {/* Brilliant Android 1:1 Cyan/Teal AI-Scanner Viewport Frame (`ev_07` t=138s..140s) */}
+      <div
+        aria-hidden="true"
+        data-ai-scanner={isAiScanning ? 'active' : 'idle'}
+        className={`pointer-events-none absolute inset-0 z-30 transition-opacity duration-500 ${
+          isAiScanning
+            ? 'br-ai-scan-frame border border-[#2DD4BF]/50 opacity-100 shadow-[inset_0_0_36px_rgba(45,212,191,0.28)]'
+            : 'opacity-0'
+        }`}
+      />
 
       <div className="mx-auto flex h-full w-full max-w-[960px] flex-col justify-between">
         {/* Top Navigation Bar — Exact Brilliant Android ChevronLeft alignment (`b_parent_2.png`, `cs_level.png`) */}
@@ -957,6 +990,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             currentStep === 'goal' ||
             currentStep === 'diagnostic_intro' ||
             isDiagnosticStep ||
+            currentStep === 'diagnostic_summary' ||
             currentStep === 'notifications'
               ? 'justify-center'
               : 'justify-start pt-5 sm:justify-center sm:pt-0'
@@ -1029,14 +1063,14 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S02. WELCOME INTRO */}
+          {/* S02. WELCOME INTRO (`ev_04` t=12s: uniform two-line bold typography) */}
           {currentStep === 'welcome' && (
             <div className="flex w-full flex-col items-center text-center">
-              <KojiMascot mode="welcome" dark={isDark} talking={isSpeaking} className="h-[196px] w-[150px]" />
-              <h1 className={`-mt-3 max-w-[310px] text-balance font-display text-[25px] font-bold leading-[31px] tracking-tight ${headingCls}`}>
+              <KojiMascot mode="welcome" dark={isDark} talking={isSpeaking} className="h-[192px] w-[150px]" />
+              <h1 className={`-mt-2 max-w-[316px] text-balance text-[23px] font-bold leading-[30px] tracking-tight ${headingCls}`}>
                 {ru ? 'Привет, я Коджи!' : 'Salom, men Koji!'}
               </h1>
-              <p className={`mt-1.5 max-w-[310px] text-balance text-[20px] font-bold leading-[27px] ${headingCls}`}>
+              <p className={`mt-0.5 max-w-[316px] text-balance text-[23px] font-bold leading-[30px] tracking-tight ${headingCls}`}>
                 {ru ? 'Я стану твоим личным тьютором.' : 'Sizning shaxsiy ustozingiz bo‘laman.'}
               </p>
             </div>
@@ -1076,6 +1110,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                       dimmed={dimmed}
                       dark={isDark}
                       isCs={false}
+                      washTone="mint"
                       delayMs={idx * 40}
                       onClick={() => {
                         haptics.selection()
@@ -1231,7 +1266,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S05. SCHOOL SUB-GOAL — Math (`B4_math_school_subgoals`) vs CS (`C1_cs_school_next.png`) */}
+          {/* S05. SCHOOL SUB-GOAL — Math & CS share the same prompt ("What would help most right now?", `ev_09`) */}
           {currentStep === 'sub_goal' && (
             <div className="flex w-full flex-col items-center">
               <div className="flex w-full max-w-[520px] items-center gap-3">
@@ -1244,9 +1279,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   className="h-[112px] w-[88px] shrink-0"
                 />
                 <h1 className={`text-left text-[22px] font-bold leading-[28px] md:text-[24px] ${headingCls}`}>
-                  {isCs
-                    ? (ru ? 'Какая твоя главная цель в учёбе?' : 'O‘qishdagi asosiy maqsadingiz nima?')
-                    : (ru ? 'Что поможет тебе больше всего сейчас?' : 'Hozir sizga eng ko‘p nima yordam beradi?')}
+                  {ru ? 'Что поможет тебе больше всего сейчас?' : 'Hozir sizga eng ko‘p nima yordam beradi?'}
                 </h1>
               </div>
 
@@ -1411,23 +1444,23 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S07. INTERSTITIAL 2 — Math Guided Sketch vs CS Python Pace */}
+          {/* S07. INTERSTITIAL 2 — Math Guided Sketch vs CS Weak Spots (`vid5_sheet07` 2FA loop + Koji) */}
           {currentStep === 'interstitial_tiles' && (
             <div className="flex w-full flex-col items-center text-center">
-              <h1 className={`mb-4 max-w-[340px] text-balance text-[22px] font-bold leading-[28px] md:text-[24px] ${headingCls}`}>
+              <h1 className={`mb-3 max-w-[340px] text-balance text-[22px] font-bold leading-[28px] md:text-[24px] ${headingCls}`}>
                 {isCs
                   ? (ru
-                      ? 'Проведу через интерактивные уроки в твоём темпе.'
-                      : 'Sizga qulay sur’atda interaktiv darslardan o‘tkazaman.')
+                      ? 'Найду слабые места и укреплю их персональной практикой.'
+                      : 'Bo‘shliqlarni topib, shaxsiy mashqlar bilan mustahkamlaymiz.')
                   : (ru
                       ? 'Буду рисовать на экране и вести шаг за шагом.'
                       : 'Ekranda ko‘rsatib, qadam-baqadam tushuntiraman.')}
               </h1>
               <BrilliantStudioInterstitial
-                artwork={isCs ? 'cs_python_pace' : 'math_guided_sketch'}
+                artwork={isCs ? 'cs_weak_spots' : 'math_guided_sketch'}
                 alt={
                   isCs
-                    ? (ru ? 'Интерактивный урок Python' : 'Interaktiv Python darsi')
+                    ? (ru ? 'Укрепление навыка: цикл 2FA на Python' : 'Ko‘nikmani mustahkamlash: Python 2FA sikli')
                     : (ru ? 'Пошаговый разбор (x+4)(x+2)' : '(x+4)(x+2) qadam-baqadam yechimi')
                 }
                 ru={ru}
@@ -1437,7 +1470,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* EDUCATORS / LEARNING SCIENCE TRUST SCREEN (Brilliant Android 1:1 — 3 overlapping portraits + university logos) */}
+          {/* EDUCATORS / LEARNING SCIENCE TRUST SCREEN */}
           {currentStep === 'educators' && (
             <div className="flex w-full flex-col items-center text-center">
               <h1 className={`max-w-[334px] text-balance text-[22px] font-bold leading-[28px] md:text-[24px] ${headingCls}`}>
@@ -1449,14 +1482,14 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S08. INTERSTITIAL 3 — Math Weak Spots vs CS Delivery Map */}
+          {/* S08. INTERSTITIAL 3 — Math Weak Spots vs CS Guided Delivery Grid (`vid5_sheet08`) */}
           {currentStep === 'interstitial_area' && (
             <div className="flex w-full flex-col items-center text-center">
-              <h1 className={`mb-4 max-w-[340px] text-balance text-[22px] font-bold leading-[28px] md:text-[24px] ${headingCls}`}>
+              <h1 className={`mb-3 max-w-[340px] text-balance text-[22px] font-bold leading-[28px] md:text-[24px] ${headingCls}`}>
                 {isCs
                   ? (ru
-                      ? 'Буду показывать на экране и вести шаг за шагом.'
-                      : 'Ekranda ko‘rsatib, savollar bilan yo‘l ko‘rsataman.')
+                      ? 'Буду задавать наводящие вопросы и вести через каждый шаг.'
+                      : 'Yo‘naltiruvchi savollar berib, har bir qadamdan birga olib o‘taman.')
                   : (ru
                       ? 'Найду слабые места и помогу их укрепить.'
                       : 'Bo‘shliqlarni topib, birga mustahkamlaymiz.')}
@@ -1475,33 +1508,19 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S09. INTERSTITIAL 4 — Math Ask Koji vs CS AI Debugging */}
+          {/* S09. INTERSTITIAL 4 — Ask Koji Composer on BOTH Math & CS (`vid5_sheet08` t=92..95s) */}
           {currentStep === 'interstitial_ask' && (
             <div className="flex w-full flex-col items-center text-center">
               <h1 className={`mb-3 max-w-[340px] text-balance text-[22px] font-bold leading-[28px] md:text-[24px] ${headingCls}`}>
-                {isCs
-                  ? (ru
-                      ? 'Помогу освоить базу, нужную кодерам в эпоху ИИ.'
-                      : 'AI davrida dasturchiga kerakli asoslarni quramiz.')
-                  : (ru
-                      ? 'Если застрянешь — просто спроси.'
-                      : 'Qiynalsangiz — shunchaki so‘rang.')}
+                {ru
+                  ? 'А если застрянешь или что-то непонятно — просто спроси.'
+                  : 'Qiynalsangiz yoki tushunmasangiz — shunchaki so‘rang.'}
               </h1>
-              {isCs ? (
-                <BrilliantStudioInterstitial
-                  artwork="cs_ai_debug"
-                  alt={ru ? 'Отладка кода Python в эпоху ИИ' : 'AI davrida kodni tekshirish'}
-                  ru={ru}
-                  dark={isDark}
-                  talking={isSpeaking}
-                />
-              ) : (
-                <AskKojiChatStage track={track} ru={ru} dark={isDark} talking={isSpeaking} />
-              )}
+              <AskKojiChatStage track={track} ru={ru} dark={isDark} talking={isSpeaking} />
             </div>
           )}
 
-          {/* S10. VOICE SELECTION (`br_app_s10b.png` — Brilliant-style Melodic & Deep voices!) */}
+          {/* S10. VOICE SELECTION (`ev_06_voice_koji_transition.png` — duck behind Deep -> pop inside selected card!) */}
           {currentStep === 'voice' && (
             <div className="flex w-full flex-col items-center text-center">
               <h1 className={`text-[23px] font-bold leading-[30px] ${headingCls}`}>
@@ -1511,21 +1530,34 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                 {ru ? 'Включи звук, чтобы послушать.' : 'Tovushni yoqib sinab ko‘ring.'}
               </p>
 
-              <div className="relative mt-11 flex items-center justify-center">
+              <div className="relative mt-12 flex items-center justify-center">
+                {/* Peeking Koji behind top of Deep card (`ev_06` t=0..3s); ducks smoothly behind Deep once a card is chosen */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute top-0 left-1/2 -ml-[52px] h-[132px] w-[104px] transition-transform duration-300 ease-out ${
+                  className={`pointer-events-none absolute -top-[62px] right-7 z-0 h-[112px] w-[92px] transition-[transform,opacity] duration-250 ease-out md:right-9 ${
                     answers.voiceStyle === null
-                      ? 'br-voice-koji-peek z-0'
+                      ? 'translate-y-0 opacity-100'
+                      : 'translate-y-9 opacity-0'
+                  }`}
+                >
+                  <KojiMascot mode="peek" dark={isDark} talking={false} className="size-full" />
+                </div>
+
+                {/* Pre-mounted active Koji so tapping Melodic / Deep has ZERO Rive load flash! */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-11 left-1/2 z-20 -ml-[52px] h-[120px] w-[104px] transition-[transform,opacity] duration-250 ease-out ${
+                    answers.voiceStyle === null
+                      ? 'scale-75 opacity-0'
                       : answers.voiceStyle === 'melodic'
-                        ? 'br-voice-koji-melodic z-20'
-                        : 'br-voice-koji-deep z-20'
+                        ? '-translate-x-[82px] scale-100 opacity-100 md:-translate-x-[89px]'
+                        : 'translate-x-[82px] scale-100 opacity-100 md:translate-x-[89px]'
                   }`}
                 >
                   <KojiMascot
-                    mode={answers.voiceStyle ? 'voice_active' : 'peek'}
+                    mode="voice_active"
                     dark={isDark}
-                    talking={isSpeaking || answers.voiceStyle !== null}
+                    talking={isSpeaking || (answers.voiceStyle !== null && answers.voiceEnabled)}
                     gesture={kojiGesture.kind}
                     gestureSeq={kojiGesture.seq}
                     className="size-full"
@@ -1544,7 +1576,6 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                     ] as const
                   ).map((v) => {
                     const selected = answers.voiceStyle === v.id
-                    const dimmed = Boolean(answers.voiceStyle && !selected)
                     return (
                       <button
                         key={v.id}
@@ -1561,16 +1592,20 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                             enabled: answers.voiceEnabled,
                           })
                         }}
-                        className={`relative flex h-[236px] w-[152px] cursor-pointer flex-col items-center justify-end overflow-hidden rounded-2xl bg-[var(--ob-card)] px-4 py-6 transition-all duration-250 hover:bg-[var(--ob-card-hover)] active:scale-[0.985] focus-visible:outline-none md:h-[238px] md:w-[166px] ${
-                          dimmed ? 'opacity-55' : 'opacity-100'
+                        className={`relative flex h-[236px] w-[152px] cursor-pointer flex-col items-center justify-end overflow-hidden rounded-2xl border bg-[var(--ob-card)] px-4 py-6 transition-[transform,background-color,border-color] duration-200 hover:bg-[var(--ob-card-hover)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary md:h-[238px] md:w-[166px] ${
+                          isDark
+                            ? selected
+                              ? 'border-white/[0.14]'
+                              : 'border-white/[0.06]'
+                            : selected
+                              ? 'border-black/[0.12]'
+                              : 'border-black/[0.05]'
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           style={{
-                            backgroundImage: isDark
-                              ? 'radial-gradient(125% 115% at 92% 100%, rgba(162,226,218,0.88) 0%, rgba(76,141,138,0.46) 46%, rgba(27,27,29,0) 82%)'
-                              : 'linear-gradient(200deg, #EEF1FD 0%, #D6ECF2 48%, #9FE2D7 100%)',
+                            backgroundImage: isDark ? DARK_MINT_WASH : LIGHT_MINT_WASH,
                           }}
                           className={`pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-400 ease-out ${
                             selected ? 'opacity-100' : 'opacity-0'
@@ -1594,7 +1629,9 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
 
               <div className="mt-8 flex items-center gap-3">
                 <span className={`text-[14.5px] font-semibold ${headingCls}`}>
-                  {ru ? 'Озвучка включена' : 'Ovoz yoqilgan'}
+                  {answers.voiceEnabled
+                    ? (ru ? 'Озвучка включена' : 'Ovoz yoqilgan')
+                    : (ru ? 'Озвучка выключена' : 'Ovoz o‘chirilgan')}
                 </span>
                 <button
                   type="button"
@@ -1815,9 +1852,9 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
               />
 
               <div
-                className={`mt-6 flex h-14 w-full max-w-[356px] items-center gap-1.5 rounded-full border pr-2 pl-4 shadow-xs ${
+                className={`mt-6 flex h-[52px] w-full max-w-[356px] items-center gap-1.5 rounded-full border pr-2 pl-4 shadow-xs ${
                   isDark
-                    ? 'border-white/[0.16] bg-[#1D1D1F] focus-within:border-white/60'
+                    ? 'border-white/[0.14] bg-[#1B1B1E] focus-within:border-white/55'
                     : 'border-[#D4D4D8] bg-white focus-within:border-[#141414]'
                 }`}
               >
@@ -1826,6 +1863,12 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   maxLength={300}
                   value={answers.customGoal}
                   onChange={(e) => setAnswers((p) => ({ ...p, customGoal: e.target.value }))}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && answers.customGoal.trim().length > 0) {
+                      e.preventDefault()
+                      handleNext()
+                    }
+                  }}
                   placeholder={ru ? 'Опишите тему или цель' : 'Mavzu yoki maqsadni yozing'}
                   aria-label={ru ? 'Опишите тему или цель' : 'Mavzu yoki maqsadni yozing'}
                   className={`min-w-0 flex-1 bg-transparent text-[14.5px] font-normal focus:outline-none ${
@@ -1844,22 +1887,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   <Camera size={18} strokeWidth={2.1} />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleMicDictation}
-                  aria-label={ru ? 'Надиктовать голосом' : 'Ovoz bilan aytish'}
-                  className={`grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-colors ${
-                    micListening
-                      ? 'bg-[#22C55E] text-[#052E16]'
-                      : isDark
-                        ? 'text-[#A1A1AA] hover:bg-white/[0.08] hover:text-white'
-                        : 'text-[#52525B] hover:bg-[#F3F4F6]'
-                  }`}
-                >
-                  <Mic size={18} strokeWidth={2.1} />
-                </button>
-
-                {answers.customGoal.trim().length > 0 && (
+                {answers.customGoal.trim().length > 0 ? (
                   <button
                     type="button"
                     onClick={handleNext}
@@ -1869,6 +1897,21 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                     }`}
                   >
                     <ArrowUp size={16} strokeWidth={2.6} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleMicDictation}
+                    aria-label={ru ? 'Надиктовать голосом' : 'Ovoz bilan aytish'}
+                    className={`grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-colors ${
+                      micListening
+                        ? 'bg-[#22C55E] text-[#052E16]'
+                        : isDark
+                          ? 'text-[#A1A1AA] hover:bg-white/[0.08] hover:text-white'
+                          : 'text-[#52525B] hover:bg-[#F3F4F6]'
+                    }`}
+                  >
+                    <Mic size={18} strokeWidth={2.1} />
                   </button>
                 )}
               </div>
@@ -1934,7 +1977,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   return (
                     <div key={card.id} className="relative pt-3">
                       {card.recommended && (
-                        <span className="pointer-events-none absolute top-0 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#4F6BFF] px-3 py-1 text-[10.5px] font-bold text-white shadow-sm">
+                        <span className="pointer-events-none absolute top-0 left-3 z-20 whitespace-nowrap rounded-full bg-[#4F6BFF] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
                           {ru ? 'Рекомендуем' : 'Tavsiya etiladi'}
                         </span>
                       )}
@@ -1972,7 +2015,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S14. DIAGNOSTIC INTRO (Live `MAIN_AssessmentIntro` Rive animation!) */}
+          {/* S14. DIAGNOSTIC INTRO (`vid4a_sheet05` t=53..59s — solo Koji with glowing speech pulse!) */}
           {currentStep === 'diagnostic_intro' && (
             <div className="flex w-full flex-col items-center text-center">
               <KojiMascot
@@ -1980,9 +2023,9 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                 dark={isDark}
                 subject={track}
                 talking={isSpeaking}
-                className="h-[228px] w-[228px]"
+                className="h-[192px] w-[152px]"
               />
-              <h1 className={`-mt-3 max-w-[350px] text-balance text-[23px] font-bold leading-[30px] ${headingCls}`}>
+              <h1 className={`-mt-2 max-w-[340px] text-balance text-[22px] font-bold leading-[29px] ${headingCls}`}>
                 {ru
                   ? 'Теперь скажи, сможешь ли решить следующие три задачи.'
                   : 'Endi keyingi uchta misolni yecha olasizmi — menga ayting.'}
@@ -1990,43 +2033,58 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S15–S17. REAL BRILLIANT 7-RUNG ADAPTIVE MATH LADDER — frameless on `#121212`, Koji in bottom bar! */}
+          {/* S15–S17. 1:1 BRILLIANT 4-LEVEL × 3-STEP BINARY ADAPTIVE MATH TREE — left-aligned prompt, frameless graphic, bottom Koji + rounded-full pills! */}
           {(currentStep === 'diagnostic_1' ||
             currentStep === 'diagnostic_2' ||
             currentStep === 'diagnostic_3') && (() => {
             const stepNum = currentStep === 'diagnostic_1' ? 1 : currentStep === 'diagnostic_2' ? 2 : 3
-            const rung = getMathDiagnosticRung(answers.level, stepNum, answers.diagnostics)
+            const nodeId = getMathDiagnosticNode(answers.level, stepNum, answers.diagnostics)
             return (
-              <div className="flex w-full max-w-[364px] flex-col items-center text-center">
-                <h1 className={`mb-5 max-w-[336px] text-balance text-[18.5px] font-medium leading-[25px] ${headingCls}`}>
-                  {getMathDiagnosticQuestion(rung, ru)}
+              <div className="flex w-full max-w-[364px] flex-col items-center">
+                <h1 className={`mb-4 w-full max-w-[344px] text-left text-[18.5px] font-medium leading-[25px] ${headingCls}`}>
+                  {getMathDiagnosticPrompt(nodeId, ru ? 'ru' : 'uz')}
                 </h1>
                 <MathLadderDiagnosticCard
-                  rung={rung}
+                  nodeId={nodeId}
                   ru={ru}
                   dark={isDark}
-                  onChoice={rung === 6 ? (v) => handleDiagnosticPick(currentStep, v) : undefined}
                 />
               </div>
             )
           })()}
 
-          {/* BRILLIANT WEB NUX DIAGNOSTIC SUMMARY — 2-beat card ("Okay, let me look these over." -> "Based on your answers, we'll start with <topic>.") */}
+          {/* BRILLIANT ANDROID 1:1 AI-SCANNER DIAGNOSTIC SUMMARY (`ev_07_diagnostic_ai_scan_summary.png`) */}
           {currentStep === 'diagnostic_summary' && (() => {
-            const finalRung = getMathDiagnosticRung(answers.level, 3, answers.diagnostics)
-            const topic = getStartingTopicLabel(track, answers.level, answers.diagnostics, ru)
+            const finalNodeId = getMathDiagnosticNode(answers.level, 3, answers.diagnostics)
+            const topic = getStartingTopicLabel(
+              track,
+              answers.level,
+              answers.diagnostics,
+              ru,
+              answers.calculusStart,
+            )
             const reviewing = diagnosticSummaryPhase === 'reviewing'
             return (
-              <div className="flex w-full max-w-[364px] flex-col items-center text-center">
-                <h1 className={`mb-5 max-w-[336px] text-balance text-[18.5px] font-medium leading-[25px] ${subtitleCls}`}>
-                  {getMathDiagnosticQuestion(finalRung, ru)}
+              <div className="flex w-full max-w-[364px] flex-col items-center">
+                <h1 className={`mb-3 w-full max-w-[344px] text-left text-[18px] font-medium leading-[24px] opacity-65 ${subtitleCls}`}>
+                  {getMathDiagnosticPrompt(finalNodeId, ru ? 'ru' : 'uz')}
                 </h1>
+                <MathLadderDiagnosticCard
+                  nodeId={finalNodeId}
+                  ru={ru}
+                  dark={isDark}
+                  dimmed
+                />
                 <div
                   role="status"
-                  className={`w-full rounded-2xl px-5 py-4 text-left text-[15.5px] font-semibold leading-[22px] transition-[border-color,box-shadow,background-color] duration-300 ${
-                    reviewing
-                      ? 'border-2 border-[#2DD4BF] bg-[#10211F] text-[var(--ob-fg)] shadow-[inset_0_0_0_6px_rgba(45,212,191,0.12)]'
-                      : 'border border-[#1E3A2F] bg-[#12241E] text-[var(--ob-fg)]'
+                  className={`mt-3 w-full rounded-2xl px-4 py-3.5 text-left text-[15px] font-semibold leading-[21px] transition-colors duration-300 ${
+                    isDark
+                      ? reviewing
+                        ? 'border border-[#2DD4BF]/35 bg-[#112423] text-white'
+                        : 'border border-white/[0.08] bg-[#172322] text-white'
+                      : reviewing
+                        ? 'border border-[#14B8A6]/45 bg-[#ECFDF5] text-[#141414]'
+                        : 'border border-black/[0.08] bg-[#F3F4F6] text-[#141414]'
                   }`}
                 >
                   {reviewing
@@ -2039,17 +2097,17 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             )
           })()}
 
-          {/* S18. COMPLETE FINALE (`s18a.png` solo Koji -> `br_app_s18b.png` muted title + map blooms + Koji lands on computed node!) */}
+          {/* S18. 4-STAGE KNOWLEDGE-GRAPH FINALE (`ev_08_complete_4stage_bloom.png`: solo -> topics -> starfield + ringed star -> glowing constellation!) */}
           {currentStep === 'complete' && (
             <div className="flex w-full flex-col items-center overflow-x-hidden text-center">
               <h1
-                className={`min-h-[62px] max-w-[340px] text-balance text-[24px] font-bold leading-[30px] transition-all duration-300 ${headingCls} ${
-                  finalePhase === 'fading' || finalePhase === 'fading2' ? 'opacity-0' : 'opacity-100'
+                className={`min-h-[60px] max-w-[340px] text-balance text-[24px] font-bold leading-[30px] transition-opacity duration-250 ${headingCls} ${
+                  finaleFading ? 'opacity-0' : 'opacity-100'
                 }`}
               >
-                {finalePhase === 'third'
+                {finaleStage === 'constellation'
                   ? (ru ? 'Нет предела, как далеко вы можете зайти.' : 'Chegarasi yo‘q — istalgancha o‘sishingiz mumkin.')
-                  : finalePhase === 'second'
+                  : finaleStage === 'stars'
                     ? (ru ? 'Я точно знаю, с чего начать.' : 'Qayerdan boshlashni bilaman.')
                     : (ru ? 'У нас есть всё необходимое.' : 'Siz uchun hamma narsa tayyor.')}
               </h1>
@@ -2058,8 +2116,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                 track={track}
                 ru={ru}
                 dark={isDark}
-                showMap={instant || finalePhase === 'second' || finalePhase === 'fading2' || finalePhase === 'third'}
-                landed={instant || finalePhase === 'second' || finalePhase === 'fading2' || finalePhase === 'third'}
+                stage={instant ? 'constellation' : finaleStage}
                 level={answers.level}
                 diagnostics={answers.diagnostics}
                 talking={isSpeaking}
@@ -2203,17 +2260,17 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </div>
           )}
 
-          {/* S20. FREE PROFILE CREATION — Telegram-only, balanced tactile composition */}
+          {/* S20. FREE PROFILE CREATION — Brilliant Android 1:1 top-left Koji + cohesive auth & legal block (`vid6_sheet02` / `vid2_sheet07`) */}
           {currentStep === 'signup' && (
             <div className="flex w-full max-w-[348px] flex-col items-center text-center">
               <KojiMascot
-                mode="welcome"
+                mode="tutor"
                 dark={isDark}
                 talking={isSpeaking}
-                className="h-[144px] w-[116px]"
+                className="-ml-3 h-[92px] w-[82px] self-start"
               />
 
-              <h1 className={`-mt-1 max-w-[316px] text-balance text-[25px] font-bold leading-[31px] tracking-tight ${headingCls}`}>
+              <h1 className={`mt-1 max-w-[324px] text-balance text-[24px] font-bold leading-[30px] tracking-tight ${headingCls}`}>
                 {isParentProfile
                   ? (ru ? 'Создайте профиль родителя' : 'Ota-ona profilingizni yarating')
                   : (ru
@@ -2221,7 +2278,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                       : 'Shaxsiy rejangizni ochish uchun bepul profil yarating')}
               </h1>
 
-              <p className={`mt-2.5 max-w-[292px] text-[15px] font-normal leading-snug ${subtitleCls}`}>
+              <p className={`mt-2 max-w-[296px] text-[14.5px] font-normal leading-snug ${subtitleCls}`}>
                 {isParentProfile
                   ? (ru
                       ? 'Сохраняйте прогресс ребёнка и отчёты через Telegram'
@@ -2231,7 +2288,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                       : 'Progressingizni saqlang va darslarni bir bosishda boshlang')}
               </p>
 
-              <div className="mt-8 flex w-full flex-col gap-3">
+              <div className="mt-7 flex w-full flex-col gap-3">
                 <TelegramLoginPanel
                   variant="brilliant"
                   dark={isDark}
@@ -2239,13 +2296,42 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                   onAuthed={handleTelegramAuthed}
                 />
 
-                <BrilliantCtaButton
+                <button
+                  type="button"
                   disabled={submitting}
                   onClick={() => void finishAndSave()}
+                  className={`mx-auto inline-flex h-[50px] w-full max-w-[356px] cursor-pointer select-none items-center justify-center rounded-full border-2 text-[15.5px] font-bold transition-[transform,background-color] duration-100 active:translate-y-[2px] active:shadow-none disabled:opacity-50 ${
+                    isDark
+                      ? 'border-[#343438] bg-[#141414] text-white shadow-[0_4px_0_0_#343438] hover:bg-[#1D1D20]'
+                      : 'border-[#D4D4D8] bg-white text-[#141414] shadow-[0_4px_0_0_#D4D4D8] hover:bg-[#F7F7F8]'
+                  }`}
                 >
                   {ru ? 'Продолжить позже' : 'Keyinroq kirish'}
-                </BrilliantCtaButton>
+                </button>
               </div>
+
+              <p className={`mt-5 max-w-[310px] text-center text-[11.5px] leading-snug ${subtitleCls}`}>
+                {ru ? 'Продолжая, вы принимаете ' : 'Davom etish orqali '}
+                <a
+                  href="https://yhq-mini-app.vercel.app/privacy.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-semibold underline underline-offset-2 ${headingCls}`}
+                >
+                  {ru ? 'Политику конфиденциальности' : 'Maxfiylik siyosatiga rozisiz'}
+                </a>
+              </p>
+
+              <button
+                type="button"
+                onClick={handleHeroLogin}
+                className={`mt-3 min-h-[34px] cursor-pointer px-4 text-[14px] font-semibold transition-colors ${subtitleCls}`}
+              >
+                {ru ? 'Уже есть аккаунт? ' : 'Akkauntingiz bormi? '}
+                <span className={`font-bold underline underline-offset-4 ${headingCls}`}>
+                  {ru ? 'Войти' : 'Kirish'}
+                </span>
+              </button>
             </div>
           )}
         </div>
@@ -2269,16 +2355,27 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
             </button>
           ) : currentStep === 'hero' ? (
             <div className="flex flex-col gap-2 sm:gap-3">
-              <BrilliantCtaButton className="ob-hero-cta" onClick={() => handleHeroStart('learner')}>
+              <Button
+                type="button"
+                variant="green"
+                block
+                onClick={() => handleHeroStart('learner')}
+                className="ob-hero-cta mx-auto h-[52px] max-w-[356px] text-[16px]"
+              >
                 {ru ? 'Я ученик' : 'O‘quvchiman'}
-              </BrilliantCtaButton>
+              </Button>
 
-              <BrilliantCtaButton
-                className="ob-hero-cta"
+              <button
+                type="button"
                 onClick={() => handleHeroStart('parent_teacher')}
+                className={`ob-hero-cta mx-auto inline-flex h-[52px] w-full max-w-[356px] cursor-pointer select-none items-center justify-center rounded-full border-2 text-[16px] font-bold transition-[transform,background-color] duration-100 active:translate-y-[2px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary ${
+                  isDark
+                    ? 'border-[#343438] bg-[#141414] text-white shadow-[0_4px_0_0_#343438] hover:bg-[#1D1D20]'
+                    : 'border-[#D4D4D8] bg-white text-[#141414] shadow-[0_4px_0_0_#D4D4D8] hover:bg-[#F7F7F8]'
+                }`}
               >
                 {ru ? 'Я родитель или учитель' : 'Ota-ona yoki ustozman'}
-              </BrilliantCtaButton>
+              </button>
 
               <button
                 type="button"
@@ -2292,7 +2389,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
               </button>
             </div>
           ) : currentStep === 'notifications' ? (
-            <div className="flex flex-col gap-2 sm:gap-3">
+            <div className="flex flex-col gap-2.5 sm:gap-3">
               <BrilliantCtaButton
                 className="ob-compact-cta"
                 disabled={submitting}
@@ -2301,34 +2398,27 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                 {ru ? 'Разрешить уведомления' : 'Bildirishnomalarga ruxsat berish'}
               </BrilliantCtaButton>
 
-              <BrilliantCtaButton
-                className="ob-compact-cta"
+              <button
+                type="button"
                 disabled={submitting}
                 onClick={() => void handleNotificationsChoice(false)}
+                className={`ob-compact-cta mx-auto inline-flex h-[52px] w-full max-w-[356px] cursor-pointer select-none items-center justify-center rounded-full border-2 text-[16px] font-bold transition-[transform,background-color] duration-100 active:translate-y-[2px] active:shadow-none disabled:opacity-50 ${
+                  isDark
+                    ? 'border-[#343438] bg-[#141414] text-white shadow-[0_4px_0_0_#343438] hover:bg-[#1D1D20]'
+                    : 'border-[#D4D4D8] bg-white text-[#141414] shadow-[0_4px_0_0_#D4D4D8] hover:bg-[#F7F7F8]'
+                }`}
               >
                 {ru ? 'Не сейчас' : 'Keyinroq'}
-              </BrilliantCtaButton>
+              </button>
             </div>
-          ) : currentStep === 'signup' ? (
-            <p className={`mx-auto max-w-[310px] text-center text-[11.5px] leading-snug ${subtitleCls}`}>
-              {ru ? 'Продолжая, вы принимаете ' : 'Davom etish orqali '}
-              <a
-                href="https://yhq-mini-app.vercel.app/privacy.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`font-semibold underline underline-offset-2 ${headingCls}`}
-              >
-                {ru ? 'Политику конфиденциальности' : 'Maxfiylik siyosatiga rozisiz'}
-              </a>
-            </p>
-          ) : isMultipleChoiceDiagnostic ? null : isDiagnosticStep ? (
-            <div className="mx-auto flex w-full max-w-[364px] items-center gap-2.5">
-              {/* Live Koji anchored bottom-left beside No / Maybe / Yes pills (exact Brilliant Android) */}
+          ) : currentStep === 'signup' ? null : isDiagnosticStep ? (
+            <div className="mx-auto flex w-full max-w-[364px] items-center gap-2">
+              {/* Live Koji anchored bottom-left beside No / Maybe / Yes full-pill buttons (`ev_07` 1:1 size!) */}
               <KojiMascot
                 mode="tutor"
                 dark={isDark}
                 talking={isSpeaking}
-                className="h-[62px] w-[56px] shrink-0"
+                className="-my-3 -ml-2 h-[78px] w-[70px] shrink-0"
               />
               <div
                 role="radiogroup"
@@ -2359,7 +2449,7 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                             } as React.CSSProperties)
                           : undefined
                       }
-                      className={`flex h-[50px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[14px] border-2 px-2 text-[15px] font-semibold transition-all duration-150 active:scale-[0.97] ${
+                      className={`flex h-[48px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-2 px-2 text-[15px] font-semibold transition-all duration-150 active:scale-[0.97] ${
                         selected
                           ? 'border-[var(--ob-verdict)] bg-[rgb(var(--ob-verdict-rgb)/0.14)] text-[var(--ob-fg)]'
                           : 'border-transparent bg-[var(--ob-pill)] text-[var(--ob-fg)]/90 hover:bg-[var(--ob-pill-hover)]'
@@ -2369,9 +2459,9 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                         <span
                           aria-hidden="true"
                           style={{ backgroundColor: `var(--ob-verdict-${opt.token})` }}
-                          className="grid size-[22px] shrink-0 place-items-center rounded-[7px] text-white"
+                          className="grid size-[20px] shrink-0 place-items-center rounded-full text-white"
                         >
-                          <Glyph size={14} strokeWidth={2.6} />
+                          <Glyph size={13} strokeWidth={2.7} />
                         </span>
                       )}
                       {ru ? opt.ru : opt.uz}
@@ -2380,9 +2470,29 @@ export default function Onboarding({ onDone, authed = false }: OnboardingProps) 
                 })}
               </div>
             </div>
-          ) : currentStep === 'diagnostic_summary' && diagnosticSummaryPhase === 'reviewing' ? null : (
+          ) : currentStep === 'diagnostic_summary' ? (
+            <div className="mx-auto flex w-full max-w-[364px] items-center gap-2.5">
+              <KojiMascot
+                mode="tutor"
+                dark={isDark}
+                talking={isSpeaking || diagnosticSummaryPhase === 'reviewing'}
+                className="-my-3 -ml-2 h-[78px] w-[70px] shrink-0"
+              />
+              {diagnosticSummaryPhase === 'reviewing' ? (
+                <div className="h-[50px] flex-1" aria-hidden="true" />
+              ) : (
+                <BrilliantCtaButton
+                  className="mx-0 h-[50px] max-w-none flex-1"
+                  disabled={submitting}
+                  onClick={handleNext}
+                >
+                  {ru ? 'Продолжить' : 'Davom etish'}
+                </BrilliantCtaButton>
+              )}
+            </div>
+          ) : (
             <BrilliantCtaButton disabled={!canContinue || submitting} onClick={handleNext}>
-              {currentStep === 'goal' && answers.customGoal.trim() === ''
+              {currentStep === 'goal'
                 ? (ru ? 'Пропустить' : 'Hozircha o‘tkazib yuborish')
                 : (ru ? 'Продолжить' : 'Davom etish')}
             </BrilliantCtaButton>

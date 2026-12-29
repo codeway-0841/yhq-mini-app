@@ -38,6 +38,7 @@ interface KojiMascotProps {
   /** Increment/change to fire a live gesture without remounting the Rive WebGL canvas */
   gesture?: KojiGesture
   gestureSeq?: number
+  useSpeechStage?: boolean
 }
 
 interface RiveVmInstance {
@@ -107,6 +108,7 @@ export function KojiMascot({
   subject = 'math',
   gesture,
   gestureSeq = 0,
+  useSpeechStage = false,
 }: KojiMascotProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const vmInstanceRef = useRef<RiveVmInstance | null>(null)
@@ -121,7 +123,8 @@ export function KojiMascot({
   modeRef.current = mode
   subjectRef.current = subject
 
-  const stageKind = mode === 'diagnostic' ? 'assessment_intro' : talking ? 'koji_speech' : 'ask_koji'
+  const stageKind = useSpeechStage ? 'koji_speech' : 'ask_koji'
+  const speechIntervalRef = useRef<number>(0)
 
   useEffect(() => {
     if (isJsdom) return
@@ -131,32 +134,24 @@ export function KojiMascot({
     setRiveFailed(false)
 
     const cfg =
-      stageKind === 'assessment_intro'
+      stageKind === 'koji_speech'
         ? {
-            file: 'level-check-assessment-intro.1dfae46f.riv',
-            artboard: 'MAIN_AssessmentIntro',
-            stateMachine: 'AssessmentIntro',
-            viewModel: 'LevelCheckVM',
+            file: 'koji_speech_apr_22_26.riv',
+            artboard: 'MAIN_KojiSpeech',
+            stateMachine: 'KojiSpeech',
+            viewModel: 'KojiSpeechVM',
           }
-        : stageKind === 'koji_speech'
-          ? {
-              file: 'koji_speech_apr_22_26.riv',
-              artboard: 'MAIN_KojiSpeech',
-              stateMachine: 'KojiSpeech',
-              viewModel: 'KojiSpeechVM',
-            }
-          : {
-              file: 'ask_koji.410199b8.riv',
-              artboard: 'MAIN_AskKoji_52x52',
-              stateMachine: 'AskKoji',
-              viewModel: 'AskKojiVM',
-            }
+        : {
+            file: 'ask_koji.410199b8.riv',
+            artboard: 'MAIN_AskKoji_52x52',
+            stateMachine: 'AskKoji',
+            viewModel: 'AskKojiVM',
+          }
 
     let disposed = false
     let rive: Rive | null = null
     let observer: ResizeObserver | null = null
     let rafId = 0
-    let speechTimer = 0
 
     void Promise.all([loadBrilliantRiveRuntime(), getBrilliantBuffer(cfg.file)])
       .then(([mod, buffer]) => {
@@ -210,31 +205,18 @@ export function KojiMascot({
               } catch { /* optional */ }
 
               if (stageKind === 'koji_speech') {
-                // Brilliant speech state machine: speech-bubble waves + glow + body scale pulse.
+                // Brilliant speech state machine: speech-bubble waves + glow + body scale pulse when talking.
                 const speechTriggers = ['speechOne', 'speechTwo', 'speechThree'] as const
                 let seq = 0
                 const fireSpeech = () => {
-                  if (disposed) return
+                  if (disposed || !talkingRef.current) return
                   try { inst.trigger?.(speechTriggers[seq % speechTriggers.length])?.trigger() } catch { /* optional */ }
                   seq += 1
                 }
                 rafId = requestAnimationFrame(() => {
                   resize()
-                  fireSpeech()
-                  speechTimer = window.setInterval(fireSpeech, 1300)
-                })
-              } else if (stageKind === 'assessment_intro') {
-                try {
-                  const colorProp = inst.number?.('color')
-                  if (colorProp) colorProp.value = subjectRef.current === 'cs' ? 5 : 1
-                } catch { /* optional */ }
-
-                rafId = requestAnimationFrame(() => {
-                  resize()
-                  rafId = requestAnimationFrame(() => {
-                    if (disposed) return
-                    try { inst.trigger?.('playAssessmentIntro')?.trigger() } catch { /* optional */ }
-                  })
+                  if (talkingRef.current) fireSpeech()
+                  speechIntervalRef.current = window.setInterval(fireSpeech, 1300)
                 })
               } else {
                 rafId = requestAnimationFrame(() => {
@@ -244,7 +226,7 @@ export function KojiMascot({
                     try {
                       inst.trigger?.('playEnter')?.trigger()
                       const currentMode = modeRef.current
-                      if (currentMode === 'welcome') {
+                      if (currentMode === 'welcome' || currentMode === 'diagnostic') {
                         inst.trigger?.('waveLeft')?.trigger()
                       } else if (currentMode === 'tutor') {
                         inst.trigger?.('lookRight')?.trigger()
@@ -288,7 +270,10 @@ export function KojiMascot({
 
     return () => {
       disposed = true
-      if (speechTimer) window.clearInterval(speechTimer)
+      if (speechIntervalRef.current) {
+        window.clearInterval(speechIntervalRef.current)
+        speechIntervalRef.current = 0
+      }
       if (stageKind === 'koji_speech') {
         try { vmInstanceRef.current?.trigger?.('exitKoji')?.trigger() } catch { /* optional */ }
       }
@@ -307,11 +292,13 @@ export function KojiMascot({
       if (talkProp) talkProp.value = talking
       const glowProp = inst.number?.('glowSolidIntentsity')
       if (glowProp) glowProp.value = talking ? 1 : 0
-      if (mode === 'voice_active') {
+      if (stageKind === 'koji_speech' && talking) {
+        inst.trigger?.('speechOne')?.trigger()
+      } else if (mode === 'voice_active') {
         inst.trigger?.(talking ? 'voiceBrackets' : 'voiceExit')?.trigger()
       }
     } catch { /* optional */ }
-  }, [mode, talking])
+  }, [mode, stageKind, talking])
 
   useEffect(() => {
     const inst = vmInstanceRef.current
@@ -322,10 +309,10 @@ export function KojiMascot({
     } catch { /* optional */ }
   }, [dark])
 
+  // Subject color binding retained for future Rive artboards
   useEffect(() => {
-    if (stageKind !== 'assessment_intro') return
     const inst = vmInstanceRef.current
-    if (!inst) return
+    if (!inst || stageKind !== 'koji_speech') return
     try {
       const colorProp = inst.number?.('color')
       if (colorProp) colorProp.value = subject === 'cs' ? 5 : 1

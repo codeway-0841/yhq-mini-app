@@ -89,6 +89,7 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     await waitFor(() => expect(handleDone).toHaveBeenCalledTimes(1))
   })
 
+  // CS + Staying sharp skips sub_goal, shows Photo Filter project, CS Weak Spots (2FA loop), Guided Delivery, Ask Koji CS, 4-stage finale, daily goal & routine, purple bell, Telegram signup
   it('CS + Staying sharp skips sub_goal, shows Photo Filter project (`C3_cs_sharp_next`), daily goal & routine, purple bell, Telegram signup', async () => {
     const handleDone = vi.fn()
     render(<Onboarding onDone={handleDone} authed={false} />)
@@ -100,7 +101,7 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     fireEvent.click(screen.getByRole('radio', { name: /Aql charxlash/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // CS Interstitial 1 for Staying sharp -> Studio Photo Filter vector artwork
+    // CS Interstitial 1 for Staying sharp -> Studio Photo Filter artwork
     expect(await screen.findByText(/foto-filtr yaratish/i)).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Python foto-filtr loyihasi/i })).toHaveAttribute(
       'data-artwork',
@@ -108,30 +109,25 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     )
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // CS Interstitials 2..4 + Educators trust screen
-    expect(await screen.findByRole('img', { name: /Interaktiv Python darsi/i })).toHaveAttribute(
+    // CS Interstitials 2..4 (Weak Spots 2FA -> Guided Delivery Grid -> Ask Koji CS)
+    expect(await screen.findByRole('img', { name: /Python 2FA sikli/i })).toHaveAttribute(
       'data-artwork',
-      'cs_python_pace',
+      'cs_weak_spots',
     )
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    expect(await screen.findByText(/haqiqiy ta’lim faniga asoslangan/i)).toBeInTheDocument()
-    expect(screen.getByText(/Stanford/i)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     expect(await screen.findByRole('img', { name: /Yetkazib berish marshruti algoritmi/i })).toHaveAttribute(
       'data-artwork',
       'cs_delivery_map',
     )
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    expect(await screen.findByRole('img', { name: /AI davrida kodni tekshirish/i })).toHaveAttribute(
+    expect(await screen.findByRole('img', { name: /Kojidan istalgan savolni so‘rang/i })).toHaveAttribute(
       'data-artwork',
-      'cs_ai_debug',
+      'ask_koji_cs',
     )
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Voice -> Age -> CS Level -> Complete (NO 3 diagnostics!) -> Daily Goal -> Daily Routine -> Purple Bell -> Sign Up
+    // Voice -> directly to CS Level (no Age screen!) -> Complete (NO 3 diagnostics!) -> Daily Goal -> Daily Routine -> CS Notifications (with progress bar & mute) -> Sign Up
     fireEvent.click(screen.getByRole('radio', { name: /Chuqur/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.change(screen.getByLabelText(/Yoshingiz/i), { target: { value: '21' } })
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     expect(await screen.findByText(/def circle\(/i)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /O‘rta/i }))
@@ -150,6 +146,7 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
 
     expect(await screen.findByText(/4-daraja: Dastur loyihalashga 1 qadam/i)).toBeInTheDocument()
     expect(screen.getByRole('progressbar')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Ovozni o‘chirish/i })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Bildirishnomalarga ruxsat berish/i }))
 
     expect(await screen.findByText(/bepul profil yarating/i)).toBeInTheDocument()
@@ -161,7 +158,7 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     expect(saved.studyRoutine).toBe('night')
   })
 
-  it('CS + School shows CS-specific sub-goals (`C1_cs_school_next`: Baholarni yaxshilash, Yangi narsa o‘rganish)', async () => {
+  it('CS + School uses shared sub-goal heading and shows Yangi narsa o‘rganish + Imtihonga tayyorlanish (`ev_09`)', async () => {
     render(<Onboarding onDone={vi.fn()} authed={false} />)
     fireEvent.click(screen.getByRole('button', { name: /O‘quvchiman/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
@@ -170,12 +167,12 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     fireEvent.click(screen.getByRole('radio', { name: /O‘qishda a’lo bo‘lish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    expect(await screen.findByText(/O‘qishdagi asosiy maqsadingiz nima\?/i)).toBeInTheDocument()
-    expect(screen.getByRole('radio', { name: /Baholarni yaxshilash/i })).toBeInTheDocument()
+    expect(await screen.findByText(/Hozir sizga eng ko‘p nima yordam beradi\?/i)).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: /Yangi narsa o‘rganish/i })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: /Imtihonga tayyorlanish/i })).toBeInTheDocument()
   })
 
-  it('Math + School -> Homework scanner + Arithmetic real adaptive ladder (No steps down to -6+2, Yes steps up)', async () => {
+  it('Math + School -> Homework scanner + Arithmetic binary adaptive tree -> AI-scan summary -> Math notifications (< back only)', async () => {
     const handleDone = vi.fn()
     render(<Onboarding onDone={handleDone} authed={true} />)
 
@@ -188,7 +185,7 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     fireEvent.click(screen.getByRole('radio', { name: /Uy vazifasida yordam/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Homework Scanner vector artwork
+    // Homework Scanner video stage + 3 remaining interstitials
     expect(await screen.findByText(/Uy vazifangizni tekshirib/i)).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Uy vazifasini tekshirish/i })).toHaveAttribute(
       'data-artwork',
@@ -198,39 +195,31 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Voice -> Age -> Arithmetic Level -> Goal -> Diagnostic Intro -> Adaptive Ladder!
+    // Voice -> directly to Arithmetic Level -> Goal -> Diagnostic Intro -> Binary Adaptive Tree!
     fireEvent.click(screen.getByRole('radio', { name: /Mayin/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.change(screen.getByLabelText(/Yoshingiz/i), { target: { value: '15' } })
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('radio', { name: /Arifmetika/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Hozircha o‘tkazib yuborish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // D1 Rung 1 (`B7_arith_d1`): coordinates of (-3, 2) -> click No -> D2 steps DOWN to Rung 0 (`-6 + 2`)!
+    // D1 (`arith_1`): coordinates of (-3, 2) -> click No -> D2 (`arith_2a`): `-6 + 2` sum -> click Yes -> D3 (`arith_3b`): plot on y = 4!
     expect(await screen.findByText(/Bu nuqtaning koordinatalarini yoza olasizmi\?/i)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /^Yo‘q$/i }))
 
     expect(await screen.findByText(/Yig‘indini topa olasizmi\?/i)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /^Ha$/i }))
 
-    // D3 steps back UP to Rung 1!
-    expect(await screen.findByText(/Bu nuqtaning koordinatalarini yoza olasizmi\?/i)).toBeInTheDocument()
+    expect(await screen.findByText(/y = 4 to‘g‘ri chizig‘ida nuqta belgilay olasizmi\?/i)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /^Ha$/i }))
 
+    // Diagnostic summary retains the 3rd diagnostic graphic and transitions directly to Math Notifications (no duplicate complete / daily_goal / daily_routine!)
     expect(await screen.findByText(/Javoblaringizga asosan/i)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    expect(await screen.findByText(/Chegarasi yo‘q/i)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    expect(await screen.findByText(/Kunlik o‘qish maqsadingiz qancha\?/i)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('radio', { name: /20 daq/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    expect(await screen.findByText(/O‘qish kuningizga qanday mos tushadi\?/i)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('radio', { name: /Kechki odat/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
+    expect(await screen.findByText(/Eslatmalar bilan o‘qishda qoling/i)).toBeInTheDocument()
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Keyinroq/i }))
     await waitFor(() => expect(handleDone).toHaveBeenCalledTimes(1))
   })
@@ -243,16 +232,12 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('radio', { name: /Karyera o‘sishi/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    // 4 interstitials + educators trust screen
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    // Voice -> Age -> Calculus -> Goal
+    // 4 interstitials
+    for (let i = 0; i < 4; i += 1) {
+      fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+    }
+    // Voice -> Calculus -> Goal
     fireEvent.click(screen.getByRole('radio', { name: /Mayin/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.change(screen.getByLabelText(/Yoshingiz/i), { target: { value: '20' } })
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('radio', { name: /Matematik analiz/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))

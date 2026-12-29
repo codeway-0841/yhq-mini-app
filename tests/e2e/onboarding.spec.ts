@@ -44,7 +44,7 @@ test.describe('Onboarding (Yangi Foydalanuvchi) E2E', () => {
     await page.getByRole('radio', { name: /^Matematika$/i }).click()
     await continueButton.click()
 
-    // Motivation -> 4 interstitials + educators (assert each screen to sync with 110ms step transition)
+    // Motivation -> 4 interstitials (assert each screen to sync with 110ms step transition)
     await expect(page.getByText('O‘qishga sizni nima ruhlantiradi?')).toBeVisible()
     await page.getByRole('radio', { name: /Aql charxlash/i }).click()
     await continueButton.click()
@@ -52,7 +52,6 @@ test.describe('Onboarding (Yangi Foydalanuvchi) E2E', () => {
     for (const heading of [
       /shaxsiy reja tuzaman/i,
       /qadam-baqadam tushuntiraman/i,
-      /haqiqiy ta’lim faniga asoslangan/i,
       /Bo‘shliqlarni topib/i,
       /shunchaki so‘rang/i,
     ]) {
@@ -60,13 +59,9 @@ test.describe('Onboarding (Yangi Foydalanuvchi) E2E', () => {
       await continueButton.click()
     }
 
-    // Voice -> Age -> Level -> Goal
+    // Voice -> directly to Level -> Goal
     await expect(page.getByText('Qanday ovozda gaplashay?')).toBeVisible()
     await page.getByRole('radio', { name: /Mayin/i }).click()
-    await continueButton.click()
-
-    await expect(page.getByLabel('Yoshingiz')).toBeVisible()
-    await page.getByLabel('Yoshingiz').fill('15')
     await continueButton.click()
 
     await expect(page.getByText('Hozirgi matematika darajangiz qaysi?')).toBeVisible()
@@ -78,33 +73,29 @@ test.describe('Onboarding (Yangi Foydalanuvchi) E2E', () => {
     await expect(page.getByText(/keyingi uchta misolni yecha olasizmi/i)).toBeVisible()
     await continueButton.click() // Diagnostic intro
 
-    // 3 adaptive diagnostic questions (rungs 3 -> 4 -> 5 for Algebra + all "Ha")
+    // 3 adaptive diagnostic questions (alg_1 -> alg_2b -> alg_3d for Algebra + all "Ha")
     for (const question of [
-      /Ikki nuqta orasidagi masofani topa olasizmi/i,
-      /Nuqtalar orasidagi to‘g‘ri masofani topa olasizmi/i,
-      /Bu funksiyaning aniqlanish sohasini topa olasizmi/i,
+      /kvadrat ifodani ko‘paytuvchilarga ajrata olasizmi/i,
+      /Parabolani ushbu tenglamaga moslab siljita olasizmi/i,
+      /kompleks sonlarda yecha olasizmi/i,
     ]) {
       await expect(page.getByRole('heading', { level: 1, name: question })).toBeVisible()
+      await expectDocumentToFitViewport(page)
       await page.getByRole('radio', { name: /^Ha$/i }).click()
     }
 
+    // AI-Scanner Diagnostic Summary (retained graph + reviewing bubble -> ready bubble + Continue next to Koji)
     await expect(page.getByText('Yaxshi, javoblarni ko‘rib chiqay.')).toBeVisible()
     await expect(page.getByRole('button', { name: /Davom etish/i })).toHaveCount(0)
     await expect(page.getByText(/Javoblaringizga asosan/i)).toBeVisible()
-    await continueButton.click()
-    await expect(page.getByText('Siz uchun hamma narsa tayyor.')).toBeVisible()
-    await continueButton.click()
-
-    await expect(page.getByText('Kunlik o‘qish maqsadingiz qancha?')).toBeVisible()
-    await page.getByRole('radio', { name: /20 daq/i }).click()
-    await continueButton.click()
-    await expect(page.getByText('O‘qish kuningizga qanday mos tushadi?')).toBeVisible()
-    await page.getByRole('radio', { name: /Kechki odat/i }).click()
+    await expectDocumentToFitViewport(page)
     await continueButton.click()
 
-    // Authed Telegram WebApp finishes directly after the notification prompt.
+    // Math flows directly to Notifications (< back only) and finishes for authed Telegram WebApp
     await expect(page.getByText('Eslatmalar bilan o‘qishda qoling')).toBeVisible()
-    await expect(page.getByRole('button', { name: /Ovozni o‘chirish/i })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Orqaga/i })).toBeVisible()
+    await expect(page.getByRole('progressbar')).toHaveCount(0)
+    await expectDocumentToFitViewport(page)
     await expectControlInViewport(page.getByRole('button', { name: /Keyinroq/i }))
     await page.getByRole('button', { name: /Keyinroq/i }).click()
 

@@ -25,6 +25,7 @@ export type KojiClipKey =
   | 'diagnostic_1_cs'
   | 'diagnostic_2_cs'
   | 'diagnostic_3_cs'
+  | 'diagnostic_summary'
   | 'complete'
   | 'daily_goal'
   | 'daily_routine'
@@ -82,6 +83,8 @@ export function getStepAudioKey(
       return isCs ? 'diagnostic_2_cs' : 'diagnostic_2_math'
     case 'diagnostic_3':
       return isCs ? 'diagnostic_3_cs' : 'diagnostic_3_math'
+    case 'diagnostic_summary':
+      return 'diagnostic_summary'
     case 'complete':
       return 'complete'
     case 'daily_goal':

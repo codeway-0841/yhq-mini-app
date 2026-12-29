@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { KojiMascot } from '../KojiMascot'
+import { SubGoalIconSvg } from './BrilliantSubjectFan'
 
 export type WelcomeTrack = 'math' | 'cs'
 
@@ -377,25 +378,15 @@ export type StudioInterstitialArt =
   | 'math_guided_sketch'
   | 'math_weak_spots'
   | 'cs_skill_map'
+  | 'cs_weak_spots'
   | 'cs_python_pace'
   | 'cs_delivery_map'
   | 'cs_ai_debug'
   | 'cs_photo_filter'
 
-const VIDEO_ARTWORKS = new Set<StudioInterstitialArt>([
-  'math_area_model',
-  'math_guided_sketch',
-  'math_homework_scan',
-  'math_test_plan',
-  'cs_ai_debug',
-  'cs_delivery_map',
-  'cs_python_pace',
-])
-
 /**
- * Brilliant Android 1:1 Studio Interstitial Stage:
- * - Plays the official looping 60fps MP4 animation video (with instant WebP poster) for interactive demos
- * - Renders the official dual-theme (`#141414` / `#FFFFFF`) WebP directly for skill maps & static previews
+ * Brilliant Android 1:1 Studio Interstitial Stage (`vid3_sheet10..11`, `vid5_sheet07..08`):
+ * Renders the official dual-theme (`#141414` / `#FFFFFF`) phone-bezel + Koji artwork directly on canvas!
  */
 export function BrilliantStudioInterstitial({
   artwork,
@@ -408,39 +399,17 @@ export function BrilliantStudioInterstitial({
   dark?: boolean
   talking?: boolean
 }) {
-  if (VIDEO_ARTWORKS.has(artwork)) {
-    return (
-      <div
-        role="img"
-        aria-label={alt}
-        data-artwork={artwork}
-        className={`relative mt-3 flex h-[364px] w-full max-w-[344px] items-center justify-center overflow-hidden rounded-3xl ${
-          dark
-            ? 'shadow-[0_18px_42px_rgba(0,0,0,0.45)] ring-1 ring-white/[0.08]'
-            : 'shadow-[0_14px_34px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.06]'
-        }`}
-      >
-        <video
-          key={artwork}
-          src={`/onboarding/videos/${artwork}.mp4`}
-          poster={`/onboarding/videos/${artwork}-poster.webp`}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="pointer-events-none block size-full object-cover"
-        />
-      </div>
-    )
-  }
-
-  const src = dark
-    ? `/onboarding/visuals/${artwork}.webp`
-    : `/onboarding/visuals/${artwork}_light.webp`
+  const src =
+    artwork === 'cs_weak_spots'
+      ? dark
+        ? '/onboarding/visuals/cs_weak_spots_dark.png'
+        : '/onboarding/visuals/cs_weak_spots_light.png'
+      : dark
+        ? `/onboarding/visuals/${artwork}.webp`
+        : `/onboarding/visuals/${artwork}_light.webp`
 
   return (
-    <div className="relative mt-2 flex h-[380px] w-full max-w-[356px] items-center justify-center">
+    <div className="relative mt-2 flex h-[372px] w-full max-w-[356px] items-center justify-center">
       <img
         src={src}
         alt={alt}
@@ -497,6 +466,7 @@ export function EducatorsTrustStage({
  * seamlessly on `#141414` / `#FFFFFF`.
  */
 export function AskKojiChatStage({
+  track,
   ru,
   dark = true,
 }: {
@@ -505,11 +475,21 @@ export function AskKojiChatStage({
   dark?: boolean
   talking?: boolean
 }) {
+  const src =
+    track === 'cs'
+      ? dark
+        ? '/onboarding/visuals/ask_koji_cs_dark.png'
+        : '/onboarding/visuals/ask_koji_cs_light.png'
+      : dark
+        ? '/onboarding/visuals/ask_koji_dark.webp'
+        : '/onboarding/visuals/ask_koji_light.webp'
+
   return (
     <div className="mt-2 flex h-[340px] w-full max-w-[356px] items-center justify-center">
       <img
-        src={dark ? '/onboarding/visuals/ask_koji_dark.webp' : '/onboarding/visuals/ask_koji_light.webp'}
+        src={src}
         alt={ru ? 'Спроси Коджи о любой задаче' : 'Kojidan istalgan savolni so‘rang'}
+        data-artwork={track === 'cs' ? 'ask_koji_cs' : 'ask_koji_math'}
         loading="eager"
         decoding="async"
         draggable={false}
@@ -657,16 +637,295 @@ export function DiagnosticEquationCard({ ru, dark = true }: { ru: boolean; dark?
 }
 
 /**
- * REAL Brilliant Android 7-Rung Adaptive Math Diagnostic Ladder (captured directly from org.brilliant.android!):
- * - Rung 0: Integer counter chips `-6 + 2 = ?` (`B7_arith_d2_after_no.png`)
- * - Rung 1: Point coordinates `(-3, 2)` (`B7_arith_d1.png`) — Arithmetic starts here
- * - Rung 2: Plot a point on `y = 4` (`B7_arith_d2.png`)
- * - Rung 3: Vertical distance `(-17, 3)` ↔ `(-17, -14)` (`B7_arith_d3.png`) — Basic Algebra & Algebra start here
- * - Rung 4: Straight-line distance `(1, 5)` ↔ `(4, 1)` (`B9_basicalg_d2.png`) — Advanced Algebra starts here
- * - Rung 5: Circle equation `[ ]² + [ ]² = [ ]` (`B9_basicalg_d3.png`)
- * - Rung 6: Number of solutions `6x + 4 = 2(3x - 4)` (`br_app_s17.png`)
+ * 1:1 Brilliant Android 4-Level × 3-Step Binary Adaptive Math Diagnostic Tree:
+ * Every level (`arithmetic`, `basic_algebra`, `algebra`, `calculus`) branches on
+ * (`No | Maybe` -> `a` vs `Yes` -> `b`), guaranteeing ZERO repeated questions on ANY
+ * combination of `No`, `Maybe`, or `Yes`!
  */
-/** Brilliant VerdictRow: har bir javob keyingi qadamga alohida ta'sir qiladi. */
+export type DiagnosticNodeId =
+  | 'arith_1'
+  | 'arith_2a'
+  | 'arith_2b'
+  | 'arith_3a'
+  | 'arith_3b'
+  | 'arith_3c'
+  | 'arith_3d'
+  | 'basic_1'
+  | 'basic_2a'
+  | 'basic_2b'
+  | 'basic_3a'
+  | 'basic_3b'
+  | 'basic_3c'
+  | 'basic_3d'
+  | 'alg_1'
+  | 'alg_2a'
+  | 'alg_2b'
+  | 'alg_3a'
+  | 'alg_3b'
+  | 'alg_3c'
+  | 'alg_3d'
+  | 'adv_1'
+  | 'adv_2a'
+  | 'adv_2b'
+  | 'adv_3a'
+  | 'adv_3b'
+  | 'adv_3c'
+  | 'adv_3d'
+
+interface DiagnosticNodeMeta {
+  assetBase: string
+  ext: 'png' | 'webp'
+  uz: string
+  ru: string
+  en: string
+}
+
+const DIAGNOSTIC_NODES: Record<DiagnosticNodeId, DiagnosticNodeMeta> = {
+  // 1) Arithmetic binary tree
+  arith_1: {
+    assetBase: 'rung1',
+    ext: 'webp',
+    uz: 'Bu nuqtaning koordinatalarini yoza olasizmi?',
+    ru: 'Сможешь записать координаты этой точки?',
+    en: 'Can you write the coordinates of this point?',
+  },
+  arith_2a: {
+    assetBase: 'rung0',
+    ext: 'webp',
+    uz: 'Yig‘indini topa olasizmi?',
+    ru: 'Сможешь найти сумму?',
+    en: 'Can you find the sum?',
+  },
+  arith_2b: {
+    assetBase: 'coord-grid-origin',
+    ext: 'png',
+    uz: 'y = 4 to‘g‘ri chizig‘ida nuqta belgilay olasizmi?',
+    ru: 'Сможешь отметить точку на прямой y = 4?',
+    en: 'Can you plot a point on the line y = 4?',
+  },
+  arith_3a: {
+    assetBase: 'counting-tiles-3-minus-neg5',
+    ext: 'png',
+    uz: '3 − (−5) ayirmani topa olasizmi?',
+    ru: 'Сможешь найти разность 3 − (−5)?',
+    en: 'Can you find the difference 3 − (−5)?',
+  },
+  arith_3b: {
+    assetBase: 'coord-grid-origin',
+    ext: 'png',
+    uz: 'y = 4 to‘g‘ri chizig‘ida nuqta belgilay olasizmi?',
+    ru: 'Сможешь отметить точку на прямой y = 4?',
+    en: 'Can you plot a point on the line y = 4?',
+  },
+  arith_3c: {
+    assetBase: 'basic-2a',
+    ext: 'png',
+    uz: 'n ning qiymatini topa olasizmi?',
+    ru: 'Сможешь найти значение n?',
+    en: 'Can you solve for n?',
+  },
+  arith_3d: {
+    assetBase: 'rung3',
+    ext: 'webp',
+    uz: 'Bu uchburchakning yuzini topa olasizmi?',
+    ru: 'Сможешь найти площадь этого треугольника?',
+    en: 'Can you find the area of this triangle?',
+  },
+
+  // 2) Basic Algebra binary tree
+  basic_1: {
+    assetBase: 'rung3',
+    ext: 'webp',
+    uz: 'Bu uchburchakning yuzini topa olasizmi?',
+    ru: 'Сможешь найти площадь этого треугольника?',
+    en: 'Can you find the area of this triangle?',
+  },
+  basic_2a: {
+    assetBase: 'basic-2a',
+    ext: 'png',
+    uz: 'n ning qiymatini topa olasizmi?',
+    ru: 'Сможешь найти значение n?',
+    en: 'Can you solve for n?',
+  },
+  basic_2b: {
+    assetBase: 'rung4',
+    ext: 'webp',
+    uz: 'Idishda sharchalar bo‘lmaganda qancha suv borligini topa olasizmi?',
+    ru: 'Сможешь определить объём воды без шариков?',
+    en: 'Can you find how much water was in the beaker with 0 marbles?',
+  },
+  basic_3a: {
+    assetBase: 'coord-grid-origin',
+    ext: 'png',
+    uz: 'y = 4 to‘g‘ri chizig‘ida nuqta belgilay olasizmi?',
+    ru: 'Сможешь отметить точку на прямой y = 4?',
+    en: 'Can you plot a point on the line y = 4?',
+  },
+  basic_3b: {
+    assetBase: 'algebra-3a',
+    ext: 'png',
+    uz: 'Shu nuqtalardan o‘tuvchi to‘g‘ri chiziq tenglamasini yoza olasizmi?',
+    ru: 'Сможешь записать уравнение прямой через эти точки?',
+    en: 'Can you write the equation of the line through these points?',
+  },
+  basic_3c: {
+    assetBase: 'algebra-3a',
+    ext: 'png',
+    uz: 'Shu nuqtalardan o‘tuvchi to‘g‘ri chiziq tenglamasini yoza olasizmi?',
+    ru: 'Сможешь записать уравнение прямой через эти точки?',
+    en: 'Can you write the equation of the line through these points?',
+  },
+  basic_3d: {
+    assetBase: 'algebra-1',
+    ext: 'png',
+    uz: 'Bu kvadrat ifodani ko‘paytuvchilarga ajrata olasizmi?',
+    ru: 'Сможешь разложить это квадратное выражение на множители?',
+    en: 'Can you factor this quadratic expression?',
+  },
+
+  // 3) Algebra binary tree (official algebra-1..3d)
+  alg_1: {
+    assetBase: 'algebra-1',
+    ext: 'png',
+    uz: 'Bu kvadrat ifodani ko‘paytuvchilarga ajrata olasizmi?',
+    ru: 'Сможешь разложить это квадратное выражение на множители?',
+    en: 'Can you factor this quadratic expression?',
+  },
+  alg_2a: {
+    assetBase: 'algebra-2a',
+    ext: 'png',
+    uz: 'Bu funksiyaning aniqlanish sohasini topa olasizmi?',
+    ru: 'Сможешь найти область определения этой функции?',
+    en: 'Can you find the domain of this function?',
+  },
+  alg_2b: {
+    assetBase: 'algebra-2b',
+    ext: 'png',
+    uz: 'Parabolani ushbu tenglamaga moslab siljita olasizmi?',
+    ru: 'Сможешь сдвинуть параболу по этому уравнению?',
+    en: 'Can you transform this parabola to match the equation?',
+  },
+  alg_3a: {
+    assetBase: 'algebra-3a',
+    ext: 'png',
+    uz: 'Shu nuqtalardan o‘tuvchi to‘g‘ri chiziq tenglamasini yoza olasizmi?',
+    ru: 'Сможешь записать уравнение прямой через эти точки?',
+    en: 'Can you write the equation of the line through these points?',
+  },
+  alg_3b: {
+    assetBase: 'algebra-3b',
+    ext: 'png',
+    uz: 'Bu funksiyaga teskari funksiyani topa olasizmi?',
+    ru: 'Сможешь найти обратную функцию?',
+    en: 'Can you find the inverse of this function?',
+  },
+  alg_3c: {
+    assetBase: 'algebra-3c',
+    ext: 'png',
+    uz: 'f(g(x)) murakkab funksiyani topa olasizmi?',
+    ru: 'Сможешь найти сложную функцию f(g(x))?',
+    en: 'Can you find the composite function f(g(x))?',
+  },
+  alg_3d: {
+    assetBase: 'algebra-3d',
+    ext: 'png',
+    uz: 'Bu tenglamani kompleks sonlarda yecha olasizmi?',
+    ru: 'Сможешь решить это уравнение в комплексных числах?',
+    en: 'Can you solve this equation using complex numbers?',
+  },
+
+  // 4) Calculus -> Advanced Algebra binary tree (official adv-algebra-1..3d)
+  adv_1: {
+    assetBase: 'adv-algebra-1',
+    ext: 'png',
+    uz: 'Birlik aylanada θ burchakka mos nuqtani belgilay olasizmi?',
+    ru: 'Сможешь отметить точку угла θ на единичной окружности?',
+    en: 'Can you place the point at angle θ on the unit circle?',
+  },
+  adv_2a: {
+    assetBase: 'adv-algebra-2a',
+    ext: 'png',
+    uz: 'Bu funksiyaning asimptotalarini topa olasizmi?',
+    ru: 'Сможешь найти асимптоты этой функции?',
+    en: 'Can you find the asymptotes of this function?',
+  },
+  adv_2b: {
+    assetBase: 'adv-algebra-2b',
+    ext: 'png',
+    uz: 'cos(θ) = −1/2 bo‘ladigan ikkala burchakni topa olasizmi?',
+    ru: 'Сможешь найти оба угла, где cos(θ) = −1/2?',
+    en: 'Can you find both angles where cos(θ) = −1/2?',
+  },
+  adv_3a: {
+    assetBase: 'adv-algebra-3a',
+    ext: 'png',
+    uz: 'Grafikka qarab ko‘phadning ko‘paytuvchili tenglamasini yoza olasizmi?',
+    ru: 'Сможешь записать уравнение многочлена по его корням?',
+    en: 'Can you complete the factored equation of this polynomial?',
+  },
+  adv_3b: {
+    assetBase: 'adv-algebra-3b',
+    ext: 'png',
+    uz: 'Ushbu tenglamaga mos aylanani koordinata tekisligida yasay olasizmi?',
+    ru: 'Сможешь построить окружность по этому уравнению?',
+    en: 'Can you graph this circle from its equation?',
+  },
+  adv_3c: {
+    assetBase: 'adv-algebra-3c',
+    ext: 'png',
+    uz: 'Grafiklarni (6, 2) nuqtada kesishadigan qilib siljita olasizmi?',
+    ru: 'Сможешь сдвинуть графики так, чтобы они пересеклись в (6, 2)?',
+    en: 'Can you shift these curves to intersect at (6, 2)?',
+  },
+  adv_3d: {
+    assetBase: 'adv-algebra-3d',
+    ext: 'png',
+    uz: 'Bu egri chiziqni belgilangan nuqtalardan o‘tadigan qilib o‘zgartira olasizmi?',
+    ru: 'Сможешь преобразовать эту кривую так, чтобы она прошла через отмеченные точки?',
+    en: 'Could you transform this curve to go through the target points?',
+  },
+}
+
+export function getMathDiagnosticNode(
+  level: string | null | undefined,
+  stepNum: 1 | 2 | 3,
+  diagnostics: Record<string, 'no' | 'maybe' | 'yes'> = {},
+): DiagnosticNodeId {
+  const prefix: 'arith' | 'basic' | 'alg' | 'adv' =
+    level === 'arithmetic'
+      ? 'arith'
+      : level === 'basic_algebra'
+        ? 'basic'
+        : level === 'calculus'
+          ? 'adv'
+          : 'alg'
+
+  if (stepNum === 1) return `${prefix}_1`
+  const d1Yes = diagnostics.diagnostic_1 === 'yes'
+  if (stepNum === 2) return d1Yes ? `${prefix}_2b` : `${prefix}_2a`
+
+  const d2Yes = diagnostics.diagnostic_2 === 'yes'
+  if (!d1Yes) {
+    return d2Yes ? `${prefix}_3b` : `${prefix}_3a`
+  }
+  return d2Yes ? `${prefix}_3d` : `${prefix}_3c`
+}
+
+export function getMathDiagnosticPrompt(
+  nodeId: DiagnosticNodeId,
+  lang: 'uz' | 'ru' | 'en',
+): string {
+  const meta = DIAGNOSTIC_NODES[nodeId]
+  return lang === 'en' ? meta.en : lang === 'ru' ? meta.ru : meta.uz
+}
+
+export function getDiagnosticNodeImageUrl(nodeId: DiagnosticNodeId, dark: boolean): string {
+  const meta = DIAGNOSTIC_NODES[nodeId]
+  const suffix = dark ? 'dark' : 'light'
+  return `/onboarding/diagnostics/${meta.assetBase}_${suffix}.${meta.ext}`
+}
+
+/** Legacy 1D helpers retained for backward compatibility with unit tests. */
 export function getDiagnosticDelta(confidence: 'no' | 'maybe' | 'yes'): -1 | 0 | 1 {
   if (confidence === 'yes') return 1
   if (confidence === 'no') return -1
@@ -683,7 +942,7 @@ export function getMathDiagnosticRung(
       ? 1
       : level === 'calculus'
         ? 4
-        : 3 // basic_algebra & algebra
+        : 3
 
   let rung = start
   if (stepNum >= 2) {
@@ -704,71 +963,63 @@ export function getMathDiagnosticQuestion(rung: number, ru: boolean): string {
     case 2:
       return ru ? 'Сможешь отметить точку на прямой y = 4?' : 'y = 4 to‘g‘ri chizig‘ida nuqta belgilay olasizmi?'
     case 3:
-      return ru ? 'Сможешь найти расстояние между точками?' : 'Ikki nuqta orasidagi masofani topa olasizmi?'
+      return ru ? 'Сможешь найти площадь этого треугольника?' : 'Bu uchburchakning yuzini topa olasizmi?'
     case 4:
-      return ru ? 'Сможешь найти расстояние по прямой?' : 'Nuqtalar orasidagi to‘g‘ri masofani topa olasizmi?'
+      return ru ? 'Сможешь определить объём воды без шариков?' : 'Idishda sharchalar bo‘lmaganda qancha suv borligini topa olasizmi?'
     case 5:
       return ru ? 'Сможешь найти область определения этой функции?' : 'Bu funksiyaning aniqlanish sohasini topa olasizmi?'
     default:
-      return ru ? 'Сможешь определить число решений?' : 'Nechta yechimi borligini aniqlay olasizmi?'
+      return ru ? 'Сможешь найти интервалы, где функция положительна?' : 'Funksiya musbat qiymat oladigan oraliqlarni topa olasizmi?'
   }
 }
 
-
-
 export function MathLadderDiagnosticCard({
-  rung,
+  nodeId,
+  rung = 3,
   ru,
+  lang,
   dark = true,
-  onChoice,
+  dimmed = false,
 }: {
-  rung: number
+  nodeId?: DiagnosticNodeId
+  rung?: number
   ru: boolean
+  lang?: 'uz' | 'ru' | 'en'
   dark?: boolean
+  dimmed?: boolean
   onChoice?: (confidence: 'no' | 'maybe' | 'yes') => void
 }) {
-  // Brilliant web NUX final diagnostic (`6x + 4 = 2(3x − 4)`): real multiple-choice options.
-  if (rung === 6 && onChoice) {
-    const options: readonly { labelUz: string; labelRu: string; verdict: 'no' | 'maybe' | 'yes' }[] = [
-      { labelUz: 'Bitta yechim', labelRu: 'Одно решение', verdict: 'yes' },
-      { labelUz: 'Cheksiz ko‘p yechim', labelRu: 'Бесконечно много решений', verdict: 'maybe' },
-      { labelUz: 'Yechim yo‘q', labelRu: 'Нет решений', verdict: 'no' },
-    ]
+  if (nodeId) {
+    const effectiveLang = lang ?? (ru ? 'ru' : 'uz')
     return (
-      <div className="flex w-full max-w-[348px] flex-col items-center gap-4">
-        <div className={`flex items-center justify-center gap-1 font-mono text-[20px] ${dark ? 'text-[#A1A1AA]' : 'text-[#52525B]'}`}>
-          <span>6</span>
-          <span className="rounded border border-[#4F75FF]/60 bg-[#1E2A5E] px-1.5 py-0.5 text-[15px] font-bold text-[#93B4FF]">x</span>
-          <span>+ 4 = 2(3</span>
-          <span className="rounded border border-[#4F75FF]/60 bg-[#1E2A5E] px-1.5 py-0.5 text-[15px] font-bold text-[#93B4FF]">x</span>
-          <span>− 4)</span>
-        </div>
-        <div className="flex w-full flex-col gap-2.5">
-          {options.map((opt) => (
-            <button
-              key={opt.verdict}
-              type="button"
-              onClick={() => onChoice(opt.verdict)}
-              className={`h-[56px] w-full cursor-pointer rounded-2xl border px-4 text-left text-[15px] font-medium transition-colors active:scale-[0.99] ${
-                dark
-                  ? 'border-white/[0.14] bg-transparent text-white/80 hover:border-white/40 hover:bg-white/[0.05]'
-                  : 'border-[#D4D4D8] bg-transparent text-[#141414]/80 hover:border-[#141414]/40 hover:bg-[#F4F4F5]'
-              }`}
-            >
-              {ru ? opt.labelRu : opt.labelUz}
-            </button>
-          ))}
-        </div>
+      <div
+        data-diagnostic-node={nodeId}
+        className={`flex h-[268px] w-full max-w-[336px] items-center justify-center transition-opacity duration-300 sm:h-[288px] ${
+          dimmed ? 'opacity-55' : 'opacity-100'
+        }`}
+      >
+        <img
+          src={getDiagnosticNodeImageUrl(nodeId, dark)}
+          alt={getMathDiagnosticPrompt(nodeId, effectiveLang)}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className="pointer-events-none block max-h-full max-w-full select-none object-contain"
+        />
       </div>
     )
   }
 
-  // Official alpha-transparent dual-theme Brilliant diagnostic graphics for rungs 0..4 and 6
+  // Fallback legacy rung rendering
   if (rung !== 5) {
     const clampedRung = Math.max(0, Math.min(6, rung))
     const suffix = dark ? 'dark' : 'light'
     return (
-      <div className="flex h-[284px] w-full max-w-[336px] items-center justify-center">
+      <div
+        className={`flex h-[268px] w-full max-w-[336px] items-center justify-center transition-opacity duration-300 ${
+          dimmed ? 'opacity-55' : 'opacity-100'
+        }`}
+      >
         <img
           src={`/onboarding/diagnostics/rung${clampedRung}_${suffix}.webp`}
           alt={getMathDiagnosticQuestion(clampedRung, ru)}
@@ -785,10 +1036,7 @@ export function MathLadderDiagnosticCard({
   const gridStroke = dark ? '#242427' : '#E5E7EB'
   const tickFill = dark ? '#D4D4D8' : '#52525B'
 
-  // Rung 5: Exact Brilliant Android Domain of `f(x) = √(x + 3)` frameless graph with radial edge fade!
-  // Grid: center (140, 140), step = 28px per unit (-4..+4)
   const ticks = [-4, -3, -2, -1, 1, 2, 3, 4]
-  // y = sqrt(x + 3) from x = -3 to x = 4.6
   const pts: string[] = []
   for (let x = -3; x <= 4.6; x += 0.15) {
     const y = Math.sqrt(Math.max(0, x + 3))
@@ -924,7 +1172,7 @@ const MATH_CLOUD_TOPICS: readonly CloudTopic[] = [
   { uz: 'Integrallar', ru: 'Интегралы', color: 'gold', x: 36, y: 34, mobile: true },
 
   { uz: 'Vektor va matritsa', ru: 'Векторы и матрицы', color: 'pink', x: -32, y: 48, mobile: true },
-  { uz: 'Trigonometriya', ru: 'Тригонометрия', color: 'purple', x: 0, y: 48 },
+  { uz: 'Trigonometriya', ru: 'Тригонометрия', color: 'purple', x: 0, y: 48, mobile: true },
   { uz: 'Hosilalar', ru: 'Производные', color: 'gold', x: 32, y: 48, mobile: true },
 ]
 
@@ -973,6 +1221,7 @@ export function computeStartingTopicIndex(
   track: WelcomeTrack,
   level: string | null | undefined,
   diagnostics: Record<string, 'no' | 'maybe' | 'yes'> = {},
+  calculusStart?: 'advanced_algebra' | 'calculus' | null,
 ): number {
   const score = Object.values(diagnostics).reduce(
     (acc, v) => acc + (v === 'yes' ? 2 : v === 'maybe' ? 1 : 0),
@@ -989,7 +1238,10 @@ export function computeStartingTopicIndex(
 
   if (level === 'arithmetic') return [0, 7, 8][tier] ?? 7
   if (level === 'basic_algebra') return [7, 8, 13][tier] ?? 8
-  if (level === 'calculus') return [22, 24, 27][tier] ?? 24
+  if (level === 'calculus') {
+    if (calculusStart === 'advanced_algebra') return [20, 22, 26][tier] ?? 22
+    return [22, 24, 27][tier] ?? 24
+  }
   // algebra (default)
   return [13, 14, 18][tier] ?? 14
 }
@@ -1000,21 +1252,63 @@ export function getStartingTopicLabel(
   level: string | null | undefined,
   diagnostics: Record<string, 'no' | 'maybe' | 'yes'>,
   ru: boolean,
+  calculusStart?: 'advanced_algebra' | 'calculus' | null,
 ): string {
   const topics = track === 'cs' ? CS_CLOUD_TOPICS : MATH_CLOUD_TOPICS
-  const topic = topics[computeStartingTopicIndex(track, level, diagnostics)] ?? topics[0]
+  const topic = topics[computeStartingTopicIndex(track, level, diagnostics, calculusStart)] ?? topics[0]
   return ru ? topic.ru : topic.uz
 }
 
+export type FinaleBloomStage = 'solo' | 'topics' | 'stars' | 'constellation'
+
+const STAR_SOLID_COLORS: Record<CloudTopic['color'], string> = {
+  orange: '#FB923C',
+  pink: '#F472B6',
+  blue: '#60A5FA',
+  purple: '#A78BFA',
+  teal: '#2DD4BF',
+  gold: '#FBBF24',
+}
+
+const AMBIENT_STAR_DOTS: ReadonlyArray<{ x: number; y: number; color: CloudTopic['color'] }> = [
+  { x: -46, y: -35, color: 'pink' },
+  { x: -25, y: -47, color: 'teal' },
+  { x: -8, y: -34, color: 'blue' },
+  { x: 9, y: -48, color: 'gold' },
+  { x: 27, y: -33, color: 'pink' },
+  { x: 47, y: -30, color: 'purple' },
+  { x: -22, y: -15, color: 'purple' },
+  { x: -10, y: -16, color: 'gold' },
+  { x: 10, y: -12, color: 'teal' },
+  { x: 24, y: -13, color: 'orange' },
+  { x: -20, y: 4, color: 'teal' },
+  { x: -6, y: -2, color: 'purple' },
+  { x: 4, y: 7, color: 'blue' },
+  { x: 18, y: 5, color: 'pink' },
+  { x: -22, y: 24, color: 'gold' },
+  { x: -8, y: 20, color: 'orange' },
+  { x: 11, y: 21, color: 'purple' },
+  { x: 24, y: 24, color: 'teal' },
+  { x: -45, y: 28, color: 'blue' },
+  { x: 45, y: 28, color: 'pink' },
+  { x: -16, y: 44, color: 'teal' },
+  { x: 15, y: 43, color: 'blue' },
+  { x: -44, y: 44, color: 'orange' },
+  { x: 44, y: 44, color: 'purple' },
+]
+
 /**
- * S18a -> S18b Finale (Brilliant Android 1:1 — `s18a.png` -> `br_app_s18b.png`):
- * Phase 1 (`showMap=false`): solo centered Koji ("Siz uchun hamma narsa tayyor.")
- * Phase 2 (`showMap=true`, `landed=true`): constellation blooms out AND Koji glides onto the real computed starting node!
+ * S18 4-Stage Knowledge-Graph Finale (Brilliant Android 1:1 — `vid5_sheet11..12.png`):
+ * 1. `solo`: Solo centered Koji ("Siz uchun hamma narsa tayyor.")
+ * 2. `topics`: Full labeled curriculum nodes bloom radially around Koji
+ * 3. `stars`: Text labels collapse into a deep-space starfield (~52 glowing colored dots); central-right target star lights up with a glowing ring + 4-point sparkle (`✧`) while Koji glides comfortably center-left beside it
+ * 4. `constellation`: Full-screen glowing blue/indigo SVG constellation network (~26 graph edges) spans across the entire starfield from the ringed target star!
  */
 export function KnowledgeGraphBloomStage({
   track,
   ru,
   dark = true,
+  stage,
   showMap = true,
   landed = false,
   level,
@@ -1024,29 +1318,102 @@ export function KnowledgeGraphBloomStage({
   track: WelcomeTrack
   ru: boolean
   dark?: boolean
+  stage?: FinaleBloomStage
   showMap?: boolean
   landed?: boolean
   level?: string | null
   diagnostics?: Record<string, 'no' | 'maybe' | 'yes'>
   talking?: boolean
 }) {
+  const effectiveStage: FinaleBloomStage =
+    stage ?? (!showMap ? 'solo' : landed ? 'constellation' : 'topics')
+  const mapVisible = effectiveStage !== 'solo'
+  const starMode = effectiveStage === 'stars' || effectiveStage === 'constellation'
+  const edgesVisible = effectiveStage === 'constellation'
+  const kojiGlided = effectiveStage === 'stars' || effectiveStage === 'constellation' || landed
+
   const topics = track === 'cs' ? CS_CLOUD_TOPICS : MATH_CLOUD_TOPICS
   const targetIdx = computeStartingTopicIndex(track, level, diagnostics)
-  const targetNode = topics[targetIdx] ?? topics[14]
+  const rawTarget = topics[targetIdx] ?? topics[14]!
+
+  // Keep Koji and the ringed target star safely inside the central stage (vid5_sheet12 t=132..142s) — ZERO edge clipping!
+  const hubX = Math.max(-6, Math.min(14, Math.round(rawTarget.x * 0.25) + 4))
+  const hubY = Math.max(-6, Math.min(12, Math.round(rawTarget.y * 0.22) + 5))
+  const kojiX = hubX - 15
+  const kojiY = hubY - 7
+
+  const allStarCoords = [
+    ...topics.map((t, idx) =>
+      idx === targetIdx ? { x: hubX, y: hubY } : { x: t.x, y: t.y },
+    ),
+    ...AMBIENT_STAR_DOTS.map((d) => ({ x: d.x, y: d.y })),
+  ]
+
+  // Build full-stage connected graph spanning the whole starfield around the ringed target hub (viewBox 0..200 x 0..200)
+  const constellationEdges = (() => {
+    const edges: Array<{ key: string; x1: number; y1: number; x2: number; y2: number; primary: boolean }> = []
+    const seen = new Set<string>()
+    const toSvgX = (nx: number) => 100 + nx * 1.96
+    const toSvgY = (ny: number) => 100 + ny * 1.82
+    const addEdge = (a: number, b: number, primary: boolean) => {
+      const k = a < b ? `${a}-${b}` : `${b}-${a}`
+      if (seen.has(k) || a === b) return
+      seen.add(k)
+      const na = allStarCoords[a]!
+      const nb = allStarCoords[b]!
+      edges.push({
+        key: k,
+        x1: toSvgX(na.x),
+        y1: toSvgY(na.y),
+        x2: toSvgX(nb.x),
+        y2: toSvgY(nb.y),
+        primary,
+      })
+    }
+
+    const nearestTo = (srcIdx: number, maxDist = 34) =>
+      allStarCoords
+        .map((pt, idx) => ({
+          idx,
+          d: Math.hypot(pt.x - allStarCoords[srcIdx]!.x, pt.y - allStarCoords[srcIdx]!.y),
+        }))
+        .filter((item) => item.idx !== srcIdx && item.d <= maxDist)
+        .sort((a, b) => a.d - b.d)
+
+    // 6 spokes out from the ringed target star, then 2-hop branching across all 4 quadrants!
+    const tier1 = nearestTo(targetIdx, 36).slice(0, 6)
+    const frontier: number[] = []
+    for (const n1 of tier1) {
+      addEdge(targetIdx, n1.idx, true)
+      frontier.push(n1.idx)
+    }
+    for (const fIdx of frontier) {
+      const tier2 = nearestTo(fIdx, 30).slice(0, 3)
+      for (const n2 of tier2) {
+        addEdge(fIdx, n2.idx, false)
+        const tier3 = nearestTo(n2.idx, 26).slice(0, 2)
+        for (const n3 of tier3) {
+          if (edges.length < 30) addEdge(n2.idx, n3.idx, false)
+        }
+      }
+    }
+    return edges
+  })()
 
   return (
     <div
       role="img"
       aria-label={ru ? 'Карта тем обучения' : 'O‘quv mavzulari xaritasi'}
-      className="relative -mx-5 mt-4 flex h-[380px] w-[calc(100%+40px)] max-w-[780px] items-center justify-center overflow-hidden sm:mx-0 sm:h-[420px] sm:w-full"
+      data-finale-stage={effectiveStage}
+      className="relative -mx-5 mt-3 flex h-[372px] w-[calc(100%+40px)] max-w-[780px] items-center justify-center overflow-hidden sm:mx-0 sm:h-[416px] sm:w-full"
     >
       <style>{`
         @keyframes brTopicBloom {
           0% {
             opacity: 0;
-            transform: translate(-50%, -50%) scale(0.25);
+            transform: translate(-50%, -50%) scale(0.35);
           }
-          45% {
+          40% {
             opacity: 1;
           }
           100% {
@@ -1054,112 +1421,195 @@ export function KnowledgeGraphBloomStage({
             transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1);
           }
         }
+        @keyframes brEdgeDraw {
+          0% { opacity: 0; stroke-dashoffset: 90; }
+          100% { opacity: 1; stroke-dashoffset: 0; }
+        }
         .br-topic-node {
           left: 50%;
           top: 50%;
-          --tx: calc(var(--nx) * 3.55px);
-          --ty: calc(var(--ny) * 3.45px);
-          animation: brTopicBloom 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          --tx: calc(var(--nx) * 3.12px);
+          --ty: calc(var(--ny) * 3.32px);
+          animation: brTopicBloom 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .br-constellation-line {
+          stroke-dasharray: 90;
+          animation: brEdgeDraw 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .br-koji-lander {
           transform: translate3d(0, 0, 0) scale(1);
-          transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+          transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .br-koji-lander-active {
-          transform: translate3d(calc(var(--lx) * 3.55px), calc(var(--ly) * 3.45px - 30px), 0) scale(0.84);
+          transform: translate3d(calc(var(--lx) * 3.12px), calc(var(--ly) * 3.32px), 0) scale(0.84);
         }
         @media (min-width: 640px) {
           .br-topic-node {
-            --tx: calc(var(--nx) * 6.8px);
-            --ty: calc(var(--ny) * 4px);
+            --tx: calc(var(--nx) * 6.6px);
+            --ty: calc(var(--ny) * 3.9px);
           }
           .br-koji-lander-active {
-            transform: translate3d(calc(var(--lx) * 6.8px), calc(var(--ly) * 4px - 34px), 0) scale(0.86);
+            transform: translate3d(calc(var(--lx) * 6.6px), calc(var(--ly) * 3.9px), 0) scale(0.88);
           }
         }
         @media (prefers-reduced-motion: reduce) {
-          .br-topic-node {
+          .br-topic-node, .br-constellation-line {
             animation: none !important;
             opacity: 1;
+          }
+          .br-topic-node {
             transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)));
           }
         }
       `}</style>
 
-      {/* Wide Unclipped Topic Constellation (`s18a.png` hidden -> `br_app_s18b.png` blooms!) */}
-      {showMap &&
-        topics.map((item, idx) => {
-        const dist = Math.hypot(item.x, item.y)
-        const delayMs = Math.round(80 + dist * 9)
-        const isTarget = idx === targetIdx
-        const dotOnlyOnMobile = !isTarget && !item.mobile
-        return (
+      {/* Stage 4: Full-Stage Glowing Constellation Network Edges */}
+      {edgesVisible && (
+        <svg
+          viewBox="0 0 200 200"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mx-auto h-full w-[360px] sm:w-[673px]"
+        >
+          {constellationEdges.map((edge, i) => (
+            <line
+              key={edge.key}
+              x1={edge.x1}
+              y1={edge.y1}
+              x2={edge.x2}
+              y2={edge.y2}
+              stroke={track === 'cs' ? (edge.primary ? '#818CF8' : '#4F46E5') : (edge.primary ? '#60A5FA' : '#3B82F6')}
+              strokeOpacity={edge.primary ? 0.85 : 0.52}
+              strokeWidth={edge.primary ? 1.15 : 0.78}
+              style={{ animationDelay: `${i * 18}ms` }}
+              className="br-constellation-line"
+            />
+          ))}
+        </svg>
+      )}
+
+      {/* Ambient Extra Stars in Stage 3 & 4 for Rich Brilliant Starfield (`vid5_sheet12`) */}
+      {starMode &&
+        AMBIENT_STAR_DOTS.map((star, i) => (
           <div
-            key={item.uz}
+            key={`amb-${i}`}
+            aria-hidden="true"
             style={
               {
-                '--nx': item.x,
-                '--ny': item.y,
-                animationDelay: `${delayMs}ms`,
+                '--nx': star.x,
+                '--ny': star.y,
+                animationDelay: `${i * 12}ms`,
               } as CSSProperties
             }
-            className={`br-topic-node pointer-events-none absolute flex flex-col items-start text-left transition-all duration-500 ${
-              isTarget && landed ? 'z-20' : 'z-10'
-            } ${landed && !isTarget ? 'opacity-50' : 'opacity-100'}`}
+            className="br-topic-node pointer-events-none absolute z-10"
           >
-            {dotOnlyOnMobile ? (
-              <>
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundImage: PILL_GRADIENTS[item.color] }}
-                  className="size-2 rounded-full opacity-80 sm:mb-1 sm:h-1 sm:w-9"
-                />
-                <span
-                  className={`hidden max-w-[110px] text-[11px] font-bold leading-[13px] sm:block ${
-                    dark ? 'text-[#E4E4E7]' : 'text-[#141414]'
-                  }`}
-                >
-                  {ru ? item.ru : item.uz}
-                </span>
-              </>
-            ) : (
-              <>
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundImage: PILL_GRADIENTS[item.color] }}
-                  className={`mb-1 rounded-full transition-all duration-500 ${
-                    isTarget && landed ? 'h-1.5 w-12 shadow-[0_0_16px_rgba(255,255,255,0.65)]' : 'h-1 w-9 sm:w-10'
-                  }`}
-                />
-                <span
-                  className={`max-w-[96px] font-bold leading-[12.5px] transition-colors sm:max-w-[116px] sm:leading-[13.5px] ${
-                    isTarget && landed
-                      ? dark
-                        ? 'text-[11px] text-white sm:text-[12px]'
-                        : 'text-[11px] text-[#141414] sm:text-[12px]'
-                      : dark
-                        ? 'text-[10px] text-[#D4D4D8] sm:text-[11px]'
-                        : 'text-[10px] text-[#27272A] sm:text-[11px]'
-                  }`}
-                >
-                  {ru ? item.ru : item.uz}
-                </span>
-              </>
-            )}
+            <span
+              style={{ backgroundColor: STAR_SOLID_COLORS[star.color] }}
+              className="block size-1.5 rounded-full opacity-75 sm:size-2"
+            />
           </div>
-        )
-      })}
+        ))}
 
-      {/* Live Rive Koji gliding smoothly directly onto the recommended starting node (`br_app_s18b.png`) */}
+      {/* Stage 2 -> 3 -> 4: Labeled Curriculum Cloud morphing into Deep-Space Starfield */}
+      {mapVisible &&
+        topics.map((item, idx) => {
+          const dist = Math.hypot(item.x, item.y)
+          const delayMs = Math.round(dist * 3.2)
+          const isTarget = idx === targetIdx
+          const dotOnlyOnMobile = !isTarget && !item.mobile
+          const dotColor = STAR_SOLID_COLORS[item.color]
+          const nx = starMode && isTarget ? hubX : item.x
+          const ny = starMode && isTarget ? hubY : item.y
+
+          return (
+            <div
+              key={item.uz}
+              data-starting-node={isTarget ? 'true' : undefined}
+              style={
+                {
+                  '--nx': nx,
+                  '--ny': ny,
+                  animationDelay: `${delayMs}ms`,
+                } as CSSProperties
+              }
+              className={`br-topic-node pointer-events-none absolute flex flex-col items-center transition-all duration-500 ${
+                isTarget ? 'z-20' : 'z-10'
+              }`}
+            >
+              {starMode ? (
+                <div className="relative flex items-center justify-center">
+                  {isTarget ? (
+                    <span className="relative grid size-7 place-items-center rounded-full border border-[#C4B5FD]/85 bg-[#6366F1]/20 shadow-[0_0_20px_rgba(129,140,248,0.75)]">
+                      <span
+                        aria-hidden="true"
+                        style={{ backgroundColor: '#A78BFA' }}
+                        className="size-2.5 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.95)]"
+                      />
+                      <svg
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        className="absolute -top-1.5 -right-1.5 size-3.5 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]"
+                      >
+                        <path
+                          d="M8 0.8 L9.7 6.3 L15.2 8 L9.7 9.7 L8 15.2 L6.3 9.7 L0.8 8 L6.3 6.3 Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: dotColor }}
+                      className="size-2 rounded-full opacity-90 shadow-[0_0_8px_rgba(255,255,255,0.3)] sm:size-2.5"
+                    />
+                  )}
+                  <span className="sr-only">{ru ? item.ru : item.uz}</span>
+                </div>
+              ) : dotOnlyOnMobile ? (
+                <div className="flex flex-col items-start text-left">
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundImage: PILL_GRADIENTS[item.color] }}
+                    className="size-2 rounded-full opacity-80 sm:mb-1 sm:h-1 sm:w-9"
+                  />
+                  <span
+                    className={`hidden max-w-[110px] text-[11px] font-bold leading-[13px] sm:block ${
+                      dark ? 'text-[#E4E4E7]' : 'text-[#141414]'
+                    }`}
+                  >
+                    {ru ? item.ru : item.uz}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex flex-col items-start text-left">
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundImage: PILL_GRADIENTS[item.color] }}
+                    className="mb-1 h-1 w-9 rounded-full transition-all duration-500 sm:w-10"
+                  />
+                  <span
+                    className={`max-w-[96px] text-[10px] font-bold leading-[12.5px] sm:max-w-[116px] sm:text-[11px] sm:leading-[13.5px] ${
+                      dark ? 'text-[#E4E4E7]' : 'text-[#27272A]'
+                    }`}
+                  >
+                    {ru ? item.ru : item.uz}
+                  </span>
+                </div>
+              )}
+            </div>
+          )
+        })}
+
+      {/* Live Rive Koji gliding comfortably center-left beside the ringed target star (`vid5_sheet12`) */}
       <div
         style={
           {
-            '--lx': targetNode.x,
-            '--ly': targetNode.y,
+            '--lx': kojiX,
+            '--ly': kojiY,
           } as CSSProperties
         }
-        className={`br-koji-lander relative z-30 h-[108px] w-[88px] sm:h-[124px] sm:w-[98px] ${
-          landed ? 'br-koji-lander-active' : ''
+        className={`br-koji-lander relative z-30 h-[112px] w-[92px] sm:h-[124px] sm:w-[98px] ${
+          kojiGlided ? 'br-koji-lander-active' : ''
         }`}
       >
         <KojiMascot mode="celebrate" dark={dark} talking={talking} className="size-full" />
@@ -1192,7 +1642,7 @@ export function NotificationPrePromptCard({
   return (
     <div className="relative flex w-full max-w-[336px] flex-col items-center pt-14">
       {/* Live Rive Koji peeking cleanly right above the top-center edge of the notification card */}
-      <div className="pointer-events-none absolute -top-1 left-1/2 z-10 -ml-[52px] h-[104px] w-[104px]">
+      <div className="pointer-events-none absolute -top-3 left-1/2 z-10 -ml-[54px] h-[108px] w-[108px]">
         <KojiMascot mode="peek" dark={dark} talking={talking} className="size-full" />
       </div>
 
@@ -1226,15 +1676,15 @@ export function NotificationPrePromptCard({
         </svg>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <p className={`truncate text-[14.5px] font-bold ${dark ? 'text-white' : 'text-[#141414]'}`}>
+          <div className="flex items-start justify-between gap-2">
+            <p className={`text-[13.5px] font-bold leading-snug ${dark ? 'text-white' : 'text-[#141414]'}`}>
               {ru ? 'Ты почти на новом уровне!' : 'Darajangiz oshishiga oz qoldi!'}
             </p>
-            <span className={`shrink-0 text-[11.5px] font-medium ${dark ? 'text-[#71717A]' : 'text-[#9CA3AF]'}`}>
+            <span className={`shrink-0 pt-0.5 text-[11px] font-medium ${dark ? 'text-[#71717A]' : 'text-[#9CA3AF]'}`}>
               {ru ? 'сейчас' : 'hozir'}
             </span>
           </div>
-          <p className={`mt-1 text-[13px] font-normal leading-snug ${dark ? 'text-[#A1A1AA]' : 'text-[#52525B]'}`}>
+          <p className={`mt-1 text-[12.5px] font-normal leading-snug ${dark ? 'text-[#A1A1AA]' : 'text-[#52525B]'}`}>
             {isCs
               ? (ru ? '1 шаг до Уровня 4: Проектирование программ' : '4-daraja: Dastur loyihalashga 1 qadam')
               : (ru ? 'Остался 1 шаг до 4-го уровня' : '4-darajagacha atigi 1 qadam qoldi')}
@@ -1351,19 +1801,12 @@ export function ParentTrustCarousel({
   dark?: boolean
   talking?: boolean
 }) {
-  const [idx, setIdx] = useState(1)
+  const [idx, setIdx] = useState(0)
   const trackRef = useRef<HTMLDivElement | null>(null)
   const slideRefs = useRef<Array<HTMLDivElement | null>>([])
 
   const reviews = ru
     ? [
-        {
-          quote: 'Я не могу объяснить функции, а Коджи может. Теперь и мой ребёнок понимает.',
-          name: 'Шерзод,',
-          line2: 'папа',
-          line3: '15-летнего сына',
-          avatar: '/onboarding/avatars/parent-2.webp',
-        },
         {
           quote: 'Она застрянет на задаче, а потом кричит: «Мам, я сама решила!» Это бесценно.',
           name: 'Малика,',
@@ -1378,15 +1821,15 @@ export function ParentTrustCarousel({
           line3: '10-летнего сына',
           avatar: '/onboarding/avatars/parent-3.webp',
         },
-      ]
-    : [
         {
-          quote: 'Funksiyalarni men tushuntira olmasdim, lekin Koji tushuntirdi. Endi bolam ham tushunadi.',
-          name: 'Sherzod,',
-          line2: '15 yoshli',
-          line3: 'o‘quvchi otasi',
+          quote: 'Я не могу объяснить функции, а Коджи может. Теперь и мой ребёнок понимает.',
+          name: 'Шерзод,',
+          line2: 'папа',
+          line3: '15-летнего сына',
           avatar: '/onboarding/avatars/parent-2.webp',
         },
+      ]
+    : [
         {
           quote: 'Masalada to‘xtab qoladi-da, keyin: «Oyi, o‘zim topdim!» deb xursand bo‘ladi. Zo‘r emasmi?',
           name: 'Malika,',
@@ -1400,6 +1843,13 @@ export function ParentTrustCarousel({
           line2: '10 yoshli',
           line3: 'o‘quvchi onasi',
           avatar: '/onboarding/avatars/parent-3.webp',
+        },
+        {
+          quote: 'Funksiyalarni men tushuntira olmasdim, lekin Koji tushuntirdi. Endi bolam ham tushunadi.',
+          name: 'Sherzod,',
+          line2: '15 yoshli',
+          line3: 'o‘quvchi otasi',
+          avatar: '/onboarding/avatars/parent-2.webp',
         },
       ]
 
@@ -1419,10 +1869,10 @@ export function ParentTrustCarousel({
     setIdx(targetIndex)
   }, [])
 
-  // Center the middle review card (index 1) on mount so both side cards visibly peek
+  // Start on first review card (index 0 -> ● ○ ○, right card peeking, `ev_03` t=48s 1:1!)
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
-      scrollToSlide(1, 'auto')
+      scrollToSlide(0, 'auto')
     })
     return () => cancelAnimationFrame(raf)
   }, [scrollToSlide])
@@ -1455,80 +1905,80 @@ export function ParentTrustCarousel({
 
   return (
     <div className="flex w-full flex-col items-center">
-      {/* Native horizontal scroll-snap block carousel — entire review cards glide smoothly under touch */}
-      <div
-        ref={trackRef}
-        onScroll={handleTrackScroll}
-        role="region"
-        aria-label={ru ? 'Отзывы родителей' : 'Ota-onalar sharhlari'}
-        style={{ WebkitOverflowScrolling: 'touch' }}
-        className="-mx-5 mt-2 flex w-[calc(100%+40px)] max-w-[440px] snap-x snap-mandatory gap-3 overflow-x-auto px-[11%] pt-12 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {reviews.map((review, i) => {
-          const active = i === idx
-          return (
-            <div
-              key={review.name}
-              ref={(el) => {
-                slideRefs.current[i] = el
-              }}
-              onClick={() => {
-                if (!active) scrollToSlide(i, 'smooth')
-              }}
-              className={`relative w-[78%] max-w-[292px] shrink-0 snap-center transition-[transform,opacity] duration-200 ease-out ${
-                active ? 'scale-100 opacity-100' : 'cursor-pointer scale-[0.95] opacity-55'
-              }`}
-            >
-              {/* Live Koji tucked behind the active card's top-right edge so it moves with the block */}
-              {active && (
-                <div className="pointer-events-none absolute -top-[48px] right-3 z-10 h-[78px] w-[78px]">
-                  <KojiMascot mode="peek" dark={dark} talking={talking} className="size-full" />
-                </div>
-              )}
+      {/* Stationary Koji above the carousel viewport — cards glide underneath without remounting WebGL Rive! */}
+      <div className="relative -mx-5 mt-2 flex w-[calc(100%+40px)] max-w-[440px] flex-col items-center">
+        <div className="pointer-events-none absolute top-0 right-[14%] z-10 h-[78px] w-[78px]">
+          <KojiMascot mode="peek" dark={dark} talking={talking} className="size-full" />
+        </div>
 
+        {/* Native horizontal scroll-snap block carousel — entire review cards glide smoothly under touch */}
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          role="region"
+          aria-label={ru ? 'Отзывы родителей' : 'Ota-onalar sharhlari'}
+          style={{ WebkitOverflowScrolling: 'touch' }}
+          className="relative z-20 flex w-full snap-x snap-mandatory gap-3 overflow-x-auto px-[11%] pt-12 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {reviews.map((review, i) => {
+            const active = i === idx
+            return (
               <div
-                className={`relative z-20 flex min-h-[268px] flex-col justify-between rounded-2xl border px-5 py-6 text-left transition-colors duration-200 ${
-                  active ? activeCardBg : inactiveCardBg
+                key={review.name}
+                ref={(el) => {
+                  slideRefs.current[i] = el
+                }}
+                onClick={() => {
+                  if (!active) scrollToSlide(i, 'smooth')
+                }}
+                className={`relative w-[78%] max-w-[292px] shrink-0 snap-center transition-[transform,opacity] duration-200 ease-out ${
+                  active ? 'scale-100 opacity-100' : 'cursor-pointer scale-[0.95] opacity-55'
                 }`}
               >
-                <div>
-                  {/* 5 Crisp Rounded Golden Stars */}
-                  <div className="flex items-center gap-1.5 text-[#FACC15]" aria-label="5 stars">
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <svg key={s} viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
-                        <path
-                          d="M12 2.4l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.5l-5.5 2.9 1.05-6.15L3.1 8.9l6.15-.9L12 2.4z"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    ))}
+                <div
+                  className={`relative z-20 flex min-h-[268px] flex-col justify-between rounded-2xl border px-5 py-6 text-left transition-colors duration-200 ${
+                    active ? activeCardBg : inactiveCardBg
+                  }`}
+                >
+                  <div>
+                    {/* 5 Crisp Rounded Golden Stars */}
+                    <div className="flex items-center gap-1.5 text-[#FACC15]" aria-label="5 stars">
+                      {[0, 1, 2, 3, 4].map((s) => (
+                        <svg key={s} viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+                          <path
+                            d="M12 2.4l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.5l-5.5 2.9 1.05-6.15L3.1 8.9l6.15-.9L12 2.4z"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      ))}
+                    </div>
+
+                    <p className="mt-4 text-[15.5px] font-medium leading-[23px]">
+                      {review.quote}
+                    </p>
                   </div>
 
-                  <p className="mt-4 text-[15.5px] font-medium leading-[23px]">
-                    {review.quote}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center gap-3.5">
-                  <img
-                    src={review.avatar}
-                    alt={review.name}
-                    loading="eager"
-                    draggable={false}
-                    className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-white/15"
-                  />
-                  <div className={`text-[13.5px] leading-[18px] ${muted}`}>
-                    <p>{review.name}</p>
-                    <p>{review.line2}</p>
-                    <p>{review.line3}</p>
+                  <div className="mt-5 flex items-center gap-3.5">
+                    <img
+                      src={review.avatar}
+                      alt={review.name}
+                      loading="eager"
+                      draggable={false}
+                      className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-white/15"
+                    />
+                    <div className={`text-[13.5px] leading-[18px] ${muted}`}>
+                      <p>{review.name}</p>
+                      <p>{review.line2}</p>
+                      <p>{review.line3}</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
 
       {/* 3 Pagination Dots */}
@@ -1867,8 +2317,12 @@ export function ParentToolsList({ ru, dark = true }: { ru: boolean; dark?: boole
 
   return (
     <div className="mt-7 flex w-full max-w-[344px] flex-col gap-6 text-left">
-      {items.map((item) => (
-        <div key={item.id} className="flex items-start gap-4">
+      {items.map((item, idx) => (
+        <div
+          key={item.id}
+          style={{ animationDelay: `${idx * 70}ms` }}
+          className="br-card-pop flex items-start gap-4"
+        >
           <div className="grid size-12 shrink-0 place-items-center pt-0.5">
             <img
               src={
@@ -1930,59 +2384,48 @@ export function CalculusStartDiagramSvg({
 }
 
 /**
- * CS School Sub-Goal Icons (Brilliant Android 1:1 — `C1_cs_school_next.png`):
- * `keep_up` (book + green check), `get_ahead` (3 ascending mint bars), `improve_grades` (red circled 100), `learn_new` (lightbulb).
+ * CS School Sub-Goal Icons (Brilliant Android 1:1 — `ev_09_cs_subgoals_and_map.png`):
+ * 1) `keep_up` (mint magnifying glass + check)
+ * 2) `get_ahead` (3 ascending mint bars + silver connected dots)
+ * 3) `learn_new` (3D glowing yellow lightbulb)
+ * 4) `exam` (`Prepare for a test` — green rounded check block + colorful pencil)
  */
 export function CsSubGoalIconSvg({
   kind,
 }: {
-  kind: 'keep_up' | 'get_ahead' | 'improve_grades' | 'learn_new'
+  kind: 'keep_up' | 'get_ahead' | 'learn_new' | 'exam' | 'improve_grades'
 }) {
   if (kind === 'keep_up') {
-    return (
-      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
-        <rect x="12" y="30" width="40" height="20" rx="4" fill="#B45309" />
-        <rect x="15" y="33" width="30" height="14" rx="2" fill="#F8FAFC" />
-        <rect x="22" y="13" width="20" height="20" rx="5" fill="#4ADE80" />
-        <path d="M27 23 L30.5 26.5 L37.5 19" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )
+    return <SubGoalIconSvg kind="clipboard" />
   }
   if (kind === 'get_ahead') {
-    return (
-      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
-        <rect x="13" y="38" width="11" height="14" rx="2" fill="#86EFAC" />
-        <rect x="26" y="31" width="11" height="21" rx="2" fill="#4ADE80" />
-        <rect x="39" y="23" width="11" height="29" rx="2" fill="#22C55E" />
-        <path d="M18 30 L31 24 L45 16" fill="none" stroke="#A1A1AA" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="18" cy="30" r="3.5" fill="#71717A" />
-        <circle cx="31" cy="24" r="3.5" fill="#71717A" />
-        <circle cx="45" cy="16" r="3.5" fill="#A1A1AA" />
-      </svg>
-    )
+    return <SubGoalIconSvg kind="rocket" />
+  }
+  if (kind === 'exam') {
+    return <SubGoalIconSvg kind="books" />
   }
   if (kind === 'improve_grades') {
-    return (
-      <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
-        <ellipse cx="32" cy="32" rx="22" ry="18" transform="rotate(-14 32 32)" fill="none" stroke="#FB7185" strokeWidth="3.5" />
-        <text x="32" y="37" textAnchor="middle" fill="#FB7185" fontSize="19" fontWeight="900" fontStyle="italic">
-          100
-        </text>
-      </svg>
-    )
+    return <SubGoalIconSvg kind="medal" />
   }
   return (
-    <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden="true">
+    <svg
+      viewBox="0 0 64 64"
+      className="size-16 shrink-0 drop-shadow-[0_6px_14px_rgba(250,204,21,0.34)]"
+      aria-hidden="true"
+    >
       <defs>
-        <radialGradient id="csBulbGrad" cx="45%" cy="35%" r="60%">
-          <stop offset="0%" stopColor="#FEFCE8" />
-          <stop offset="60%" stopColor="#FDE047" />
-          <stop offset="100%" stopColor="#EAB308" />
+        <radialGradient id="csBulbGrad" cx="44%" cy="34%" r="62%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="45%" stopColor="#FEF08A" />
+          <stop offset="100%" stopColor="#FACC15" />
         </radialGradient>
       </defs>
-      <path d="M32 10 C22 10, 16 17, 16 26 C16 33, 21 37, 24 42 H40 C43 37, 48 33, 48 26 C48 17, 42 10, 32 10 Z" fill="url(#csBulbGrad)" />
-      <rect x="25" y="43" width="14" height="4" rx="1.5" fill="#A1A1AA" />
-      <rect x="26.5" y="48" width="11" height="4" rx="2" fill="#71717A" />
+      <path
+        d="M32 10 C22 10, 16 17, 16 26 C16 33, 21 37, 24 42 H40 C43 37, 48 33, 48 26 C48 17, 42 10, 32 10 Z"
+        fill="url(#csBulbGrad)"
+      />
+      <rect x="25" y="43" width="14" height="4" rx="1.5" fill="#D4D4D8" />
+      <rect x="26.5" y="48" width="11" height="4" rx="2" fill="#9CA3AF" />
     </svg>
   )
 }

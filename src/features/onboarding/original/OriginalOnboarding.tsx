@@ -17,8 +17,8 @@ import {
   ParentRoleIconSvg,
   ParentToolsList,
   ParentTrustCarousel,
-  getMathDiagnosticQuestion,
-  getMathDiagnosticRung,
+  getMathDiagnosticNode,
+  getMathDiagnosticPrompt,
   getStartingTopicLabel,
 } from '../components/BrilliantWelcomeVisuals'
 import {
@@ -70,7 +70,7 @@ export function OriginalOnboarding({ onDone }: Props) {
   const isCs = answers.subject === 'cs'
   const track: 'math' | 'cs' = isCs ? 'cs' : 'math'
   const isDiagnostic = step === 'diagnostic_1' || step === 'diagnostic_2' || step === 'diagnostic_3'
-  const showHeader = !isProgressHeaderHidden(step)
+  const showHeader = !isProgressHeaderHidden(step, answers.subject)
   const segments = getOnboardingSegments(step, activeSteps)
   const cta = ORIGINAL_COPY.common.continue
 
@@ -406,21 +406,26 @@ export function OriginalOnboarding({ onDone }: Props) {
       case 'diagnostic_2':
       case 'diagnostic_3': {
         const stepNum = step === 'diagnostic_1' ? 1 : step === 'diagnostic_2' ? 2 : 3
-        const rung = getMathDiagnosticRung(answers.level, stepNum, answers.diagnostics)
+        const nodeId = getMathDiagnosticNode(answers.level, stepNum, answers.diagnostics)
         return (
-          <div className="flex w-full max-w-[364px] flex-col items-center text-center">
-            <h1 className="mb-5 text-[18.5px] font-medium">{getMathDiagnosticQuestion(rung, false)}</h1>
-            <MathLadderDiagnosticCard rung={rung} ru={false} dark={false} />
+          <div className="flex w-full max-w-[364px] flex-col items-center">
+            <h1 className="mb-4 w-full max-w-[344px] text-left text-[18.5px] font-medium">
+              {getMathDiagnosticPrompt(nodeId, 'en')}
+            </h1>
+            <MathLadderDiagnosticCard nodeId={nodeId} ru={false} lang="en" dark={true} />
           </div>
         )
       }
       case 'diagnostic_summary': {
-        const finalRung = getMathDiagnosticRung(answers.level, 3, answers.diagnostics)
+        const finalNodeId = getMathDiagnosticNode(answers.level, 3, answers.diagnostics)
         const topic = getStartingTopicLabel(track, answers.level, answers.diagnostics, false)
         return (
-          <div className="flex w-full max-w-[364px] flex-col items-center text-center">
-            <h1 className="mb-5 text-[18.5px] font-medium">{getMathDiagnosticQuestion(finalRung, false)}</h1>
-            <div role="status" className="w-full rounded-2xl border px-5 py-4 text-left text-[15.5px] font-semibold">
+          <div className="flex w-full max-w-[364px] flex-col items-center">
+            <h1 className="mb-3 w-full max-w-[344px] text-left text-[18px] font-medium opacity-65">
+              {getMathDiagnosticPrompt(finalNodeId, 'en')}
+            </h1>
+            <MathLadderDiagnosticCard nodeId={finalNodeId} ru={false} lang="en" dark={true} dimmed />
+            <div role="status" className="mt-3 w-full rounded-2xl border border-white/15 bg-[#112423] px-4 py-3.5 text-left text-[15px] font-semibold">
               {summaryPhase === 'reviewing'
                 ? ORIGINAL_COPY.summaryReviewing
                 : ORIGINAL_COPY.summaryResult(topic)}
@@ -429,16 +434,22 @@ export function OriginalOnboarding({ onDone }: Props) {
         )
       }
       case 'complete': {
-        const text = ORIGINAL_COPY.complete[Math.min(finalePhase, 2)]!
+        const stageMap = ['solo', 'topics', 'stars', 'constellation'] as const
+        const stage = stageMap[Math.min(finalePhase, 3)]!
+        const text =
+          stage === 'constellation'
+            ? ORIGINAL_COPY.complete[2]!
+            : stage === 'stars'
+              ? ORIGINAL_COPY.complete[1]!
+              : ORIGINAL_COPY.complete[0]!
         return (
           <div className="flex w-full flex-col items-center text-center">
             <h1 className="text-[24px] font-bold">{text}</h1>
             <KnowledgeGraphBloomStage
               track={track}
               ru={false}
-              dark={false}
-              showMap={finalePhase >= 1}
-              landed={finalePhase >= 1}
+              dark={true}
+              stage={stage}
               level={answers.level}
               diagnostics={answers.diagnostics}
               talking={false}
