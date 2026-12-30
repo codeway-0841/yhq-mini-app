@@ -501,39 +501,11 @@ button.cmap-bar-pill:active {
 }
 
 .cmap-node-art {
-  position: relative;
-  z-index: 1;
   width: var(--cmap-node-w);
   height: var(--cmap-node-h);
   display: block;
   object-fit: contain;
   transition: filter 0.16s ease;
-}
-
-/* Scroll-focus GPU halqasi — Brilliant 1:1 pastki qismi qalin yorqin 3D ko'k yoy (`Velocity` 1:1) */
-.cmap-focus-halo {
-  position: absolute;
-  left: 50%;
-  top: 68.5%;
-  z-index: 0;
-  width: 118px;
-  height: 64px;
-  border-radius: 50%;
-  border-top: 1.5px solid color-mix(in srgb, var(--cmap-ring, #3b62ff) 22%, transparent);
-  border-left: 3.5px solid color-mix(in srgb, var(--cmap-ring, #3b62ff) 78%, transparent);
-  border-right: 3.5px solid color-mix(in srgb, var(--cmap-ring, #3b62ff) 78%, transparent);
-  border-bottom: 5px solid var(--cmap-ring, #3b62ff);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--cmap-ring, #3b62ff) 28%, transparent);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  animation: cmap-halo-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.cmap-node.is-focus .cmap-node-art[src*='node-puck'] {
-  filter: brightness(1.08) contrast(1.18) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
-}
-@keyframes cmap-halo-in {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
-  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .cmap-node-mascot {
@@ -603,38 +575,38 @@ button.cmap-bar-pill:active {
 
 @media (max-width: 600px) {
   .cmap {
-    --cmap-node-w: 126px;
-    --cmap-node-h: 132px;
+    --cmap-node-w: 118px;
+    --cmap-node-h: 124px;
   }
   .cmap-lessons {
-    margin-top: 12px;
-    padding-left: 8px;
+    margin-top: 10px;
+    padding-left: 10px;
     gap: 24px;
   }
   .cmap-row {
-    min-height: 132px;
+    min-height: 124px;
     height: auto;
     --cmap-wave-space: min(82px, max(0px, calc(100% - 274px)));
   }
   .cmap-node {
-    min-height: 132px;
+    min-height: 124px;
     height: auto;
   }
   .cmap-node-rive {
-    transform: translateY(-4px) scale(1);
+    transform: translateY(-3px) scale(0.88);
   }
   .cmap-node-mascot {
     top: 2px;
-    width: 66px;
-    height: 66px;
+    width: 62px;
+    height: 62px;
   }
   .cmap-node-label,
   .cmap-node.is-focus .cmap-node-label,
   .cmap-node.is-active .cmap-node-label,
   .cmap-node.is-done:not(.is-focus) .cmap-node-label {
-    top: 86px;
-    left: calc(var(--cmap-effective-off) + 130px);
-    width: min(192px, calc(100% - var(--cmap-effective-off) - 132px));
+    top: 83px;
+    left: calc(var(--cmap-effective-off) + 122px);
+    width: min(192px, calc(100% - var(--cmap-effective-off) - 124px));
     font-size: 15.5px;
     line-height: 20px;
   }
@@ -977,7 +949,7 @@ button.cmap-bar-pill:active {
   color: #7491ff;
 }
 [data-theme='dark'] .cmap-node-art[src*='node-puck'] {
-  filter: contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
+  filter: brightness(0.76) contrast(1.18) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
 }
 [data-theme='dark'] .cmap-node-art[src*='node-check'] {
   filter: brightness(1.04) contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
@@ -1045,7 +1017,7 @@ button.cmap-bar-pill:active {
     color: #7491ff;
   }
   :root:not([data-theme='light']) .cmap-node-art[src*='node-puck'] {
-    filter: contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
+    filter: brightness(0.76) contrast(1.18) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
   }
   :root:not([data-theme='light']) .cmap-node-art[src*='node-check'] {
     filter: brightness(1.04) contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));

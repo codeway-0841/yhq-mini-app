@@ -740,16 +740,11 @@ export function BrilliantCourseMap({
                     {sections.map((section, idx) => {
                       const key = keyOf(block.id, idx)
                       const isSelected = active.blockId === block.id && active.idx === idx
-                      const isPickedNode = picked?.blockId === block.id && picked?.idx === idx
                       const isCurrent = currentBlock.id === block.id && currentIdx === idx
                       const isFocus = isSelected && !isCurrent
                       const isDone = done.includes(idx)
                       const isLocked = locked.includes(idx)
                       const art = isCurrent ? NODE_ART.active : isDone ? NODE_ART.completed : NODE_ART.puck
-                      // Scroll vaqtida WebGL2 Rive context yaratib-yo'q qilmaslik (60fps silliqlik):
-                      // Rive faqat joriy Koji tuguni yoki aniq bosilgan (picked) tugunda ulanadi;
-                      // scroll-focus holatida nol-kechikishli GPU CSS halqasi yonadi.
-                      const mountRive = isCurrent || isPickedNode
                       return (
                         <li key={key} className="cmap-row" style={{ '--off': WAVE_OFFSETS[idx % WAVE_OFFSETS.length] } as CSSProperties}>
                           <button
@@ -764,8 +759,7 @@ export function BrilliantCourseMap({
                             onClick={() => pick(block.id, idx)}
                           >
                             <span className="cmap-node-art-wrap">
-                              {isFocus && !mountRive && <span className="cmap-focus-halo" aria-hidden="true" />}
-                              {mountRive ? (
+                              {isCurrent || isFocus ? (
                                 <CourseMapNodeArt
                                   key={mapResetEpoch}
                                   current={isCurrent}
@@ -864,9 +858,9 @@ export function BrilliantCourseMap({
                   aria-busy={pendingEntry ? 'true' : undefined}
                   onClick={startCta}
                   style={{
-                    '--cta-face': (activeLocked || activeAhead) && !activeCheck ? undefined : sheetTheme.buttonBg,
-                    '--cta-lip': (activeLocked || activeAhead) && !activeCheck ? undefined : sheetTheme.buttonShadow,
-                    color: (activeLocked || activeAhead) && !activeCheck ? undefined : sheetTheme.buttonText,
+                    '--cta-face': activeLocked || activeAhead ? undefined : sheetTheme.buttonBg,
+                    '--cta-lip': activeLocked || activeAhead ? undefined : sheetTheme.buttonShadow,
+                    color: activeLocked || activeAhead ? undefined : sheetTheme.buttonText,
                   } as CSSProperties}
                 >
                   <span className="cmap-start-sheen" aria-hidden="true">
