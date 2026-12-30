@@ -195,25 +195,27 @@ export function BrilliantLevelCheckShell({
   onSecondaryClick?: () => void
 }) {
   return (
-    <div className="flex min-h-[100dvh] w-full flex-col bg-pcanvas text-pfg pt-[var(--safe-top,0px)]">
-      {/* InContentNavbar */}
-      <header className="sticky top-[var(--safe-top,0px)] z-20 flex h-14 w-full items-center gap-3 bg-pcanvas px-4">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Yopish"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full text-pmuted hover:bg-psurface hover:text-pfg transition-colors cursor-pointer"
-        >
-          <X size={20} strokeWidth={2.4} />
-        </button>
-        <div className="flex-1 flex items-center gap-3">
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-psurface">
-            <div
-              className="h-full rounded-full bg-[#29cc57] transition-[width] duration-500 ease-out"
-              style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
-            />
+    <div className="flex min-h-[100dvh] w-full flex-col bg-pcanvas text-pfg">
+      {/* InContentNavbar — PageHeader SSOT kabi safe-area'ni to'liq qoplaydi */}
+      <header className="sticky top-0 z-20 -mt-[var(--safe-top-body,0px)] pt-[var(--safe-top,0px)] w-full bg-pcanvas">
+        <div className="flex h-14 w-full items-center gap-3 px-4">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Yopish"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full text-pmuted hover:bg-psurface hover:text-pfg transition-colors cursor-pointer"
+          >
+            <X size={20} strokeWidth={2.4} />
+          </button>
+          <div className="flex-1 flex items-center gap-3">
+            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-psurface">
+              <div
+                className="h-full rounded-full bg-[#29cc57] transition-[width] duration-500 ease-out"
+                style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
+              />
+            </div>
+            <span className="text-[12px] font-bold text-pmuted shrink-0">{title}</span>
           </div>
-          <span className="text-[12px] font-bold text-pmuted shrink-0">{title}</span>
         </div>
       </header>
 

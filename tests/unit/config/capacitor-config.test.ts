@@ -26,4 +26,12 @@ describe('capacitor.config — APK start path', () => {
   it('https androidScheme (WebView origin https://localhost — CORS allowlist bilan mos)', () => {
     expect(config.server?.androidScheme).toBe('https')
   })
+
+  it('StatusBar.overlaysWebView = true (0-kadrda edge-to-edge, kirishda tepa sakrashi yo\'q)', () => {
+    expect(config.plugins?.StatusBar?.overlaysWebView).toBe(true)
+  })
+
+  it('SystemBars.insetsHandling = disable (Capacitor 8 dastlabki qora tepa/pastki paddingni o\'chiradi)', () => {
+    expect(config.plugins?.SystemBars?.insetsHandling).toBe('disable')
+  })
 })

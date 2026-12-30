@@ -43,6 +43,23 @@ const config: CapacitorConfig = {
     appStartPath: '/app.html',
     allowNavigation: navigableHosts,
   },
+  plugins: {
+    // 0-kadrdayoq edge-to-edge overlay: StatusBar plugin default'da false qo'yib
+    // ekranni pastga tushirar, keyin JS overlay:true qilganda tepaga sakratardi.
+    StatusBar: {
+      overlaysWebView: true,
+    },
+    // Capacitor 8 SystemBars default'da onDOMReady() gacha WebView otasiga qora
+    // tepa/pastki padding qo'yib splash'ni kesardi — MainActivity edge-to-edge boshqaradi.
+    SystemBars: {
+      insetsHandling: 'disable',
+    },
+    // Native splash WebView ko'k to'rni chizib bo'lguncha turadi (0.8s qora kadr yo'q);
+    // applyNativeChrome() darhol hideSplashScreen() chaqiradi.
+    SplashScreen: {
+      launchAutoHide: false,
+    },
+  },
 }
 
 export default config

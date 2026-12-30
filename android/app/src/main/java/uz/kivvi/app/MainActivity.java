@@ -8,7 +8,12 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.Rational;
+import android.view.View;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.PluginHandle;
 import com.google.android.gms.tasks.Task;
@@ -43,14 +48,28 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PlayBillingPlugin.class);
         registerPlugin(BrilliantOnboardPlugin.class);
         super.onCreate(savedInstanceState);
-        // Status bar ortida Android'ning xira chizig'i/scrim'i chiqmasligi uchun to'liq shaffof
+        // 0-kadrdayoq to'liq edge-to-edge va shaffof tizim barlari — splashda qora tepa/pastki
+        // chekka va kirishda sakrash bo'lmasligi uchun (IME klaviatura paddingi saqlanadi).
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             getWindow().setStatusBarContrastEnforced(false);
+            getWindow().setNavigationBarContrastEnforced(false);
         }
         if (bridge != null && bridge.getWebView() != null) {
             bridge.getWebView().setVerticalScrollBarEnabled(false);
             bridge.getWebView().setHorizontalScrollBarEnabled(false);
+            if (bridge.getWebView().getParent() instanceof View) {
+                View parentView = (View) bridge.getWebView().getParent();
+                parentView.setPadding(0, 0, 0, 0);
+                ViewCompat.setOnApplyWindowInsetsListener(parentView, (v, insets) -> {
+                    boolean imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime());
+                    Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+                    v.setPadding(0, 0, 0, imeVisible ? ime.bottom : 0);
+                    return insets;
+                });
+            }
         }
         initPlayInAppUpdate();
     }

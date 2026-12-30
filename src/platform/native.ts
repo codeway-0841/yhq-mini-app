@@ -98,8 +98,17 @@ export async function requestNativeCameraPermission(): Promise<NativeCameraPermi
 export function applyNativeChrome(): void {
   if (!isNativeApp()) return
   document.body.dataset.platform = 'native'
+  const resolvedTheme = document.body.dataset.theme || document.documentElement.dataset.theme
+  if (resolvedTheme) document.body.dataset.theme = resolvedTheme
   StatusBar.setOverlaysWebView({ overlay: true }).catch(() => {})
-  syncStatusBarStyle(document.body.dataset.theme !== 'light')
+  syncStatusBarStyle(resolvedTheme !== 'light')
+  // WebView ichidagi ko'k animatsiyali splash allaqachon chizilgan — native qora
+  // splash'ni darhol yashiramiz (ikki marta splash ko'rinmasligi uchun).
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => hideSplashScreen())
+  } else {
+    hideSplashScreen()
+  }
 }
 
 /** Status bar icon rangini app temasiga sinxronlaydi (dark tema → oq iconlar). */

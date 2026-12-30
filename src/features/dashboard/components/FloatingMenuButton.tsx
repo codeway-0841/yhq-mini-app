@@ -40,7 +40,7 @@ export default function FloatingMenuButton({
       aria-expanded={open}
       onClick={onClick}
       onPointerDown={handlePointerDown}
-      className={`floating-menu-btn pointer-events-auto grid size-14 place-items-center rounded-[18px] bg-white/90 dark:bg-[#181E26]/90 text-slate-800 dark:text-white border border-black/[0.08] dark:border-white/[0.08] shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-[18px] transition-all duration-200 ease-out motion-safe:active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary focus-visible:ring-offset-2 focus-visible:ring-offset-pcanvas ${
+      className={`floating-menu-btn pointer-events-auto grid size-14 place-items-center rounded-[18px] bg-pcard text-pfg shadow-lg transition-all duration-200 ease-out motion-safe:active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary focus-visible:ring-offset-2 focus-visible:ring-offset-pcanvas ${
         hidden
           ? 'translate-y-5 opacity-0 pointer-events-none'
           : 'translate-y-0 opacity-100 pointer-events-auto'
