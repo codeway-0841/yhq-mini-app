@@ -4,7 +4,8 @@ import { ArrowRight, BookOpen, Crown, Lock, PlayCircle } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
 import { useAppStore } from '../../shared/store/useAppStore'
-import { api, type CourseSummaryItem, type MyCoursesResponse } from '../../shared/api'
+import { type CourseSummaryItem, type MyCoursesResponse } from '../../shared/api'
+import { fetchCoursesCatalog, peekCoursesCatalog } from '../../shared/lib/dashboard-cache'
 import { track } from '../../shared/lib/analytics'
 import { SUBJECT_BASES } from '../../../shared/subjects'
 import { goBack } from '../../shared/lib/navigation'
@@ -22,9 +23,10 @@ export default function CoursesCatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const subject = searchParams.get('subject') ?? ''
   const onlyMine = searchParams.get('mine') === '1'
-  const [courses, setCourses] = useState<CourseSummaryItem[]>([])
-  const [myData, setMyData] = useState<MyCoursesResponse | null>(null)
-  const [loading, setLoading] = useState(true)
+  const initialSnap = peekCoursesCatalog(subject)
+  const [courses, setCourses] = useState<CourseSummaryItem[]>(() => initialSnap?.courses ?? [])
+  const [myData, setMyData] = useState<MyCoursesResponse | null>(() => initialSnap?.myData ?? null)
+  const [loading, setLoading] = useState(() => initialSnap === null)
   const [error, setError] = useState<string | null>(null)
 
   const setFilters = useCallback(
@@ -50,19 +52,25 @@ export default function CoursesCatalogPage() {
 
   const load = useCallback(async () => {
     const reqId = ++reqIdRef.current
-    setLoading(true)
+    const cached = peekCoursesCatalog(subject)
+    if (cached) {
+      setCourses(cached.courses)
+      setMyData(cached.myData)
+      setLoading(false)
+    } else {
+      setLoading(true)
+    }
     setError(null)
     try {
-      const [list, mine] = await Promise.all([
-        api.getCourses(subject || undefined),
-        api.getMyCourses().catch(() => null),
-      ])
+      const snap = await fetchCoursesCatalog(subject)
       if (reqId !== reqIdRef.current) return
-      setCourses(list)
-      setMyData(mine)
+      setCourses(snap.courses)
+      setMyData(snap.myData)
     } catch {
       if (reqId !== reqIdRef.current) return
-      setError(ru ? 'Не удалось загрузить курсы' : 'Kurslarni yuklashda xatolik yuz berdi')
+      if (!cached) {
+        setError(ru ? 'Не удалось загрузить курсы' : 'Kurslarni yuklashda xatolik yuz berdi')
+      }
     } finally {
       if (reqId === reqIdRef.current) setLoading(false)
     }

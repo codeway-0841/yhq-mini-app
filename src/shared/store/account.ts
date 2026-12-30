@@ -19,6 +19,7 @@ import { useServerTestSessionStore } from './useServerTestSessionStore'
 import { emitAccountReset }    from '../lib/account-events'
 import { invalidateLeaderboardCache } from '../lib/leaderboard-cache'
 import { invalidateAchievementsCache } from '../lib/achievements-cache'
+import { invalidateDashboardCaches } from '../lib/dashboard-cache'
 import { useAchievementCelebrationStore } from './useAchievementCelebrationStore'
 
 /**
@@ -84,6 +85,7 @@ export function resetAccountState(): void {
   useServerTestSessionStore.getState().clear()
   invalidateLeaderboardCache() // isYou bayroqlari yangi account'niki bo'lsin
   invalidateAchievementsCache()
+  invalidateDashboardCaches()
   useAchievementCelebrationStore.getState().resetAccount()
   // P1-6: in-memory user-scoped store'lar (masalan math-board sessiyasi) —
   // localStorage tozalash yetmaydi, feature'lar shu event'ga obuna.

@@ -8,10 +8,13 @@ import { config } from '../../../shared/config'
 import { useDailyStore, todayStr } from '../../../shared/store/useDailyStore'
 import { type useT } from '../../../shared/i18n'
 import {
-  api,
   type LearningSummary,
   type LearningSummaryAggregate,
 } from '../../../shared/api'
+import {
+  fetchLearningSummary,
+  peekLearningSummary,
+} from '../../../shared/lib/dashboard-cache'
 
 /** Faqat joriy fan banki yoki shu fanning oxirgi ma’lum soni. */
 export function useDashboardQuestionCount(subjectId: string): number {
@@ -52,16 +55,20 @@ export function useLearningSummary(input: {
         : 0,
     }
   }, [subjectId, totalQuestions, answered, unresolvedMistakes])
-  const [remote, setRemote] = useState<LearningSummaryAggregate | null>(null)
+  const [remote, setRemote] = useState<LearningSummaryAggregate | null>(
+    () => peekLearningSummary(subjectId),
+  )
 
   useEffect(() => {
+    const cached = peekLearningSummary(subjectId)
+    if (cached && cached.subjectId === subjectId) setRemote(cached)
     if (!userId || userId === '0') return
     let cancelled = false
-    api.getLearningSummary(subjectId)
+    fetchLearningSummary(subjectId)
       .then((summary) => {
         if (!cancelled && summary.subjectId === subjectId) setRemote(summary)
       })
-      .catch(() => { /* offline: local fallback yuqorida qoladi */ })
+      .catch(() => { /* offline: local/cached fallback yuqorida qoladi */ })
     return () => { cancelled = true }
   }, [userId, subjectId])
 

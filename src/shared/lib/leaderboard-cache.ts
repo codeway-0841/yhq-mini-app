@@ -26,9 +26,18 @@ const previewCache = createTtlCache<LeaderboardPreviewEntry[]>(60_000, {
   persistKey: 'lb-preview',
   maxAgeMs:   24 * 3600_000,
 })
-const dailyCache   = createTtlCache<LeaderboardEntry[]>(60_000)
-const weeklyCache  = createTtlCache<LeagueWeekly>(60_000)
-const monthlyCache = createTtlCache<LeaderboardEntry[]>(60_000)
+const dailyCache   = createTtlCache<LeaderboardEntry[]>(60_000, {
+  persistKey: 'lb-daily',
+  maxAgeMs:   24 * 3600_000,
+})
+const weeklyCache  = createTtlCache<LeagueWeekly>(60_000, {
+  persistKey: 'lb-weekly',
+  maxAgeMs:   7 * 24 * 3600_000,
+})
+const monthlyCache = createTtlCache<LeaderboardEntry[]>(60_000, {
+  persistKey: 'lb-monthly',
+  maxAgeMs:   7 * 24 * 3600_000,
+})
 const seasonsCache = createTtlCache<TournamentSeason[]>(5 * 60_000)
 
 const mapPreview = (r: LeaderboardEntry[]): LeaderboardPreviewEntry[] =>

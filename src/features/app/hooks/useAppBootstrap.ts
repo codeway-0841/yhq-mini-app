@@ -6,7 +6,8 @@ import { ensureAccountOwner, resetAccountToLoggedOut } from '../../../shared/sto
 import { api } from '../../../shared/api'
 import { flushOutbox } from '../../../shared/lib/outbox'
 import { prefetchLeaderboardPreview } from '../../../shared/lib/leaderboard-cache'
-import { prefetchDashboardCards } from '../../../shared/lib/dashboard-cache'
+import { prefetchWarmBoot } from '../../../shared/lib/dashboard-cache'
+import { todayStr, useDailyStore } from '../../../shared/store/useDailyStore'
 import { track } from '../../../shared/lib/analytics'
 import {
   getSessionToken,
@@ -139,8 +140,12 @@ export function useAppBootstrap(): AppBootstrapState {
       // Warm start FAQAT ayni Telegram akkauntining cache'i bo'lsa xavfsiz.
       // Account mismatch'da PII, progress va adaptive state atomik tozalanadi.
       const isOwner = ensureAccountOwner(verifiedId)
-      if (isOwner && useAppStore.getState().user?.id) {
+      const cachedState = useAppStore.getState()
+      const currentSubjectId = useSubjectStore.getState().subjectId
+      if (isOwner && cachedState.user?.id) {
         useAppStore.setState({ initialized: true })
+        prefetchWarmBoot(cachedState.user.id, currentSubjectId, todayStr(), cachedState.league)
+        void useDailyStore.getState().sync(cachedState.user.id, todayStr(), currentSubjectId)
       }
 
       // Referal: ?ref=<id> query (bot tugmasidan) YOKI start_param (startapp link).
@@ -162,7 +167,9 @@ export function useAppBootstrap(): AppBootstrapState {
             void loadQuestions(data.settings.language).catch(() => {})
             void flushOutbox(verifiedId)
             prefetchLeaderboardPreview(data.user.id)
-            prefetchDashboardCards()
+            const activeSubj = useSubjectStore.getState().subjectId
+            prefetchWarmBoot(data.user.id, activeSubj, todayStr(), data.progress.league)
+            void useDailyStore.getState().sync(data.user.id, todayStr(), activeSubj)
           } finally {
             useAppStore.setState({ initialized: true })
           }
@@ -186,8 +193,12 @@ export function useAppBootstrap(): AppBootstrapState {
         useAppStore.setState({ initialized: true })
       } else {
         // Optimistik warm start: token + cache birga yoziladi (localStorage)
-        if (useAppStore.getState().user?.id) {
+        const cachedState = useAppStore.getState()
+        const currentSubjectId = useSubjectStore.getState().subjectId
+        if (cachedState.user?.id) {
           useAppStore.setState({ initialized: true })
+          prefetchWarmBoot(cachedState.user.id, currentSubjectId, todayStr(), cachedState.league)
+          void useDailyStore.getState().sync(cachedState.user.id, todayStr(), currentSubjectId)
         }
         api.getAuthMe()
           .then(async (data) => {
@@ -197,7 +208,9 @@ export function useAppBootstrap(): AppBootstrapState {
               void loadQuestions(data.settings.language).catch(() => {})
               void flushOutbox(data.user.id)
               prefetchLeaderboardPreview(data.user.id)
-              prefetchDashboardCards()
+              const activeSubj = useSubjectStore.getState().subjectId
+              prefetchWarmBoot(data.user.id, activeSubj, todayStr(), data.progress.league)
+              void useDailyStore.getState().sync(data.user.id, todayStr(), activeSubj)
             } finally {
               useAppStore.setState({ initialized: true })
             }

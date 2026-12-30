@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CheckCircle2, ChevronRight, Crown, Lock, PlayCircle } from 'lucide-react'
-import { api, type CourseSummaryItem, type MyCoursesResponse } from '../../../shared/api'
+import { type CourseSummaryItem, type MyCoursesResponse } from '../../../shared/api'
+import { fetchCoursesPreview, peekCoursesPreview } from '../../../shared/lib/dashboard-cache'
 
 interface Props {
   subjectId: string
@@ -12,30 +13,34 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
   const navigate = useNavigate()
   const ru = lang === 'ru'
   const reqIdRef = useRef(0)
-  const [courses, setCourses] = useState<CourseSummaryItem[]>([])
-  const [myData, setMyData] = useState<MyCoursesResponse | null>(null)
-  const [loaded, setLoaded] = useState(false)
+  const initialSnap = peekCoursesPreview(subjectId)
+  const [courses, setCourses] = useState<CourseSummaryItem[]>(() => initialSnap?.courses ?? [])
+  const [myData, setMyData] = useState<MyCoursesResponse | null>(() => initialSnap?.myData ?? null)
+  const [loaded, setLoaded] = useState<boolean>(() => initialSnap !== null)
 
   useEffect(() => {
     const reqId = ++reqIdRef.current
-    setLoaded(false)
-    void (async () => {
-      try {
-        const [subjectList, mine] = await Promise.all([
-          api.getCourses(subjectId),
-          api.getMyCourses().catch(() => null),
-        ])
-        const list = subjectList.length > 0 ? subjectList : await api.getCourses()
+    const cached = peekCoursesPreview(subjectId)
+    if (cached) {
+      setCourses(cached.courses)
+      setMyData(cached.myData)
+      setLoaded(true)
+    } else {
+      setLoaded(false)
+    }
+    void fetchCoursesPreview(subjectId)
+      .then((snap) => {
         if (reqId !== reqIdRef.current) return
-        setCourses(list.slice(0, 4))
-        setMyData(mine)
-      } catch {
+        setCourses(snap.courses)
+        setMyData(snap.myData)
+      })
+      .catch(() => {
         if (reqId !== reqIdRef.current) return
-        setCourses([])
-      } finally {
+        if (!cached) setCourses([])
+      })
+      .finally(() => {
         if (reqId === reqIdRef.current) setLoaded(true)
-      }
-    })()
+      })
   }, [subjectId])
 
   const ownedIds = useMemo(
@@ -45,10 +50,24 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
   const hasPro = Boolean(myData?.hasPro)
 
   if (!loaded) {
+    // 1:1 karta balandligidagi skeleton — ma'lumot kelganda pastdagi kontent qimirlamaydi (0 CLS)
     return (
       <section className="px-4 pt-3 pb-2" aria-hidden="true">
-        <div className="mb-2.5 h-4 w-28 animate-pulse rounded bg-psurface" />
-        <div className="h-20 w-full animate-pulse rounded-2xl bg-psurface" />
+        <div className="mb-2.5 flex items-center justify-between">
+          <div className="h-4 w-24 animate-pulse rounded bg-psurface" />
+          <div className="h-3.5 w-20 animate-pulse rounded bg-psurface" />
+        </div>
+        <div className="no-scrollbar flex gap-3 overflow-hidden pb-1">
+          {[0, 1].map((k) => (
+            <div key={k} className="w-56 shrink-0 overflow-hidden rounded-2xl bg-pcard">
+              <div className="aspect-video w-full animate-pulse bg-psurface" />
+              <div className="space-y-2 p-3">
+                <div className="h-3.5 w-4/5 animate-pulse rounded bg-psurface" />
+                <div className="h-3 w-1/2 animate-pulse rounded bg-psurface" />
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
     )
   }
@@ -102,15 +121,17 @@ export function DashboardCoursesSection({ subjectId, lang }: Props) {
                 className="flex w-56 shrink-0 flex-col overflow-hidden rounded-2xl bg-pcard text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
               >
                 {c.coverUrl ? (
-                  <img
-                    src={c.coverUrl}
-                    alt={title}
-                    width={448}
-                    height={252}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-video w-full object-cover"
-                  />
+                  <div className="aspect-video w-full overflow-hidden bg-psurface">
+                    <img
+                      src={c.coverUrl}
+                      alt={title}
+                      width={448}
+                      height={252}
+                      loading="eager"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
+                  </div>
                 ) : (
                   <div className="flex aspect-video w-full items-center justify-center bg-psurface">
                     <PlayCircle size={32} className="text-pprimary opacity-80" />

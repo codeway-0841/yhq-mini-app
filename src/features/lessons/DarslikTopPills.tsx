@@ -6,10 +6,11 @@ import { BrilliantStreakIcon } from '../../shared/components/BrilliantStreakIcon
 import ModalShell from '../../shared/components/ModalShell'
 import { Button } from '../../shared/components/ui/button'
 import { haptics } from '../../platform/haptics'
-import { api, type DailyHistory, type DailyHistoryRow, type LeagueWeekly } from '../../shared/api'
+import { type DailyHistory, type DailyHistoryRow, type LeagueWeekly } from '../../shared/api'
 import { useT } from '../../shared/i18n'
 import { cn } from '../../shared/lib/cn'
 import { leaderboardPageCaches } from '../../shared/lib/leaderboard-cache'
+import { fetchGlobalDailyHistory, peekGlobalDailyHistory } from '../../shared/lib/dashboard-cache'
 import { playSound } from '../../shared/lib/sounds'
 import { useAppStore } from '../../shared/store/useAppStore'
 import {
@@ -333,7 +334,7 @@ export const DarslikTopPills = memo(function DarslikTopPills({
   )
 
   const [weekly, setWeekly] = useState<LeagueWeekly | null>(() => leaderboardPageCaches.weekly.peek())
-  const [globalHistory, setGlobalHistory] = useState<DailyHistory | undefined>(undefined)
+  const [globalHistory, setGlobalHistory] = useState<DailyHistory | undefined>(() => peekGlobalDailyHistory(user?.id) ?? undefined)
   const [sheet, setSheet] = useState<'keys' | 'league' | 'streak' | null>(null)
   const keyCount = isPremium ? Math.max(1, completedCount) : 1
   const currentHistory = globalHistory
@@ -343,7 +344,7 @@ export const DarslikTopPills = memo(function DarslikTopPills({
     let alive = true
     const currentDate = todayStr()
     useDailyStore.getState().sync(user.id, currentDate, subjectId)
-    api.getDailyHistory(user.id, currentDate, subjectId, { global: true })
+    fetchGlobalDailyHistory(user.id, currentDate, subjectId, { reuseIfFresh: sheet !== 'streak' })
       .then((hist) => {
         if (!alive) return
         setGlobalHistory(hist)

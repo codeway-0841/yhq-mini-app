@@ -15,7 +15,8 @@ import { Zap, Trophy, CalendarCheck2, BatteryCharging, ChevronLeft, ChevronRight
 import { BrilliantStreakIcon } from '../../shared/components/BrilliantStreakIcon'
 import { goBack } from '../../shared/lib/navigation'
 import { PageHeader } from '../../shared/components/ui/page-header'
-import { api, type DailyHistory } from '../../shared/api'
+import { type DailyHistory } from '../../shared/api'
+import { fetchGlobalDailyHistory, peekGlobalDailyHistory } from '../../shared/lib/dashboard-cache'
 import { selectDailyCharges, selectDailyStreak, useDailyStore, todayStr } from '../../shared/store/useDailyStore'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
@@ -51,7 +52,7 @@ export default function StreakPage() {
   const previewParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('preview') : null
   const isPreviewMode = import.meta.env.DEV || previewParam !== null
   const today     = todayStr()
-  const [history, setHistory]     = useState<DailyHistory | null>(null)
+  const [history, setHistory]     = useState<DailyHistory | null>(() => peekGlobalDailyHistory(userId))
   const [month, setMonth]         = useState(() => today.slice(0, 7))          // 'YYYY-MM'
   const [selected, setSelected]   = useState(today)                            // 'YYYY-MM-DD'
   const [showInfo, setShowInfo]   = useState(false)
@@ -84,9 +85,13 @@ export default function StreakPage() {
   const subjectId = subject.id
   useEffect(() => {
     if (!userId || userId === '0') return
-    api.getDailyHistory(userId, today, subjectId, { global: true })
-      .then(setHistory)
+    const cached = peekGlobalDailyHistory(userId)
+    if (cached) setHistory(cached)
+    let alive = true
+    fetchGlobalDailyHistory(userId, today, subjectId)
+      .then((h) => { if (alive) setHistory(h) })
       .catch(() => { /* offline — jim */ })
+    return () => { alive = false }
   }, [userId, today, subjectId])
 
   /** date → {answered, correct, fixed} xarita */

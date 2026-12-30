@@ -18,6 +18,8 @@ import { selectDailyStreak, todayStr, useDailyStore } from '../../shared/store/u
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
 import { useQuestionsStore } from '../../shared/store/useQuestionsStore'
 import { api, avatarSrcFor, type AchievementStats } from '../../shared/api'
+import { fetchAchievements, getAchievementsCache } from '../../shared/lib/achievements-cache'
+import { fetchDailyBestStreak, peekDailyBestStreak } from '../../shared/lib/dashboard-cache'
 import { useT } from '../../shared/i18n'
 import { flushOutbox, getOutboxCount, onOutboxChange } from '../../shared/lib/outbox'
 import { openTelegramLink, shareUrl, promptAddToHomeScreen } from '../../platform/telegram'
@@ -76,19 +78,30 @@ export default function Profil() {
   const cachedDailyStreak = useDailyStore((s) => selectDailyStreak(s, subjectId))
   const tt = useT(settings.language)
 
-  // ── Yutuqlar (Achievements & Stats) ──────────────────────────────────
-  const [achStats, setAchStats] = useState<AchievementStats | null>(null)
-  const [dailyBestStreak, setDailyBestStreak] = useState(0)
+  // ── Yutuqlar (Achievements & Stats) — SWR keshdan 0ms da ochiladi ─────
+  const [achStats, setAchStats] = useState<AchievementStats | null>(
+    () => (user?.id && user.id !== '0' ? getAchievementsCache(user.id).peek() : null),
+  )
+  const [dailyBestStreak, setDailyBestStreak] = useState<number>(
+    () => peekDailyBestStreak(user?.id),
+  )
   const [showAchievementsModal, setShowAchievementsModal] = useState(false)
   const [achievementsInitialTab, setAchievementsInitialTab] = useState<TabKey>('all')
 
   useEffect(() => {
     const uid = user?.id
     if (!uid || uid === '0') return
-    api.getAchievements(uid).then((d) => setAchStats(d.stats)).catch(() => {})
-    api.getDailyHistory(uid, todayStr(), subjectId, { global: true })
-      .then((d) => setDailyBestStreak(Math.max(d.bestStreak, d.dailyStreak)))
+    const cachedAch = getAchievementsCache(uid).peek()
+    if (cachedAch) setAchStats(cachedAch)
+    const cachedBest = peekDailyBestStreak(uid)
+    if (cachedBest > 0) setDailyBestStreak(cachedBest)
+
+    let alive = true
+    fetchAchievements(uid).then((stats) => { if (alive) setAchStats(stats) }).catch(() => {})
+    fetchDailyBestStreak(uid, todayStr(), subjectId)
+      .then((best) => { if (alive) setDailyBestStreak(best) })
       .catch(() => {})
+    return () => { alive = false }
   }, [user?.id, settings.language, subjectId])
 
   const maxStreak = Math.max(achStats?.bestStreak ?? 0, dailyBestStreak, cachedDailyStreak)

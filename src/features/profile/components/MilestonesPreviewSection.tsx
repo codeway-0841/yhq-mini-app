@@ -67,8 +67,10 @@ function MilestonePreviewItem({
             <img
               src={badgeUrl}
               alt={tt(a.titleKey)}
+              width={48}
+              height={48}
               className="size-12 object-contain select-none pointer-events-none transition-transform duration-200 group-hover:scale-105"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
           ) : null}

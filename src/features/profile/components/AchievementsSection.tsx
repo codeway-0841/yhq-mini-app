@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ChevronRight, Trophy } from 'lucide-react'
-import { api, type AchievementStats } from '../../../shared/api'
+import { type AchievementStats } from '../../../shared/api'
+import { fetchAchievements, getAchievementsCache } from '../../../shared/lib/achievements-cache'
 import { ACHIEVEMENTS, isUnlocked } from '../../../shared/config/achievements'
 import { type Lang, type useT } from '../../../shared/i18n'
 import AchievementsScreen from './AchievementsScreen'
@@ -13,12 +14,18 @@ export function AchievementsItem({ lang, tt, userId }: {
   tt: ReturnType<typeof useT>
   userId?: string
 }) {
-  const [stats, setStats] = useState<AchievementStats | null>(null)
+  const [stats, setStats] = useState<AchievementStats | null>(
+    () => (userId && userId !== '0' ? getAchievementsCache(userId).peek() : null),
+  )
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     if (!userId || userId === '0') return
-    api.getAchievements(userId).then((d) => setStats(d.stats)).catch(() => {})
+    const cached = getAchievementsCache(userId).peek()
+    if (cached) setStats(cached)
+    let alive = true
+    fetchAchievements(userId).then((s) => { if (alive) setStats(s) }).catch(() => {})
+    return () => { alive = false }
   }, [userId, lang])
 
   if (!stats) return null

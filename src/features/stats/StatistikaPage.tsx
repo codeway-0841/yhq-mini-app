@@ -9,6 +9,7 @@ import { goBack } from '../../shared/lib/navigation'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Flame, Star, Target, TrendingUp, HeartCrack } from 'lucide-react'
 import { api, type DailyHistoryRow } from '../../shared/api'
+import { fetchSubjectDailyHistory, peekSubjectDailyHistory } from '../../shared/lib/dashboard-cache'
 import { config } from '../../shared/config'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
@@ -23,6 +24,14 @@ function dateAgo(n: number): string {
   const d = new Date()
   d.setDate(d.getDate() - n)
   return d.toLocaleDateString('sv-SE')
+}
+
+function buildWeekRows(rows: DailyHistoryRow[] | undefined, subjectId: string): DailyHistoryRow[] {
+  const byDate = new Map((rows ?? []).map((r) => [r.date, r]))
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = dateAgo(6 - i)
+    return byDate.get(d) ?? { date: d, subjectId, answered: 0, correct: 0, fixed: 0 }
+  })
 }
 
 export default function StatistikaPage() {
@@ -42,18 +51,21 @@ export default function StatistikaPage() {
   const xp      = useAppStore((s) => s.xp)
   const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0
 
-  const [week, setWeek] = useState<DailyHistoryRow[]>([])
+  const [week, setWeek] = useState<DailyHistoryRow[]>(() => {
+    const cached = peekSubjectDailyHistory(userId, subject.id)
+    return cached ? buildWeekRows(cached.rows, subject.id) : []
+  })
   useEffect(() => {
     if (!userId || userId === '0') return
-    api.getDailyHistory(userId, todayStr(), subject.id)
+    const cached = peekSubjectDailyHistory(userId, subject.id)
+    if (cached) setWeek(buildWeekRows(cached.rows, subject.id))
+    let alive = true
+    fetchSubjectDailyHistory(userId, todayStr(), subject.id)
       .then((h) => {
-        const byDate = new Map(h.rows.map((r) => [r.date, r]))
-        setWeek(Array.from({ length: 7 }, (_, i) => {
-          const d = dateAgo(6 - i)
-          return byDate.get(d) ?? { date: d, subjectId: subject.id, answered: 0, correct: 0, fixed: 0 }
-        }))
+        if (alive) setWeek(buildWeekRows(h.rows, subject.id))
       })
       .catch(() => {})
+    return () => { alive = false }
   }, [userId, subject.id])
 
   const maxAnswered = Math.max(1, ...week.map((r) => r.answered))
