@@ -4,6 +4,7 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import { haptics } from '../../../platform/haptics'
+import { requestNotificationPermission, scheduleDailyStreakReminder } from '../../../platform/native'
 import { goBack } from '../../../shared/lib/navigation'
 import { addPageScrollListener, getPageScroller, pageScrollY, scrollPageToTop } from '../../../shared/lib/page-scroll'
 import { track } from '../../../shared/lib/analytics'
@@ -36,6 +37,19 @@ const NODE_ART = {
   check: '/darslik-map/node-check.svg',
   completed: '/darslik-map/node-completed.svg',
   active: '/darslik-map/node-active-base.png',
+}
+
+const NOTIF_BANNER_DISMISSED_KEY = 'kivvi-notif-banner-dismissed'
+
+function shouldShowMapNotifBanner(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    if (localStorage.getItem(NOTIF_BANNER_DISMISSED_KEY) === '1') return false
+  } catch { /* ignore */ }
+  if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    return false
+  }
+  return true
 }
 
 const keyOf = (blockId: number, idx: number) => `${blockId}:${idx}`
@@ -114,6 +128,24 @@ export function BrilliantCourseMap({
   )
   const [scrolled, setScrolled] = useState(false)
   const [jumpDir, setJumpDir] = useState<'up' | 'down' | null>(null)
+  const [showNotifBanner, setShowNotifBanner] = useState(shouldShowMapNotifBanner)
+  const [notifBusy, setNotifBusy] = useState(false)
+
+  const handleAllowNotifications = useCallback(async () => {
+    if (notifBusy) return
+    haptics.impact('light')
+    setNotifBusy(true)
+    try {
+      const granted = await requestNotificationPermission()
+      if (granted) {
+        await scheduleDailyStreakReminder(lang)
+      }
+    } catch { /* ignore */ } finally {
+      try { localStorage.setItem(NOTIF_BANNER_DISMISSED_KEY, '1') } catch { /* ignore */ }
+      setShowNotifBanner(false)
+      setNotifBusy(false)
+    }
+  }, [notifBusy, lang])
 
   const rootRef = useRef<HTMLDivElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -226,7 +258,7 @@ export function BrilliantCourseMap({
   /* Panel balandligi (sticky karta uchun), markazi va pastki karta balandligi (sakrash tugmasi uchun). */
   useEffect(() => {
     const root = rootRef.current
-    const header = root?.querySelector<HTMLElement>('.cmap-bar')
+    const header = root?.querySelector<HTMLElement>('.cmap-top-sticky') ?? root?.querySelector<HTMLElement>('.cmap-bar')
     if (!root || !header) return
     const sheet = sheetRef.current
     const measure = () => {
@@ -253,7 +285,7 @@ export function BrilliantCourseMap({
       window.removeEventListener('resize', measure)
       observer.disconnect()
     }
-  }, [blocks.length, activeSections.length, activeTitle, activeDone, hasPractice])
+  }, [blocks.length, activeSections.length, activeTitle, activeDone, hasPractice, showNotifBanner])
 
   /* Scroll — karta ekran tubidagi eng yaqin mavzuga ergashadi va joriy tugun ko'rinmasa sakrash tugmasini ko'rsatadi. */
   useEffect(() => {
@@ -302,7 +334,8 @@ export function BrilliantCourseMap({
       ))
     }
     const onScroll = () => {
-      setScrolled(pageScrollY() > 80)
+      const nextScrolled = pageScrollY() > 80
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled))
       if (!frame) frame = window.requestAnimationFrame(measure)
     }
     measure()
@@ -557,6 +590,32 @@ export function BrilliantCourseMap({
         }
       }}
     >
+      <div className="cmap-top-sticky" data-has-notif={showNotifBanner ? 'true' : 'false'}>
+        {showNotifBanner && (
+          <div className="cmap-notif-banner" role="region" aria-label={isRu ? 'Уведомления' : 'Bildirishnomalar'}>
+            <img
+              src="/darslik-map/notif-phone.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="cmap-notif-icon"
+            />
+            <p className="cmap-notif-text">
+              {isRu
+                ? 'Достигайте целей быстрее с напоминаниями'
+                : 'Eslatmalar bilan maqsadga tezroq yeting'}
+            </p>
+            <button
+              type="button"
+              className="cmap-notif-btn"
+              disabled={notifBusy}
+              onClick={() => void handleAllowNotifications()}
+            >
+              {isRu ? 'Разрешить' : 'Ruxsat'}
+            </button>
+          </div>
+        )}
+
       <header className="cmap-bar">
         <div className="cmap-bar-left">
           <button
@@ -603,6 +662,7 @@ export function BrilliantCourseMap({
           />
         </button>
       </header>
+      </div>
 
       <div className="cmap-layout mx-auto w-full">
         <section className="cmap-hero">
@@ -637,7 +697,7 @@ export function BrilliantCourseMap({
             const locked = lockedFor(block.id)
             const blockTheme = getBrilliantTheme(((block.id - 1) % 8) + 1)
             const blockNodeColor = resolveBrilliantRiveColor(blockTheme.accent)
-            const highlightBlockId = !picked && initialBlockId
+            const highlightBlockId = !picked && !focus && initialBlockId
               ? initialBlockId
               : activeLocked
                 ? currentBlock.id
@@ -680,11 +740,16 @@ export function BrilliantCourseMap({
                     {sections.map((section, idx) => {
                       const key = keyOf(block.id, idx)
                       const isSelected = active.blockId === block.id && active.idx === idx
+                      const isPickedNode = picked?.blockId === block.id && picked?.idx === idx
                       const isCurrent = currentBlock.id === block.id && currentIdx === idx
                       const isFocus = isSelected && !isCurrent
                       const isDone = done.includes(idx)
                       const isLocked = locked.includes(idx)
                       const art = isCurrent ? NODE_ART.active : isDone ? NODE_ART.completed : NODE_ART.puck
+                      // Scroll vaqtida WebGL2 Rive context yaratib-yo'q qilmaslik (60fps silliqlik):
+                      // Rive faqat joriy Koji tuguni yoki aniq bosilgan (picked) tugunda ulanadi;
+                      // scroll-focus holatida nol-kechikishli GPU CSS halqasi yonadi.
+                      const mountRive = isCurrent || isPickedNode
                       return (
                         <li key={key} className="cmap-row" style={{ '--off': WAVE_OFFSETS[idx % WAVE_OFFSETS.length] } as CSSProperties}>
                           <button
@@ -699,7 +764,8 @@ export function BrilliantCourseMap({
                             onClick={() => pick(block.id, idx)}
                           >
                             <span className="cmap-node-art-wrap">
-                              {isCurrent || isFocus ? (
+                              {isFocus && !mountRive && <span className="cmap-focus-halo" aria-hidden="true" />}
+                              {mountRive ? (
                                 <CourseMapNodeArt
                                   key={mapResetEpoch}
                                   current={isCurrent}

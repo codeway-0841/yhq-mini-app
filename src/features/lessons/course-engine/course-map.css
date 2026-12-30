@@ -26,18 +26,18 @@
   --cmap-header: calc(52px + var(--safe-top, 0px));
 }
 
-/* ---------------- Dark rejim (Brilliant Math Fundamentals) ---------------- */
+/* ---------------- Dark rejim (Brilliant Math Fundamentals 1:1) ---------------- */
 [data-theme='dark'] .cmap,
 :root[data-theme='dark'] .cmap,
 body[data-theme='dark'] .cmap {
   --cmap-surface: #141414;
-  --cmap-card-bg: #1e1e1e;
+  --cmap-card-bg: #1c1c1e;
   --cmap-ink: #ffffff;
-  --cmap-muted: #82828a;
-  --cmap-edge: #4c4c4c;
-  --cmap-ring: #3b82f6;
-  --cmap-ring-idle: #334155;
-  --cmap-deep: #60a5fa;
+  --cmap-muted: #6c6c74;
+  --cmap-edge: #323238;
+  --cmap-ring: #3b62ff;
+  --cmap-ring-idle: #5c5c62;
+  --cmap-deep: #294bc6;
   color: var(--cmap-ink);
   background: var(--cmap-surface);
 }
@@ -46,13 +46,13 @@ body[data-theme='dark'] .cmap {
   :root:not([data-theme='light']) .cmap,
   body:not([data-theme='light']) .cmap {
     --cmap-surface: #141414;
-    --cmap-card-bg: #1e1e1e;
+    --cmap-card-bg: #1c1c1e;
     --cmap-ink: #ffffff;
-    --cmap-muted: #82828a;
-    --cmap-edge: #4c4c4c;
-    --cmap-ring: #3b82f6;
-    --cmap-ring-idle: #334155;
-    --cmap-deep: #60a5fa;
+    --cmap-muted: #6c6c74;
+    --cmap-edge: #323238;
+    --cmap-ring: #3b62ff;
+    --cmap-ring-idle: #5c5c62;
+    --cmap-deep: #294bc6;
     color: var(--cmap-ink);
     background: var(--cmap-surface);
   }
@@ -64,24 +64,81 @@ body[data-theme='dark'] .cmap {
   }
 }
 
-/* ---------------- yuqori panel (ilovadagidek, mobil) ---------------- */
+/* ---------------- yuqori sticky panel (notification banner + nav bar, Brilliant 1:1) ---------------- */
 
-.cmap-bar { display: none; }
+.cmap-top-sticky { display: none; }
 
 @media (max-width: 1023px) {
-  .cmap-bar {
+  .cmap-top-sticky {
     position: sticky;
     top: 0;
     z-index: 30;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: calc(52px + var(--safe-top, 0px));
+    flex-direction: column;
     margin: calc(-1 * var(--safe-top-body, 0px)) -1rem 0;
-    padding: var(--safe-top, 0px) 16px 0;
     background: var(--cmap-surface);
     touch-action: manipulation;
   }
+  .cmap-notif-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: calc(var(--safe-top, 0px) + 10px) 16px 12px;
+    background: #eef2ff;
+    color: #0b0b0f;
+  }
+  .cmap-notif-icon {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    object-fit: contain;
+  }
+  .cmap-notif-text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: -0.15px;
+  }
+  .cmap-notif-btn {
+    flex: none;
+    height: 36px;
+    padding: 0 18px;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #0b0b0f;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 2px 0 #c7d2fe;
+    cursor: pointer;
+    transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  }
+  .cmap-notif-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  .cmap-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 16px;
+    background: var(--cmap-surface);
+    touch-action: manipulation;
+  }
+  .cmap-top-sticky[data-has-notif='false'] .cmap-bar {
+    height: calc(52px + var(--safe-top, 0px));
+    padding-top: var(--safe-top, 0px);
+  }
+}
+
+.cmap-bar { display: none; }
+@media (max-width: 1023px) {
+  .cmap-bar { display: flex; }
 }
 
 .cmap-bar-left {
@@ -151,7 +208,7 @@ button.cmap-bar-pill:active {
 .cmap-bar-art {
   position: absolute;
   left: 50%;
-  top: calc(50% + var(--safe-top, 0px) / 2);
+  top: 50%;
   width: 44px;
   height: 44px;
   display: grid;
@@ -160,6 +217,9 @@ button.cmap-bar-pill:active {
   opacity: 1;
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.32, 1.16, 0.36, 1);
+}
+.cmap-top-sticky[data-has-notif='false'] .cmap-bar-art {
+  top: calc(50% + var(--safe-top, 0px) / 2);
 }
 
 .cmap-bar-art[data-visible='true'] { opacity: 1; transform: translate(-50%, -50%) scale(1); }
@@ -296,13 +356,13 @@ button.cmap-bar-pill:active {
 .cmap-glow {
   position: fixed;
   inset: auto 0 0;
-  height: 160px;
+  height: 210px;
   z-index: 9;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cmap-accent, #7491ff) 20%, transparent));
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cmap-accent, #3b62ff) 24%, transparent));
 }
 
-.cmap[data-scrolled='true'] .cmap-glow { height: 260px; }
+.cmap[data-scrolled='true'] .cmap-glow { height: 280px; }
 
 /* ---------------- level (blok) ---------------- */
 
@@ -398,6 +458,7 @@ button.cmap-bar-pill:active {
   position: relative;
   min-height: 134px;
   height: auto;
+  contain: layout style;
   --cmap-wave-space: min(110px, max(0px, calc(100% - 294px)));
   --cmap-effective-off: var(--off, 0px);
 }
@@ -441,11 +502,38 @@ button.cmap-bar-pill:active {
 
 .cmap-node-art {
   position: relative;
+  z-index: 1;
   width: var(--cmap-node-w);
   height: var(--cmap-node-h);
   display: block;
   object-fit: contain;
-  transition: filter 0.12s ease;
+  transition: filter 0.16s ease;
+}
+
+/* Scroll-focus GPU halqasi — Brilliant 1:1 pastki qismi qalin yorqin 3D ko'k yoy (`Velocity` 1:1) */
+.cmap-focus-halo {
+  position: absolute;
+  left: 50%;
+  top: 68.5%;
+  z-index: 0;
+  width: 118px;
+  height: 64px;
+  border-radius: 50%;
+  border-top: 1.5px solid color-mix(in srgb, var(--cmap-ring, #3b62ff) 22%, transparent);
+  border-left: 3.5px solid color-mix(in srgb, var(--cmap-ring, #3b62ff) 78%, transparent);
+  border-right: 3.5px solid color-mix(in srgb, var(--cmap-ring, #3b62ff) 78%, transparent);
+  border-bottom: 5px solid var(--cmap-ring, #3b62ff);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--cmap-ring, #3b62ff) 28%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: cmap-halo-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cmap-node.is-focus .cmap-node-art[src*='node-puck'] {
+  filter: brightness(1.08) contrast(1.18) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
+}
+@keyframes cmap-halo-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .cmap-node-mascot {
@@ -487,10 +575,11 @@ button.cmap-bar-pill:active {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 22px;
   color: var(--cmap-muted);
-  transition: font-size 0.18s ease, color 0.18s ease;
+  /* Brilliant 1:1: matn o'lchami va qalinligi O'ZGARMAYDI (reflow yo'q), faqat rang silliq yorishadi */
+  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cmap-node-label[data-allcaps='true'],
@@ -505,53 +594,47 @@ button.cmap-bar-pill:active {
 
 .cmap-node.is-focus .cmap-node-label,
 .cmap-node.is-active .cmap-node-label {
-  top: 94px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 22px;
   color: var(--cmap-ink);
 }
 
 .cmap-node.is-done:not(.is-focus) .cmap-node-label {
-  color: var(--cmap-muted);
-  font-size: 16px;
-  font-weight: 500;
+  color: color-mix(in srgb, var(--cmap-ink) 55%, var(--cmap-muted));
 }
 
 @media (max-width: 600px) {
   .cmap {
-    --cmap-node-w: 118px;
-    --cmap-node-h: 124px;
+    --cmap-node-w: 126px;
+    --cmap-node-h: 132px;
   }
   .cmap-lessons {
-    margin-top: 10px;
-    padding-left: 10px;
-    gap: 22px;
+    margin-top: 12px;
+    padding-left: 8px;
+    gap: 24px;
   }
   .cmap-row {
-    min-height: 124px;
+    min-height: 132px;
     height: auto;
-    --cmap-wave-space: min(82px, max(0px, calc(100% - 266px)));
+    --cmap-wave-space: min(82px, max(0px, calc(100% - 274px)));
   }
   .cmap-node {
-    min-height: 124px;
+    min-height: 132px;
     height: auto;
   }
   .cmap-node-rive {
-    transform: translateY(-3px) scale(0.88);
+    transform: translateY(-4px) scale(1);
   }
   .cmap-node-mascot {
     top: 2px;
-    width: 62px;
-    height: 62px;
+    width: 66px;
+    height: 66px;
   }
   .cmap-node-label,
   .cmap-node.is-focus .cmap-node-label,
   .cmap-node.is-active .cmap-node-label,
   .cmap-node.is-done:not(.is-focus) .cmap-node-label {
-    top: 83px;
-    left: calc(var(--cmap-effective-off) + 122px);
-    width: min(192px, calc(100% - var(--cmap-effective-off) - 124px));
+    top: 86px;
+    left: calc(var(--cmap-effective-off) + 130px);
+    width: min(192px, calc(100% - var(--cmap-effective-off) - 132px));
     font-size: 15.5px;
     line-height: 20px;
   }
@@ -738,24 +821,27 @@ button.cmap-bar-pill:active {
   }
 }
 
-/* Oldindagi (hali ochilmagan) mavzu — ilovadagi “Jump ahead” gradienti.
-   Yuz — 7 to'xtashli gradient, qirra — o'sha gradientning 70 % yorqinligi
-   (ilovada piksel bo'yicha tekshirilgan), matn to'q (#221131). */
+/* Oldindagi (hali ochilmagan) mavzu — Brilliant 1:1 `Jump ahead` to'q kulrang 3D tugma (`map_03.png`). */
 .cmap-sheet[data-ahead='true'] .cmap-start {
-  --cta-face: linear-gradient(
-    93deg,
-    #7891fe 1%,
-    #a491f4 16%,
-    #d190ea 31%,
-    #ff94d8 50%,
-    #fdabaa 68%,
-    #fbbe85 83%,
-    #f9cf62 97%
-  );
-  --cta-lip: #7265aa;
-  color: #221131;
+  --cta-face: #e5e5ea;
+  --cta-lip: #d1d1d6;
+  color: #141414;
 }
-/* ahead gradient preserved for all themes */
+.cmap-sheet[data-ahead='true'] .cmap-start-sheen {
+  display: none;
+}
+[data-theme='dark'] .cmap-sheet[data-ahead='true'] .cmap-start {
+  --cta-face: #3a3a3e;
+  --cta-lip: #262629;
+  color: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cmap-sheet[data-ahead='true'] .cmap-start {
+    --cta-face: #3a3a3e;
+    --cta-lip: #262629;
+    color: #ffffff;
+  }
+}
 
 .cmap-jump {
   position: fixed;
@@ -846,118 +932,155 @@ button.cmap-bar-pill:active {
   .cmap-map { padding-bottom: 210px; }
 }
 
-/* ---------------- Dark tema qo'shimcha komponentlari (Brilliant dark mode) ---------------- */
+/* ---------------- Dark tema qo'shimcha komponentlari (Brilliant dark mode 1:1) ---------------- */
+[data-theme='dark'] .cmap-notif-banner {
+  background: #0e1630;
+  color: #ffffff;
+}
+[data-theme='dark'] .cmap-notif-btn {
+  background: #232530;
+  border-color: #3a3d4d;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #151720;
+}
 [data-theme='dark'] .cmap-bar-pill,
 [data-theme='dark'] .cmap-streak {
-  background: #161922;
-  border-color: #27272a;
+  background: #18181b;
+  border-color: #34343b;
 }
 [data-theme='dark'] .cmap-bar-power {
-  background: #161922;
-  border-color: #27272a;
+  background: #18181b;
+  border-color: #34343b;
   color: #f59e0b;
 }
 [data-theme='dark'] .cmap-hero-sub {
-  color: #a0a0a0;
+  color: #b4b4be;
 }
 [data-theme='dark'] .cmap-hero-meta {
-  color: #cbd5e1;
+  color: #e4e4e7;
 }
 [data-theme='dark'] .cmap-pill {
-  background: #141414;
-  border-color: #222634;
-  box-shadow: 0 4px 0 #1b1e2a;
+  background: #1c1c1c;
+  border-color: #5c5c62;
+  box-shadow: 0 4px 0 #424248;
   color: #ffffff;
 }
 [data-theme='dark'] .cmap-pill.is-current {
-  border-color: #3b82f6;
-  box-shadow: 0 4px 0 #1d4ed8;
+  background: #1c1c1c;
+  border-color: #3b62ff;
+  box-shadow: 0 4px 0 #294bc6, 0 8px 24px rgb(59 98 255 / 0.22);
 }
 [data-theme='dark'] .cmap-pill-tag {
-  color: #94a3b8;
+  color: #a1a1aa;
 }
 [data-theme='dark'] .cmap-pill.is-current .cmap-pill-tag {
-  color: #60a5fa;
+  color: #7491ff;
 }
 [data-theme='dark'] .cmap-node-art[src*='node-puck'] {
-  filter: brightness(0.68) contrast(1.15);
+  filter: contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
 }
 [data-theme='dark'] .cmap-node-art[src*='node-check'] {
-  filter: brightness(0.85) contrast(1.1);
+  filter: brightness(1.04) contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
+}
+[data-theme='dark'] .cmap-node-art[src*='node-completed'],
+[data-theme='dark'] .cmap-node-art[src*='node-active'] {
+  filter: brightness(1.06) saturate(1.12) drop-shadow(0 8px 18px rgb(59 98 255 / 0.28));
 }
 [data-theme='dark'] .cmap-sheet {
-  background: #1e1e1e;
-  border-color: #4c4c4c;
-  box-shadow: 0 4px 0 #363636, 0 20px 44px rgb(0 0 0 / 0.5);
+  background: #1c1c1e;
+  border-color: #2f3036;
+  box-shadow: 0 4px 0 #14151a, 0 22px 48px rgb(0 0 0 / 0.62);
 }
 [data-theme='dark'] .cmap-jump {
-  background: #161922;
-  border-color: #27272a;
+  background: #1c1c1e;
+  border-color: #383842;
   color: #ffffff;
 }
 [data-theme='dark'] .cmap-glow {
-  background: linear-gradient(to bottom, transparent, rgb(37 99 235 / 0.15));
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--cmap-accent, #3b62ff) 28%, transparent) 100%);
 }
 
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cmap-notif-banner {
+    background: #0e1630;
+    color: #ffffff;
+  }
+  :root:not([data-theme='light']) .cmap-notif-btn {
+    background: #232530;
+    border-color: #3a3d4d;
+    color: #ffffff;
+    box-shadow: 0 2px 0 #151720;
+  }
   :root:not([data-theme='light']) .cmap-bar-pill,
   :root:not([data-theme='light']) .cmap-streak {
-    background: #161922;
-    border-color: #27272a;
+    background: #18181b;
+    border-color: #34343b;
   }
   :root:not([data-theme='light']) .cmap-bar-power {
-    background: #161922;
-    border-color: #27272a;
+    background: #18181b;
+    border-color: #34343b;
     color: #f59e0b;
   }
   :root:not([data-theme='light']) .cmap-hero-sub {
-    color: #a0a0a0;
+    color: #b4b4be;
   }
   :root:not([data-theme='light']) .cmap-hero-meta {
-    color: #cbd5e1;
+    color: #e4e4e7;
   }
   :root:not([data-theme='light']) .cmap-pill {
-    background: #141414;
-    border-color: #222634;
-    box-shadow: 0 4px 0 #1b1e2a;
+    background: #1c1c1c;
+    border-color: #5c5c62;
+    box-shadow: 0 4px 0 #424248;
     color: #ffffff;
   }
   :root:not([data-theme='light']) .cmap-pill.is-current {
-    border-color: #3b82f6;
-    box-shadow: 0 4px 0 #1d4ed8;
+    background: #1c1c1c;
+    border-color: #3b62ff;
+    box-shadow: 0 4px 0 #294bc6, 0 8px 24px rgb(59 98 255 / 0.22);
   }
   :root:not([data-theme='light']) .cmap-pill-tag {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   :root:not([data-theme='light']) .cmap-pill.is-current .cmap-pill-tag {
-    color: #60a5fa;
+    color: #7491ff;
   }
   :root:not([data-theme='light']) .cmap-node-art[src*='node-puck'] {
-    filter: brightness(0.68) contrast(1.15);
+    filter: contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
   }
   :root:not([data-theme='light']) .cmap-node-art[src*='node-check'] {
-    filter: brightness(0.85) contrast(1.1);
+    filter: brightness(1.04) contrast(1.08) drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
+  }
+  :root:not([data-theme='light']) .cmap-node-art[src*='node-completed'],
+  :root:not([data-theme='light']) .cmap-node-art[src*='node-active'] {
+    filter: brightness(1.06) saturate(1.12) drop-shadow(0 8px 18px rgb(59 98 255 / 0.28));
   }
   :root:not([data-theme='light']) .cmap-sheet {
-    background: #1e1e1e;
-    border-color: #4c4c4c;
-    box-shadow: 0 4px 0 #363636, 0 20px 44px rgb(0 0 0 / 0.5);
+    background: #1c1c1e;
+    border-color: #2f3036;
+    box-shadow: 0 4px 0 #14151a, 0 22px 48px rgb(0 0 0 / 0.62);
   }
   :root:not([data-theme='light']) .cmap-jump {
-    background: #161922;
-    border-color: #27272a;
+    background: #1c1c1e;
+    border-color: #383842;
     color: #ffffff;
   }
   :root:not([data-theme='light']) .cmap-glow {
-    background: linear-gradient(to bottom, transparent, rgb(37 99 235 / 0.15));
+    background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--cmap-accent, #3b62ff) 28%, transparent) 100%);
   }
 }
 
 /* Match the selected chapter after the light/dark overrides above. */
-body .cmap[data-themed='true'] .cmap-pill.is-current { border-color: var(--cmap-ring); box-shadow: 0 4px 0 var(--cmap-deep); }
+body .cmap[data-themed='true'] .cmap-pill.is-current {
+  border-color: var(--cmap-ring);
+  box-shadow: 0 4px 0 var(--cmap-deep), 0 8px 24px color-mix(in srgb, var(--cmap-ring) 24%, transparent);
+}
 body .cmap[data-themed='true'] .cmap-pill.is-current:active { box-shadow: 0 1px 0 var(--cmap-deep); }
-body .cmap[data-themed='true'] .cmap-pill.is-current .cmap-pill-tag { color: var(--cmap-ring); }
-body .cmap[data-themed='true'] .cmap-glow { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cmap-accent) 20%, transparent)); }
+body .cmap[data-themed='true'] .cmap-pill.is-current .cmap-pill-tag {
+  color: color-mix(in srgb, var(--cmap-ring) 74%, #ffffff);
+}
+body .cmap[data-themed='true'] .cmap-glow {
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--cmap-accent) 28%, transparent) 100%);
+}
 
 html:has(.cmap),
 body:has(.cmap),
