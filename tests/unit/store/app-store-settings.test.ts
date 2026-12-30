@@ -20,6 +20,7 @@ describe('useAppStore.updateSettings (Characterization)', () => {
         offlineMode: true,
         dailyReminder: true,
         dailyReminderTime: '20:00',
+        profileGlow: 'crimson',
       },
     })
   })
@@ -53,6 +54,46 @@ describe('useAppStore.updateSettings (Characterization)', () => {
     await Promise.resolve()
 
     expect(useAppStore.getState().settings.fontSize).toBe('medium')
+  })
+
+  it('keeps client-only profileGlow local without calling patchSettings or rolling back', async () => {
+    const patchSpy = vi.spyOn(api, 'patchSettings').mockRejectedValue(new Error('HTTP 400 Bad Request'))
+
+    useAppStore.getState().updateSettings({ profileGlow: 'blue' })
+    await Promise.resolve()
+
+    expect(patchSpy).not.toHaveBeenCalled()
+    expect(useAppStore.getState().settings.profileGlow).toBe('blue')
+  })
+
+  it('preserves local profileGlow across hydrateFromProfile when server omits it', () => {
+    useAppStore.getState().updateSettings({ profileGlow: 'emerald' })
+
+    useAppStore.getState().hydrateFromProfile({
+      user: { id: '123456789', firstName: 'Test', tariff: 'free' } as any,
+      settings: {
+        autoNextCorrect: true,
+        autoNextWrong: true,
+        noAnimation: false,
+        shuffleOptions: false,
+        fontSize: 'medium',
+        fontStyle: 'default',
+        language: 'uz',
+        theme: 'dark',
+        offlineMode: true,
+      },
+      progress: {
+        streak: 1,
+        totalCorrect: 0,
+        totalWrong: 0,
+        totalAnswered: 0,
+        wrongByTicket: {},
+        solvedQuestions: [],
+      },
+      savedQuestions: [],
+    })
+
+    expect(useAppStore.getState().settings.profileGlow).toBe('emerald')
   })
 
   it('product default (2026-09-24): auto-advance after WRONG answers is ON for fresh installs', async () => {

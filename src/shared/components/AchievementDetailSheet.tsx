@@ -119,42 +119,49 @@ export default function AchievementDetailSheet() {
           </span>
         </p>
 
-        {/* Description Paragraph */}
-        <p className="text-[14px] text-pmuted max-w-[340px] mt-1.5 leading-relaxed px-4">
-          {tt(badge.descKey)}
-        </p>
+        {/* Description — milestone sarlavhani takrorlamasligi uchun faqat maxsus nishonlarda */}
+        {badge.category !== 'milestone' && (
+          <p className="text-[14px] text-pmuted max-w-[320px] mt-1.5 leading-snug px-4">
+            {tt(badge.descKey)}
+          </p>
+        )}
 
-        {/* ── MILESTONE REACHED PROGRESS & RARITY CARD ── */}
-        <div className="mt-4 w-full max-w-[370px] rounded-3xl bg-pcard p-4 sm:p-5 text-left">
-          <div className="flex items-center justify-between text-[15px] font-bold text-pfg">
-            <span>{tt('achMilestoneReached')}</span>
-            <span className="tabular-nums">{pct}%</span>
-          </div>
-
-          <div className="h-2 w-full bg-pline rounded-full mt-3 overflow-hidden">
-            <div
-              className="h-full rounded-full transition-all duration-700 bg-pprimary"
-              style={{ width: `${pct}%` }}
-            />
-          </div>
-
-          {!isUnlocked && remaining > 0 ? (
-            <p className="mt-2.5 text-[12px] font-semibold text-pprimary">
-              {tt('achRemainingToUnlock').replace('{count}', String(remaining))}
-            </p>
-          ) : (
-            <p className="mt-2.5 text-[12px] text-pmuted font-medium">
-              {tt('achArchiveNote')}
-            </p>
-          )}
-
-          <div className="mt-3 pt-2.5 border-t border-pline flex items-center justify-between text-[11.5px] text-pmuted">
+        {/* ── PROGRESS (qulflangan) yoki IXCHAM NOYOBLIK (ochilgan) ── */}
+        {isUnlocked ? (
+          <div className="mt-4 w-full max-w-[370px] rounded-2xl bg-pcard px-4 py-3 flex items-center justify-between text-[13px] text-pmuted">
             <span className="font-semibold">{tt('achRarity')}</span>
-            <span className="tabular-nums">
+            <span className="tabular-nums font-semibold text-pfg">
               {tt('achRarityDesc').replace('{pct}', String(badge.rarityPercent))}
             </span>
           </div>
-        </div>
+        ) : (
+          <div className="mt-4 w-full max-w-[370px] rounded-3xl bg-pcard p-4 sm:p-5 text-left">
+            <div className="flex items-center justify-between text-[14.5px] font-bold text-pfg">
+              <span>{tt('achMilestoneReached')}</span>
+              <span className="tabular-nums">{pct}%</span>
+            </div>
+
+            <div className="h-2 w-full bg-pline rounded-full mt-3 overflow-hidden">
+              <div
+                className="h-full rounded-full transition-all duration-700 bg-pprimary"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+
+            <div className="mt-2.5 flex items-center justify-between text-[12px] text-pmuted">
+              {remaining > 0 ? (
+                <span className="font-semibold text-pprimary">
+                  {tt('achRemainingToUnlock').replace('{count}', String(remaining))}
+                </span>
+              ) : (
+                <span className="font-semibold">{tt('achRarity')}</span>
+              )}
+              <span className="tabular-nums">
+                {tt('achRarityDesc').replace('{pct}', String(badge.rarityPercent))}
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* ── Tantanani ko'rish (FAQAT ochilgan nishonlarda va preview=true rejimida!) ── */}
         {isUnlocked && (

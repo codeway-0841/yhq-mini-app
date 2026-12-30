@@ -1,4 +1,4 @@
-import { useState, useEffect, useSyncExternalStore, useMemo } from 'react'
+import { useState, useEffect, useSyncExternalStore, useMemo, type CSSProperties } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { goBack } from '../../shared/lib/navigation'
 import { config } from '../../shared/config'
@@ -6,7 +6,7 @@ import { PageHeader } from '../../shared/components/ui/page-header'
 import {
   Phone, Lock, Globe, CreditCard,
   RotateCcw, MessageCircle,
-  Radio, Star, Share2, Download, ChevronRight, Check, Pencil,
+  Radio, Star, Share2, Download, ChevronLeft, ChevronRight, Check, Pencil,
   CloudUpload, Ticket, Award, X, SlidersHorizontal, ShoppingBag,
   Settings, ShieldCheck, Trash2,
 } from 'lucide-react'
@@ -30,6 +30,8 @@ import { Button } from '../../shared/components/ui/button'
 import { useToast } from '../../shared/components/ToastContainer'
 import { Section, Item } from './components/Section'
 import { Avatar } from './components/Avatar'
+import { ProfileRedMatrixHalo } from './components/ProfileRedMatrixHalo'
+import { getProfileGlowPalette } from './config/profile-glow'
 import { ProfileDetailsView } from './components/ProfileDetailsView'
 import { PhotoEditSheet, NameEditSheet, PhoneEditSheet } from './components/EditSheets'
 import { PaymentHistorySheet } from './components/PaymentHistorySheet'
@@ -46,9 +48,7 @@ import { useAvatarUpload } from './hooks/useAvatarUpload'
 import { usePhoneContact } from './hooks/usePhoneContact'
 import { OTPInput } from '../auth'
 import { SubscriptionModal } from '../premium'
-import { levelFromXp, levelProgress } from '../../../shared/xp'
 import { haptics } from '../../platform/haptics'
-import StatInfoSheet from '../../shared/components/StatInfoSheet'
 import { cn } from '../../shared/lib/cn'
 
 /** Bot havolasi — barcha profil linklari shu bazadan quriladi */
@@ -75,7 +75,6 @@ export default function Profil() {
   const subjectId      = useSubjectStore((s) => s.subject.id)
   const cachedDailyStreak = useDailyStore((s) => selectDailyStreak(s, subjectId))
   const tt = useT(settings.language)
-  const level = levelFromXp(xp)
 
   // ── Yutuqlar (Achievements & Stats) ──────────────────────────────────
   const [achStats, setAchStats] = useState<AchievementStats | null>(null)
@@ -116,7 +115,6 @@ export default function Profil() {
 
   const [showNameEdit, setShowNameEdit]   = useState(false)
   const [showPhotoEdit, setShowPhotoEdit] = useState(false)
-  const [showLevelInfo, setShowLevelInfo] = useState(false)
   const [showLangPicker, setShowLangPicker]   = useState(false)
   const [showAppearance, setShowAppearance] = useState(false)
   const [showPromoModal, setShowPromoModal]   = useState(false)
@@ -129,9 +127,6 @@ export default function Profil() {
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [deleteBusy, setDeleteBusy]           = useState(false)
   const [deleteError, setDeleteError]         = useState<string | null>(null)
-
-  const { current: xpCurrent, needed: xpNeeded } = levelProgress(xp)
-  const xpToNext = xpNeeded - xpCurrent
 
   const { info } = useToast()
   const showToast = info
@@ -193,6 +188,7 @@ export default function Profil() {
   }
 
   const isPremiumUser = tariff === 'premium' || Boolean(user?.premiumUntil)
+  const glowPalette = getProfileGlowPalette(settings.profileGlow)
   const premiumStatusText = useMemo(() => {
     if (!isPremiumUser) return tt('upgradeHint')
     if (user?.premiumUntil) {
@@ -468,80 +464,79 @@ export default function Profil() {
         </>
       ) : (
         <>
-          <PageHeader
-        title={tt('profile')}
-        size="md"
-        onBack={() => goBack(navigate)}
-        backLabel={tt('backWord')}
-        className="mb-2"
-        actions={
-          <button
-            type="button"
-            onClick={() => {
-              haptics.impact('light')
-              setSearchParams({ view: 'settings' })
-            }}
-            className="inline-flex size-10 items-center justify-center rounded-xl text-pmuted transition-colors hover:bg-pline hover:text-pfg active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-pprimary"
-            aria-label={settings.language === 'ru' ? 'Настройки' : 'Sozlamalar'}
+          {/* ── Profil Hero: Dinamik Rangli Suzuvchi Aurora + Nozik LED Nuqta-Matritsa Avatar ── */}
+          <div
+            data-static={settings.noAnimation ? 'true' : undefined}
+            className="profile-red-hero relative overflow-hidden bg-pcanvas -mt-[var(--safe-top-body,0px)] pt-[calc(var(--safe-top,0px)+32px)] pb-5 mb-2 lg:mt-0 lg:pt-8 lg:rounded-t-2xl"
+            style={{
+              '--prof-aurora-dark': glowPalette.auroraDark,
+              '--prof-aurora-light': glowPalette.auroraLight,
+              '--prof-aurora-drift-dark': glowPalette.auroraDriftDark,
+              '--prof-aurora-drift-light': glowPalette.auroraDriftLight,
+            } as CSSProperties}
           >
-            <Settings size={22} strokeWidth={1.8} />
-          </button>
-        }
-      />
+            <div aria-hidden="true" className="profile-red-aurora pointer-events-none absolute -inset-6" />
+            <div aria-hidden="true" className="profile-red-aurora-drift pointer-events-none absolute -inset-6" />
+            <div aria-hidden="true" className="profile-red-fade pointer-events-none absolute inset-x-0 bottom-0 h-16" />
 
-      {/* ── Markaziy Profil Hero (Rasmdagidek: Katta Avatar, Ism ›, Pastida raqam) ── */}
-      <div className="mx-4 mb-4 flex flex-col items-center text-center pt-1">
-        {/* Katta markaziy Avatar (o'zimizning tayyor avatarimiz — photoUrl, customAvatar, frame bilan) */}
-        <div className="relative mb-3 flex justify-center">
-          <Avatar
-            name={name}
-            photoUrl={avatarSrcFor(user) ?? undefined}
-            size="lg"
-            onEditPhoto={() => setShowPhotoEdit(true)}
-          />
-        </div>
+            {/* Tepa burchak tugmalari — avatar ustida suzuvchi (bo'sh header chizig'isiz) */}
+            <header className="pointer-events-none absolute inset-x-4 top-[calc(var(--safe-top,0px)+10px)] lg:top-3 z-20 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => {
+                  haptics.impact('light')
+                  goBack(navigate)
+                }}
+                aria-label={tt('backWord')}
+                className="profile-hero-btn pointer-events-auto inline-flex size-10 items-center justify-center rounded-full transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary cursor-pointer touch-manipulation"
+              >
+                <ChevronLeft size={23} strokeWidth={2.3} />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  haptics.impact('light')
+                  setSearchParams({ view: 'settings' })
+                }}
+                className="profile-hero-btn pointer-events-auto inline-flex size-10 items-center justify-center rounded-full transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary cursor-pointer touch-manipulation"
+                aria-label={settings.language === 'ru' ? 'Настройки' : 'Sozlamalar'}
+              >
+                <Settings size={20} strokeWidth={2} />
+              </button>
+            </header>
 
-        {/* Ism va o'ngga strelka: masalan "Ruslan Abl >" */}
-        <button
-          type="button"
-          onClick={() => {
-            haptics.impact('light')
-            setSearchParams({ view: 'details' })
-          }}
-          className="group inline-flex items-center justify-center gap-1.5 active:opacity-75 transition-opacity"
-          aria-label={tt('editProfile')}
-        >
-          <span className="font-display text-[20px] font-extrabold tracking-tight text-pfg group-hover:text-pprimary transition-colors">
-            {name}
-          </span>
-          <ChevronRight size={18} className="text-pmuted group-hover:text-pfg transition-colors" strokeWidth={2.4} />
-        </button>
+            {/* Markaziy Avatar + nozik LED halqa + ism */}
+            <div className="relative z-10 mx-4 flex flex-col items-center text-center pt-5 pb-0.5">
+              <div className="relative mb-6 flex items-center justify-center">
+                <ProfileRedMatrixHalo glowId={glowPalette.id} />
+                <div className="relative z-10">
+                  <Avatar
+                    name={name}
+                    photoUrl={avatarSrcFor(user) ?? undefined}
+                    size="lg"
+                    glowPalette={glowPalette}
+                    onEditPhoto={() => setShowPhotoEdit(true)}
+                  />
+                </div>
+              </div>
 
-        {/* Pastida telefon raqami va level */}
-        <div className="mt-1 flex items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              haptics.impact('light')
-              setShowPhoneSheet(true)
-            }}
-            className="text-[13.5px] font-medium text-pmuted hover:text-pfg transition-colors active:opacity-70"
-            aria-label={user?.phone ? `${tt('phoneChangeTitle')}: ${user.phone}` : tt('authLinkPhone')}
-          >
-            {user?.phone ? user.phone : (settings.language === 'ru' ? '+ Добавить номер' : '+ Raqam qo‘shish')}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              haptics.impact('light')
-              setShowLevelInfo(true)
-            }}
-            className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-psurface text-pmuted hover:text-pfg transition-colors"
-          >
-            Level {level}
-          </button>
-        </div>
-      </div>
+              {/* Ism va o'ngga strelka */}
+              <button
+                type="button"
+                onClick={() => {
+                  haptics.impact('light')
+                  setSearchParams({ view: 'details' })
+                }}
+                className="group inline-flex items-center justify-center gap-1.5 active:opacity-75 transition-opacity"
+                aria-label={tt('editProfile')}
+              >
+                <h1 className="font-display text-[23px] font-extrabold tracking-tight text-pfg group-hover:text-pprimary transition-colors">
+                  {name}
+                </h1>
+                <ChevronRight size={18} className="text-pmuted group-hover:text-pfg transition-colors" strokeWidth={2.4} />
+              </button>
+            </div>
+          </div>
 
       {/* ── Max Streak & Lifetime XP Kartalari (Brilliant 1:1 Oq Karta Uslubi) ── */}
       <div className="mx-4 mb-3 grid grid-cols-2 gap-2.5">
@@ -568,7 +563,7 @@ export default function Profil() {
         <div
           onClick={() => {
             haptics.impact('light')
-            setShowLevelInfo(true)
+            navigate('/statistika')
           }}
           className="cursor-pointer rounded-3xl bg-pcard border-2 border-plineStrong p-4 transition-[transform,background-color] duration-150 active:scale-[0.98] select-none shadow-xs hover:border-plineStrong"
         >
@@ -677,17 +672,6 @@ export default function Profil() {
           total={40}
           percent={95}
           onClose={() => setShowCertModal(false)}
-        />
-      )}
-
-      {/* Daraja / Level ma'lumot sheet */}
-      {showLevelInfo && (
-        <StatInfoSheet
-          icon={<Award size={20} strokeWidth={1.75} />}
-          title={tt('levelInfoTitle')}
-          body={tt('levelInfoBody')}
-          extra={`${tt('xpToNextLevel')}: ${xpToNext} XP`}
-          onClose={() => setShowLevelInfo(false)}
         />
       )}
 

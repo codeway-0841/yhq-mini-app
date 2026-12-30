@@ -10,7 +10,6 @@ import { PageHeader } from '../../shared/components/ui/page-header'
 import { Flame, Star, Target, TrendingUp, HeartCrack } from 'lucide-react'
 import { api, type DailyHistoryRow } from '../../shared/api'
 import { config } from '../../shared/config'
-import { levelFromXp } from '../../../shared/xp'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
 import { useQuestionsStore } from '../../shared/store/useQuestionsStore'
@@ -40,10 +39,7 @@ export default function StatistikaPage() {
   const userId   = user?.id
 
   const streak  = useDailyStore((s) => selectDailyStreak(s, subject.id))
-  // XP endi SERVER hisoblaydi (o'rganish hodisasiga qarab), level shundan —
-  // avval ikkalasi ham totalCorrect'ning ko'paytmasi edi (shared/xp.ts)
   const xp      = useAppStore((s) => s.xp)
-  const level   = levelFromXp(xp)
   const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0
 
   const [week, setWeek] = useState<DailyHistoryRow[]>([])
@@ -154,7 +150,7 @@ export default function StatistikaPage() {
         {[
           { icon: Star,    color: 'var(--p-gold)', value: xp.toLocaleString(), label: 'XP' },
           { icon: Flame,   color: 'var(--p-warning)', value: `${streak}`,        label: lang === 'ru' ? 'дней подряд' : 'kun seriya' },
-          { icon: TrendingUp, color: 'var(--p-primary)', value: `${level}`, label: 'Level' },
+          { icon: TrendingUp, color: 'var(--p-primary)', value: totalCorrect.toLocaleString(), label: lang === 'ru' ? 'верных' : "to'g'ri" },
           { icon: Target,  color: 'var(--p-blue)', value: `${accuracy}%`,    label: lang === 'ru' ? 'точность' : 'aniqlik' },
         ].map((c, i) => (
           <div key={i} className="rounded-2xl bg-pcard p-4 flex items-center gap-3 shadow-xs">

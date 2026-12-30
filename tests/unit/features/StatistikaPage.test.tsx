@@ -1,6 +1,6 @@
 /**
  * Statistika sahifasi — store'dagi counterlardan hosila ko'rsatkichlar
- * (level, aniqlik, seriya), haftalik grafik va zaif mavzular ro'yxati.
+ * (XP, to'g'ri javoblar, aniqlik, seriya), haftalik grafik va zaif mavzular ro'yxati.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor, fireEvent } from '@testing-library/react'
@@ -26,7 +26,6 @@ import { useSubjectStore } from '../../../src/shared/store/useSubjectStore'
 import { useQuestionsStore } from '../../../src/shared/store/useQuestionsStore'
 import { useDailyStore } from '../../../src/shared/store/useDailyStore'
 import { questionKey } from '../../../shared/subjects'
-import { xpForLevel } from '../../../shared/xp'
 
 const today = () => new Date().toLocaleDateString('sv-SE')
 
@@ -51,18 +50,21 @@ beforeEach(() => {
     settings: { ...useAppStore.getState().settings, language: 'uz' },
     user: { id: '12345', firstName: 'Ali' } as never,
     totalCorrect: 120, totalWrong: 30, totalAnswered: 150,
-    xp: xpForLevel(3),   // level SERVER XP'sidan hisoblanadi (totalCorrect emas)
+    xp: 450,
     wrongByTicket: {},
   })
 })
 
 describe('StatistikaPage', () => {
-  it('level, aniqlik va seriyani counterlardan hisoblaydi', () => {
+  it('XP, to\'g\'ri javoblar, aniqlik va seriyani counterlardan hisoblaydi (Level yo\'q)', () => {
     render(<StatistikaPage />)
 
-    expect(screen.getByText('3')).toBeInTheDocument()     // level = levelFromXp(xp)
+    expect(screen.getByText('450')).toBeInTheDocument()   // XP
+    expect(screen.getAllByText('120').length).toBeGreaterThanOrEqual(1) // to'g'ri javoblar
+    expect(screen.getByText("to'g'ri")).toBeInTheDocument()
     expect(screen.getByText('80%')).toBeInTheDocument()   // aniqlik = 120/150
     expect(screen.getByText('5')).toBeInTheDocument()     // kunlik seriya
+    expect(screen.queryByText('Level')).not.toBeInTheDocument()
   })
 
   it('javob berilmagan holatda aniqlik 0% (nolga bo\'linish yo\'q)', () => {

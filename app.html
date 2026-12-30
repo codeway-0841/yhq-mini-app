@@ -193,8 +193,10 @@
       :root { color-scheme: dark; }
       html[data-theme='light'] { color-scheme: light; }
       html, body, #root { width: 100%; height: 100%; margin: 0; }
-      html, body { background: #0d1117; }
-      html[data-theme='light'], html[data-theme='light'] body { background: #f0f3f6; }
+      html, body { background: #141414; scrollbar-width: none; -ms-overflow-style: none; }
+      html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+      html.kivvi-splashing, html.kivvi-splashing body { overflow: hidden; }
+      html[data-theme='light'], html[data-theme='light'] body { background: #ffffff; }
       @property --kivvi-splash-cut {
         syntax: '<percentage>';
         inherits: false;
@@ -223,10 +225,8 @@
       }
       .splash-wave-canvas {
         position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
-        /* Onboarding to'ri bilan bir xil intensivlik/mask */
-        opacity: 0.42;
-        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 82%);
-        mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 82%);
+        /* To'r ekranning tepasidan pastigacha to'liq va tiniq ko'rinadi (pastki xiralik yo'q) */
+        opacity: 0.56;
       }
       .splash-mark {
         position: relative; z-index: 2;
@@ -322,6 +322,7 @@
         if (!cvs || !cvs.getContext) return;
         var ctx = cvs.getContext('2d');
         if (!ctx) return;
+        document.documentElement.classList.add('kivvi-splashing');
 
         var start = window.__kivviSplashStart;
         var isPreview = location.search.indexOf('splash') !== -1 || location.hash.indexOf('splash') !== -1;
@@ -330,8 +331,8 @@
         var w = 0, h = 0, raf = 0, dismissed = false;
 
         function resize() {
-          w = Math.max(window.innerWidth || 390, 1);
-          h = Math.max(window.innerHeight || 844, 1);
+          w = Math.max(splash.clientWidth || window.innerWidth || 390, 1);
+          h = Math.max(splash.clientHeight || window.innerHeight || 844, 1);
           cvs.width = Math.round(w * dpr);
           cvs.height = Math.round(h * dpr);
         }
@@ -422,21 +423,22 @@
           raf = requestAnimationFrame(loop);
         }
 
+        function finishDismiss() {
+          cancelAnimationFrame(raf);
+          window.removeEventListener('resize', resize);
+          document.documentElement.classList.remove('kivvi-splashing');
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+        }
+
         function dismiss() {
           if (dismissed || isPreview) return;
           dismissed = true;
           splash.classList.add('splash-screen-exiting');
           splash.addEventListener('animationend', function(e) {
             if (e.target !== splash) return;
-            cancelAnimationFrame(raf);
-            window.removeEventListener('resize', resize);
-            if (splash.parentNode) splash.parentNode.removeChild(splash);
+            finishDismiss();
           });
-          setTimeout(function() {
-            cancelAnimationFrame(raf);
-            window.removeEventListener('resize', resize);
-            if (splash.parentNode) splash.parentNode.removeChild(splash);
-          }, 640);
+          setTimeout(finishDismiss, 640);
         }
 
         window.__kivviDismissSplash = dismiss;

@@ -495,10 +495,8 @@ body[data-theme='light'] .hero-gradient-card {
   height: 100%;
   display: block;
   pointer-events: none;
-  /* Onboarding to'ri bilan bir xil intensivlik/mask — o'tish uzluksiz */
-  opacity: 0.42;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 82%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 82%);
+  /* To'r ekranning tepasidan pastigacha to'liq va tiniq ko'rinadi (pastki xiralik yo'q) */
+  opacity: 0.56;
 }
 
 /* Orqa fon qatlami — z-index tartibi va testlar mosligi */
@@ -2095,6 +2093,136 @@ body[data-no-animation='true'] .animate-scorePop {
   .route-page .bg-pcard {
     border: 1px solid var(--p-line);
   }
+}
+
+/* ── Profil Hero: Dinamik Rangli Suzuvchi Aurora + Animatsiyali Katakli Avatar Foni ──
+   Faqat .profile-red-hero ichida (global html/body/#root foni sof bg-pcanvas). */
+.profile-red-aurora {
+  background: var(--prof-aurora-dark,
+    radial-gradient(ellipse 90% 74% at 72% 4%, rgba(255, 22, 52, 0.84) 0%, rgba(210, 14, 44, 0.5) 36%, rgba(112, 8, 24, 0.2) 64%, transparent 86%),
+    radial-gradient(circle at 50% 48%, rgba(255, 36, 68, 0.44) 0%, rgba(164, 12, 34, 0.18) 44%, transparent 74%));
+  transform-origin: 60% 24%;
+}
+.profile-red-aurora-drift {
+  background: var(--prof-aurora-drift-dark,
+    radial-gradient(ellipse 72% 62% at 24% 26%, rgba(255, 72, 98, 0.42) 0%, rgba(196, 16, 48, 0.18) 46%, transparent 78%));
+  transform-origin: 36% 36%;
+}
+body[data-theme='light'] .profile-red-aurora {
+  background: var(--prof-aurora-light,
+    radial-gradient(ellipse 94% 78% at 72% 2%, rgba(255, 32, 66, 0.56) 0%, rgba(235, 24, 60, 0.3) 40%, rgba(255, 110, 134, 0.1) 68%, transparent 88%),
+    radial-gradient(circle at 50% 48%, rgba(255, 42, 74, 0.34) 0%, rgba(244, 63, 94, 0.14) 46%, transparent 74%));
+}
+body[data-theme='light'] .profile-red-aurora-drift {
+  background: var(--prof-aurora-drift-light,
+    radial-gradient(ellipse 76% 64% at 24% 24%, rgba(255, 64, 96, 0.38) 0%, rgba(244, 63, 94, 0.16) 48%, transparent 78%));
+}
+.profile-red-fade {
+  background: linear-gradient(to bottom, transparent 0%, var(--p-canvas) 100%);
+}
+.profile-hero-btn {
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+body[data-theme='light'] .profile-hero-btn {
+  background: rgba(255, 255, 255, 0.84);
+  color: #141414;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-red-hero:not([data-static='true']) .profile-red-aurora {
+    animation: profileAuroraFloat 9.5s ease-in-out infinite;
+  }
+  .profile-red-hero:not([data-static='true']) .profile-red-aurora-drift {
+    animation: profileAuroraDrift 13s ease-in-out infinite;
+  }
+}
+@keyframes profileAuroraFloat {
+  0%, 100% { opacity: 0.9; transform: translate3d(0px, 0px, 0) scale(1); }
+  33%      { opacity: 1;   transform: translate3d(-14px, 8px, 0) scale(1.06); }
+  66%      { opacity: 0.94; transform: translate3d(10px, -6px, 0) scale(1.03); }
+}
+@keyframes profileAuroraDrift {
+  0%, 100% { opacity: 0.72; transform: translate3d(0px, 0px, 0) scale(1); }
+  40%      { opacity: 1;    transform: translate3d(22px, -10px, 0) scale(1.1); }
+  75%      { opacity: 0.82; transform: translate3d(-10px, 12px, 0) scale(0.96); }
+}
+
+/* ── Achievement Celebration: Vazmin (1.7s) Aurora To'lqini + Tirik Nafas + Staggered Ritm ── */
+.ach-aurora-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 118% 50% at 50% 18%, color-mix(in srgb, var(--ach-aurora-color, #10b981) 28%, transparent) 0%, color-mix(in srgb, var(--ach-aurora-color, #10b981) 9%, transparent) 50%, transparent 80%),
+    radial-gradient(ellipse 120% 34% at 50% 100%, color-mix(in srgb, var(--ach-aurora-color, #10b981) 18%, transparent) 0%, transparent 70%);
+  opacity: 0.92;
+  transform-origin: 50% 24%;
+}
+.ach-aurora-sweep {
+  position: absolute;
+  left: -22%;
+  top: 0;
+  width: 144%;
+  height: 210px;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 64% 50% at 50% 56%,
+    color-mix(in srgb, var(--ach-aurora-color, #10b981) 56%, #ffffff) 0%,
+    color-mix(in srgb, var(--ach-aurora-color, #10b981) 40%, transparent) 40%,
+    transparent 76%
+  );
+  filter: blur(28px);
+  transform: translate3d(0, -110px, 0) scaleX(0.84);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ach-aurora-ambient {
+    animation:
+      achAuroraFadeIn 950ms cubic-bezier(0.22, 1, 0.36, 1) both,
+      achAuroraBreath 6s ease-in-out 950ms infinite;
+  }
+  .ach-aurora-sweep {
+    animation: achAuroraSweepDown 1700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .ach-plaque-pop {
+    animation: achPlaquePop 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ach-stagger-1 {
+    animation: achStaggerUp 440ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+  }
+  .ach-stagger-2 {
+    animation: achStaggerUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 190ms both;
+  }
+  .ach-stagger-3 {
+    animation: achStaggerUp 480ms cubic-bezier(0.22, 1, 0.36, 1) 270ms both;
+  }
+}
+@keyframes achAuroraFadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 0.92; }
+}
+@keyframes achAuroraBreath {
+  0%, 100% { opacity: 0.86; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.045); }
+}
+@keyframes achAuroraSweepDown {
+  0%   { opacity: 0.12; transform: translate3d(0, -100px, 0) scaleX(0.76); }
+  20%  { opacity: 0.86; }
+  66%  { opacity: 0.48; }
+  100% { opacity: 0;    transform: translate3d(0, 390px, 0) scaleX(1.2); }
+}
+@keyframes achPlaquePop {
+  0%   { opacity: 0; transform: scale(0.78); }
+  70%  { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes achStaggerUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 ::selection {

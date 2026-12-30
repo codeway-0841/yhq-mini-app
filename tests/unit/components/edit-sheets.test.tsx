@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { PhoneEditSheet, PhotoEditSheet, NameEditSheet } from '../../../src/features/profile/components/EditSheets'
+import { useAppStore } from '../../../src/shared/store/useAppStore'
 
 describe('EditSheets (ModalShell migratsiyasi)', () => {
   it('PhoneEditSheet mavjud raqam bo\'lganda confirm bosqichida ModalShell render qiladi', () => {
@@ -83,5 +84,27 @@ describe('EditSheets (ModalShell migratsiyasi)', () => {
     )
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(screen.getByDisplayValue('Ali')).toBeInTheDocument()
+  })
+
+  it('PhotoEditSheet profil nuri rangini va 6 ta animatsiyani tanlashga imkon beradi', () => {
+    useAppStore.getState().updateSettings({ language: 'uz', profileGlow: 'crimson', profileGlowAnim: 'ripple' })
+    render(
+      <PhotoEditSheet
+        hasCustom={false}
+        busy={false}
+        onClose={vi.fn()}
+        onPick={vi.fn()}
+        onRemove={vi.fn()}
+      />
+    )
+    const blueSwatch = screen.getByRole('radio', { name: 'Ko‘k' })
+    fireEvent.click(blueSwatch)
+    expect(useAppStore.getState().settings.profileGlow).toBe('blue')
+
+    const spiralAnim = screen.getByRole('radio', { name: 'Spiral' })
+    fireEvent.click(spiralAnim)
+    expect(useAppStore.getState().settings.profileGlowAnim).toBe('spiral')
+
+    useAppStore.getState().updateSettings({ profileGlow: 'crimson', profileGlowAnim: 'ripple' })
   })
 })

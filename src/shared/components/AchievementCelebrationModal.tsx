@@ -8,7 +8,6 @@ import { getFoilPreset } from '../config/achievement-foil'
 import { useT } from '../i18n'
 import { playSound } from '../lib/sounds'
 import { haptics } from '../../platform/haptics'
-import Confetti from './Confetti'
 import { Button } from './ui/button'
 import { CoinIcon } from './CoinIcon'
 import { MilestonePlaque3D } from './MilestonePlaque3D'
@@ -74,13 +73,15 @@ export default function AchievementCelebrationModal() {
       className="!p-0"
       backdropClassName="bg-black/45 dark:bg-black/75 backdrop-blur-sm"
     >
-      {/* Confetti celebration pieces */}
-      <Confetti count={40} />
-
       {/* ── Milestone Sheet (No-shaffof semantik fon, Brilliant 1:1 CTA) ── */}
       <div
-        className="relative w-full sm:max-w-[440px] mx-auto rounded-t-[32px] sm:rounded-t-[36px] rounded-b-none bg-psurface text-pfg shadow-2xl overflow-y-auto max-h-[calc(100dvh-max(var(--safe-top,0px),24px))] flex flex-col overscroll-contain transition-colors"
+        key={currentBadge.id}
+        className="relative w-full sm:max-w-[440px] mx-auto rounded-t-[32px] sm:rounded-t-[36px] rounded-b-none bg-psurface text-pfg shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-max(var(--safe-top,0px),24px))] flex flex-col overscroll-contain transition-colors"
+        style={{ '--ach-aurora-color': preset.foilHex } as React.CSSProperties}
       >
+        {/* ── Videodagi (00:03.3–00:04.2) tepadan pastga silliq tushuvchi yumshoq aurora to'lqini ── */}
+        <span aria-hidden="true" className="ach-aurora-ambient pointer-events-none" />
+        <span aria-hidden="true" className="ach-aurora-sweep pointer-events-none" />
         {/* ── TOP HEADER ── */}
         <div
           data-floating-controls
@@ -109,13 +110,15 @@ export default function AchievementCelebrationModal() {
         {/* ── SCROLLABLE BODY CONTENT ── */}
         <div className="relative z-10 px-5 pt-1 pb-8 flex flex-col items-center text-center">
           {/* ── 3D FLOATING ROTATABLE BADGE (Hero Entrance + Gold Foil) ── */}
-          <MilestonePlaque3D
-            achievement={currentBadge}
-            unlocked={true}
-          />
+          <div className="ach-plaque-pop w-full">
+            <MilestonePlaque3D
+              achievement={currentBadge}
+              unlocked={true}
+            />
+          </div>
 
           {/* Status + Tier Pill Row */}
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          <div className="ach-stagger-1 mt-2 flex flex-wrap items-center justify-center gap-2">
             <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold bg-[rgb(var(--p-primary-rgb)/0.12)] text-pprimary border border-[rgb(var(--p-primary-rgb)/0.25)]">
               <CheckCircle2 size={13} />
               <span>{tt('achStatusAchieved')}</span>
@@ -130,23 +133,25 @@ export default function AchievementCelebrationModal() {
           </div>
 
           {/* Big Bold Milestone Title */}
-          <h2 className="font-display text-[24px] sm:text-[26px] font-bold text-pfg tracking-tight mt-2.5 leading-snug px-3">
+          <h2 className="ach-stagger-2 font-display text-[24px] sm:text-[26px] font-bold text-pfg tracking-tight mt-2.5 leading-snug px-3">
             {tt(currentBadge.titleKey)}
           </h2>
 
           {/* Reward Subtitle */}
-          <p className="mt-1 inline-flex flex-wrap items-center justify-center gap-1.5 text-[15px] font-semibold text-pprimary sm:text-[16px]">
+          <p className="ach-stagger-2 mt-1 inline-flex flex-wrap items-center justify-center gap-1.5 text-[15px] font-semibold text-pprimary sm:text-[16px]">
             <span className="tabular-nums">+{currentBadge.reward.xp} XP · +{currentBadge.reward.coins}</span>
             <CoinIcon size={17} />
           </p>
 
-          {/* Description Paragraph */}
-          <p className="text-[14px] text-pmuted max-w-[340px] mt-1.5 leading-relaxed px-4">
-            {tt(currentBadge.descKey)}
-          </p>
+          {/* Description — milestone sarlavhani takrorlamasligi uchun faqat maxsus nishonlarda */}
+          {currentBadge.category !== 'milestone' && (
+            <p className="ach-stagger-2 text-[14px] text-pmuted max-w-[320px] mt-1.5 leading-snug px-4">
+              {tt(currentBadge.descKey)}
+            </p>
+          )}
 
           {/* Brilliant 1:1 Primary CTA Button */}
-          <div className="mt-6 w-full max-w-[370px] flex flex-col gap-2">
+          <div className="ach-stagger-3 mt-6 w-full max-w-[370px] flex flex-col gap-2">
             <Button
               type="button"
               variant={isPreview ? 'secondary' : 'primary'}

@@ -135,6 +135,8 @@ const DEFAULT_SETTINGS: ApiSettings = {
   shakeToClear:      true,
   chartStyle:        'line',
   appIcon:           'default',
+  profileGlow:       'crimson',
+  profileGlowAnim:   'ripple',
 }
 
 export const useAppStore = create<AppState>()(
@@ -343,7 +345,16 @@ export const useAppStore = create<AppState>()(
           set((s) => ({
             user:            data.user,
             tariff:          data.user.tariff,
-            settings:        data.settings,
+            settings:        {
+              ...DEFAULT_SETTINGS,
+              ...data.settings,
+              profileGlow:       data.settings.profileGlow       ?? s.settings.profileGlow       ?? DEFAULT_SETTINGS.profileGlow,
+              profileGlowAnim:   data.settings.profileGlowAnim   ?? s.settings.profileGlowAnim   ?? DEFAULT_SETTINGS.profileGlowAnim,
+              chartStyle:        data.settings.chartStyle        ?? s.settings.chartStyle        ?? DEFAULT_SETTINGS.chartStyle,
+              appIcon:           data.settings.appIcon           ?? s.settings.appIcon           ?? DEFAULT_SETTINGS.appIcon,
+              dailyReminder:     data.settings.dailyReminder     ?? s.settings.dailyReminder     ?? DEFAULT_SETTINGS.dailyReminder,
+              dailyReminderTime: data.settings.dailyReminderTime ?? s.settings.dailyReminderTime ?? DEFAULT_SETTINGS.dailyReminderTime,
+            },
             streak:          data.progress.streak,
             xp:              data.progress.xp ?? s.xp,
             league:          data.progress.league ?? s.league,
@@ -388,7 +399,16 @@ export const useAppStore = create<AppState>()(
             set((s) => ({
               user:            data.user,
               tariff:          data.user.tariff,
-              settings:        data.settings,
+              settings:        {
+                ...DEFAULT_SETTINGS,
+                ...data.settings,
+                profileGlow:       data.settings.profileGlow       ?? s.settings.profileGlow       ?? DEFAULT_SETTINGS.profileGlow,
+                profileGlowAnim:   data.settings.profileGlowAnim   ?? s.settings.profileGlowAnim   ?? DEFAULT_SETTINGS.profileGlowAnim,
+                chartStyle:        data.settings.chartStyle        ?? s.settings.chartStyle        ?? DEFAULT_SETTINGS.chartStyle,
+                appIcon:           data.settings.appIcon           ?? s.settings.appIcon           ?? DEFAULT_SETTINGS.appIcon,
+                dailyReminder:     data.settings.dailyReminder     ?? s.settings.dailyReminder     ?? DEFAULT_SETTINGS.dailyReminder,
+                dailyReminderTime: data.settings.dailyReminderTime ?? s.settings.dailyReminderTime ?? DEFAULT_SETTINGS.dailyReminderTime,
+              },
               streak:          data.progress.streak,
               xp:              data.progress.xp ?? s.xp,
               league:          data.progress.league ?? s.league,

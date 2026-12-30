@@ -1,8 +1,6 @@
 import { useState, useCallback, useMemo, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { levelFromXp } from '../../../shared/xp'
 import { useAppStore } from '../../shared/store/useAppStore'
-import { useReviewPromptStore } from '../../shared/store/useReviewPromptStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
 import { useQuestionsStore } from '../../shared/store/useQuestionsStore'
 import { selectDailyStreak, todayStr, useDailyStore } from '../../shared/store/useDailyStore'
@@ -18,7 +16,7 @@ import { LearningGuide } from './components/LearningGuide'
 import { DashboardCoursesSection } from './components/DashboardCoursesSection'
 import { PromoBanner, SHOW_PROMO } from './components/PromoBanner'
 import { SubjectEmpty } from './components/SubjectSwitcher'
-import { MilestoneScene, LevelUpScene } from './components/Celebrations'
+import { MilestoneScene } from './components/Celebrations'
 import { useCelebrations } from './hooks/useCelebrations'
 import {
   useDashboardSync,
@@ -36,7 +34,6 @@ export default function Dashboard() {
   const user            = useAppStore((s) => s.user)
   const displayName     = useAppStore((s) => s.displayName)
   const settings        = useAppStore((s) => s.settings)
-  const xp              = useAppStore((s) => s.xp)
   const solvedQuestions = useAppStore((s) => s.solvedQuestions ?? [])
   const subject         = useSubjectStore((s) => s.subject)
   // Progress kartasidagi 🔥 — joriy FANGA tegishli kunlik seriya (Intizom)
@@ -61,12 +58,9 @@ export default function Dashboard() {
 
   useDashboardSync(user?.id, subject.id, settings.language)
 
-  // ⬆️ Level-Up + Streak milestone nishonlashlari
-  // Level SERVER XP'sidan (shared/xp.ts) — avval totalCorrect/50 edi, ya'ni
-  // bilgan savolni qayta bosish ham level berardi
-  const level = levelFromXp(xp)
-  const { milestone, levelUp, closeMilestone, closeLevelUp, previewMilestone } =
-    useCelebrations(level, dailyStreak, subject.id)
+  // Streak milestone nishonlashlari
+  const { milestone, closeMilestone, previewMilestone } =
+    useCelebrations(dailyStreak, subject.id)
   useEffect(() => {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('streak_preview') === 'true') {
       previewMilestone(3)
@@ -151,18 +145,6 @@ export default function Dashboard() {
       {showSubjects && <SubjectSheet onClose={() => setShowSubjects(false)} />}
       {milestone !== null && (
         <MilestoneScene streak={milestone} lang={settings.language} onClose={closeMilestone} />
-      )}
-      {levelUp !== null && (
-        <LevelUpScene
-          level={levelUp}
-          lang={settings.language}
-          onClose={() => {
-            closeLevelUp()
-            // Kontekstli sharh so'rovi — level-up celebration YOPILGACH
-            // (celebration ustiga chiqmasligi uchun navbatga qo'yiladi)
-            useReviewPromptStore.getState().request('level-up')
-          }}
-        />
       )}
     </div>
   )

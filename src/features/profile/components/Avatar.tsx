@@ -2,6 +2,7 @@ import { Pencil } from 'lucide-react'
 import { useAppStore } from '../../../shared/store/useAppStore'
 import { getAvatarFrame } from '../../../shared/config/avatar-frames'
 import { cn } from '../../../shared/lib/cn'
+import type { ProfileGlowPalette } from '../config/profile-glow'
 
 /** Profil sahifasidagi avatar.
  *  Doira shakli ATAYLAB saqlanadi — sotib olinadigan ramka kosmetikasi
@@ -10,6 +11,7 @@ export function Avatar({
   name,
   photoUrl,
   size = 'md',
+  glowPalette,
   onEditName,
   onEditPhoto,
   className,
@@ -17,6 +19,7 @@ export function Avatar({
   name: string
   photoUrl?: string
   size?: 'lg' | 'md' | 'sm'
+  glowPalette?: ProfileGlowPalette
   onEditName?: () => void
   onEditPhoto?: () => void
   className?: string
@@ -30,7 +33,7 @@ export function Avatar({
   const letter = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : (name?.[0]?.toUpperCase() || 'F')
 
   const sizeClass = size === 'lg'
-    ? 'w-[88px] h-[88px] text-[32px]'
+    ? 'w-[92px] h-[92px] text-[34px]'
     : size === 'sm'
       ? 'w-11 h-11 text-base'
       : 'w-14 h-14 text-xl'
@@ -38,9 +41,18 @@ export function Avatar({
   const ring = (
     <div
       onClick={onEditPhoto}
+      style={
+        glowPalette
+          ? {
+              background: src ? undefined : glowPalette.avatarBg,
+              boxShadow: frameClass ? undefined : `0 0 32px ${glowPalette.avatarGlow}`,
+            }
+          : undefined
+      }
       className={cn(
         'relative flex items-center justify-center overflow-hidden rounded-full font-display font-bold shrink-0 select-none transition-transform shadow-xs',
-        src ? 'bg-pwash text-pprimary' : 'bg-[#22c55e] text-white',
+        src ? 'bg-pwash text-pprimary' : glowPalette ? 'text-white' : 'bg-[#22c55e] text-white',
+        glowPalette && !frameClass && 'ring-2 ring-white/30',
         onEditPhoto && 'cursor-pointer active:scale-95',
         sizeClass,
         className,

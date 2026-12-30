@@ -315,6 +315,8 @@ export interface ApiSettings {
   shakeToClear?: boolean
   chartStyle?: 'line' | 'bars'
   appIcon?: 'default' | 'red' | 'green' | 'pro'
+  profileGlow?: 'crimson' | 'blue' | 'violet' | 'emerald' | 'gold' | 'amber'
+  profileGlowAnim?: 'ripple' | 'breathe' | 'orbit' | 'stars' | 'spiral' | 'wave'
 }
 
 export interface FullProfile {

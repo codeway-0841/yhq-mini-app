@@ -43,6 +43,15 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PlayBillingPlugin.class);
         registerPlugin(BrilliantOnboardPlugin.class);
         super.onCreate(savedInstanceState);
+        // Status bar ortida Android'ning xira chizig'i/scrim'i chiqmasligi uchun to'liq shaffof
+        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getWindow().setStatusBarContrastEnforced(false);
+        }
+        if (bridge != null && bridge.getWebView() != null) {
+            bridge.getWebView().setVerticalScrollBarEnabled(false);
+            bridge.getWebView().setHorizontalScrollBarEnabled(false);
+        }
         initPlayInAppUpdate();
     }
 

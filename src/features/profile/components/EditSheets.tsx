@@ -1,11 +1,19 @@
 import { useState } from 'react'
-import { ImagePlus, Trash2, X, Send, MessageSquare } from 'lucide-react'
+import { ImagePlus, Trash2, X, Send, MessageSquare, Check } from 'lucide-react'
 import ModalShell from '../../../shared/components/ModalShell'
 import { SpecCard } from '../../../shared/components/ui/spec'
 import { Button } from '../../../shared/components/ui/button'
 import { useAppStore } from '../../../shared/store/useAppStore'
 import { useT } from '../../../shared/i18n'
+import { haptics } from '../../../platform/haptics'
+import { playSound } from '../../../shared/lib/sounds'
 import { usePhoneInput } from '../../auth'
+import {
+  PROFILE_GLOW_PALETTES,
+  PROFILE_GLOW_ANIMS,
+  getProfileGlowPalette,
+  getProfileGlowAnim,
+} from '../config/profile-glow'
 
 // ── Bottom sheet — profil rasmini tahrirlash ────────────────────────────
 export function PhotoEditSheet({ hasCustom, busy, onClose, onPick, onRemove }: {
@@ -15,7 +23,14 @@ export function PhotoEditSheet({ hasCustom, busy, onClose, onPick, onRemove }: {
   onPick: () => void
   onRemove: () => void
 }) {
-  const tt = useT(useAppStore((s) => s.settings.language))
+  const lang = useAppStore((s) => s.settings.language)
+  const profileGlow = useAppStore((s) => s.settings.profileGlow)
+  const profileGlowAnim = useAppStore((s) => s.settings.profileGlowAnim)
+  const updateSettings = useAppStore((s) => s.updateSettings)
+  const tt = useT(lang)
+  const activePalette = getProfileGlowPalette(profileGlow)
+  const activeGlow = activePalette.id
+  const activeAnim = getProfileGlowAnim(profileGlowAnim).id
   return (
     <ModalShell
       title={tt('photoEditTitle')}
@@ -24,6 +39,80 @@ export function PhotoEditSheet({ hasCustom, busy, onClose, onPick, onRemove }: {
       closeLabel={tt('cancel')}
       backdropClassName="bg-black/60"
     >
+      <div className="flex flex-col gap-4">
+        {/* Profil aurora va kataklar rangi (6 ta palitra) */}
+        <div className="rounded-2xl bg-pcard px-3.5 py-3">
+          <p className="mb-2.5 text-[12px] font-semibold text-pmuted">
+            {lang === 'ru' ? 'Свечение профиля' : 'Profil nuri'}
+          </p>
+          <div className="flex items-center justify-between gap-2" role="radiogroup" aria-label={lang === 'ru' ? 'Свечение профиля' : 'Profil nuri'}>
+            {PROFILE_GLOW_PALETTES.map((p) => {
+              const selected = p.id === activeGlow
+              const label = lang === 'ru' ? p.label.ru : p.label.uz
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  aria-label={label}
+                  title={label}
+                  onClick={() => {
+                    haptics.selection()
+                    playSound('click')
+                    updateSettings({ profileGlow: p.id })
+                  }}
+                  className="relative flex size-10 shrink-0 items-center justify-center rounded-full transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary cursor-pointer touch-manipulation"
+                  style={{
+                    background: p.avatarBg,
+                    boxShadow: selected ? `0 0 0 2.5px var(--p-card), 0 0 0 4.5px ${p.swatch}, 0 0 14px ${p.avatarGlow}` : `0 2px 8px ${p.avatarGlow}`,
+                  }}
+                >
+                  {selected && <Check size={17} strokeWidth={2.75} className="text-white drop-shadow-xs" />}
+                </button>
+              )
+            })}
+          </div>
+
+          <p className="mt-4 mb-2 text-[12px] font-semibold text-pmuted">
+            {lang === 'ru' ? 'Анимация' : 'Animatsiya'}
+          </p>
+          <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={lang === 'ru' ? 'Анимация' : 'Animatsiya'}>
+            {PROFILE_GLOW_ANIMS.map((a) => {
+              const selected = a.id === activeAnim
+              const label = lang === 'ru' ? a.label.ru : a.label.uz
+              return (
+                <button
+                  key={a.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => {
+                    haptics.selection()
+                    playSound('click')
+                    updateSettings({ profileGlowAnim: a.id })
+                  }}
+                  className="h-9 rounded-xl px-2.5 text-[12.5px] font-semibold transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary cursor-pointer touch-manipulation"
+                  style={
+                    selected
+                      ? {
+                          background: `color-mix(in srgb, ${activePalette.swatch} 16%, transparent)`,
+                          color: activePalette.swatch,
+                          boxShadow: `inset 0 0 0 1.5px ${activePalette.swatch}`,
+                        }
+                      : {
+                          background: 'var(--p-surface)',
+                          color: 'var(--p-muted)',
+                        }
+                  }
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
         <div className="flex flex-col gap-2.5">
           <Button block loading={busy} onClick={onPick}>
             <ImagePlus size={16} />
@@ -40,6 +129,7 @@ export function PhotoEditSheet({ hasCustom, busy, onClose, onPick, onRemove }: {
             {tt('cancel')}
           </Button>
         </div>
+      </div>
     </ModalShell>
   )
 }
