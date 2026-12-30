@@ -32,6 +32,8 @@ export type BrilliantEndstateKind =
   | 'koji-entrance'
   | 'icp-node'
   | 'lesson-loader'
+  | 'rux-short'
+  | 'rux-long'
 
 export type BrilliantLessonTrigger = 'kojiGem' | 'kojiFlip' | 'kojiSpin' | 'koji360' | 'kojiFail'
 export type BrilliantPracticeTrigger = 'play100' | 'play50Plus' | 'playFailure'
@@ -47,6 +49,8 @@ const LEVEL_INSERTION_FILE = 'level-insertion-intro.fb376b71.riv'
 const LOHP_ENTRANCE_FILE = 'lohp_koji_entrance.344647d5.riv'
 const ICP_NODE_FILE = 'icp-node.add6a472.riv'
 const LESSON_LOADER_FILE = 'lesson_loader_apr_13_26.riv'
+const RUX_SHORT_FILE = 'rux_short_apr_22_26.riv'
+const RUX_LONG_FILE = 'rux_long_apr_22_26.riv'
 
 const KIND = {
   streak:              { file: ENDSTATES_FILE,        artboard: 'MAIN_streak-endstate',       stateMachine: 'StreakEndstate',         viewModel: 'StreakEndstateVM' },
@@ -69,6 +73,8 @@ const KIND = {
   'koji-entrance':     { file: LOHP_ENTRANCE_FILE,    artboard: 'MAIN_KojiEntrance',          stateMachine: 'KojiEntrance',           viewModel: 'KojiEntranceVM' },
   'icp-node':          { file: ICP_NODE_FILE,         artboard: 'Gameboard Node',             stateMachine: 'ICPNode',                viewModel: 'ICPNodeVM' },
   'lesson-loader':     { file: LESSON_LOADER_FILE,    artboard: 'MAIN_Lesson Loader',         stateMachine: 'LessonLoader',           viewModel: 'LessonLoaderVM', defaultFit: 'cover' as const },
+  'rux-short':         { file: RUX_SHORT_FILE,        artboard: 'MAIN_RUXKojiBook',           stateMachine: 'RUXKojiBook',            viewModel: 'RUXKojiBookVM' },
+  'rux-long':          { file: RUX_LONG_FILE,         artboard: 'MAIN_RUXKojiBriefcase',      stateMachine: 'RUXKojiBriefcase',       viewModel: 'RUXKojiBriefcaseVM' },
 } as const
 
 let wasmConfigured = false
@@ -327,7 +333,9 @@ export const BrilliantEndstateRive = memo(function BrilliantEndstateRive({
             kind === 'xp' ||
             kind === 'rate-app' ||
             kind === 'premium-lock' ||
-            kind === 'koji-entrance'
+            kind === 'koji-entrance' ||
+            kind === 'rux-short' ||
+            kind === 'rux-long'
           ) {
             fire('playAnimation')
           } else if (kind === 'post-checkout') {

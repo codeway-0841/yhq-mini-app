@@ -1,4 +1,16 @@
 export { default as Onboarding, OB_TIMING, type OnboardingProps } from './Onboarding'
+export { default as ReturningUserFlow, type ReturningUserFlowProps } from './ReturningUserFlow'
+export {
+  RUX_STORAGE_KEY,
+  RUX_SHORT_DAYS,
+  RUX_LONG_DAYS,
+  getReturningAbsenceTier,
+  readRuxState,
+  touchRuxActivity,
+  markRuxShownToday,
+  type RuxAbsenceTier,
+  type RuxStoredState,
+} from './rux-state'
 export {
   syncOnboardingProfile,
   savePendingOnboardingProfile,

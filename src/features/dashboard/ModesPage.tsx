@@ -16,6 +16,7 @@ import {
   Clapperboard,
   Blocks,
   Sparkles,
+  RotateCcw,
 } from 'lucide-react'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
@@ -71,6 +72,7 @@ export default function ModesPage() {
     { icon: Clapperboard,  label: tt('mascotStudioTitle'), onClick: () => navigate('/maskotlar') },
     { icon: Blocks,        label: tt('widgetsMvpTitle'), onClick: () => navigate('/widgets-mvp') },
     { icon: Sparkles,      label: language === 'ru' ? 'Онбординг' : 'Onboarding', onClick: openOnboardingPreview },
+    { icon: RotateCcw,     label: language === 'ru' ? 'Возврат (RUX)' : 'Qaytish (RUX)', onClick: () => { window.location.hash = '#/rux' } },
     { icon: LibraryBig,    label: tt('library'),       onClick: () => navigate('/kutubxona') },
     { icon: Bookmark,      label: tt('saved'),         onClick: goSaved },
     ...(subject.id === 'yhq'

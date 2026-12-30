@@ -146,7 +146,7 @@ test.describe('Login first-launch layout', () => {
 
   test('kichik ekranda login document scroll yaratmaydi', async ({ page }) => {
     await page.goto('/app.html?auth#/')
-    await expect(page.locator('h1.telegram-login-title')).toBeVisible()
+    await expect(page.locator('section img[alt="KIVVI"]')).toBeVisible()
     await expect(page.getByRole('button', { name: /Telegram orqali kirish/i })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Google' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Apple' })).toBeVisible()

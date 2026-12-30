@@ -121,7 +121,7 @@ export default function LoginPage() {
                   <img src="/images/brand-wordmark.webp" alt="KIVVI" width={96} height={28} className="h-6 w-auto" />
                 </header>
                 <div className="relative">
-                  <div className="mb-5 flex size-36 items-center justify-start xl:size-44">
+                  <div className="flex size-36 items-center justify-start xl:size-44">
                     <BrilliantEndstateRive
                       kind="koji-entrance"
                       dark={isDarkTheme}
@@ -129,18 +129,16 @@ export default function LoginPage() {
                       className="size-full"
                     />
                   </div>
-                  <h1 className="max-w-[340px] text-balance text-[30px] font-bold leading-tight tracking-tight text-pfg xl:text-[36px]">
-                    {tt('authMinimalHeadline')}
-                  </h1>
                 </div>
                 <div />
               </div>
 
-              {/* O'ng/mobil ustun — minimal: yuqorida brend + bitta sarlavha, pastda Telegram + Google/Apple */}
+              {/* O'ng/mobil ustun — minimal: yuqorida faqat maskot + brend, pastda Telegram + Google/Apple */}
               <section
                 aria-label={tt('authWelcome')}
                 className="flex flex-1 flex-col justify-between text-center lg:mx-auto lg:w-full lg:max-w-[380px] lg:justify-center lg:p-12"
               >
+                <h1 className="sr-only">{tt('authWelcome')}</h1>
                 <div className="flex flex-1 flex-col items-center justify-center py-6 lg:hidden">
                   <div className="mb-3 flex size-32 items-center justify-center">
                     <BrilliantEndstateRive
@@ -150,10 +148,7 @@ export default function LoginPage() {
                       className="size-full"
                     />
                   </div>
-                  <img src="/images/brand-wordmark.webp" alt="KIVVI" width={88} height={24} className="mb-5 h-6 w-auto opacity-90" />
-                  <h1 className="telegram-login-title max-w-[290px] text-balance text-[24px] font-bold leading-[30px] tracking-tight text-pfg">
-                    {tt('authMinimalHeadline')}
-                  </h1>
+                  <img src="/images/brand-wordmark.webp" alt="KIVVI" width={96} height={28} className="h-7 w-auto opacity-95" />
                 </div>
 
                 <div className="flex w-full flex-col gap-3 pb-[calc(0.5rem+var(--safe-bottom,0px))] lg:pb-0">

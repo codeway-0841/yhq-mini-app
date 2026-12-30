@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense, useState } from 'react'
+import { useEffect, lazy, Suspense, useRef, useState } from 'react'
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import PageLoader from './shared/components/PageLoader'
 import SplashScreen from './features/onboarding/SplashScreen'
@@ -14,6 +14,15 @@ import AchievementCelebrationModal from './shared/components/AchievementCelebrat
 import AchievementDetailSheet from './shared/components/AchievementDetailSheet'
 import { checkAppUpdate, useUpdateStore, type UpdateStatus, type AppVersionInfo } from './platform/version-check'
 import { config } from './shared/config'
+import { useAppStore } from './shared/store/useAppStore'
+import { todayStr, useDailyStore } from './shared/store/useDailyStore'
+import {
+  getReturningAbsenceTier,
+  markRuxShownToday,
+  readRuxState,
+  touchRuxActivity,
+  type RuxAbsenceTier,
+} from './features/onboarding'
 import { canUseWebViewOnboarding } from './features/onboarding/bridge/BrilliantOnboardBridge'
 import { BrilliantWebViewOnboarding } from './features/onboarding/bridge/BrilliantWebViewOnboarding'
 import { isOriginalOnboardingRequested } from './features/onboarding/original/original-nux'
@@ -59,6 +68,7 @@ const notFoundChunk        = () => import('./shared/components/NotFound')
 // Onboarding — FAQAT birinchi kirishda ko'rinadi, lekin statik import bo'lgani
 // uchun har bir userning entry bundle'ida yotardi.
 const onboardingChunk      = () => import('./features/onboarding/Onboarding')
+const returningUserChunk   = () => import('./features/onboarding/ReturningUserFlow')
 // Auth (telefon+parol / TG Login Widget) — faqat initData'siz muhitda ko'rinadi
 const loginChunk           = () => import('./features/auth/LoginPage')
 const verifyEmailChunk     = () => import('./features/auth/pages/VerifyEmailPage')
@@ -105,6 +115,7 @@ const AiTestHub       = lazy(aiTestHubChunk)
 const AiTestSession   = lazy(aiTestSessionChunk)
 const NotFound        = lazy(notFoundChunk)
 const Onboarding      = lazy(onboardingChunk)
+const ReturningUserFlow = lazy(returningUserChunk)
 const LoginPage       = lazy(loginChunk)
 const VerifyEmailPage = lazy(verifyEmailChunk)
 const ResetPasswordPage = lazy(resetPasswordChunk)
@@ -141,7 +152,7 @@ const routeChunkPrefetchers = [
   reviewsChunk,
   // 3-to'lqin (Og'ir AI/Studio vositalar va kam kiriladigan auth/admin sahifalar):
   aiTestHubChunk, aiTestSessionChunk,
-  liveListChunk, mascotStudioChunk, riveMvpChunk, widgetsMvpChunk, jumboqChunk, notFoundChunk, onboardingChunk, loginChunk,
+  liveListChunk, mascotStudioChunk, riveMvpChunk, widgetsMvpChunk, jumboqChunk, notFoundChunk, onboardingChunk, returningUserChunk, loginChunk,
   verifyEmailChunk, resetPasswordChunk, adminChunk,
 ]
 
@@ -294,6 +305,39 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  // Qaytgan foydalanuvchi (RUX): 3+ kun ('short') yoki 7+ kun ('long') tanaffusdan
+  // keyin qaytgan foydalanuvchiga kuniga bir marta Brilliant RUX ekrani chiqadi.
+  const [ruxTier, setRuxTier] = useState<RuxAbsenceTier | null>(null)
+  const ruxCheckedRef = useRef(false)
+  useEffect(() => {
+    if (!initialized || !isAuthed || !onboarded || ruxCheckedRef.current) return
+    ruxCheckedRef.current = true
+    const previewRux = typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('previewRux')
+      : null
+    if (previewRux === 'short' || previewRux === 'long') {
+      setRuxTier(previewRux)
+      return
+    }
+    const stored = readRuxState()
+    const totalAnswered = useAppStore.getState().totalAnswered
+    const lastExtendedDate = useDailyStore.getState().globalExtendedDate
+    const today = todayStr()
+    const tier = getReturningAbsenceTier({
+      lastActiveAt: stored?.lastActiveAt ?? null,
+      lastExtendedDate,
+      lastShownDate: stored?.lastShownDate ?? null,
+      today,
+      totalAnswered,
+    })
+    if (tier) {
+      markRuxShownToday(today)
+      setRuxTier(tier)
+    } else {
+      touchRuxActivity()
+    }
+  }, [initialized, isAuthed, onboarded])
+
   // initData DEAD — reload Telegram'ni yangilamadi, yagona yechim: yopib-qayta ochish.
   // Bu ekran splash'dan ham OLDIN turadi (dead holatda boot'un davomi ma'nosiz).
   if (initDataDead) {
@@ -335,7 +379,7 @@ export default function App() {
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
     !new URLSearchParams(window.location.search).has('auth')
 
-  let content: React.ReactNode = null
+  let content: React.ReactNode
   if (pathname.startsWith('/verify-email') || hash.startsWith('#/verify-email')) {
     content = (
       <HashRouter>
@@ -401,6 +445,34 @@ export default function App() {
           </Routes>
         </Suspense>
       </HashRouter>
+    )
+  } else if (
+    pathname.startsWith('/rux') ||
+    hash.startsWith('#/rux')
+  ) {
+    const previewTier: RuxAbsenceTier = hash.includes('tier=short') ? 'short' : 'long'
+    content = (
+      <Suspense fallback={<PageLoader />}>
+        <ReturningUserFlow
+          tier={previewTier}
+          preview
+          onFinish={(dest) => {
+            window.location.hash = dest === 'mistakes' ? '#/xatolar' : '#/rejimlar'
+          }}
+        />
+      </Suspense>
+    )
+  } else if (ruxTier) {
+    content = (
+      <Suspense fallback={<PageLoader />}>
+        <ReturningUserFlow
+          tier={ruxTier}
+          onFinish={(dest) => {
+            setRuxTier(null)
+            if (dest === 'mistakes') window.location.hash = '#/xatolar'
+          }}
+        />
+      </Suspense>
     )
   } else if (
     pathname.startsWith('/onboarding') ||

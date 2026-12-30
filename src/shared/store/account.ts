@@ -51,6 +51,8 @@ export const ACCOUNT_STORAGE_KEYS = [
   'yhq-review-prompt',
   // Nishonlangan yutuqlar ro'yxati — boshqa akkauntga o'tganda tozalanishi shart
   'kivvi_celebrated_badges',
+  // Qaytgan foydalanuvchi (RUX) oxirgi faollik va ko'rsatilgan sana
+  'kivvi-rux-state',
 ] as const
 
 /**
