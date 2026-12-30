@@ -134,7 +134,8 @@ function HeroLessonCard({ kind }: { kind: 'area' | 'marbles' | 'gems' | 'sine' |
 
 const HERO_CARDS_ORDER = ['code', 'area', 'marbles', 'gems', 'sine'] as const
 
-export function HeroCarouselStage({ ru }: { ru: boolean; dark?: boolean }) {
+export function HeroCarouselStage({ ru, dark = true }: { ru: boolean; dark?: boolean }) {
+  const edgeBg = dark ? '#141414' : '#FFFFFF'
   return (
     <div
       role="img"
@@ -143,42 +144,61 @@ export function HeroCarouselStage({ ru }: { ru: boolean; dark?: boolean }) {
           ? 'Интерактивные уроки математики и программирования'
           : 'Matematika va dasturlash interaktiv darslari'
       }
-      className="ob-hero-marquee relative -mx-5 flex h-[236px] w-[calc(100%+40px)] select-none items-center overflow-hidden sm:mx-0 sm:w-full sm:max-w-[640px] sm:[mask-image:linear-gradient(90deg,transparent_0%,black_8%,black_92%,transparent_100%)]"
+      className="ob-hero-marquee relative -mx-5 flex w-[calc(100%+40px)] select-none items-center overflow-hidden py-11 sm:mx-0 sm:w-full sm:max-w-[640px]"
     >
       <style>{`
         @keyframes brHeroRibbon {
-          0% { transform: rotate(7deg) translate3d(0, 0, 0); }
-          100% { transform: rotate(7deg) translate3d(-50%, 0, 0); }
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .br-hero-tilt-stage {
+          width: 100%;
+          transform: rotate(5deg);
+          transform-origin: center center;
         }
         .br-hero-ribbon-track {
           display: flex;
           width: max-content;
-          gap: 14px;
+          gap: 12px;
           animation: brHeroRibbon 26s linear infinite;
           will-change: transform;
         }
         @media (max-height: 700px) {
-          .ob-hero-marquee { height: 184px; }
-          .ob-hero-card-item { width: 126px !important; height: 164px !important; }
+          .ob-hero-marquee { padding-top: 26px; padding-bottom: 26px; }
+          .ob-hero-card-item { width: 112px !important; height: 148px !important; }
         }
         @media (prefers-reduced-motion: reduce) {
           .br-hero-ribbon-track {
             animation: none !important;
-            transform: rotate(7deg) translate3d(-12%, 0, 0);
+            transform: translate3d(-12%, 0, 0);
           }
         }
       `}</style>
 
-      <div className="br-hero-ribbon-track -ml-10">
-        {[...HERO_CARDS_ORDER, ...HERO_CARDS_ORDER].map((kind, i) => (
-          <div
-            key={`${kind}-${i}`}
-            className="ob-hero-card-item h-[198px] w-[148px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-[0_14px_32px_rgba(0,0,0,0.42)] ring-1 ring-black/[0.06]"
-          >
-            <HeroLessonCard kind={kind} />
-          </div>
-        ))}
+      <div className="br-hero-tilt-stage">
+        <div className="br-hero-ribbon-track">
+          {[...HERO_CARDS_ORDER, ...HERO_CARDS_ORDER].map((kind, i) => (
+            <div
+              key={`${kind}-${i}`}
+              className="ob-hero-card-item h-[176px] w-[132px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-[0_12px_26px_rgba(0,0,0,0.34)] ring-1 ring-black/[0.06] sm:h-[194px] sm:w-[146px]"
+            >
+              <HeroLessonCard kind={kind} />
+            </div>
+          ))}
+        </div>
       </div>
+
+      {/* Yumshoq chap/o'ng qirra fade — yuqori/pastki burchaklarni hech qachon kesmaydi */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-7"
+        style={{ background: `linear-gradient(90deg, ${edgeBg} 0%, transparent 100%)` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-7"
+        style={{ background: `linear-gradient(270deg, ${edgeBg} 0%, transparent 100%)` }}
+      />
     </div>
   )
 }

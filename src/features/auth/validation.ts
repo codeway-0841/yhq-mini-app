@@ -37,19 +37,31 @@ export type AuthErrorKey =
   | 'authInvalidCreds'
   | 'authInvalidEmail'
   | 'authInvalidWidget'
+  | 'authAccountLocked'
+  | 'authInvalidOtp'
+  | 'authOtpExpired'
+  | 'authOtpLocked'
+  | 'authInvalidToken'
+  | 'authCodeExpired'
   | 'authRateLimited'
   | 'authGenericError'
 
 /** Server xato kodini Locale kalitga o'giradi (ApiError) */
 export function authErrorKey(err: unknown): AuthErrorKey {
   if (err instanceof ApiError) {
-    if (err.status === 429) return 'authRateLimited'
     if (err.code === 'phone_taken') return 'authPhoneTaken'
     if (err.code === 'email_taken') return 'authEmailTaken'
     if (err.code === 'weak_password') return 'authWeakPassword'
     if (err.code === 'invalid_credentials') return 'authInvalidCreds'
     if (err.code === 'invalid_email') return 'authInvalidEmail'
     if (err.code === 'invalid_widget_signature') return 'authInvalidWidget'
+    if (err.code === 'account_locked') return 'authAccountLocked'
+    if (err.code === 'invalid_otp') return 'authInvalidOtp'
+    if (err.code === 'otp_expired') return 'authOtpExpired'
+    if (err.code === 'otp_locked') return 'authOtpLocked'
+    if (err.code === 'invalid_token') return 'authInvalidToken'
+    if (err.code === 'invalid_code') return 'authCodeExpired'
+    if (err.status === 429) return 'authRateLimited'
   }
   return 'authGenericError'
 }

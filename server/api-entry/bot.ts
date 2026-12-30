@@ -437,7 +437,7 @@ bot.on('message:contact', async (ctx) => {
     .text('✅ Ha, bu men — kirishni tasdiqlash', 'tglogin_ok').row()
     .text('❌ Bekor qilish', 'tglogin_no')
   await ctx.reply(
-    "🖥 *Brauzerdan KIVVI hisobingizga kirish so'raldi\\.*\n\n" +
+    "🔐 *KIVVI hisobingizga kirish so'raldi\\.*\n\n" +
     `📱 Raqam: \`${contact.phone_number}\`\n\n` +
     "Agar bu SIZ bo'lmasangiz — *Bekor qilish*ni bosing\\.",
     { parse_mode: 'MarkdownV2', reply_markup: kb },
@@ -466,7 +466,13 @@ bot.callbackQuery(/^tglogin_(ok|no)$/, async (ctx) => {
     const tgProfile = pending.profile as { id: number; first_name?: string; last_name?: string; username?: string }
     const { authService } = await import('../modules/auth/auth.service')
     const result = await authService.completeTelegramLoginByPhone(pending.code, pending.phone, tgProfile)
-    await ctx.reply(result.message)
+    const returnUrl = `${BASE_URL.replace(/\/+$/, '')}/open-app.html`
+    await ctx.reply(
+      result.message,
+      result.ok
+        ? { reply_markup: new InlineKeyboard().url('🚀 Ilovaga qaytish', returnUrl) }
+        : undefined,
+    )
   } catch (err) {
     console.error('[bot] telegram-login confirm error:', err)
     await ctx.reply("❌ Xatolik yuz berdi — qayta urinib ko'ring.")

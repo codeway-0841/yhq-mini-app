@@ -249,3 +249,43 @@ export async function cancelDailyStreakReminder(): Promise<void> {
     } catch {}
   }
 }
+
+/**
+ * Foydalanuvchi tashqi ilovadan (masalan Telegram botdan `kivvi://auth-return`
+ * orqali) KIVVI ilovasiga qaytgan zahoti callback chaqiradi.
+ * Native APK'da Capacitor `appUrlOpen` + `appStateChange`, brauzerda
+ * `visibilitychange` + `focus` orqali ishlaydi.
+ */
+export function bindAppReturnListener(onReturn: () => void): () => void {
+  const cleanups: Array<() => void> = []
+
+  if (typeof document !== 'undefined') {
+    const onVis = () => {
+      if (document.visibilityState === 'visible') onReturn()
+    }
+    document.addEventListener('visibilitychange', onVis)
+    cleanups.push(() => document.removeEventListener('visibilitychange', onVis))
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('focus', onReturn)
+    cleanups.push(() => window.removeEventListener('focus', onReturn))
+  }
+
+  if (isNativeApp()) {
+    const stateHandle = App.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) onReturn()
+    })
+    const urlHandle = App.addListener('appUrlOpen', () => {
+      onReturn()
+    })
+    cleanups.push(() => {
+      stateHandle.then((h) => h.remove()).catch(() => {})
+      urlHandle.then((h) => h.remove()).catch(() => {})
+    })
+  }
+
+  return () => {
+    for (const fn of cleanups) fn()
+  }
+}

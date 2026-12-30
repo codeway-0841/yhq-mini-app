@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { api, type AuthResponse } from '../../shared/api'
 import { config } from '../../shared/config'
 import { track } from '../../shared/lib/analytics'
@@ -10,25 +10,16 @@ import { useToast } from '../../shared/components/ToastContainer'
 import { authErrorKey } from './validation'
 import { usePhoneInput } from './hooks/usePhoneInput'
 import { applyAuthSession } from './apply-auth-session'
-import { applyDevGuestSession } from './dev-guest'
 import PasswordInput from './components/PasswordInput'
 import OTPInput from './components/OTPInput'
 import EmailAuthForm from './components/EmailAuthForm'
 import ForgotPasswordForm from './components/ForgotPasswordForm'
-import TelegramQrSheet from './components/TelegramQrSheet'
+import { TelegramLoginPanel } from './components/TelegramLoginPanel'
 import { BrilliantEndstateRive } from '../../shared/components/BrilliantEndstateRive'
-import { BarChart3, QrCode, ShieldCheck, Smartphone, Target } from 'lucide-react'
-
-/** Mobil brauzer = Telegram app o'rnatilgan bo'lishi ehtimoli yuqori → to'g'ridan-to'g'ri ochamiz.
- *  Desktop = Telegram Desktop bo'lmasligi mumkin → QR kod variantini ko'rsatamiz. */
-function isMobileBrowser() {
-  if (typeof navigator === 'undefined') return false
-  return /Android|iPhone|iPad|iPod|Mobile|webOS/i.test(navigator.userAgent)
-}
 
 /**
  * LoginPage — mehmon rejim YO'Q: initData'siz (APK/brauzer) foydalanuvchi
- * shu sahifada telefon+parol yoki Telegram Login Widget orqali kiradi.
+ * shu sahifada Telegram Bot orqali (yoki flag yoqilganda telefon+parol bilan) kiradi.
  * Muvaffaqiyat: sessionToken saqlanadi → profile store'ga hydrate → initialized.
  */
 export default function LoginPage() {
@@ -47,10 +38,6 @@ export default function LoginPage() {
   const phone = usePhoneInput()
 
   const showTelegramLogin = !getTelegramUser() && Boolean(config.botUsername)
-  const [telegramLoginUrl, setTelegramLoginUrl] = useState<string | null>(null)
-  const [telegramLoginCode, setTelegramLoginCode] = useState<string | null>(null)
-  const [qrOpen, setQrOpen] = useState(false)
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   /** Login/register/link muvaffaqiyatining YAGONA hydrate yo'li (App boot bilan bir xil). */
   const applyAuth = (data: AuthResponse) => {
@@ -105,223 +92,97 @@ export default function LoginPage() {
   }
 
 
-  // Telegram Login polling — bot session yaratganda avtomatik kirish
-  useEffect(() => {
-    if (!telegramLoginCode) return
-    pollRef.current = setInterval(async () => {
-      try {
-        const res = await api.checkTelegramLogin(telegramLoginCode)
-        if (res.status === 'completed' && res.sessionToken) {
-          if (pollRef.current) clearInterval(pollRef.current)
-          track('login', { provider: 'telegram_bot' })
-          applyAuth(res)
-        } else if (res.status === 'expired') {
-          if (pollRef.current) clearInterval(pollRef.current)
-          setTelegramLoginCode(null)
-          setTelegramLoginUrl(null)
-          setQrOpen(false)
-          setError(tt('authCodeExpired'))
-        }
-      } catch { /* ignore polling errors */ }
-    }, 2000)
-    return () => { if (pollRef.current) clearInterval(pollRef.current) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [telegramLoginCode])
-
-  const startTelegramLogin = async () => {
-    setBusy(true)
-    setError(null)
-    try {
-      const res = await api.createTelegramLogin()
-      if (res.url) {
-        setTelegramLoginUrl(res.url)
-        setTelegramLoginCode(res.code)
-        if (isMobileBrowser()) {
-          window.open(res.url, '_blank')
-        } else {
-          setQrOpen(true)
-        }
-      } else {
-        setError(tt('authTelegramNotConfigured'))
-      }
-    } catch (err) {
-      if (import.meta.env.DEV) {
-        applyDevGuestSession(language ?? 'uz')
-        success(tt('authLoginSuccess'))
-        return
-      }
-      setError(tt(authErrorKey(err)))
-    } finally {
-      setBusy(false)
-    }
-  }
-
   const inputCls =
     'w-full bg-psurface rounded-2xl px-3.5 py-3 text-base text-pfg ' +
     'placeholder:text-pmuted outline-none focus:ring-2 focus:ring-pprimary shadow-xs transition-all'
 
   const isWeb = !getTelegramWebApp() && !isNativeApp()
 
-  /** Telegram login bloki — ikkala layout'da (welcome-card / forma kartasi) umumiy. */
+  /** Yagona Telegram login paneli (bot deep-link, 2s polling, QR sheet, Bekor qilish, popup-blocker himoyasi). */
   const telegramBlock = showTelegramLogin ? (
-    <>
-      {/* Xato xabari — phone/email o'chirilganda Telegram oqimi xatolari shu yerda ko'rinadi
-          (flag yoqilganda phone formadagi joyida ko'rsatiladi — dublikat bo'lmasligi uchun) */}
-      {!config.phoneEmailAuthEnabled && error && (
-        <p className="text-[12px] font-semibold text-pdanger text-center mb-3 animate-fadeIn">{error}</p>
-      )}
-      {telegramLoginCode ? (
-        <div className="flex w-full flex-col items-center gap-2" role="status" aria-live="polite">
-          <span aria-hidden="true" className="size-5 rounded-full border-2 border-[rgb(var(--p-primary-rgb)/0.35)] border-t-pprimary motion-safe:animate-spin" />
-          <p className="text-center text-sm leading-relaxed text-pmuted">
-            {tt('authTgSharePhone')}
-          </p>
-          {/* QR sheet bekor qilinsa ham client adashib qolmasligi uchun —
-              bot'ga o'tish / QR'ni qayta ochish doim ko'rinib turadi */}
-          <div className="w-full flex flex-col gap-2 mt-1">
-            <a
-              href={telegramLoginUrl!}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-pprimary px-4 py-3 text-ponprimary shadow-md transition-[transform,filter] duration-150 hover:brightness-[1.06] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary focus-visible:ring-offset-2 focus-visible:ring-offset-pcanvas"
-            >
-              <svg aria-hidden="true" className="w-[18px] h-[18px] fill-white" viewBox="0 0 24 24">
-                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-              </svg>
-              <span className="text-[14px] font-semibold text-white">{tt('authQrOpenBot')}</span>
-            </a>
-            {!isMobileBrowser() && (
-              <button
-                type="button"
-                onClick={() => setQrOpen(true)}
-                className="app-card-interactive flex min-h-11 w-full items-center justify-center gap-2 px-4 py-2.5 text-pfg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
-              >
-                <QrCode size={16} strokeWidth={2.5} />
-                <span className="text-[14px] font-semibold">{tt('authQrTitle')}</span>
-              </button>
-            )}
-          </div>
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={startTelegramLogin}
-          disabled={busy}
-          aria-busy={busy}
-          className="flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-pprimary px-4 py-3 text-ponprimary shadow-md transition-[transform,filter] duration-150 hover:brightness-[1.06] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary focus-visible:ring-offset-2 focus-visible:ring-offset-pcanvas"
-        >
-          {busy ? (
-            <span aria-hidden="true" className="size-5 rounded-full border-2 border-white/50 border-t-white motion-safe:animate-spin" />
-          ) : (
-            <svg aria-hidden="true" className="w-5 h-5 fill-white" viewBox="0 0 24 24">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-          )}
-          <span className="text-[15px] font-semibold text-white">{tt('authTelegramLogin')}</span>
-        </button>
-      )}
-    </>
+    <TelegramLoginPanel
+      variant="default"
+      onAuthed={() => success(tt('authLoginSuccess'))}
+    />
   ) : null
 
-  /* ── Telegram-first WELCOME ekrani (phone/email o'chiq holat — prod) ───────
-     app.kivvi.uz'ga kiritgan mehmon ko'radigan birinchi ekran:
-     foyda ro'yxati + bitta katta Telegram CTA (raqibdagi kabi toza modal). */
+  /* ── Minimal Telegram + Google/Apple ekrani (phone/email o'chiq holat — prod) ── */
   if (!config.phoneEmailAuthEnabled) {
-    const benefits = [
-      { icon: BarChart3, key: 'authBenefitCloud' as const },
-      { icon: Target, key: 'authBenefitDuel' as const },
-      { icon: Smartphone, key: 'authBenefitSync' as const },
-    ]
+    const isDarkTheme = typeof document !== 'undefined' && document.body.dataset.theme === 'dark'
     return (
       <div className="first-launch-screen isolate overflow-y-auto overscroll-contain bg-pcanvas">
-        <div className="telegram-login-shell flex min-h-full w-full flex-col items-center justify-center overflow-hidden px-5 py-[clamp(1rem,4dvh,2rem)] lg:px-0 lg:py-0">
-          {/* Desktop FULLSCREEN split: chap brend panel + o'ng forma (mobil bitta ustunligicha). */}
-          <main className="relative my-auto w-full max-w-[400px] motion-safe:animate-premiumIn lg:m-0 lg:w-full lg:max-w-none lg:flex-1 lg:self-stretch">
-            {/* min-h viewport-relative: flex zanjirdagi % hisoblash o'rniga aniq fullscreen */}
-            <div className="lg:grid lg:min-h-[calc(100dvh-var(--safe-top-body,0px))] lg:grid-cols-2">
-              {/* Chap brend panel — FAQAT desktop, to'liq balandlik */}
+        <div className="telegram-login-shell flex min-h-full w-full flex-col items-center justify-center overflow-hidden px-5 py-[clamp(1rem,3dvh,1.75rem)] lg:px-0 lg:py-0">
+          <main className="relative flex min-h-[calc(100dvh-var(--safe-top-body,0px)-2rem)] w-full max-w-[380px] flex-col motion-safe:animate-premiumIn lg:m-0 lg:min-h-0 lg:w-full lg:max-w-none lg:flex-1 lg:self-stretch">
+            <div className="flex flex-1 flex-col justify-between lg:grid lg:min-h-[calc(100dvh-var(--safe-top-body,0px))] lg:grid-cols-2">
+              {/* Chap brend panel — FAQAT desktop */}
               <div className="relative hidden flex-col justify-between gap-10 overflow-hidden bg-pcard p-10 lg:flex xl:p-16">
                 <header className="relative flex items-center gap-2.5">
                   <img src="/images/brand-badge.webp" alt="" width={36} height={36} className="size-9" />
                   <img src="/images/brand-wordmark.webp" alt="KIVVI" width={96} height={28} className="h-6 w-auto" />
                 </header>
                 <div className="relative">
-                  <div className="mb-4 size-36 xl:size-44 flex items-center justify-start">
+                  <div className="mb-5 flex size-36 items-center justify-start xl:size-44">
                     <BrilliantEndstateRive
                       kind="koji-entrance"
-                      dark={typeof document !== 'undefined' && document.body.dataset.theme === 'dark'}
-                      label="KIVVI Mascot Welcome"
+                      dark={isDarkTheme}
+                      label="KIVVI Mascot"
                       className="size-full"
                     />
                   </div>
-                  <h1 className="text-[28px] font-bold leading-tight tracking-tight text-pfg xl:text-[34px]">
-                    {tt('authWelcome')}
+                  <h1 className="max-w-[340px] text-balance text-[30px] font-bold leading-tight tracking-tight text-pfg xl:text-[36px]">
+                    {tt('authMinimalHeadline')}
                   </h1>
-                  <p className="mt-2 max-w-[340px] text-sm leading-relaxed text-pmuted">
-                    {tt('authTgWelcomeSub')}
-                  </p>
                 </div>
-                <p className="relative flex items-center gap-1.5 text-xs text-psubtle">
-                  <ShieldCheck aria-hidden="true" size={15} strokeWidth={2.2} />
-                  {tt('authTgSecure')}
-                </p>
+                <div />
               </div>
-              {/* O'ng forma ustuni — vertikal markazda, tor o'qiladigan kenglik */}
-              <div className="lg:flex lg:flex-col lg:items-center lg:justify-center lg:p-12">
-            <header className="telegram-login-brand mb-4 flex flex-col items-center justify-center gap-2 lg:hidden">
-              <div className="size-24 flex items-center justify-center">
-                <BrilliantEndstateRive
-                  kind="koji-entrance"
-                  dark={typeof document !== 'undefined' && document.body.dataset.theme === 'dark'}
-                  label="KIVVI Mascot"
-                  className="size-full"
-                />
-              </div>
-              <div className="flex items-center justify-center gap-2.5">
-                <img src="/images/brand-badge.webp" alt="" width={36} height={36} className="size-9" />
-                <img src="/images/brand-wordmark.webp" alt="KIVVI" width={96} height={28} className="h-6 w-auto" />
-              </div>
-            </header>
 
-            <section aria-label={tt('authWelcome')} className="text-center lg:mx-auto lg:w-full lg:max-w-[440px]">
-              <h1 className="telegram-login-title text-[24px] font-bold leading-tight tracking-tight text-pfg lg:hidden">
-                {tt('authWelcome')}
-              </h1>
-              <p className="mx-auto mt-2 max-w-[320px] text-sm leading-relaxed text-pmuted lg:hidden">
-                {tt('authTgWelcomeSub')}
-              </p>
+              {/* O'ng/mobil ustun — minimal: yuqorida brend + bitta sarlavha, pastda Telegram + Google/Apple */}
+              <section
+                aria-label={tt('authWelcome')}
+                className="flex flex-1 flex-col justify-between text-center lg:mx-auto lg:w-full lg:max-w-[380px] lg:justify-center lg:p-12"
+              >
+                <div className="flex flex-1 flex-col items-center justify-center py-6 lg:hidden">
+                  <div className="mb-3 flex size-32 items-center justify-center">
+                    <BrilliantEndstateRive
+                      kind="koji-entrance"
+                      dark={isDarkTheme}
+                      label="KIVVI Mascot"
+                      className="size-full"
+                    />
+                  </div>
+                  <img src="/images/brand-wordmark.webp" alt="KIVVI" width={88} height={24} className="mb-5 h-6 w-auto opacity-90" />
+                  <h1 className="telegram-login-title max-w-[290px] text-balance text-[24px] font-bold leading-[30px] tracking-tight text-pfg">
+                    {tt('authMinimalHeadline')}
+                  </h1>
+                </div>
 
-              <ul className="telegram-login-benefits my-6 divide-y divide-pline overflow-hidden rounded-2xl bg-pcard text-left shadow-xs lg:my-0 lg:mb-6">
-                {benefits.map(({ icon: Icon, key }) => (
-                  <li key={key} className="flex min-h-[52px] items-center gap-3.5 px-4 py-3">
-                    <Icon aria-hidden="true" size={20} strokeWidth={1.75} className="shrink-0 text-pmuted" />
-                    <span className="text-[14.5px] font-medium leading-snug text-pfg">{tt(key)}</span>
-                  </li>
-                ))}
-              </ul>
+                <div className="flex w-full flex-col gap-3 pb-[calc(0.5rem+var(--safe-bottom,0px))] lg:pb-0">
+                  {telegramBlock}
 
-              <div className="w-full">{telegramBlock}</div>
-              <p className="telegram-login-trust mt-3 flex items-center justify-center gap-1.5 text-xs text-psubtle lg:hidden">
-                <ShieldCheck aria-hidden="true" size={15} strokeWidth={2.2} />
-                {tt('authTgSecure')}
-              </p>
-            </section>
-              </div>
+                  {isWeb && (
+                    <div className="mt-1 flex items-center justify-center gap-3 text-center">
+                      <a
+                        href="https://kivvi.uz"
+                        className="inline-flex min-h-9 cursor-pointer items-center px-2 text-[12px] font-medium text-pmuted transition-colors hover:text-pfg focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
+                      >
+                        {language === 'ru' ? '← На главную' : '← Bosh sahifa'}
+                      </a>
+                      <span aria-hidden="true" className="text-[12px] text-psubtle">·</span>
+                      <a
+                        href="https://yhq-mini-app.vercel.app/privacy.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-9 cursor-pointer items-center px-2 text-[12px] font-medium text-pmuted transition-colors hover:text-pfg focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary"
+                      >
+                        {language === 'ru' ? 'Конфиденциальность' : 'Maxfiylik siyosati'}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </section>
             </div>
-
-            {isWeb && (
-              <div className="mt-3 text-center lg:absolute lg:bottom-5 lg:right-8 lg:mt-0">
-                <a href="https://kivvi.uz" className="inline-flex min-h-11 cursor-pointer items-center px-3 text-xs font-medium text-pmuted transition-colors hover:text-pfg focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary">
-                  {language === 'ru' ? '← На главную' : '← Bosh sahifa'}
-                </a>
-              </div>
-            )}
           </main>
         </div>
-
-        {qrOpen && telegramLoginUrl && (
-          <TelegramQrSheet url={telegramLoginUrl} onClose={() => setQrOpen(false)} />
-        )}
       </div>
     )
   }
@@ -565,10 +426,6 @@ export default function LoginPage() {
           )}
         </div>
       </div>
-
-      {qrOpen && telegramLoginUrl && (
-        <TelegramQrSheet url={telegramLoginUrl} onClose={() => setQrOpen(false)} />
-      )}
       </div>
     </div>
   )

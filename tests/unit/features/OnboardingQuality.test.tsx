@@ -127,7 +127,7 @@ describe('Onboarding — senior quality invariants', () => {
     expect(readOnboardingDraft()?.step).toBe('parent_role')
 
     const handleDone = vi.fn()
-    const { unmount } = render(<Onboarding onDone={handleDone} authed={false} />)
+    const { unmount } = render(<Onboarding onDone={handleDone} authed={true} />)
     expect(await screen.findByText(/KIVVIga nima maqsadda kirdingiz\?/i)).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('radio', { name: /Ota-onaman/i }))
@@ -135,10 +135,28 @@ describe('Onboarding — senior quality invariants', () => {
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Keyinroq kirish/i }))
 
     await waitFor(() => expect(handleDone).toHaveBeenCalledTimes(1))
     expect(localStorage.getItem(ONBOARDING_DRAFT_KEY)).toBeNull()
+    unmount()
+  })
+
+  it('shows preview exit button only when onExitPreview is provided on signup', async () => {
+    saveOnboardingDraft({
+      step: 'signup',
+      answers: { ...baseAnswers, persona: 'parent_teacher', parentRole: 'homeschool' },
+      cameFromSignIn: false,
+    })
+    const handleExit = vi.fn()
+    const { unmount } = render(
+      <Onboarding onDone={vi.fn()} authed={false} onExitPreview={handleExit} />,
+    )
+
+    expect(await screen.findByText(/Ota-ona profilingizni yarating/i)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Keyinroq kirish/i })).not.toBeInTheDocument()
+    const exitBtn = screen.getByRole('button', { name: /Rejimlarga qaytish/i })
+    fireEvent.click(exitBtn)
+    expect(handleExit).toHaveBeenCalledTimes(1)
     unmount()
   })
 

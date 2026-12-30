@@ -7,7 +7,6 @@ import {
   computeStartingTopicIndex,
   getMathDiagnosticRung,
 } from '../../../src/features/onboarding/components/BrilliantWelcomeVisuals'
-import { ONBOARDING_STORAGE_KEY } from '../../../src/features/onboarding/types'
 
 describe('Onboarding (100%-verified Brilliant Android decision tree — all branches)', () => {
   beforeEach(() => {
@@ -40,15 +39,13 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
 
-    // Parent Profile Sign Up (`A3_04_subject`)
+    // Parent Profile Sign Up (`A3_04_subject`) — Minimal Telegram + Google/Apple, no dead-end "Keyinroq kirish"
     expect(await screen.findByText(/Ota-ona profilingizni yarating/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Telegram/i })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Keyinroq kirish/i }))
-
-    await waitFor(() => expect(handleDone).toHaveBeenCalledTimes(1))
-    const saved = JSON.parse(localStorage.getItem(ONBOARDING_STORAGE_KEY) || '{}') as Record<string, unknown>
-    expect(saved.persona).toBe('parent_teacher')
-    expect(saved.parentRole).toBe('homeschool')
+    expect(screen.getByRole('button', { name: /Telegram bilan davom etish/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Google' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Apple' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Keyinroq kirish/i })).not.toBeInTheDocument()
+    expect(handleDone).not.toHaveBeenCalled()
   })
 
   it('Teacher / Self role skips Motivation & Sub-Goal and lands directly on Math Skill Map (`A4_self_2`)', async () => {
@@ -150,12 +147,9 @@ describe('Onboarding (100%-verified Brilliant Android decision tree — all bran
     fireEvent.click(screen.getByRole('button', { name: /Bildirishnomalarga ruxsat berish/i }))
 
     expect(await screen.findByText(/bepul profil yarating/i)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Keyinroq kirish/i }))
-
-    await waitFor(() => expect(handleDone).toHaveBeenCalledTimes(1))
-    const saved = JSON.parse(localStorage.getItem(ONBOARDING_STORAGE_KEY) || '{}') as Record<string, unknown>
-    expect(saved.dailyGoalMinutes).toBe(20)
-    expect(saved.studyRoutine).toBe('night')
+    expect(screen.getByRole('button', { name: /Telegram bilan davom etish/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Keyinroq kirish/i })).not.toBeInTheDocument()
+    expect(handleDone).not.toHaveBeenCalled()
   })
 
   it('CS + School uses shared sub-goal heading and shows Yangi narsa o‘rganish + Imtihonga tayyorlanish (`ev_09`)', async () => {

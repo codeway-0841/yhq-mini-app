@@ -1117,7 +1117,7 @@ export const authService = {
       UPDATE telegram_login_codes SET session_token = ${sessionToken}
       WHERE code = ${code} AND session_token = ${claimMarker}
     `)
-    return { ok: true, message: '✅ Muvaffaqiyatli! Ilovaga qayting — avtomatik kirish amalga oshdi.' }
+    return { ok: true, message: '✅ Kirish tasdiqlandi! Ilovaga qaytish uchun quyidagi tugmani bosing.' }
   },
 
   // ── OAuth (Google + Apple) ──────────────────────────────────────────────

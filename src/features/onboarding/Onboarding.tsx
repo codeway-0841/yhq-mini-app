@@ -1013,38 +1013,56 @@ export default function Onboarding({ onDone, authed = false, onExitPreview }: On
               : 'justify-start pt-5 sm:justify-center sm:pt-0'
           } ${animating ? 'opacity-0' : 'opacity-100'}`}
         >
-          {/* DEDICATED SIGN IN SCREEN (Telegram-only, balanced tactile composition) */}
+          {/* DEDICATED SIGN IN SCREEN — Minimal, bottom-anchored Telegram + Google/Apple */}
           {currentStep === 'signin' && (
-            <div className="flex w-full max-w-[348px] flex-col items-center text-center">
-              <KojiMascot
-                mode="welcome"
-                dark={isDark}
-                talking={isSpeaking}
-                className="h-[144px] w-[116px]"
-              />
+            <div className="flex w-full max-w-[356px] flex-1 flex-col justify-between py-2 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center">
+                <KojiMascot
+                  mode="welcome"
+                  dark={isDark}
+                  talking={isSpeaking}
+                  className="h-[136px] w-[112px]"
+                />
+                <h1 className={`mt-2 max-w-[300px] text-balance text-[25px] font-bold leading-[31px] tracking-tight ${headingCls}`}>
+                  {ru ? 'Войди в свой профиль' : 'Profilingizga kiring'}
+                </h1>
+              </div>
 
-              <h1 className={`-mt-1 max-w-[300px] text-balance text-[26px] font-bold leading-[32px] tracking-tight ${headingCls}`}>
-                {ru ? 'Войди в свой профиль' : 'Profilingizga kiring'}
-              </h1>
-
-              <p className={`mt-2.5 max-w-[290px] text-[15px] font-normal leading-snug ${subtitleCls}`}>
-                {ru
-                  ? 'Твой прогресс и личный план сохраняются через Telegram'
-                  : 'Progressingiz va shaxsiy rejangiz Telegram orqali saqlanadi'}
-              </p>
-
-              <div className="mt-8 w-full">
+              <div className="flex w-full flex-col items-center gap-3 pb-1">
                 <TelegramLoginPanel
                   variant="brilliant"
                   dark={isDark}
+                  showSocialRow
                   label={ru ? 'Войти через Telegram' : 'Telegram orqali kirish'}
                   onAuthed={handleTelegramAuthed}
                 />
-              </div>
 
-              <p className={`mt-3.5 text-[12.5px] font-medium opacity-80 ${subtitleCls}`}>
-                {ru ? 'Без пароля · Вход в одно касание' : 'Parolsiz · Bir bosishda xavfsiz kirish'}
-              </p>
+                <div className="mt-1 flex flex-col items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      haptics.selection()
+                      setCameFromSignIn(true)
+                      goToStep('signup')
+                    }}
+                    className={`min-h-[34px] cursor-pointer px-4 text-[14px] font-semibold transition-colors ${subtitleCls}`}
+                  >
+                    {ru ? 'Ещё нет аккаунта? ' : 'Akkauntingiz yo‘qmi? '}
+                    <span className={`font-bold underline underline-offset-4 ${headingCls}`}>
+                      {ru ? 'Регистрация' : 'Ro‘yxatdan o‘tish'}
+                    </span>
+                  </button>
+
+                  <a
+                    href="https://yhq-mini-app.vercel.app/privacy.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-[11.5px] font-medium opacity-75 underline-offset-2 hover:underline ${subtitleCls}`}
+                  >
+                    {ru ? 'Политика конфиденциальности' : 'Maxfiylik siyosati'}
+                  </a>
+                </div>
+              </div>
             </div>
           )}
           {/* S01. HERO LANDING (Brilliant Android 1:1 — `br_app_s01.png`) */}
@@ -2277,100 +2295,75 @@ export default function Onboarding({ onDone, authed = false, onExitPreview }: On
             </div>
           )}
 
-          {/* S20. FREE PROFILE CREATION — Brilliant Android 1:1 top-left Koji + cohesive auth & legal block (`vid6_sheet02` / `vid2_sheet07`) */}
+          {/* S20. FREE PROFILE CREATION — Minimal, bottom-anchored Telegram + Google/Apple */}
           {currentStep === 'signup' && (
-            <div className="flex w-full max-w-[348px] flex-col items-center text-center">
-              <KojiMascot
-                mode="tutor"
-                dark={isDark}
-                talking={isSpeaking}
-                className="-ml-3 h-[92px] w-[82px] self-start"
-              />
+            <div className="flex w-full max-w-[356px] flex-1 flex-col justify-between py-2 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center">
+                <KojiMascot
+                  mode="welcome"
+                  dark={isDark}
+                  talking={isSpeaking}
+                  className="h-[136px] w-[112px]"
+                />
+                <h1 className={`mt-2 max-w-[310px] text-balance text-[25px] font-bold leading-[31px] tracking-tight ${headingCls}`}>
+                  {isParentProfile
+                    ? (ru ? 'Создайте профиль родителя' : 'Ota-ona profilingizni yarating')
+                    : (ru ? 'Создай бесплатный профиль' : 'Bepul profil yarating')}
+                </h1>
+              </div>
 
-              <h1 className={`mt-1 max-w-[324px] text-balance text-[24px] font-bold leading-[30px] tracking-tight ${headingCls}`}>
-                {isParentProfile
-                  ? (ru ? 'Создайте профиль родителя' : 'Ota-ona profilingizni yarating')
-                  : (ru
-                      ? 'Создай бесплатный профиль для своего плана'
-                      : 'Shaxsiy rejangizni ochish uchun bepul profil yarating')}
-              </h1>
-
-              <p className={`mt-2 max-w-[296px] text-[14.5px] font-normal leading-snug ${subtitleCls}`}>
-                {isParentProfile
-                  ? (ru
-                      ? 'Сохраняйте прогресс ребёнка и отчёты через Telegram'
-                      : 'Farzandingiz natijalarini saqlash uchun Telegram orqali kiring')
-                  : (ru
-                      ? 'Сохрани свой прогресс и начни учиться в одно касание'
-                      : 'Progressingizni saqlang va darslarni bir bosishda boshlang')}
-              </p>
-
-              <div className="mt-7 flex w-full flex-col gap-3">
+              <div className="flex w-full flex-col items-center gap-3 pb-1">
                 <TelegramLoginPanel
                   variant="brilliant"
                   dark={isDark}
+                  showSocialRow
                   label={ru ? 'Продолжить через Telegram' : 'Telegram bilan davom etish'}
                   onAuthed={handleTelegramAuthed}
                 />
 
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => void finishAndSave()}
-                  className={`mx-auto inline-flex h-[50px] w-full max-w-[356px] cursor-pointer select-none items-center justify-center rounded-full border-2 text-[15.5px] font-bold transition-[transform,background-color] duration-100 active:translate-y-[2px] active:shadow-none disabled:opacity-50 ${
-                    isDark
-                      ? 'border-[#343438] bg-[#141414] text-white shadow-[0_4px_0_0_#343438] hover:bg-[#1D1D20]'
-                      : 'border-[#D4D4D8] bg-white text-[#141414] shadow-[0_4px_0_0_#D4D4D8] hover:bg-[#F7F7F8]'
-                  }`}
-                >
-                  {ru ? 'Продолжить позже' : 'Keyinroq kirish'}
-                </button>
+                {onExitPreview && (
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => {
+                      haptics.selection()
+                      onExitPreview()
+                    }}
+                    className={`min-h-[34px] cursor-pointer px-4 text-[13.5px] font-semibold transition-colors disabled:opacity-50 ${subtitleCls}`}
+                  >
+                    {ru ? '← Вернуться в режимы' : '← Rejimlarga qaytish'}
+                  </button>
+                )}
+
+                <div className="mt-1 flex flex-col items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={handleHeroLogin}
+                    className={`min-h-[34px] cursor-pointer px-4 text-[14px] font-semibold transition-colors ${subtitleCls}`}
+                  >
+                    {ru ? 'Уже есть аккаунт? ' : 'Akkauntingiz bormi? '}
+                    <span className={`font-bold underline underline-offset-4 ${headingCls}`}>
+                      {ru ? 'Войти' : 'Kirish'}
+                    </span>
+                  </button>
+
+                  <a
+                    href="https://yhq-mini-app.vercel.app/privacy.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-[11.5px] font-medium opacity-75 underline-offset-2 hover:underline ${subtitleCls}`}
+                  >
+                    {ru ? 'Политика конфиденциальности' : 'Maxfiylik siyosati'}
+                  </a>
+                </div>
               </div>
-
-              <p className={`mt-5 max-w-[310px] text-center text-[11.5px] leading-snug ${subtitleCls}`}>
-                {ru ? 'Продолжая, вы принимаете ' : 'Davom etish orqali '}
-                <a
-                  href="https://yhq-mini-app.vercel.app/privacy.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`font-semibold underline underline-offset-2 ${headingCls}`}
-                >
-                  {ru ? 'Политику конфиденциальности' : 'Maxfiylik siyosatiga rozisiz'}
-                </a>
-              </p>
-
-              <button
-                type="button"
-                onClick={handleHeroLogin}
-                className={`mt-3 min-h-[34px] cursor-pointer px-4 text-[14px] font-semibold transition-colors ${subtitleCls}`}
-              >
-                {ru ? 'Уже есть аккаунт? ' : 'Akkauntingiz bormi? '}
-                <span className={`font-bold underline underline-offset-4 ${headingCls}`}>
-                  {ru ? 'Войти' : 'Kirish'}
-                </span>
-              </button>
             </div>
           )}
         </div>
 
         {/* Pinned Bottom Action Bar */}
         <footer className="shrink-0 px-5 pt-3 pb-[calc(1rem+var(--safe-bottom,0px))]">
-          {currentStep === 'signin' ? (
-            <button
-              type="button"
-              onClick={() => {
-                haptics.selection()
-                setCameFromSignIn(true)
-                goToStep('signup')
-              }}
-              className={`mx-auto block min-h-[38px] cursor-pointer px-4 text-[14.5px] font-semibold transition-colors ${subtitleCls}`}
-            >
-              {ru ? 'Ещё нет аккаунта? ' : 'Akkauntingiz yo‘qmi? '}
-              <span className={`font-bold underline underline-offset-4 ${headingCls}`}>
-                {ru ? 'Регистрация' : 'Ro‘yxatdan o‘tish'}
-              </span>
-            </button>
-          ) : currentStep === 'hero' ? (
+          {currentStep === 'signin' || currentStep === 'signup' ? null : currentStep === 'hero' ? (
             <div className="flex flex-col gap-2 sm:gap-3">
               <Button
                 type="button"
@@ -2428,7 +2421,7 @@ export default function Onboarding({ onDone, authed = false, onExitPreview }: On
                 {ru ? 'Не сейчас' : 'Keyinroq'}
               </button>
             </div>
-          ) : currentStep === 'signup' ? null : isDiagnosticStep ? (
+          ) : isDiagnosticStep ? (
             <div className="mx-auto flex w-full max-w-[364px] items-center gap-2">
               {/* Live Koji anchored bottom-left beside No / Maybe / Yes full-pill buttons (`ev_07` 1:1 size!) */}
               <KojiMascot

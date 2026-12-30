@@ -69,6 +69,22 @@ describe('authErrorKey — server xato kodlari mapping\'i', () => {
   it('429 rate limit → authRateLimited (kodidan qat\'i nazar)', () => {
     expect(authErrorKey(new ApiError(429, 'x', 'rate_limited'))).toBe('authRateLimited')
   })
+  it('account_locked → authAccountLocked (429 bo‘lsa ham aniq kod ustun)', () => {
+    expect(authErrorKey(new ApiError(429, 'x', 'account_locked'))).toBe('authAccountLocked')
+  })
+  it('invalid_otp → authInvalidOtp, invalid_code → authCodeExpired', () => {
+    expect(authErrorKey(new ApiError(400, 'x', 'invalid_otp'))).toBe('authInvalidOtp')
+    expect(authErrorKey(new ApiError(400, 'x', 'invalid_code'))).toBe('authCodeExpired')
+  })
+  it('otp_expired → authOtpExpired', () => {
+    expect(authErrorKey(new ApiError(400, 'x', 'otp_expired'))).toBe('authOtpExpired')
+  })
+  it('otp_locked → authOtpLocked', () => {
+    expect(authErrorKey(new ApiError(429, 'x', 'otp_locked'))).toBe('authOtpLocked')
+  })
+  it('invalid_token → authInvalidToken', () => {
+    expect(authErrorKey(new ApiError(401, 'x', 'invalid_token'))).toBe('authInvalidToken')
+  })
   it("noma'lum server xatosi → authGenericError", () => {
     expect(authErrorKey(new ApiError(500, 'x', 'internal'))).toBe('authGenericError')
   })
