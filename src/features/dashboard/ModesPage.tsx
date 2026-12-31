@@ -15,6 +15,7 @@ import {
   CarFront,
   Clapperboard,
   Blocks,
+  Puzzle,
   Sparkles,
   RotateCcw,
 } from 'lucide-react'
@@ -69,6 +70,7 @@ export default function ModesPage() {
     { icon: HeartCrack,    label: tt('mistakes'),      onClick: () => navigate('/xatolar') },
     { icon: GraduationCap, label: tt('lessons'),       onClick: () => navigate(subject.id === 'rustili' ? '/darslik/rus-tili' : subject.id === 'rusadabiyot' ? '/darslik/rus-adabiyot' : '/darslik') },
     { icon: Clapperboard,  label: language === 'ru' ? 'Курсы' : 'Kurslar', onClick: () => navigate('/kurslar') },
+    { icon: Puzzle,        label: language === 'ru' ? 'Геометрия 1:1' : 'Geometriya 1:1', onClick: () => navigate('/brilliant/polygons') },
     { icon: Clapperboard,  label: tt('mascotStudioTitle'), onClick: () => navigate('/maskotlar') },
     { icon: Blocks,        label: tt('widgetsMvpTitle'), onClick: () => navigate('/widgets-mvp') },
     { icon: Sparkles,      label: language === 'ru' ? 'Онбординг' : 'Onboarding', onClick: openOnboardingPreview },
