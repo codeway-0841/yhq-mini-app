@@ -1,0 +1,1739 @@
+{
+  "slug": "polygon-angle-relationships",
+  "url": "https://brilliant.org/courses/geometry-fundamentals/introduction-73/polygon-angle-relationships/",
+  "lesson": {
+    "__typename": "Lesson",
+    "slug": "polygon-angle-relationships",
+    "title": "Polygon Angle Relationships",
+    "versionName": "v9",
+    "description": "Find the interior angle sum for any polygon.",
+    "coursePageImage": "https://ds055uzetaobb.cloudfront.net/chapter/Math_02-ODFwAe.png",
+    "percentComplete": 0,
+    "schoolChecksRequired": false,
+    "schoolCheckCompleted": false,
+    "assignmentMinimumCheckScore": null,
+    "assetBundleUrl": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/b24a069e-0f27-4f71-8460-628bf2773c71.json?Expires=1798702171&Signature=g23B4yU4Xmtq2q5G-X5GP1oLHwYXzFNW2gdQvT2B9aZ2k0rRSGogajD1p70r7GrHQ4XBGLkEonyOsoPeixDOSqRhZ0FthVS~v5~Q2z0S2COpF91XorSaJBbWj4SaOJj6tMTA2di-lrR0H4mJ1~0C-~Qcxe5xIUB03vMZZl3XG1eqZaFZQvlxzIFtnzq-xoUn8fa3BwBpuLnTeVMgnMxofG1OhYEd2j3pUjG0G7cJOxLr03vSIYwOjSKbbgdEEuRMAnNg9lyWwqf9FE4AkWuXiFpTgXJwF6yc9NAleZ-57ABGzacbpO907P8aKvmZNPIlmyjohDa53h7QiGD0mN89CA__&Key-Pair-Id=APKAIDN2KNUVCZV3F37Q",
+    "versionId": "109347",
+    "state": "PUBLISHED",
+    "isDemo": false,
+    "isReviewLesson": false,
+    "isDesktopOnly": false,
+    "contentCourse": {
+      "__typename": "ContentCourse",
+      "slug": "geometry-fundamentals",
+      "title": "Geometry and Measurement",
+      "versionName": "V25",
+      "tutorEnabled": false
+    },
+    "trainerAccess": {
+      "__typename": "TrainerAccess",
+      "status": "NOT_AVAILABLE_FOR_CONTENT"
+    },
+    "tutorInteractionAccess": {
+      "__typename": "TrainerAccess",
+      "status": "NOT_AVAILABLE_FOR_CONTENT"
+    },
+    "translationCatalogRef": null,
+    "userState": null,
+    "xpConfig": {
+      "__typename": "LessonXPConfig",
+      "canEarnPerSolvableXp": true,
+      "xpPerDifficulty": {
+        "__typename": "LessonXPPerDifficulty",
+        "basic": 15,
+        "hard": 40
+      }
+    },
+    "checkPracticeSet": null,
+    "content": {
+      "__typename": "LessonContent",
+      "glossary": [
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "polygon",
+          "label": "polygon",
+          "definition": "A **polygon** is a shape with straight sides, like a triangle or hexagon."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "regular",
+          "label": "regular",
+          "definition": "In a **regular** polygon, all the angles are the same."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "interior-angle",
+          "label": "interior angle",
+          "definition": "Two adjacent sides of a polygon make an **interior angle** sitting inside the polygon."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "exterior-angle",
+          "label": "exterior angle",
+          "definition": "The line formed by extending one side of a polygon makes an **exterior angle** with an adjacent side."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "interior-and-exterior-angles",
+          "label": "interior and exterior angles",
+          "definition": "An interior angle combined with the exterior angle next to it sum to $$180 \\degree.$$"
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "n-gons",
+          "label": "$$n$$-gon's",
+          "definition": "An **$$\\bm n$$-gon** is a polygon with $$n$$ sides."
+        }
+      ],
+      "pages": [
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "# Polygon Angle Relationships\n\nTo find a relationship for the interior angles in any [^polygon], we'll start by examining **triangles**.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive1"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonAngleRelationshipsV9_Problem1_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Each interior angle of a regular triangle is $$60 \\degree,$$ so the sum of those angles is\n\n$$\n3 \\cdot 60 \\degree = 180 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem1",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the **sum** of the interior angles in a [^regular] triangle?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem1_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "In a regular triangle, each angle is $$60 \\degree,$$ so their sum is $$3 \\cdot 60 \\degree = 180 \\degree,$$ a straight line.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive2"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Is it possible for a triangle to have interior angles that **do not** sum to a straight line?",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive3"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonChoice",
+              "choices": [
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "No, it isn't possible",
+                  "response": "That appears to be true.\n\nUsing algebra, we can show that it **has** to be true."
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "Yes, the angles can have a sum that is **smaller**",
+                  "response": "That doesn't appear to be true.\n\nUsing algebra, we can show why."
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "Yes, the angles can have a sum that is **larger**",
+                  "response": "That doesn't appear to be true.\n\nUsing algebra, we can show why."
+                }
+              ],
+              "type": "choice"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "In this triangle, “$$a$$” is the measure in degrees of an [^interior-angle] and $$A$$ is the measure of an [^exterior-angle].",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive4"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "The two angles form a straight line, so their combined measure is $$180 \\degree.$$\n\nThat is,\n\n$$\na + A = 180\\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem2",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "How are angles $$a$$ and $$A$$ related?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem2_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "These are a **pair** of [^interior-and-exterior-angles], so\n\n$$\na + A = 180\\degree.\n$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive5"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "By the same reasoning, we know\n\n$$\nb + B = 180\\degree, \\\\\n    c + C = 180\\degree.\n$$",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "By summing the equations\n\n$$\na + A = 180\\degree, \\\\\n    b + B = 180\\degree, \\\\\n    c + C = 180\\degree, \\\\\n$$\n\nwe get \n\n$$\na+A+b+B+c+C = 3 \\cdot 180\\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem3",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Which equation relates **all** of the interior and exterior angles in a triangle?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem3_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Since it doesn't matter what order we add the variables, and $$3 \\cdot 180\\degree = 540\\degree,$$ we can rewrite the equation like this:\n\n$$\n\\begin{align}\n        a+A+b+B+c+C &= 3 \\cdot 180\\degree \\\\\n        a+b+c+A+B+C &= 540\\degree\n        \\end{align}\n$$\n\nNow to simplify the equation, we can think about the exterior angle sum, $$A + B + C.$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "The sum of the exterior angles is $$A+B+C = 360\\degree,$$ so we can subtract $$A+B+C$$ on the left side of the equation and $$360\\degree$$ on the right.\n\n$$\n\\begin{align}\n    a+b+c+A+B+C &= 540\\degree \\\\\n    a+b+c+(A+B+C) &= 180\\degree+360\\degree\\\\\n    \\red{-(A+B+C)} & \\phantom{=180\\degree} \\red{-360\\degree} \\\\\n    a+b+c &= 180\\degree\n    \\end{align}\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem4",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Which equation is equivalent to\n\n$$\na+b+c+A+B+C = 540\\degree?\n$$",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem4_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "If the interior angles of a triangle have degree measures $$a,$$ $$b,$$ and $$c,$$ then\n\n$$\na+b+c=180\\degree.\n$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "The **interior angle sum** for any triangle is $$180 \\degree.$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "This is an important property of a triangle — and it doesn't depend on the lengths of the triangle's sides or the measures of the individual angles.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive6"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Next, we'll apply the same kind of reasoning to determine the interior angle sum for **any** polygon.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "## Angle Sums for All Polygons\n\nWhich polygon has a greater **interior angle sum**? (It's ok to guess.)",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive7"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonChoice",
+              "choices": [
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "Quadrilateral",
+                  "response": null
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "Pentagon",
+                  "response": null
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "They have the same sum",
+                  "response": null
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "It depends",
+                  "response": null
+                }
+              ],
+              "type": "choice"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Let's find out. We'll start by considering **regular** polygons.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "When they're [^regular], we can compute the sum of each polygon's interior angles.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive8"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "A regular pentagon has a greater interior angle sum than a regular quadrilateral.",
+                      "type": "text"
+                    },
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonAngleRelationshipsV9_Problem5_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Each interior angle of a regular quadrilateral is $$180\\degree - 360 \\degree / 4 = 90 \\degree,$$ so its interior angle sum is\n\n$$\n4 \\cdot 90 \\degree = 360 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ],
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "",
+                      "type": "text"
+                    },
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonAngleRelationshipsV9_Problem5_ExplanationStep2Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Each interior angle of a regular pentagon is $$180 \\degree - 360 \\degree / 5 = 108 \\degree,$$ so its interior angle sum is\n\n$$\n5 \\cdot 108 \\degree = 540 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem5",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Which **regular** polygon has a greater interior angle sum?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem5_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive9"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "When they're both regular, a pentagon's interior angle sum is greater than a quadrilateral's.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "We can also compute an interior angle sum **without** the assumption that a polygon is regular.\n\nLet's start with a quadrilateral.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive10"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive11"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "A quadrilateral has $$4$$ pairs of interior and exterior angles, and each pair combines to a straight line, $$180 \\degree.$$\n\nSo the sum of all interior and exterior angles is\n\n$$\n4 \\cdot 180 \\degree = 720 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem6",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the sum of all interior **and** exterior angles for a quadrilateral?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem6_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Each pair of interior and exterior angles combines to $$180 \\degree,$$ so the sum of **all** of a quadrilateral's interior and exterior angles is $$4 \\cdot 180 \\degree = 720 \\degree.$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "The sum of all interior and exterior angles is $$720 \\degree,$$ and the sum of the exterior angles is $$360 \\degree.$$ So the sum of just the interior angles is\n\n$$\n720 \\degree - 360 \\degree = 360 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem7",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the **interior angle sum** for a quadrilateral?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem7_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "The **interior angle sum** for any **quadrilateral** is $$360 \\degree.$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "This doesn't depend on the individual angle measures.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Now try to apply that reasoning to a pentagon.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonAngleRelationshipsV9_Interactive12"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "A pentagon has $$5$$ pairs of interior and exterior angles, so the sum of all interior and exterior angles is\n\n$$\n5 \\cdot 180 \\degree= 900 \\degree.\n$$\n\nThe sum of the exterior angles is $$360 \\degree,$$ so the interior angle sum is\n\n$$\n900 \\degree - 360 \\degree = 540 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem8",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the **interior angle sum** for a pentagon?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem8_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "A quadrilateral's interior angle sum is\n\n$$\n\\blue{4} \\cdot 180 \\degree- 360 \\degree = \\blue{360} \\degree.\n$$\n\nA pentagon's is\n\n$$\n\\blue{5} \\cdot 180 \\degree - 360  \\degree= \\blue{540} \\degree.\n$$\n\nThere seems to be a **pattern** here.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "A polygon with $$n$$ sides has $$n$$ pairs of interior and exterior angles, so the sum of all of them is\n\n$$\nn \\cdot 180 \\degree.\n$$\n\nThe sum of the exterior angles is $$360 \\degree,$$ so the interior angle sum is\n\n$$\nn \\cdot 180 \\degree - 360 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem9",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the interior angle sum for a polygon with $$n$$ sides?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem9_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "The sum of all an [^n-gons] interior and exterior angles is $$n \\cdot 180 \\degree.$$ So its **interior angle sum** is\n\n$$\nn \\cdot 180 \\degree - 360 \\degree.\n$$",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Since $$360 \\degree = 2 \\cdot 180 \\degree,$$ we can write $$n \\cdot 180 \\degree - 360 \\degree$$ as\n\n$$\nn \\cdot 180 \\degree - 2 \\cdot 180 \\degree,\n$$\n\nand factor the expression, giving\n\n$$\n180 \\degree (n-2).\n$$",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "The **interior angle sum** of any $$n$$-gon is",
+                  "type": "text"
+                },
+                {
+                  "__typename": "LessonText",
+                  "text": "$$\n180 \\degree (n-2).\n$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "This doesn't depend on a polygon being [^regular] — it's true in every case.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "The general interior angle sum is $$180 \\degree(n-2),$$ and in this case, $$n=12.$$\n\n$$\n180 \\degree(n-2) \\\\\n    \\phantom{.}\\\\\n    180 \\degree(12-2) \\\\\n    \\phantom{.}\\\\\n    180 \\degree(10) \\\\\n    \\phantom{.}\\\\\n    1800 \\degree\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonAngleRelationshipsV9_Problem10",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the sum of the interior angles of a $$12$$-gon?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonAngleRelationshipsV9_Problem10_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Next, we'll continue investigating angles, but in a different context.",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "chapterSlug": "introduction-73",
+    "courseSlug": "geometry-fundamentals",
+    "type": "logged-in"
+  },
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "polygon",
+        "label": "polygon",
+        "definition": "A **polygon** is a shape with straight sides, like a triangle or hexagon."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "regular",
+        "label": "regular",
+        "definition": "In a **regular** polygon, all the angles are the same."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "interior-angle",
+        "label": "interior angle",
+        "definition": "Two adjacent sides of a polygon make an **interior angle** sitting inside the polygon."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "exterior-angle",
+        "label": "exterior angle",
+        "definition": "The line formed by extending one side of a polygon makes an **exterior angle** with an adjacent side."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "interior-and-exterior-angles",
+        "label": "interior and exterior angles",
+        "definition": "An interior angle combined with the exterior angle next to it sum to $$180 \\degree.$$"
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "n-gons",
+        "label": "$$n$$-gon's",
+        "definition": "An **$$\\bm n$$-gon** is a polygon with $$n$$ sides."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Polygon Angle Relationships\n\nTo find a relationship for the interior angles in any [^polygon], we'll start by examining **triangles**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonAngleRelationshipsV9_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Each interior angle of a regular triangle is $$60 \\degree,$$ so the sum of those angles is\n\n$$\n3 \\cdot 60 \\degree = 180 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the **sum** of the interior angles in a [^regular] triangle?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In a regular triangle, each angle is $$60 \\degree,$$ so their sum is $$3 \\cdot 60 \\degree = 180 \\degree,$$ a straight line.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Is it possible for a triangle to have interior angles that **do not** sum to a straight line?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No, it isn't possible",
+                "response": "That appears to be true.\n\nUsing algebra, we can show that it **has** to be true."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, the angles can have a sum that is **smaller**",
+                "response": "That doesn't appear to be true.\n\nUsing algebra, we can show why."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, the angles can have a sum that is **larger**",
+                "response": "That doesn't appear to be true.\n\nUsing algebra, we can show why."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In this triangle, “$$a$$” is the measure in degrees of an [^interior-angle] and $$A$$ is the measure of an [^exterior-angle].",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The two angles form a straight line, so their combined measure is $$180 \\degree.$$\n\nThat is,\n\n$$\na + A = 180\\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How are angles $$a$$ and $$A$$ related?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "These are a **pair** of [^interior-and-exterior-angles], so\n\n$$\na + A = 180\\degree.\n$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "By the same reasoning, we know\n\n$$\nb + B = 180\\degree, \\\\\n    c + C = 180\\degree.\n$$",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "By summing the equations\n\n$$\na + A = 180\\degree, \\\\\n    b + B = 180\\degree, \\\\\n    c + C = 180\\degree, \\\\\n$$\n\nwe get \n\n$$\na+A+b+B+c+C = 3 \\cdot 180\\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which equation relates **all** of the interior and exterior angles in a triangle?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Since it doesn't matter what order we add the variables, and $$3 \\cdot 180\\degree = 540\\degree,$$ we can rewrite the equation like this:\n\n$$\n\\begin{align}\n        a+A+b+B+c+C &= 3 \\cdot 180\\degree \\\\\n        a+b+c+A+B+C &= 540\\degree\n        \\end{align}\n$$\n\nNow to simplify the equation, we can think about the exterior angle sum, $$A + B + C.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The sum of the exterior angles is $$A+B+C = 360\\degree,$$ so we can subtract $$A+B+C$$ on the left side of the equation and $$360\\degree$$ on the right.\n\n$$\n\\begin{align}\n    a+b+c+A+B+C &= 540\\degree \\\\\n    a+b+c+(A+B+C) &= 180\\degree+360\\degree\\\\\n    \\red{-(A+B+C)} & \\phantom{=180\\degree} \\red{-360\\degree} \\\\\n    a+b+c &= 180\\degree\n    \\end{align}\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which equation is equivalent to\n\n$$\na+b+c+A+B+C = 540\\degree?\n$$",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If the interior angles of a triangle have degree measures $$a,$$ $$b,$$ and $$c,$$ then\n\n$$\na+b+c=180\\degree.\n$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "The **interior angle sum** for any triangle is $$180 \\degree.$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This is an important property of a triangle — and it doesn't depend on the lengths of the triangle's sides or the measures of the individual angles.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Next, we'll apply the same kind of reasoning to determine the interior angle sum for **any** polygon.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "## Angle Sums for All Polygons\n\nWhich polygon has a greater **interior angle sum**? (It's ok to guess.)",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Quadrilateral",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Pentagon",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "They have the same sum",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It depends",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's find out. We'll start by considering **regular** polygons.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "When they're [^regular], we can compute the sum of each polygon's interior angles.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "A regular pentagon has a greater interior angle sum than a regular quadrilateral.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonAngleRelationshipsV9_Problem5_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Each interior angle of a regular quadrilateral is $$180\\degree - 360 \\degree / 4 = 90 \\degree,$$ so its interior angle sum is\n\n$$\n4 \\cdot 90 \\degree = 360 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ],
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonAngleRelationshipsV9_Problem5_ExplanationStep2Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Each interior angle of a regular pentagon is $$180 \\degree - 360 \\degree / 5 = 108 \\degree,$$ so its interior angle sum is\n\n$$\n5 \\cdot 108 \\degree = 540 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem5",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which **regular** polygon has a greater interior angle sum?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem5_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "When they're both regular, a pentagon's interior angle sum is greater than a quadrilateral's.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can also compute an interior angle sum **without** the assumption that a polygon is regular.\n\nLet's start with a quadrilateral.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive10"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "A quadrilateral has $$4$$ pairs of interior and exterior angles, and each pair combines to a straight line, $$180 \\degree.$$\n\nSo the sum of all interior and exterior angles is\n\n$$\n4 \\cdot 180 \\degree = 720 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem6",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the sum of all interior **and** exterior angles for a quadrilateral?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem6_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Each pair of interior and exterior angles combines to $$180 \\degree,$$ so the sum of **all** of a quadrilateral's interior and exterior angles is $$4 \\cdot 180 \\degree = 720 \\degree.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The sum of all interior and exterior angles is $$720 \\degree,$$ and the sum of the exterior angles is $$360 \\degree.$$ So the sum of just the interior angles is\n\n$$\n720 \\degree - 360 \\degree = 360 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem7",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the **interior angle sum** for a quadrilateral?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem7_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "The **interior angle sum** for any **quadrilateral** is $$360 \\degree.$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This doesn't depend on the individual angle measures.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now try to apply that reasoning to a pentagon.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonAngleRelationshipsV9_Interactive12"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "A pentagon has $$5$$ pairs of interior and exterior angles, so the sum of all interior and exterior angles is\n\n$$\n5 \\cdot 180 \\degree= 900 \\degree.\n$$\n\nThe sum of the exterior angles is $$360 \\degree,$$ so the interior angle sum is\n\n$$\n900 \\degree - 360 \\degree = 540 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem8",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the **interior angle sum** for a pentagon?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem8_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A quadrilateral's interior angle sum is\n\n$$\n\\blue{4} \\cdot 180 \\degree- 360 \\degree = \\blue{360} \\degree.\n$$\n\nA pentagon's is\n\n$$\n\\blue{5} \\cdot 180 \\degree - 360  \\degree= \\blue{540} \\degree.\n$$\n\nThere seems to be a **pattern** here.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "A polygon with $$n$$ sides has $$n$$ pairs of interior and exterior angles, so the sum of all of them is\n\n$$\nn \\cdot 180 \\degree.\n$$\n\nThe sum of the exterior angles is $$360 \\degree,$$ so the interior angle sum is\n\n$$\nn \\cdot 180 \\degree - 360 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem9",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the interior angle sum for a polygon with $$n$$ sides?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem9_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The sum of all an [^n-gons] interior and exterior angles is $$n \\cdot 180 \\degree.$$ So its **interior angle sum** is\n\n$$\nn \\cdot 180 \\degree - 360 \\degree.\n$$",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Since $$360 \\degree = 2 \\cdot 180 \\degree,$$ we can write $$n \\cdot 180 \\degree - 360 \\degree$$ as\n\n$$\nn \\cdot 180 \\degree - 2 \\cdot 180 \\degree,\n$$\n\nand factor the expression, giving\n\n$$\n180 \\degree (n-2).\n$$",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "The **interior angle sum** of any $$n$$-gon is",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonText",
+                "text": "$$\n180 \\degree (n-2).\n$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This doesn't depend on a polygon being [^regular] — it's true in every case.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The general interior angle sum is $$180 \\degree(n-2),$$ and in this case, $$n=12.$$\n\n$$\n180 \\degree(n-2) \\\\\n    \\phantom{.}\\\\\n    180 \\degree(12-2) \\\\\n    \\phantom{.}\\\\\n    180 \\degree(10) \\\\\n    \\phantom{.}\\\\\n    1800 \\degree\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonAngleRelationshipsV9_Problem10",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the sum of the interior angles of a $$12$$-gon?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonAngleRelationshipsV9_Problem10_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Next, we'll continue investigating angles, but in a different context.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "checkPracticeSet": null
+}

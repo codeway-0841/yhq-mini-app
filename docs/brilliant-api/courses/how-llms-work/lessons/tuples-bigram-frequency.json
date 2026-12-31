@@ -1,0 +1,1092 @@
+{
+  "chapterIndex": 7,
+  "chapterSlug": "text-analysis-and-generation",
+  "chapterName": "Text Generation with Python",
+  "chapterLessonIndex": 2,
+  "lessonIndex": 29,
+  "lessonSlug": "tuples-bigram-frequency",
+  "title": "Bigram Frequency and Tuples",
+  "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/tuples-bigram-frequency/",
+  "description": "Track two-word sequences with tuples.",
+  "versionName": "v12",
+  "versionId": "109837",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "bigrams",
+        "label": "bigrams",
+        "definition": "A **bigram** is a pair of words that appear consecutively in a text."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "mutable",
+        "label": "mutable",
+        "definition": "A variable type that can be changed is **mutable**, while one that can't change is **immutable**. Lists and dictionaries are both mutable, while strings and tuples are immutable."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "tuples",
+        "label": "tuples",
+        "definition": "A **tuple** is a python object. It is similar to a list but **immutable** тАФ it can't be changed.      "
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/group-21427-ZHDmpz.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Bigram Frequency and Tuples\n\nTo predict the next word in a sentence, we need to compare the frequency of [^bigrams], by building a bigram counter.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program tries to build a bigram counter from pairs of words in a text.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Why does the program throw an error on line $$8?$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We can't use a list as a key in a Counter.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "There are too many words in the sentence.",
+                "response": "The length of the sentence doesn't matter."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "`window` is a list, and lists are [^mutable]. Counters and dictionaries need  **immutable** objects such as strings or [^tuples] to act as keys.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Tuples can be created just like lists, but using curved brackets `()` instead of square `[]`. A list may also be converted to a tuple using `tuple()`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Edit and run the code above to answer the following question.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "This program demonstrates that we can iterate through a tuple and print each element.\n\nWe can also retrieve a specific element with an index тАФ `my_tuple[0]`, `my_tuple[1]`, etc.\n\nHowever, when we try to append an element, an error is thrown.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTuplesBigramFrequencyV12_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which operation works with a list, but **not** with a tuple?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can iterate through a tuple, or retrieve an element, but methods like `append` and `pop` that change lists don't exist for tuples, because tuples are **immutable**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program attempts to build a bigram counter using a tuple for the two-word window instead of a list. Inspect the code to find where it would fail.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Using a tuple instead of a list for `window`, the program would fail on line $$6$$\n\n```\nwindow.append(word)```\n\nas the `append()` method does not exist for tuples.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTuplesBigramFrequencyV12_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "On which line would the program above throw an error?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If we use a tuple for `window`, we can't add or remove words from it. If we use a list, we can't use it as a key in `bigram_counter`.\n\nWhat do you think we should do?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Give up.",
+                "response": "Don't give up now, we're nearly there!"
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Rewrite our program from scratch.",
+                "response": "We could do that, but we don't need to."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Convert `window` to a tuple at the last moment.",
+                "response": "That's right!"
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can use a list for `window` as it scans across the text, and then save it as a tuple to use as a key in `bigram_counter`. Recall that the `tuple()` function returns a tuple when you pass it a list.\n\nEdit the program to create a bigram counter with two-word tuples as keys.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If your program is correct it should print a dictionary with $$6$$ bigram tuple keys. The key `('was', 'liked')` should have the value $$2.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Now we can use our code to count all the bigrams in the text of *The Strange Case of Dr. Jekyll and Mr. Hyde*.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "## Bigram Frequency\n\nThis program applies the same logic to the whole text. We'll use it to find out more about the frequency of different bigrams.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive6"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Edit the end of the program to answer this question.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonTuplesBigramFrequencyV12_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "By printing the length of `bigram_counter` we can see that there are $$16615$$ unique bigrams in the text.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTuplesBigramFrequencyV12_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many unique bigrams appear in *The Strange Case of Dr. Jekyll and Mr. Hyde*?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Some of these bigrams will appear a lot more often than others.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Recall that counters have a method called `most_common()` that returns the most frequently occurring items. Change the last line of code to find out which bigrams are most common in `bigram_counter`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Running this code will print the $$5$$ most common items from the counter, in order.\n\nThe most common bigram is **of the**.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTuplesBigramFrequencyV12_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the most common bigram in the text?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "When run over the entire text, the resulting Counter can be represented like this.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "We can retrieve the count of a specific bigram with the code `bigram_counter[(\"word1\", \"word2\")]`.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonTuplesBigramFrequencyV12_Problem5_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Running this program demonstrates that there are $$32$$ instances of тАЬthe doorтАЭ in the text.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTuplesBigramFrequencyV12_Problem5",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many times does the bigram тАЬthe doorтАЭ appear in the sample text?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Problem5_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can check how often each character appears in the text by looking up their names as bigrams.\n\nRemember that the program strips punctuation and converts words to lowercase before adding them to the counter. This means тАЬMr. HydeтАЭ would appear as the tuple `(\"mr\", \"hyde\")`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Checking each name individually shows us that Mr. Utterson is the most frequent.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTuplesBigramFrequencyV12_Problem6",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which character's name appears most frequently as a bigram in the text?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTuplesBigramFrequencyV12_Problem6_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To understand the relationships between words, we counted the number of times each bigram appears in the text.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "- A list called `window` can hold one bigram at a time.\n- To use the bigram as a key, we converted it to a tuple. \n- To count the number of times each bigram appears, we used a `Counter` object.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Counting bigrams is an important step on the way to generating new text. Next, we'll start an n-gram analysis by making a dictionary that maps from each word to a list of words that can follow.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "tuples-bigram-frequency-p2-choice-3",
+      "name": "tuples-bigram-frequency_page2_choice3",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Why does the program throw an error on line $$8?$$",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "We can't use a list as a key in a Counter.",
+        "There are too many words in the sentence."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "We can't use a list as a key in a Counter.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "There are too many words in the sentence.",
+          "isCorrect": null,
+          "feedback": "The length of the sentence doesn't matter."
+        }
+      ],
+      "solutionSteps": [
+        "We can't use a list as a key in a Counter. -> That's right.",
+        "There are too many words in the sentence. -> The length of the sentence doesn't matter."
+      ],
+      "solutionText": "We can't use a list as a key in a Counter. -> That's right.\nThere are too many words in the sentence. -> The length of the sentence doesn't matter.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTuplesBigramFrequencyV12_Problem1",
+      "name": "LessonTuplesBigramFrequencyV12_Problem1",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which operation works with a list, but **not** with a tuple?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTuplesBigramFrequencyV12_Problem1_Solvable",
+        "moduleName": "LessonTuplesBigramFrequencyV12Problem1Solvable"
+      },
+      "options": [
+        "Iterating with a for loop.",
+        "Retrieving an element using an index --- my_tuple[0].",
+        "Appending a new element --- my_tuple.append(\"Carew\")."
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "Appending a new element --- my_tuple.append(\"Carew\")."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Iterating with a for loop.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Retrieving an element using an index --- my_tuple[0].",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Appending a new element --- my_tuple.append(\"Carew\").",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1]\n\nThis program demonstrates that we can iterate through a tuple and print each element.\n\nWe can also retrieve a specific element with an index тАФ `my_tuple[0]`, `my_tuple[1]`, etc.\n\nHowever, when we try to append an element, an error is thrown."
+      ],
+      "solutionText": "[Interactive: LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1]\n\nThis program demonstrates that we can iterate through a tuple and print each element.\n\nWe can also retrieve a specific element with an index тАФ `my_tuple[0]`, `my_tuple[1]`, etc.\n\nHowever, when we try to append an element, an error is thrown.",
+      "solutionInteractiveAssets": [
+        "LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "Iterating with a for loop. Retrieving an element using an index --- my_tuple[0]. Appending a new element --- my_tuple.append(\"Carew\")."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTuplesBigramFrequencyV12_Problem2",
+      "name": "LessonTuplesBigramFrequencyV12_Problem2",
+      "pageNumber": 6,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "On which line would the program above throw an error?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTuplesBigramFrequencyV12_Problem2_Solvable",
+        "moduleName": "LessonTuplesBigramFrequencyV12Problem2Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "Using a tuple instead of a list for `window`, the program would fail on line $$6$$\n\n```\nwindow.append(word)```\n\nas the `append()` method does not exist for tuples."
+      ],
+      "solutionText": "Using a tuple instead of a list for `window`, the program would fail on line $$6$$\n\n```\nwindow.append(word)```\n\nas the `append()` method does not exist for tuples.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tuples-bigram-frequency-p7-choice-1",
+      "name": "tuples-bigram-frequency_page7_choice1",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "If we use a tuple for `window`, we can't add or remove words from it. If we use a list, we can't use it as a key in `bigram_counter`.\n\nWhat do you think we should do?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Give up.",
+        "Rewrite our program from scratch.",
+        "Convert `window` to a tuple at the last moment."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Give up.",
+          "isCorrect": null,
+          "feedback": "Don't give up now, we're nearly there!"
+        },
+        {
+          "index": 1,
+          "label": "Rewrite our program from scratch.",
+          "isCorrect": null,
+          "feedback": "We could do that, but we don't need to."
+        },
+        {
+          "index": 2,
+          "label": "Convert `window` to a tuple at the last moment.",
+          "isCorrect": null,
+          "feedback": "That's right!"
+        }
+      ],
+      "solutionSteps": [
+        "Give up. -> Don't give up now, we're nearly there!",
+        "Rewrite our program from scratch. -> We could do that, but we don't need to.",
+        "Convert `window` to a tuple at the last moment. -> That's right!"
+      ],
+      "solutionText": "Give up. -> Don't give up now, we're nearly there!\nRewrite our program from scratch. -> We could do that, but we don't need to.\nConvert `window` to a tuple at the last moment. -> That's right!",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTuplesBigramFrequencyV12_Problem3",
+      "name": "LessonTuplesBigramFrequencyV12_Problem3",
+      "pageNumber": 10,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "How many unique bigrams appear in *The Strange Case of Dr. Jekyll and Mr. Hyde*?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTuplesBigramFrequencyV12_Problem3_Solvable",
+        "moduleName": "LessonTuplesBigramFrequencyV12Problem3Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "[Interactive: LessonTuplesBigramFrequencyV12_Problem3_ExplanationStep1Interactive1]\n\nBy printing the length of `bigram_counter` we can see that there are $$16615$$ unique bigrams in the text."
+      ],
+      "solutionText": "[Interactive: LessonTuplesBigramFrequencyV12_Problem3_ExplanationStep1Interactive1]\n\nBy printing the length of `bigram_counter` we can see that there are $$16615$$ unique bigrams in the text.",
+      "solutionInteractiveAssets": [
+        "LessonTuplesBigramFrequencyV12_Problem3_ExplanationStep1Interactive1"
+      ],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTuplesBigramFrequencyV12_Problem4",
+      "name": "LessonTuplesBigramFrequencyV12_Problem4",
+      "pageNumber": 11,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What is the most common bigram in the text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTuplesBigramFrequencyV12_Problem4_Solvable",
+        "moduleName": "LessonTuplesBigramFrequencyV12Problem4Solvable"
+      },
+      "options": [
+        "it was",
+        "in the",
+        "and the",
+        "of the"
+      ],
+      "correctOptionIndices": [
+        3
+      ],
+      "correctAnswers": [
+        "of the"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "it was",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "in the",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "and the",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "of the",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1]\n\nRunning this code will print the $$5$$ most common items from the counter, in order.\n\nThe most common bigram is **of the**."
+      ],
+      "solutionText": "[Interactive: LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1]\n\nRunning this code will print the $$5$$ most common items from the counter, in order.\n\nThe most common bigram is **of the**.",
+      "solutionInteractiveAssets": [
+        "LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "it was in the and the of the"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTuplesBigramFrequencyV12_Problem5",
+      "name": "LessonTuplesBigramFrequencyV12_Problem5",
+      "pageNumber": 13,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "How many times does the bigram тАЬthe doorтАЭ appear in the sample text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTuplesBigramFrequencyV12_Problem5_Solvable",
+        "moduleName": "LessonTuplesBigramFrequencyV12Problem5Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "[Interactive: LessonTuplesBigramFrequencyV12_Problem5_ExplanationStep1Interactive1]\n\nRunning this program demonstrates that there are $$32$$ instances of тАЬthe doorтАЭ in the text."
+      ],
+      "solutionText": "[Interactive: LessonTuplesBigramFrequencyV12_Problem5_ExplanationStep1Interactive1]\n\nRunning this program demonstrates that there are $$32$$ instances of тАЬthe doorтАЭ in the text.",
+      "solutionInteractiveAssets": [
+        "LessonTuplesBigramFrequencyV12_Problem5_ExplanationStep1Interactive1"
+      ],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTuplesBigramFrequencyV12_Problem6",
+      "name": "LessonTuplesBigramFrequencyV12_Problem6",
+      "pageNumber": 14,
+      "difficulty": "HARD",
+      "kind": "multiple_choice",
+      "prompt": "Which character's name appears most frequently as a bigram in the text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTuplesBigramFrequencyV12_Problem6_Solvable",
+        "moduleName": "LessonTuplesBigramFrequencyV12Problem6Solvable"
+      },
+      "options": [
+        "Mr. Hyde",
+        "Dr. Jekyll",
+        "Mr. Utterson"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "Mr. Utterson"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Mr. Hyde",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Dr. Jekyll",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Mr. Utterson",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Checking each name individually shows us that Mr. Utterson is the most frequent.\n\n[Interactive: LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "Checking each name individually shows us that Mr. Utterson is the most frequent.\n\n[Interactive: LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "Mr. Hyde Dr. Jekyll Mr. Utterson"
+    }
+  ],
+  "questionCounts": {
+    "total": 8,
+    "lessonProblems": 6,
+    "inlineChoices": 2,
+    "practiceQuestions": 0,
+    "multipleChoice": 3,
+    "wordBank": 0,
+    "interactive": 3
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/ef294372-70af-41b4-8ab5-4deccf250787.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonTuplesBigramFrequencyV12_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive1"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive2"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem1Solvable"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive3"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem2Solvable"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive4"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive5"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive6"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem3Solvable"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem3_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem3ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive7"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem4_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem4Solvable"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem4ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive8"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive9"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem5_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem5Solvable"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem5_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem5ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Interactive10": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Interactive10"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem6_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem6Solvable"
+        }
+      },
+      "LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTuplesBigramFrequencyV12Problem6ExplanationStep1Interactive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

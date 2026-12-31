@@ -1,0 +1,33 @@
+{
+  "courseSlug": "how-llms-work",
+  "chapterIndex": 3,
+  "slug": "neural-networks",
+  "name": "Deep Network Models",
+  "descriptionBullets": [
+    "Get acquainted with the architecture and function of deep neural networks and LLMs",
+    "Discover a family of algorithms that let deep network models learn to make predictions"
+  ],
+  "lessons": [
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "deep-networks",
+      "slug": "deep-networks",
+      "title": "Deep Networks",
+      "contentUrl": "/courses/how-llms-work/neural-networks/deep-networks/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "training-3",
+      "slug": "training-3",
+      "title": "Training",
+      "contentUrl": "/courses/how-llms-work/neural-networks/training-3/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "training-4",
+      "slug": "training-4",
+      "title": "Gradient Descent",
+      "contentUrl": "/courses/how-llms-work/neural-networks/training-4/"
+    }
+  ]
+}

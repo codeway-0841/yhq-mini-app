@@ -1,0 +1,68 @@
+{
+  "courseSlug": "how-llms-work",
+  "chapterIndex": 2,
+  "slug": "chapter-2",
+  "name": "Language Model Training",
+  "descriptionBullets": [
+    "Improve models through multiple training steps",
+    "Clean, process, and tokenize text for training"
+  ],
+  "lessons": [
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "temperature",
+      "slug": "temperature",
+      "title": "Temperature",
+      "contentUrl": "/courses/how-llms-work/chapter-2/temperature/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "improvingmodels-1",
+      "slug": "improvingmodels-1",
+      "title": "Improving Models",
+      "contentUrl": "/courses/how-llms-work/chapter-2/improvingmodels-1/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "improvingmodels-2",
+      "slug": "improvingmodels-2",
+      "title": "Loss",
+      "contentUrl": "/courses/how-llms-work/chapter-2/improvingmodels-2/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "preprocessing-1",
+      "slug": "preprocessing-1",
+      "title": "Preprocessing",
+      "contentUrl": "/courses/how-llms-work/chapter-2/preprocessing-1/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "preprocessing-2",
+      "slug": "preprocessing-2",
+      "title": "Capitalization",
+      "contentUrl": "/courses/how-llms-work/chapter-2/preprocessing-2/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "preprocessing-3",
+      "slug": "preprocessing-3",
+      "title": "Punctuation",
+      "contentUrl": "/courses/how-llms-work/chapter-2/preprocessing-3/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "tokenization-2",
+      "slug": "tokenization-2",
+      "title": "Tokenization",
+      "contentUrl": "/courses/how-llms-work/chapter-2/tokenization-2/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "tokenization-3",
+      "slug": "tokenization-3",
+      "title": "Byte-Pair Encoding",
+      "contentUrl": "/courses/how-llms-work/chapter-2/tokenization-3/"
+    }
+  ]
+}

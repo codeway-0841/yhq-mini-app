@@ -1,0 +1,348 @@
+{
+  "chapterIndex": 4,
+  "chapterSlug": "neural-networks-1",
+  "chapterName": "Neurons and Layers",
+  "chapterLessonIndex": 1,
+  "lessonIndex": 16,
+  "lessonSlug": "expressivity-2",
+  "title": "Neural Networks",
+  "url": "https://brilliant.org/courses/how-llms-work/neural-networks-1/expressivity-2/",
+  "description": "Deep nets process data through layers that take simple actions.",
+  "versionName": "v12",
+  "versionId": "124885",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Neural Networks\n\nDeep models all share a similar structure underneath the hood: they're mathematical functions built out of **layers** of simple actions. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/encoder-KV9RGk.png"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Even industrial-strength transformers powering ChatGPT involve the actions of layers тАФ albeit hundreds of times in sequence.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/encoder-8iNqg2.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "It's notoriously difficult to trace decisions in nets as deep as GPT. So in this lesson, we'll peek inside nets that solve pattern-recognition problems simple for a human, but not so straightforward for a machine.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's a simple **paint puzzle**. The aim is to predict whether an unpainted point should be red or blue based on its position. It's a simple puzzle to teach a neural network to solve before we get into recognizing digits and other images.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The unpainted point is closer to more red points than blue points.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExpressivity2V12_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What color do you think the black point should be painted?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonExpressivity2V12_Problem1_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExpressivity2V12_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Visual pattern-recognition is squarely in the wheelhouse of the human brain. Thats why solving paint puzzles, reading numbers, and recognizing kittens is so easy for us.\n\nNeural nets, on the other hand, are mathematical functions that can only perform two actions that compare and combine numbers. We have the clear advantage here!",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The first of these actions is to **measure** data along a direction, which all of the data are projected onto.\n\nIn paint puzzles, most measurements just mix up the colors, like this one.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity2V12_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "But certain measurements can **unmix** similarly colored points. These measurements are useful for making predictions.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The measurement assigns a value to each point according to its distance along the vector.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExpressivity2V12_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "To cleanly separate red from blue, the vector should point at a right angle to the diagonal.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExpressivity2V12_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Make a measurement that clearly predicts the color of the black point.",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExpressivity2V12_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The unknown point clearly falls into the purely red group, so a net that makes this measurement would paint this point red.\n\nA net can make a clear **prediction** of red or blue on unpainted points when, after measurement, a **single cut** can separate red from blue.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 350,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/sort-data-anim-7brRs3.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Next we'll try a harder paint puzzle that requires the second action a neural net can take.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonExpressivity2V12_Problem1",
+      "name": "LessonExpressivity2V12_Problem1",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What color do you think the black point should be painted?\n\n[Interactive: LessonExpressivity2V12_Problem1_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonExpressivity2V12_Problem1_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonExpressivity2V12_Problem1_Solvable",
+        "moduleName": "LessonExpressivity2V12Problem1Solvable"
+      },
+      "options": [
+        "Red",
+        "Blue"
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "Red"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Red",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "Blue",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The unpainted point is closer to more red points than blue points."
+      ],
+      "solutionText": "The unpainted point is closer to more red points than blue points.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Red Blue"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonExpressivity2V12_Problem2",
+      "name": "LessonExpressivity2V12_Problem2",
+      "pageNumber": 6,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Make a measurement that clearly predicts the color of the black point.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonExpressivity2V12_Problem2_Solvable",
+        "moduleName": "LessonExpressivity2V12Problem2Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "The measurement assigns a value to each point according to its distance along the vector.\n\n[Interactive: LessonExpressivity2V12_Problem2_ExplanationStep1Interactive1]\n\nTo cleanly separate red from blue, the vector should point at a right angle to the diagonal."
+      ],
+      "solutionText": "The measurement assigns a value to each point according to its distance along the vector.\n\n[Interactive: LessonExpressivity2V12_Problem2_ExplanationStep1Interactive1]\n\nTo cleanly separate red from blue, the vector should point at a right angle to the diagonal.",
+      "solutionInteractiveAssets": [
+        "LessonExpressivity2V12_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "??xy"
+    }
+  ],
+  "questionCounts": {
+    "total": 2,
+    "lessonProblems": 2,
+    "inlineChoices": 0,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 1
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/7460ff99-2604-4308-92f5-a23e664de78e.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonExpressivity2V12_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity2V12Problem1Solvable"
+        }
+      },
+      "LessonExpressivity2V12_Problem1_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity2V12Problem1PromptInteractive1"
+        }
+      },
+      "LessonExpressivity2V12_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity2V12Interactive1"
+        }
+      },
+      "LessonExpressivity2V12_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity2V12Problem2Solvable"
+        }
+      },
+      "LessonExpressivity2V12_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity2V12Problem2ExplanationStep1Interactive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

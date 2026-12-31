@@ -1,0 +1,40 @@
+{
+  "courseSlug": "how-llms-work",
+  "chapterIndex": 7,
+  "slug": "text-analysis-and-generation",
+  "name": "Text Generation with Python",
+  "descriptionBullets": [
+    "Build language models predicting the next word in a sequence",
+    "Generate new text stylistically similar to any corpus"
+  ],
+  "lessons": [
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "tally-the-bigrams",
+      "slug": "tally-the-bigrams",
+      "title": "Bigrams and Mutability",
+      "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/tally-the-bigrams/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "tuples-bigram-frequency",
+      "slug": "tuples-bigram-frequency",
+      "title": "Bigram Frequency and Tuples",
+      "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/tuples-bigram-frequency/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "what-comes-next-3",
+      "slug": "what-comes-next-3",
+      "title": "Bigram Analysis",
+      "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/what-comes-next-3/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "using-context",
+      "slug": "using-context",
+      "title": "Building a Language Model",
+      "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/using-context/"
+    }
+  ]
+}

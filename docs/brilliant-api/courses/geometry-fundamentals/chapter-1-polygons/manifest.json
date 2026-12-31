@@ -1,0 +1,609 @@
+{
+  "course": "geometry-fundamentals",
+  "chapter": "introduction-73",
+  "chapterName": "Polygons",
+  "lessons": [
+    {
+      "slug": "polygons-angles-3",
+      "url": "https://brilliant.org/courses/geometry-fundamentals/introduction-73/polygons-angles-3/",
+      "pages": 16,
+      "components": {
+        "LessonText": 12,
+        "LessonInteractive": 13,
+        "LessonProblem": 8,
+        "LessonConceptBox": 1
+      },
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "polygons-angles-3.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/9b9f9111-86e4-4c67-a79b-4cfd265db4ec.json",
+          "bytes": 759572,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifest": {
+            "LessonPolygonsAngles3V17_Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive2": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive2"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive3": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive3"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem1_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem1Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem1_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem1ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive4": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive4"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem2_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem2Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem2_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem2ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive5": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive5"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem3_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem3Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem3_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem3ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive6": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive6"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive7": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive7"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem4_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem4Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem4_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem4ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive8": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive8"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem5_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem5Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem5_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem5ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive9": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive9"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive10": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive10"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem6_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem6Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem6_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem6ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive11": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive11"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive12": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive12"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem7_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem7Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem7_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem7ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Interactive13": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Interactive13"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem8_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem8Solvable"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem8_PromptInteractive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem8PromptInteractive1"
+              }
+            },
+            "LessonPolygonsAngles3V17_Problem8_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonsAngles3V17Problem8ExplanationStep1Interactive1"
+              }
+            }
+          },
+          "compiledJsChars": 734741
+        }
+      ]
+    },
+    {
+      "slug": "external-angles",
+      "url": "https://brilliant.org/courses/geometry-fundamentals/introduction-73/external-angles/",
+      "pages": 27,
+      "components": {
+        "LessonText": 20,
+        "LessonInteractive": 15,
+        "LessonProblem": 10,
+        "LessonChoice": 2,
+        "LessonConceptBox": 4
+      },
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "external-angles.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/fb5bed13-b3eb-4937-af01-b234cef94495.json",
+          "bytes": 780385,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifest": {
+            "LessonExternalAnglesV12_Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Problem1_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem1Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Problem1_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem1ExplanationStep1Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive2": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive2"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive3": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive3"
+              }
+            },
+            "LessonExternalAnglesV12_Problem2_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem2Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Problem2_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem2ExplanationStep1Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive4": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive4"
+              }
+            },
+            "LessonExternalAnglesV12_Problem3_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem3Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive5": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive5"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive6": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive6"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive7": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive7"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive8": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive8"
+              }
+            },
+            "LessonExternalAnglesV12_Problem4_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem4Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Problem4_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem4ExplanationStep1Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Problem5_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem5Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive9": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive9"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive10": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive10"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive11": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive11"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive12": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive12"
+              }
+            },
+            "LessonExternalAnglesV12_Problem6_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem6Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Problem6_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem6ExplanationStep1Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive13": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive13"
+              }
+            },
+            "LessonExternalAnglesV12_Problem7_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem7Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Problem7_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem7ExplanationStep1Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Problem7_ExplanationStep2Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem7ExplanationStep2Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive14": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive14"
+              }
+            },
+            "LessonExternalAnglesV12_Problem8_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem8Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Problem8_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem8ExplanationStep1Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Interactive15": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Interactive15"
+              }
+            },
+            "LessonExternalAnglesV12_Problem9_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem9Solvable"
+              }
+            },
+            "LessonExternalAnglesV12_Problem9_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem9ExplanationStep1Interactive1"
+              }
+            },
+            "LessonExternalAnglesV12_Problem10_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonExternalAnglesV12Problem10Solvable"
+              }
+            }
+          },
+          "compiledJsChars": 754901
+        }
+      ]
+    },
+    {
+      "slug": "polygon-angle-relationships",
+      "url": "https://brilliant.org/courses/geometry-fundamentals/introduction-73/polygon-angle-relationships/",
+      "pages": 27,
+      "components": {
+        "LessonText": 23,
+        "LessonInteractive": 12,
+        "LessonProblem": 10,
+        "LessonChoice": 2,
+        "LessonConceptBox": 3
+      },
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "polygon-angle-relationships.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/b24a069e-0f27-4f71-8460-628bf2773c71.json",
+          "bytes": 751566,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifest": {
+            "LessonPolygonAngleRelationshipsV9_Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive1"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem1_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem1Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem1_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem1ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive2": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive2"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive3": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive3"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive4": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive4"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem2_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem2Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive5": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive5"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem3_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem3Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem4_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem4Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive6": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive6"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive7": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive7"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive8": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive8"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem5_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem5Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem5_ExplanationStep1Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem5ExplanationStep1Interactive1"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem5_ExplanationStep2Interactive1": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem5ExplanationStep2Interactive1"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive9": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive9"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive10": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive10"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive11": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive11"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem6_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem6Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem7_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem7Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Interactive12": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Interactive12"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem8_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem8Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem9_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem9Solvable"
+              }
+            },
+            "LessonPolygonAngleRelationshipsV9_Problem10_Solvable": {
+              "toolkit": "ElmConfigElmToolkit",
+              "data": {
+                "moduleName": "LessonPolygonAngleRelationshipsV9Problem10Solvable"
+              }
+            }
+          },
+          "compiledJsChars": 727116
+        }
+      ]
+    }
+  ]
+}

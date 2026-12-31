@@ -2,8 +2,15 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { wrap, AppError } from '../../middleware/error-handler'
 import { validate } from '../../middleware/validate'
+import {
+  AiCourseAnswersSchema,
+  gradeCoursePractices,
+  isLessonFullyAnswered,
+  toPublicCourseLesson,
+} from '../../../shared/ai-courses'
 import { canAccessLesson } from './course.access'
 import { coursesRepository } from './courses.repository'
+import { interactiveLessonsRepository } from './interactive-lessons.repository'
 import { buildLessonPlayback } from './video-signer'
 
 const router = Router()
@@ -30,6 +37,11 @@ const LessonProgressParams = z.object({
 const LessonProgressBody = z.object({
   watchedSec: z.number().int().min(0).max(86_400),
   completed: z.boolean().optional(),
+})
+
+const InteractiveCompleteBody = z.object({
+  answers: AiCourseAnswersSchema,
+  clientToken: z.string().min(8).max(100),
 })
 
 function requireUserId(req: unknown): string {
@@ -147,6 +159,83 @@ router.put(
 
     const updated = await coursesRepository.upsertLessonProgress(userId, lessonId, watchedSec, completed)
     res.json(updated)
+  }),
+)
+
+// ── Umumiy interaktiv darslar (Brilliant-style, server-authoritative) ─────────
+
+router.get(
+  '/me/courses/:slug/lessons/:lessonId/interactive',
+  validate({ params: LessonAccessParams }),
+  wrap(async (req, res) => {
+    const userId = requireUserId(req)
+    const { slug, lessonId } = req.params as unknown as z.infer<typeof LessonAccessParams>
+
+    const item = await coursesRepository.findPublishedLesson(slug, lessonId)
+    if (!item) throw new AppError(404, 'LESSON_NOT_FOUND')
+
+    const [hasPro, hasEntitlement] = item.isFreePreview
+      ? [false, false]
+      : await Promise.all([
+          coursesRepository.hasActivePro(userId),
+          coursesRepository.hasEntitlement(userId, item.courseId),
+        ])
+
+    if (!canAccessLesson(item.accessMode, item.isFreePreview, { hasPro, hasEntitlement })) {
+      throw new AppError(403, 'COURSE_LOCKED')
+    }
+
+    const payload = await interactiveLessonsRepository.getPayload(item.lessonId)
+    if (!payload) throw new AppError(404, 'INTERACTIVE_LESSON_NOT_FOUND')
+    const grading = await interactiveLessonsRepository.getGrading(userId, item.lessonId)
+    res.json({ lessonId: item.lessonId, lesson: toPublicCourseLesson(payload), grading })
+  }),
+)
+
+router.post(
+  '/me/courses/:slug/lessons/:lessonId/interactive/complete',
+  validate({ params: LessonAccessParams, body: InteractiveCompleteBody }),
+  wrap(async (req, res) => {
+    const userId = requireUserId(req)
+    const { slug, lessonId } = req.params as unknown as z.infer<typeof LessonAccessParams>
+    const { answers, clientToken } = req.body as z.infer<typeof InteractiveCompleteBody>
+
+    const item = await coursesRepository.findPublishedLesson(slug, lessonId)
+    if (!item) throw new AppError(404, 'LESSON_NOT_FOUND')
+
+    const [hasPro, hasEntitlement] = item.isFreePreview
+      ? [false, false]
+      : await Promise.all([
+          coursesRepository.hasActivePro(userId),
+          coursesRepository.hasEntitlement(userId, item.courseId),
+        ])
+
+    if (!canAccessLesson(item.accessMode, item.isFreePreview, { hasPro, hasEntitlement })) {
+      throw new AppError(403, 'COURSE_LOCKED')
+    }
+
+    const payload = await interactiveLessonsRepository.getPayload(item.lessonId)
+    if (!payload) throw new AppError(404, 'INTERACTIVE_LESSON_NOT_FOUND')
+    if (!isLessonFullyAnswered(payload.practices, answers)) {
+      throw new AppError(400, 'INCOMPLETE_ANSWERS')
+    }
+
+    const grading = gradeCoursePractices(payload.practices, answers)
+    const result = await interactiveLessonsRepository.completeLesson({
+      courseId: item.courseId,
+      lessonId: item.lessonId,
+      userId,
+      answers,
+      grading,
+      clientToken,
+    })
+    res.json({
+      ok: true,
+      duplicate: result.duplicate,
+      grading: result.grading,
+      coinsAwarded: result.coinsAwarded,
+      balance: result.balance,
+    })
   }),
 )
 

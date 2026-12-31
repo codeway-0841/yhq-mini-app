@@ -111,6 +111,7 @@
     "db:seed:russian": "tsx server/seed-russian.ts",
     "darslik:regenerate": "tsx scripts/darslik-regenerate.ts",
     "db:seed:physics": "tsx server/seed-physics-print.ts",
+    "db:seed:interactive": "tsx server/seed-interactive-course.ts",
     "bot:profile": "tsx server/set-bot-profile.ts",
     "loadtest:octagon": "tsx server/load-test-octagon.ts",
     "content:validate": "tsx scripts/content-bank.ts validate",

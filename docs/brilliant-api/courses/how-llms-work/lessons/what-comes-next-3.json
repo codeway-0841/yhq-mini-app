@@ -1,0 +1,1512 @@
+{
+  "chapterIndex": 7,
+  "chapterSlug": "text-analysis-and-generation",
+  "chapterName": "Text Generation with Python",
+  "chapterLessonIndex": 3,
+  "lessonIndex": 30,
+  "lessonSlug": "what-comes-next-3",
+  "title": "Bigram Analysis",
+  "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/what-comes-next-3/",
+  "description": "Generate new text based on a map of the original content.",
+  "versionName": "v16",
+  "versionId": "124892",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/c2l3-scene-setter-GThaeo.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# N-gram Analysis\n\nPreviously we explored the frequency of different bigrams. Now we'll use them to generate random text in the style of┬аJekyll and Hyde.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To predict the next word, we want to map every word in the text to a list of other words that could follow it.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonWhatComesNext3V16_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What do you think we should use to make this map?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A dictionary",
+                "response": "Right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A `Counter`",
+                "response": "A `Counter` won't work here as we need the **value** to be a list of words, not a number."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Neither of these",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "It's possible to make the desired map using a dictionary, with words as keys and lists of words as values. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's work out what our dictionary should look like if we build it from this very short snippet of text.\n\n`the honour, the sanity`\n\nHow many bigrams are there in this $$4$$ word sequence?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "two",
+                "response": "There are actually three."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "three",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "four",
+                "response": "There are actually three."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The three bigrams are     `(\"the\", \"honour\")`, `(\"honour\", \"the\")` and `(\"the\", \"sanity\")`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The dictionary should have keys for тАЬtheтАЭ and тАЬhonourтАЭ, since these each start at least one bigram.\n\nтАЬtheтАЭ is followed by тАЬhonourтАЭ and тАЬsanityтАЭ, so the list `[\"honour\", \"sanity\"]` is the value corresponding to `the`.\n\nтАЬhonourтАЭ starts just one bigram, where it is followed by тАЬtheтАЭ, so the list `[\"the\"]` should be the value corresponding to тАЬhonourтАЭ.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatComesNext3V16_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What should a dictionary built from just these three bigrams look like?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The following program adds the first bigram `(\"the\", \"honour\")` to the dictionary, which we've called `successor_map`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "`bigram[0]` is тАЬtheтАЭ тАФ the first element in `bigram`.\n\n`bigram[1]` is тАЬhonourтАЭ тАФ the second element in `bigram`.\n\n`successor_map[bigram[0]] = [bigram[1]]` is therefore equivalent to `successor_map[\"the\"] = [\"honour\"]`\n\nNotice that тАЬhonourтАЭ, or `bigram[1]`, must be added inside square brackets, since the values part of the dictionary is a list of words.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatComesNext3V16_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which line of code would have the same effect as line $$3$$ in the program above?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "For each bigram, we should add a new item to `successor_map` if `bigram[0]` is **not** already a key. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What should we do if `bigram[0]` **is** already a key?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We should add it again in the same way.",
+                "response": "This would overwrite the existing item, so we would lose data."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We should append `bigram[1]` to the list of values for `bigram[0]`.",
+                "response": "That's it."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "When `bigram[0]` is not yet a key in the dictionary, we add it with `[bigram[1]]` as the value.\n\nWhen `bigram[0]` is already a key, we append `bigram[1]` to the existing list of values.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now we know how to build `successor_map`, we can do it for the whole text.\n\nIn this program, `window[0]` is the first word in the bigram and `window[1]` is the second word, just like `bigram[0]` and `bigram[1]` in the previous examples. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Complete the program and use it to answer the question below.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "When `window[0]` is not yet in `successor_map` we should add the bigram with\n\n```\nsuccessor_map[window[0]] = [window[1]].\n```\n\nWhen `window[0]` is already in `successor_map` we should add the bigram with\n\n```\nsuccessor_map[window[0]].append(window[1]).\n```\n\nAdding these lines reveals that тАЬmysteriousтАЭ is followed by тАЬthingsтАЭ and тАЬinтАЭ, for a total of $$2$$ unique words.",
+                    "type": "text"
+                  }
+                ],
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "This is one version of the complete program.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonWhatComesNext3V16_Problem3_ExplanationStep2Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatComesNext3V16_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many unique words follow тАЬmysteriousтАЭ in the text?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The `successor_map` now holds lists of words that have followed each word that appears in the text.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonWhatComesNext3V16_Interactive6"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What do you notice about the lists of follow-up words?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Each word in a list is unique.",
+                "response": "Look more closely at the list of words that can follow `case`."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The same word may appear more than once in a list.",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "As we'll soon see, it's useful to keep track of how many times each follow-up word occurs.\n\nNow let's get to the fun part тАФ generating text.    ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/c2l3-scene-setter-1-6G1npF.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "## Generating Text\n\nThe dictionary `successor_map` can be used to generate new text that is similar to the original in the sense that:\n\n- The word frequencies in the new text are similar to the old.\n- The relationships between consecutive words are preserved тАФ so the probability that one word follows another is the same.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's start with the word тАЬcontinuedтАЭ. `successor_map` can be used to get the list of words that might come next.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Which word most commonly follows тАЬcontinuedтАЭ?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬmrтАЭ",
+                "response": "Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬmrтАЭ has only been the next word once."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬtheтАЭ",
+                "response": "That's right. Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬuttersonтАЭ",
+                "response": "Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬuttersonтАЭ has only been the next word once."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬpooleтАЭ",
+                "response": "Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬpooleтАЭ has only been the next word once."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Based on our sample text, how often should we generate тАЬtheтАЭ to follow тАЬcontinuedтАЭ?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Always.",
+                "response": "Although тАЬtheтАЭ is the most common word after тАЬcontinuedтАЭ, we don't want it to appear next every time."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "One time in four.",
+                "response": "Based on the sample text, тАЬtheтАЭ should follow тАЬcontinuedтАЭ more often than тАЬmrтАЭ, тАЬuttersonтАЭ or тАЬpooleтАЭ"
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Four times in seven.",
+                "response": "That's right!"
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We want the probability of each successor word to be in proportion to how often it followed тАЬcontinuedтАЭ in the text.\n\nWe can make that the case by importing the `random` module and choosing a random word from `successor_map[\"continued\"]` with `random.choice`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "`random.choice(list)` chooses an element at random from a list.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Running this code should generate тАЬtheтАЭ more often than the other possibilities.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To generate a sequence of words, we repeat this process. When completed, this program should create a $$3$$-word sequence, starting with тАЬcontinuedтАЭ.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Line $$5$$ should be \n\n```\nword2 = random.choice(successor_map[word1])`.\n```\n\nThis means that `word2` will be chosen based on `word1`, which came immediately before it. The other options would mean again choosing from the words that most commonly follow тАЬcontinuedтАЭ.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatComesNext3V16_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What code should complete line $$5?$$",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To chain words together in the way that makes the most sense, the next list should be the successors of the previous word.  ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonWhatComesNext3V16_Interactive10"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Although we want our model's output to be random, it can be helpful to get repeatable results when testing the code.\n\nWe can achieve that by adding the line `random.seed(n)` to the start of the program, where `n` is a number. The text generated depends on the value of `n`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "This program consistently generates the output `continued the chimney`.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatComesNext3V16_Problem5",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "With `n=5`, what $$3$$ words are generated by the above program?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Problem5_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "While тАЬcontinued the chimneyтАЭ is a nonsense phrase, it shouldn't surprise us. тАЬchimneyтАЭ was selected from words that follow тАЬtheтАЭ, without considering earlier words.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Complete this program so that it looks up the list of successors to `word` and randomly selects a new `word` each time the `for` loop runs. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive12"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "We can get the list of successors to the previous word from `successor_map`, then use `random.choice` to pick a new word from those successors. Starting with a `random.seed` of $$6,$$ you'll see that the $$3$$rd word in the generated sentence is тАЬthrallтАЭ.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatComesNext3V16_Problem6",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Using `random.seed(6)` at the beginning of the program, what is the 3rd word in the generated sentence?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Problem6_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Removing `random.seed(n)` from the program allows us to generate a different sequence of words every time.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatComesNext3V16_Interactive13"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We have built a simple n-gram model, which uses only one word to choose the next one. This word is called the **context**. \n\nWith only a one-word context, the results don't make much sense. In the next lesson, we'll see if we can do better with two words of context.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "what-comes-next-3-p2-choice-3",
+      "name": "what-comes-next-3_page2_choice3",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What do you think we should use to make this map?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "A dictionary",
+        "A `Counter`",
+        "Neither of these"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "A dictionary",
+          "isCorrect": null,
+          "feedback": "Right."
+        },
+        {
+          "index": 1,
+          "label": "A `Counter`",
+          "isCorrect": null,
+          "feedback": "A `Counter` won't work here as we need the **value** to be a list of words, not a number."
+        },
+        {
+          "index": 2,
+          "label": "Neither of these",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "A dictionary -> Right.",
+        "A `Counter` -> A `Counter` won't work here as we need the **value** to be a list of words, not a number."
+      ],
+      "solutionText": "A dictionary -> Right.\nA `Counter` -> A `Counter` won't work here as we need the **value** to be a list of words, not a number.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-comes-next-3-p4-choice-1",
+      "name": "what-comes-next-3_page4_choice1",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Let's work out what our dictionary should look like if we build it from this very short snippet of text.\n\n`the honour, the sanity`\n\nHow many bigrams are there in this $$4$$ word sequence?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "two",
+        "three",
+        "four"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "two",
+          "isCorrect": null,
+          "feedback": "There are actually three."
+        },
+        {
+          "index": 1,
+          "label": "three",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 2,
+          "label": "four",
+          "isCorrect": null,
+          "feedback": "There are actually three."
+        }
+      ],
+      "solutionSteps": [
+        "two -> There are actually three.",
+        "three -> That's right.",
+        "four -> There are actually three."
+      ],
+      "solutionText": "two -> There are actually three.\nthree -> That's right.\nfour -> There are actually three.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatComesNext3V16_Problem1",
+      "name": "LessonWhatComesNext3V16_Problem1",
+      "pageNumber": 5,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What should a dictionary built from just these three bigrams look like?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatComesNext3V16_Problem1_Solvable",
+        "moduleName": "LessonWhatComesNext3V16Problem1Solvable"
+      },
+      "options": [
+        "{\"the\": [\"honour\", \"sanity\"], \"honour\": [\"the\"]}",
+        "{\"the\": [\"honour\"], \"honour\": [\"the\"], \"the\": [\"sanity\"]}",
+        "{\"honour\": [\"the\"], \"the\": [\"sanity\"]}"
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "{\"the\": [\"honour\", \"sanity\"], \"honour\": [\"the\"]}"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "{\"the\": [\"honour\", \"sanity\"], \"honour\": [\"the\"]}",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "{\"the\": [\"honour\"], \"honour\": [\"the\"], \"the\": [\"sanity\"]}",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "{\"honour\": [\"the\"], \"the\": [\"sanity\"]}",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The dictionary should have keys for тАЬtheтАЭ and тАЬhonourтАЭ, since these each start at least one bigram.\n\nтАЬtheтАЭ is followed by тАЬhonourтАЭ and тАЬsanityтАЭ, so the list `[\"honour\", \"sanity\"]` is the value corresponding to `the`.\n\nтАЬhonourтАЭ starts just one bigram, where it is followed by тАЬtheтАЭ, so the list `[\"the\"]` should be the value corresponding to тАЬhonourтАЭ."
+      ],
+      "solutionText": "The dictionary should have keys for тАЬtheтАЭ and тАЬhonourтАЭ, since these each start at least one bigram.\n\nтАЬtheтАЭ is followed by тАЬhonourтАЭ and тАЬsanityтАЭ, so the list `[\"honour\", \"sanity\"]` is the value corresponding to `the`.\n\nтАЬhonourтАЭ starts just one bigram, where it is followed by тАЬtheтАЭ, so the list `[\"the\"]` should be the value corresponding to тАЬhonourтАЭ.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "{\"the\": [\"honour\", \"sanity\"], \"honour\": [\"the\"]} {\"the\": [\"honour\"], \"honour\": [\"the\"], \"the\": [\"sanity\"]} {\"honour\": [\"the\"], \"the\": [\"sanity\"]}"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatComesNext3V16_Problem2",
+      "name": "LessonWhatComesNext3V16_Problem2",
+      "pageNumber": 6,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which line of code would have the same effect as line $$3$$ in the program above?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatComesNext3V16_Problem2_Solvable",
+        "moduleName": "LessonWhatComesNext3V16Problem2Solvable"
+      },
+      "options": [
+        "successor_map[bigram[1]] = [bigram[0]]",
+        "successor_map[bigram[0]] = [bigram[1]]",
+        "successor_map[bigram[1]] = bigram[0]"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "successor_map[bigram[0]] = [bigram[1]]"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "successor_map[bigram[1]] = [bigram[0]]",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "successor_map[bigram[0]] = [bigram[1]]",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "successor_map[bigram[1]] = bigram[0]",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "`bigram[0]` is тАЬtheтАЭ тАФ the first element in `bigram`.\n\n`bigram[1]` is тАЬhonourтАЭ тАФ the second element in `bigram`.\n\n`successor_map[bigram[0]] = [bigram[1]]` is therefore equivalent to `successor_map[\"the\"] = [\"honour\"]`\n\nNotice that тАЬhonourтАЭ, or `bigram[1]`, must be added inside square brackets, since the values part of the dictionary is a list of words."
+      ],
+      "solutionText": "`bigram[0]` is тАЬtheтАЭ тАФ the first element in `bigram`.\n\n`bigram[1]` is тАЬhonourтАЭ тАФ the second element in `bigram`.\n\n`successor_map[bigram[0]] = [bigram[1]]` is therefore equivalent to `successor_map[\"the\"] = [\"honour\"]`\n\nNotice that тАЬhonourтАЭ, or `bigram[1]`, must be added inside square brackets, since the values part of the dictionary is a list of words.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "successor_map[bigram[1]] = [bigram[0]] successor_map[bigram[0]] = [bigram[1]] successor_map[bigram[1]] = bigram[0]"
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-comes-next-3-p7-choice-3",
+      "name": "what-comes-next-3_page7_choice3",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What should we do if `bigram[0]` **is** already a key?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "We should add it again in the same way.",
+        "We should append `bigram[1]` to the list of values for `bigram[0]`."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "We should add it again in the same way.",
+          "isCorrect": null,
+          "feedback": "This would overwrite the existing item, so we would lose data."
+        },
+        {
+          "index": 1,
+          "label": "We should append `bigram[1]` to the list of values for `bigram[0]`.",
+          "isCorrect": null,
+          "feedback": "That's it."
+        }
+      ],
+      "solutionSteps": [
+        "We should add it again in the same way. -> This would overwrite the existing item, so we would lose data.",
+        "We should append `bigram[1]` to the list of values for `bigram[0]`. -> That's it."
+      ],
+      "solutionText": "We should add it again in the same way. -> This would overwrite the existing item, so we would lose data.\nWe should append `bigram[1]` to the list of values for `bigram[0]`. -> That's it.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatComesNext3V16_Problem3",
+      "name": "LessonWhatComesNext3V16_Problem3",
+      "pageNumber": 9,
+      "difficulty": "HARD",
+      "kind": "interactive",
+      "prompt": "How many unique words follow тАЬmysteriousтАЭ in the text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatComesNext3V16_Problem3_Solvable",
+        "moduleName": "LessonWhatComesNext3V16Problem3Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "When `window[0]` is not yet in `successor_map` we should add the bigram with\n\n```\nsuccessor_map[window[0]] = [window[1]].\n```\n\nWhen `window[0]` is already in `successor_map` we should add the bigram with\n\n```\nsuccessor_map[window[0]].append(window[1]).\n```\n\nAdding these lines reveals that тАЬmysteriousтАЭ is followed by тАЬthingsтАЭ and тАЬinтАЭ, for a total of $$2$$ unique words.",
+        "This is one version of the complete program.\n\n[Interactive: LessonWhatComesNext3V16_Problem3_ExplanationStep2Interactive1]"
+      ],
+      "solutionText": "When `window[0]` is not yet in `successor_map` we should add the bigram with\n\n```\nsuccessor_map[window[0]] = [window[1]].\n```\n\nWhen `window[0]` is already in `successor_map` we should add the bigram with\n\n```\nsuccessor_map[window[0]].append(window[1]).\n```\n\nAdding these lines reveals that тАЬmysteriousтАЭ is followed by тАЬthingsтАЭ and тАЬinтАЭ, for a total of $$2$$ unique words.\n\nThis is one version of the complete program.\n\n[Interactive: LessonWhatComesNext3V16_Problem3_ExplanationStep2Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonWhatComesNext3V16_Problem3_ExplanationStep2Interactive1"
+      ],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-comes-next-3-p10-choice-3",
+      "name": "what-comes-next-3_page10_choice3",
+      "pageNumber": 10,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What do you notice about the lists of follow-up words?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Each word in a list is unique.",
+        "The same word may appear more than once in a list."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Each word in a list is unique.",
+          "isCorrect": null,
+          "feedback": "Look more closely at the list of words that can follow `case`."
+        },
+        {
+          "index": 1,
+          "label": "The same word may appear more than once in a list.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "Each word in a list is unique. -> Look more closely at the list of words that can follow `case`.",
+        "The same word may appear more than once in a list. -> That's right."
+      ],
+      "solutionText": "Each word in a list is unique. -> Look more closely at the list of words that can follow `case`.\nThe same word may appear more than once in a list. -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-comes-next-3-p13-choice-3",
+      "name": "what-comes-next-3_page13_choice3",
+      "pageNumber": 13,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Which word most commonly follows тАЬcontinuedтАЭ?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "тАЬmrтАЭ",
+        "тАЬtheтАЭ",
+        "тАЬuttersonтАЭ",
+        "тАЬpooleтАЭ"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "тАЬmrтАЭ",
+          "isCorrect": null,
+          "feedback": "Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬmrтАЭ has only been the next word once."
+        },
+        {
+          "index": 1,
+          "label": "тАЬtheтАЭ",
+          "isCorrect": null,
+          "feedback": "That's right. Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times."
+        },
+        {
+          "index": 2,
+          "label": "тАЬuttersonтАЭ",
+          "isCorrect": null,
+          "feedback": "Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬuttersonтАЭ has only been the next word once."
+        },
+        {
+          "index": 3,
+          "label": "тАЬpooleтАЭ",
+          "isCorrect": null,
+          "feedback": "Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬpooleтАЭ has only been the next word once."
+        }
+      ],
+      "solutionSteps": [
+        "тАЬmrтАЭ -> Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬmrтАЭ has only been the next word once.",
+        "тАЬtheтАЭ -> That's right. Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times.",
+        "тАЬuttersonтАЭ -> Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬuttersonтАЭ has only been the next word once.",
+        "тАЬpooleтАЭ -> Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬpooleтАЭ has only been the next word once."
+      ],
+      "solutionText": "тАЬmrтАЭ -> Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬmrтАЭ has only been the next word once.\nтАЬtheтАЭ -> That's right. Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times.\nтАЬuttersonтАЭ -> Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬuttersonтАЭ has only been the next word once.\nтАЬpooleтАЭ -> Of the seven occasions when тАЬcontinuedтАЭ has appeared in the text, тАЬtheтАЭ has followed four times. тАЬpooleтАЭ has only been the next word once.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-comes-next-3-p14-choice-1",
+      "name": "what-comes-next-3_page14_choice1",
+      "pageNumber": 14,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Based on our sample text, how often should we generate тАЬtheтАЭ to follow тАЬcontinuedтАЭ?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Always.",
+        "One time in four.",
+        "Four times in seven."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Always.",
+          "isCorrect": null,
+          "feedback": "Although тАЬtheтАЭ is the most common word after тАЬcontinuedтАЭ, we don't want it to appear next every time."
+        },
+        {
+          "index": 1,
+          "label": "One time in four.",
+          "isCorrect": null,
+          "feedback": "Based on the sample text, тАЬtheтАЭ should follow тАЬcontinuedтАЭ more often than тАЬmrтАЭ, тАЬuttersonтАЭ or тАЬpooleтАЭ"
+        },
+        {
+          "index": 2,
+          "label": "Four times in seven.",
+          "isCorrect": null,
+          "feedback": "That's right!"
+        }
+      ],
+      "solutionSteps": [
+        "Always. -> Although тАЬtheтАЭ is the most common word after тАЬcontinuedтАЭ, we don't want it to appear next every time.",
+        "One time in four. -> Based on the sample text, тАЬtheтАЭ should follow тАЬcontinuedтАЭ more often than тАЬmrтАЭ, тАЬuttersonтАЭ or тАЬpooleтАЭ",
+        "Four times in seven. -> That's right!"
+      ],
+      "solutionText": "Always. -> Although тАЬtheтАЭ is the most common word after тАЬcontinuedтАЭ, we don't want it to appear next every time.\nOne time in four. -> Based on the sample text, тАЬtheтАЭ should follow тАЬcontinuedтАЭ more often than тАЬmrтАЭ, тАЬuttersonтАЭ or тАЬpooleтАЭ\nFour times in seven. -> That's right!",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatComesNext3V16_Problem4",
+      "name": "LessonWhatComesNext3V16_Problem4",
+      "pageNumber": 16,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What code should complete line $$5?$$",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatComesNext3V16_Problem4_Solvable",
+        "moduleName": "LessonWhatComesNext3V16Problem4Solvable"
+      },
+      "options": [
+        "random.choice(successor_map[word0])",
+        "random.choice(successor_map[word1])",
+        "random.choice(successor_map[\"continued\"])"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "random.choice(successor_map[word1])"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "random.choice(successor_map[word0])",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "random.choice(successor_map[word1])",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "random.choice(successor_map[\"continued\"])",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1]\n\nLine $$5$$ should be \n\n```\nword2 = random.choice(successor_map[word1])`.\n```\n\nThis means that `word2` will be chosen based on `word1`, which came immediately before it. The other options would mean again choosing from the words that most commonly follow тАЬcontinuedтАЭ."
+      ],
+      "solutionText": "[Interactive: LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1]\n\nLine $$5$$ should be \n\n```\nword2 = random.choice(successor_map[word1])`.\n```\n\nThis means that `word2` will be chosen based on `word1`, which came immediately before it. The other options would mean again choosing from the words that most commonly follow тАЬcontinuedтАЭ.",
+      "solutionInteractiveAssets": [
+        "LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "random.choice(successor_map[word0]) random.choice(successor_map[word1]) random.choice(successor_map[\"continued\"])"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatComesNext3V16_Problem5",
+      "name": "LessonWhatComesNext3V16_Problem5",
+      "pageNumber": 18,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "With `n=5`, what $$3$$ words are generated by the above program?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatComesNext3V16_Problem5_Solvable",
+        "moduleName": "LessonWhatComesNext3V16Problem5Solvable"
+      },
+      "options": [
+        "continued mr utterson",
+        "continued the lawyer",
+        "continued the chimney"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "continued the chimney"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "continued mr utterson",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "continued the lawyer",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "continued the chimney",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1]\n\nThis program consistently generates the output `continued the chimney`."
+      ],
+      "solutionText": "[Interactive: LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1]\n\nThis program consistently generates the output `continued the chimney`.",
+      "solutionInteractiveAssets": [
+        "LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "continued mr utterson continued the lawyer continued the chimney"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatComesNext3V16_Problem6",
+      "name": "LessonWhatComesNext3V16_Problem6",
+      "pageNumber": 20,
+      "difficulty": "HARD",
+      "kind": "multiple_choice",
+      "prompt": "Using `random.seed(6)` at the beginning of the program, what is the 3rd word in the generated sentence?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatComesNext3V16_Problem6_Solvable",
+        "moduleName": "LessonWhatComesNext3V16Problem6Solvable"
+      },
+      "options": [
+        "evil",
+        "lawyer",
+        "of",
+        "thrall"
+      ],
+      "correctOptionIndices": [
+        3
+      ],
+      "correctAnswers": [
+        "thrall"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "evil",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "lawyer",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "of",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "thrall",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "We can get the list of successors to the previous word from `successor_map`, then use `random.choice` to pick a new word from those successors. Starting with a `random.seed` of $$6,$$ you'll see that the $$3$$rd word in the generated sentence is тАЬthrallтАЭ.\n\n[Interactive: LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "We can get the list of successors to the previous word from `successor_map`, then use `random.choice` to pick a new word from those successors. Starting with a `random.seed` of $$6,$$ you'll see that the $$3$$rd word in the generated sentence is тАЬthrallтАЭ.\n\n[Interactive: LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "evil lawyer of thrall"
+    }
+  ],
+  "questionCounts": {
+    "total": 12,
+    "lessonProblems": 6,
+    "inlineChoices": 6,
+    "practiceQuestions": 0,
+    "multipleChoice": 5,
+    "wordBank": 0,
+    "interactive": 1
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/f6250276-8830-4c98-99e4-b108a8946905.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonWhatComesNext3V16_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive1"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem1Solvable"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive2"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem2Solvable"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive3"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive4"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive5"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem3Solvable"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem3_ExplanationStep2Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem3ExplanationStep2Interactive1"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive6"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive7"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive8"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive9"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem4_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem4Solvable"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem4ExplanationStep1Interactive1"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive10": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive10"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive11": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive11"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem5_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem5Solvable"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem5ExplanationStep1Interactive1"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive12": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive12"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem6_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem6Solvable"
+        }
+      },
+      "LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Problem6ExplanationStep1Interactive1"
+        }
+      },
+      "LessonWhatComesNext3V16_Interactive13": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatComesNext3V16Interactive13"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

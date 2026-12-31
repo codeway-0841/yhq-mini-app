@@ -1,0 +1,1309 @@
+{
+  "slug": "polygons-angles-3",
+  "url": "https://brilliant.org/courses/geometry-fundamentals/introduction-73/polygons-angles-3/",
+  "lesson": {
+    "__typename": "Lesson",
+    "slug": "polygons-angles-3",
+    "title": "Angles in Polygons",
+    "versionName": "v17",
+    "description": "Discover the angles in and around a polygon.",
+    "coursePageImage": "https://ds055uzetaobb.cloudfront.net/chapter/Math_01-0TLIxZ.png",
+    "percentComplete": 0,
+    "schoolChecksRequired": false,
+    "schoolCheckCompleted": false,
+    "assignmentMinimumCheckScore": null,
+    "assetBundleUrl": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/9b9f9111-86e4-4c67-a79b-4cfd265db4ec.json?Expires=1798702166&Signature=Ux1Qgbe31c8EHSv~881UATRvgo1PNb4Rll2sepD4kRufb8vI6jQTXG65nzjjw7MZ2Zg8ayDLtBzYoIVKOdUhfan0FRwXCMLNpqEe92cDH91zUbfxdU1dFaskG0ZEs0adQpbV1Xk9mwYEkhJno8xb-ZtxyoQ81Az5t9XouzVG5hD7bKtmmuYpkNqjUWxyea0xt7iegwWN5NAK4Ecgymc4xaw4eY3iXOJPiAVckgvxwC67LKLIW5BO56muIgQvyYcvxNXo4pIO0e45J5LaJS1xY9bOSuPVFAhEaMWeQXboOx2T-AGT7eHB-~8wKd2mQC1XSdZUyFNY52LgMyriYWX4Jw__&Key-Pair-Id=APKAIDN2KNUVCZV3F37Q",
+    "versionId": "122346",
+    "state": "PUBLISHED",
+    "isDemo": false,
+    "isReviewLesson": false,
+    "isDesktopOnly": false,
+    "contentCourse": {
+      "__typename": "ContentCourse",
+      "slug": "geometry-fundamentals",
+      "title": "Geometry and Measurement",
+      "versionName": "V25",
+      "tutorEnabled": false
+    },
+    "trainerAccess": {
+      "__typename": "TrainerAccess",
+      "status": "NOT_AVAILABLE_FOR_CONTENT"
+    },
+    "tutorInteractionAccess": {
+      "__typename": "TrainerAccess",
+      "status": "NOT_AVAILABLE_FOR_CONTENT"
+    },
+    "translationCatalogRef": null,
+    "userState": null,
+    "xpConfig": {
+      "__typename": "LessonXPConfig",
+      "canEarnPerSolvableXp": true,
+      "xpPerDifficulty": {
+        "__typename": "LessonXPPerDifficulty",
+        "basic": 15,
+        "hard": 40
+      }
+    },
+    "checkPracticeSet": null,
+    "content": {
+      "__typename": "LessonContent",
+      "glossary": [
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "hexagon",
+          "label": "hexagon",
+          "definition": "A **hexagon** is a polygon with six sides."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "regular",
+          "label": "regular",
+          "definition": "A **regular** polygon has sides that are all the same length and angles that are the same size."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "quadrilaterals",
+          "label": "quadrilaterals",
+          "definition": "A **quadrilateral** is a polygon with four sides."
+        }
+      ],
+      "pages": [
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "# Angles in Polygons",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive1"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "An **angle** is formed when two lines meet.\n\nIn this course, we'll measure angles in **degrees** between $$0 \\degree$$ and $$360 \\degree.$$",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive2"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "Angles are an essential feature of **polygons** — shapes made by straight lines.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive3"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "A **regular** polygon is a special type with sides that are all the same length and angles that are the same size.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "The hexagon can be dragged and rotated to fit within the target:",
+                      "type": "text"
+                    },
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem1_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem1",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Rotate and drag the [^hexagon] into the target.",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Problem1_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive4"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem2_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Three regular hexagons can fit around a point.",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem2",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "How many regular hexagons can touch point **A** in total, with no gaps or overlaps? Drag and rotate more hexagons to see how many fit. ",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonsAngles3V17_Problem2_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive5"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem3_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Three regular hexagons fit around a point, and they combine to make $$360 \\degree.$$ \n\nSince the angles are the same, each one is\n\n$$\n\\frac{360\\degree}{3} = 120 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem3",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of **each** angle in a regular hexagon?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonsAngles3V17_Problem3_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Each angle in a regular hexagon measures $$120 \\degree.$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive6"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Here we have [^regular] triangles.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive7"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem4_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Six regular triangles can fit around a point with no gaps or overlaps. ",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem4",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "How many regular triangles can touch point **A** with no gaps or overlaps?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonsAngles3V17_Problem4_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive8"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem5_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Six regular triangles fit around a point, and they combine to make $$360 \\degree.$$ \n\nSince the angles are the same, each one is\n\n$$\n\\frac{360\\degree}{6} = 60 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem5",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of **each** angle in a regular triangle?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonsAngles3V17_Problem5_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Each angle in a regular triangle measures $$60 \\degree.$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive9"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "We can put a regular triangle and a regular hexagon side-by-side along a **straight line**.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive10"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem6_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Along the straight line there's one regular triangle angle, $$60 \\degree,$$ and one regular hexagon angle, $$120 \\degree.$$ \n\nSo the angle measure of a straight line is\n\n$$\n60 \\degree + 120 \\degree = 180 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem6",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the angle measure of a straight line?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonsAngles3V17_Problem6_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "The angle along a **straight line** is $$180 \\degree.$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "That's half of a full rotation.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive11"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "We can put two regular [^quadrilaterals] — also known as **squares** — side-by-side along a straight line.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive12"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem7_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Two squares, side by side, combine to make a straight line, $$180 \\degree.$$ \n\nSince the angles are the same, each one is\n\n$$\n\\frac{180 \\degree}{2} = 90 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem7",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of **each angle** in a square?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonsAngles3V17_Problem7_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Each angle in a square measures $$90 \\degree.$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonPolygonsAngles3V17_Interactive13"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "Squares have $$90 \\degree$$ angles and regular triangles have $$60 \\degree$$ angles. A full rotation is $$360 \\degree.$$",
+                      "type": "text"
+                    },
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonPolygonsAngles3V17_Problem8_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "By subtracting from $$360,$$ we can find the missing angle:\n\n$$\n360 - 90 \\degree - 60\\degree - 90 \\degree = 120 \\degree\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonPolygonsAngles3V17_Problem8",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Two squares and a regular triangle are lined up as in the diagram shown. What is the unknown angle's measure?",
+                  "type": "text"
+                },
+                {
+                  "__typename": "LessonInteractive",
+                  "asset": {
+                    "__typename": "ElmAsset",
+                    "forceLightMode": true,
+                    "name": "LessonPolygonsAngles3V17_Problem8_PromptInteractive1"
+                  },
+                  "type": "interactive"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonPolygonsAngles3V17_Problem8_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Next, we'll look at the angles that are **outside** of a polygon.",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "chapterSlug": "introduction-73",
+    "courseSlug": "geometry-fundamentals",
+    "type": "logged-in"
+  },
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "hexagon",
+        "label": "hexagon",
+        "definition": "A **hexagon** is a polygon with six sides."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "regular",
+        "label": "regular",
+        "definition": "A **regular** polygon has sides that are all the same length and angles that are the same size."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "quadrilaterals",
+        "label": "quadrilaterals",
+        "definition": "A **quadrilateral** is a polygon with four sides."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Angles in Polygons",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "An **angle** is formed when two lines meet.\n\nIn this course, we'll measure angles in **degrees** between $$0 \\degree$$ and $$360 \\degree.$$",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Angles are an essential feature of **polygons** — shapes made by straight lines.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "A **regular** polygon is a special type with sides that are all the same length and angles that are the same size.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The hexagon can be dragged and rotated to fit within the target:",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Rotate and drag the [^hexagon] into the target.",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Three regular hexagons can fit around a point.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many regular hexagons can touch point **A** in total, with no gaps or overlaps? Drag and rotate more hexagons to see how many fit. ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonsAngles3V17_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Three regular hexagons fit around a point, and they combine to make $$360 \\degree.$$ \n\nSince the angles are the same, each one is\n\n$$\n\\frac{360\\degree}{3} = 120 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of **each** angle in a regular hexagon?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonsAngles3V17_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Each angle in a regular hexagon measures $$120 \\degree.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here we have [^regular] triangles.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem4_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Six regular triangles can fit around a point with no gaps or overlaps. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many regular triangles can touch point **A** with no gaps or overlaps?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonsAngles3V17_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem5_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Six regular triangles fit around a point, and they combine to make $$360 \\degree.$$ \n\nSince the angles are the same, each one is\n\n$$\n\\frac{360\\degree}{6} = 60 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem5",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of **each** angle in a regular triangle?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonsAngles3V17_Problem5_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Each angle in a regular triangle measures $$60 \\degree.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive9"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can put a regular triangle and a regular hexagon side-by-side along a **straight line**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem6_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Along the straight line there's one regular triangle angle, $$60 \\degree,$$ and one regular hexagon angle, $$120 \\degree.$$ \n\nSo the angle measure of a straight line is\n\n$$\n60 \\degree + 120 \\degree = 180 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem6",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the angle measure of a straight line?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonsAngles3V17_Problem6_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "The angle along a **straight line** is $$180 \\degree.$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "That's half of a full rotation.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive11"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can put two regular [^quadrilaterals] — also known as **squares** — side-by-side along a straight line.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive12"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem7_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Two squares, side by side, combine to make a straight line, $$180 \\degree.$$ \n\nSince the angles are the same, each one is\n\n$$\n\\frac{180 \\degree}{2} = 90 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem7",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of **each angle** in a square?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonsAngles3V17_Problem7_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Each angle in a square measures $$90 \\degree.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPolygonsAngles3V17_Interactive13"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Squares have $$90 \\degree$$ angles and regular triangles have $$60 \\degree$$ angles. A full rotation is $$360 \\degree.$$",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonPolygonsAngles3V17_Problem8_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "By subtracting from $$360,$$ we can find the missing angle:\n\n$$\n360 - 90 \\degree - 60\\degree - 90 \\degree = 120 \\degree\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPolygonsAngles3V17_Problem8",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Two squares and a regular triangle are lined up as in the diagram shown. What is the unknown angle's measure?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonPolygonsAngles3V17_Problem8_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPolygonsAngles3V17_Problem8_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Next, we'll look at the angles that are **outside** of a polygon.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "checkPracticeSet": null
+}

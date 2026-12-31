@@ -1,0 +1,54 @@
+{
+  "courseSlug": "how-llms-work",
+  "chapterIndex": 5,
+  "slug": "image-models",
+  "name": "Image Models",
+  "descriptionBullets": [
+    "Learn to think in the mathematical language of vectors used by deep networks",
+    "Morph faces by manipulating points within a latent vector space"
+  ],
+  "lessons": [
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "image-recognition",
+      "slug": "image-recognition",
+      "title": "Reading Digits",
+      "contentUrl": "/courses/how-llms-work/image-models/image-recognition/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "image-recognition-2",
+      "slug": "image-recognition-2",
+      "title": "Pattern Recognition",
+      "contentUrl": "/courses/how-llms-work/image-models/image-recognition-2/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "latent-space",
+      "slug": "latent-space",
+      "title": "Compressing Images",
+      "contentUrl": "/courses/how-llms-work/image-models/latent-space/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "latent-space-2",
+      "slug": "latent-space-2",
+      "title": "Classifying Faces",
+      "contentUrl": "/courses/how-llms-work/image-models/latent-space-2/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "latent-space-3",
+      "slug": "latent-space-3",
+      "title": "A Space of Faces",
+      "contentUrl": "/courses/how-llms-work/image-models/latent-space-3/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "semantic-geometry",
+      "slug": "semantic-geometry",
+      "title": "Semantic Geometry",
+      "contentUrl": "/courses/how-llms-work/image-models/semantic-geometry/"
+    }
+  ]
+}

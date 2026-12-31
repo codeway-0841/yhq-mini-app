@@ -1,0 +1,878 @@
+{
+  "chapterIndex": 1,
+  "chapterSlug": "chapter-1",
+  "chapterName": "Prediction and Probabilities",
+  "chapterLessonIndex": 3,
+  "lessonIndex": 3,
+  "lessonSlug": "ngrams-morethan2",
+  "title": "Larger Context Windows",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-1/ngrams-morethan2/",
+  "description": "Explore context windows greater than one.",
+  "versionName": "v4",
+  "versionId": "109798",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "trigram",
+        "label": "trigram",
+        "definition": "тАЬTriтАЭ $$= 3,$$ so a trigram is a three-word sequence."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "bigram",
+        "label": "Bigram",
+        "definition": "A two-word sequence."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Larger Context Windows\n\nA bigram model uses one word of context to predict the next word.\n\nIf we could use more than one word of context, would it improve the predictive power of our model? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I'm not sure.",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's try it out. A [^trigram] model uses two words of context to predict one word. \n\nHere are three trigram models. Choose a corpus and prompt the model with two words you think are in the corpus.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgramsMorethan2V4_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Did the trigram model produce a more coherent response?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, it seems better.",
+                "response": "That is what we might expect."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No, it seems worse.",
+                "response": "That's surprising but not uncommon."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I got an тАЬInput error.тАЭ",
+                "response": "If the [^bigram] in your prompt doesn't appear in the corpus, or you used less than two words, the model doesn't have enough context. Try again with тАЬthere isтАЭ."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "[^bigram] models and trigram models are just two types of n-gram models. You could make your context window as large as you want.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "An 8-gram model would use seven words of context to predict one word. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonNgramsMorethan2V4_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How large would the context window of an 8-gram model be? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgramsMorethan2V4_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "N-gram models use `n-1` words of context to predict the next word. ",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/n-gram-visualization-r6aJOA.png"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To provide more context to our model, we might want to use a very large `n`.\n\nDo you think there could ever be a problem with using a very large `n`?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, `n` can get too big.",
+                "response": "That's right! Let's see why."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No, a large `n` is always better.",
+                "response": "A larger `n` can actually be worse. Let's see why."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Maybe",
+                "response": "It's a hard question to answer, so let's see what happens."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "HereтАЩs a 6-gram model. Try to find a prompt that will generate a prediction. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgramsMorethan2V4_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Were you able to find a prompt that generated a prediction?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "You must know the text well or be very lucky. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": "It's a really hard task."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The 6-gram model needs five words of context that have appeared **in that order** in the corpus. \n\nTry тАЬyou were Romeo you wereтАЭ with the Taylor Swift corpus:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgramsMorethan2V4_Interactive3"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The predicted word is almost guaranteed to make sense, but the model is limited in its predictions, since it has to match a five word sequence. \n\nHow large or small the `n` is depends on the task. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "A smaller `n` might be used for autocorrect, since fixing a word's spelling or grammar requires a smaller context. Plagiarism detection would require a larger `n` to determine that a string of words is being taken from a source. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonNgramsMorethan2V4_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which uses a smaller `n`, plagiarism detection or text autocorrect? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgramsMorethan2V4_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Fixing a word's spelling or grammar requires a smaller context than determining that a string of words has been plagiarized from a source. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "ngrams-morethan2-p1-choice-1",
+      "name": "ngrams-morethan2_page1_choice1",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Larger Context Windows\n\nA bigram model uses one word of context to predict the next word.\n\nIf we could use more than one word of context, would it improve the predictive power of our model?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No",
+        "I'm not sure."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "I'm not sure.",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "ngrams-morethan2-p3-choice-1",
+      "name": "ngrams-morethan2_page3_choice1",
+      "pageNumber": 3,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Did the trigram model produce a more coherent response?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes, it seems better.",
+        "No, it seems worse.",
+        "I got an тАЬInput error.тАЭ"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes, it seems better.",
+          "isCorrect": null,
+          "feedback": "That is what we might expect."
+        },
+        {
+          "index": 1,
+          "label": "No, it seems worse.",
+          "isCorrect": null,
+          "feedback": "That's surprising but not uncommon."
+        },
+        {
+          "index": 2,
+          "label": "I got an тАЬInput error.тАЭ",
+          "isCorrect": null,
+          "feedback": "If the [^bigram] in your prompt doesn't appear in the corpus, or you used less than two words, the model doesn't have enough context. Try again with тАЬthere isтАЭ."
+        }
+      ],
+      "solutionSteps": [
+        "Yes, it seems better. -> That is what we might expect.",
+        "No, it seems worse. -> That's surprising but not uncommon.",
+        "I got an тАЬInput error.тАЭ -> If the [^bigram] in your prompt doesn't appear in the corpus, or you used less than two words, the model doesn't have enough context. Try again with тАЬthere isтАЭ."
+      ],
+      "solutionText": "Yes, it seems better. -> That is what we might expect.\nNo, it seems worse. -> That's surprising but not uncommon.\nI got an тАЬInput error.тАЭ -> If the [^bigram] in your prompt doesn't appear in the corpus, or you used less than two words, the model doesn't have enough context. Try again with тАЬthere isтАЭ.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonNgramsMorethan2V4_Problem1",
+      "name": "LessonNgramsMorethan2V4_Problem1",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "How large would the context window of an 8-gram model be?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonNgramsMorethan2V4_Problem1_Solvable",
+        "moduleName": "LessonNgramsMorethan2V4Problem1Solvable"
+      },
+      "options": [
+        "Six words",
+        "Seven words",
+        "Eight words"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "Seven words"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Six words",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Seven words",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Eight words",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "An 8-gram model would use seven words of context to predict one word."
+      ],
+      "solutionText": "An 8-gram model would use seven words of context to predict one word.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Six words Seven words Eight words"
+    },
+    {
+      "source": "inline_choice",
+      "id": "ngrams-morethan2-p6-choice-1",
+      "name": "ngrams-morethan2_page6_choice1",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "To provide more context to our model, we might want to use a very large `n`.\n\nDo you think there could ever be a problem with using a very large `n`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes, `n` can get too big.",
+        "No, a large `n` is always better.",
+        "Maybe"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes, `n` can get too big.",
+          "isCorrect": null,
+          "feedback": "That's right! Let's see why."
+        },
+        {
+          "index": 1,
+          "label": "No, a large `n` is always better.",
+          "isCorrect": null,
+          "feedback": "A larger `n` can actually be worse. Let's see why."
+        },
+        {
+          "index": 2,
+          "label": "Maybe",
+          "isCorrect": null,
+          "feedback": "It's a hard question to answer, so let's see what happens."
+        }
+      ],
+      "solutionSteps": [
+        "Yes, `n` can get too big. -> That's right! Let's see why.",
+        "No, a large `n` is always better. -> A larger `n` can actually be worse. Let's see why.",
+        "Maybe -> It's a hard question to answer, so let's see what happens."
+      ],
+      "solutionText": "Yes, `n` can get too big. -> That's right! Let's see why.\nNo, a large `n` is always better. -> A larger `n` can actually be worse. Let's see why.\nMaybe -> It's a hard question to answer, so let's see what happens.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "ngrams-morethan2-p7-choice-3",
+      "name": "ngrams-morethan2_page7_choice3",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Were you able to find a prompt that generated a prediction?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "You must know the text well or be very lucky. "
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": "It's a really hard task."
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> You must know the text well or be very lucky.",
+        "No -> It's a really hard task."
+      ],
+      "solutionText": "Yes -> You must know the text well or be very lucky.\nNo -> It's a really hard task.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonNgramsMorethan2V4_Problem2",
+      "name": "LessonNgramsMorethan2V4_Problem2",
+      "pageNumber": 9,
+      "difficulty": "HARD",
+      "kind": "multiple_choice",
+      "prompt": "Which uses a smaller `n`, plagiarism detection or text autocorrect?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonNgramsMorethan2V4_Problem2_Solvable",
+        "moduleName": "LessonNgramsMorethan2V4Problem2Solvable"
+      },
+      "options": [
+        "Plagiarism detection",
+        "Text autocorrect"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "Text autocorrect"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Plagiarism detection",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Text autocorrect",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "A smaller `n` might be used for autocorrect, since fixing a word's spelling or grammar requires a smaller context. Plagiarism detection would require a larger `n` to determine that a string of words is being taken from a source."
+      ],
+      "solutionText": "A smaller `n` might be used for autocorrect, since fixing a word's spelling or grammar requires a smaller context. Plagiarism detection would require a larger `n` to determine that a string of words is being taken from a source.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Plagiarism detection Text autocorrect"
+    },
+    {
+      "source": "check_practice",
+      "id": "EKJBGw0jOm6V8Nn3jEyjxjMUXs0JO",
+      "name": "PracticeTrigramPractice2V0_Problem1",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Suggest a likely next word from a 4-gram model.",
+      "promptContext": "* Assume the corpus is a wide range of texts.\n* A 4-gram model uses three words of context.\nSentence: My name is ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeTrigramPractice2V0_Problem1_Solvable",
+        "moduleName": "PracticeTrigramPractice2V0Problem1Solvable"
+      },
+      "options": [
+        "Mason",
+        "purple",
+        "erudite"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Mason",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "purple",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "erudite",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Since we have 3 words of context, we should compare the likelihood of the whole 4-word sentence.",
+        "Although \"purple\" is more common than \"Mason\" in most corpuses, it is less likely to follow \"My name is \"."
+      ],
+      "solutionText": "Since we have 3 words of context, we should compare the likelihood of the whole 4-word sentence.\n\nAlthough \"purple\" is more common than \"Mason\" in most corpuses, it is less likely to follow \"My name is \".",
+      "solutionInteractiveAssets": [
+        "PracticeTrigramPractice2V0_Problem1_ExplanationStep1",
+        "PracticeTrigramPractice2V0_Problem1_ExplanationStep2"
+      ],
+      "widgetText": "My name is 0Masonpurpleerudite"
+    },
+    {
+      "source": "check_practice",
+      "id": "REB8ljYGR0ZqWKomGNbGrGnumTX0W",
+      "name": "PracticeTrigramPractice2V0_Problem2",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Suggest a likely next word from a 4-gram model.",
+      "promptContext": "* Assume the corpus is a wide range of texts.\n* A 4-gram model uses three words of context.\nSentence: Jupiter is a ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeTrigramPractice2V0_Problem2_Solvable",
+        "moduleName": "PracticeTrigramPractice2V0Problem2Solvable"
+      },
+      "options": [
+        "time",
+        "planet",
+        "the"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "time",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "planet",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "the",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Since we have 3 words of context, we should compare the likelihood of the whole 4-word sentence.",
+        "\"Jupiter is a planet\" is more likely to appear in a general corpus than \"Jupiter is a time\" or \"Jupiter is a the\"."
+      ],
+      "solutionText": "Since we have 3 words of context, we should compare the likelihood of the whole 4-word sentence.\n\n\"Jupiter is a planet\" is more likely to appear in a general corpus than \"Jupiter is a time\" or \"Jupiter is a the\".",
+      "solutionInteractiveAssets": [
+        "PracticeTrigramPractice2V0_Problem2_ExplanationStep1",
+        "PracticeTrigramPractice2V0_Problem2_ExplanationStep2"
+      ],
+      "widgetText": "Jupiter is a 0timeplanetthe"
+    },
+    {
+      "source": "check_practice",
+      "id": "LYq6bjyJdoNwZ8ElJXWJ7JMcdUO1m",
+      "name": "PracticeTrigramPractice2V0_Problem3",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Suggest a likely next word from a trigram model.",
+      "promptContext": "* Assume the corpus is a wide range of texts.\n* A trigram model uses two words of context.\nSentence: The capital of France is ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeTrigramPractice2V0_Problem3_Solvable",
+        "moduleName": "PracticeTrigramPractice2V0Problem3Solvable"
+      },
+      "options": [
+        "Paris",
+        "in",
+        "Shanghai"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Paris",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "in",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Shanghai",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Since we have 2 words of context, the phrases we are comparing are \"France is Paris\", \"France is in\" and \"France is Shanghai\".",
+        "Although \"Paris\" makes more sense with the whole sentence, the trigram \"France is in\" is likely to be more common than \"France is Paris\"."
+      ],
+      "solutionText": "Since we have 2 words of context, the phrases we are comparing are \"France is Paris\", \"France is in\" and \"France is Shanghai\".\n\nAlthough \"Paris\" makes more sense with the whole sentence, the trigram \"France is in\" is likely to be more common than \"France is Paris\".",
+      "solutionInteractiveAssets": [
+        "PracticeTrigramPractice2V0_Problem3_ExplanationStep1",
+        "PracticeTrigramPractice2V0_Problem3_ExplanationStep2"
+      ],
+      "widgetText": "The capital of France is 0ParisinShanghai"
+    }
+  ],
+  "questionCounts": {
+    "total": 9,
+    "lessonProblems": 2,
+    "inlineChoices": 4,
+    "practiceQuestions": 3,
+    "multipleChoice": 2,
+    "wordBank": 3,
+    "interactive": 0
+  },
+  "checkPracticeSet": {
+    "id": "d7EVb88Xbv6NXGyMBSaO1ilmV",
+    "slug": "trigram-practice-2",
+    "flavor": "LESSON_NODE",
+    "versionInfo": {
+      "__typename": "PracticeSetVersionInfo",
+      "versionName": "v0",
+      "state": "MAIN"
+    },
+    "context": null,
+    "cdnUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/1490c0be-9a7e-45da-a63c-80a0863ae316.json",
+    "questionCount": 3
+  },
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/efe319cc-9545-4f5d-9a83-ee441f7f43a1.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonNgramsMorethan2V4_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgramsMorethan2V4Interactive1"
+        }
+      },
+      "LessonNgramsMorethan2V4_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgramsMorethan2V4Problem1Solvable"
+        }
+      },
+      "LessonNgramsMorethan2V4_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgramsMorethan2V4Interactive2"
+        }
+      },
+      "LessonNgramsMorethan2V4_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgramsMorethan2V4Interactive3"
+        }
+      },
+      "LessonNgramsMorethan2V4_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgramsMorethan2V4Problem2Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {
+      "PracticeTrigramPractice2V0_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem1Solvable"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem1_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem1ExplanationStep1"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem1_ExplanationStep2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem1ExplanationStep2"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem2Solvable"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem2_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem2ExplanationStep1"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem2_ExplanationStep2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem2ExplanationStep2"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem3Solvable"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem3_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem3ExplanationStep1"
+        }
+      },
+      "PracticeTrigramPractice2V0_Problem3_ExplanationStep2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeTrigramPractice2V0Problem3ExplanationStep2"
+        }
+      }
+    },
+    "bundleError": null
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "chapterIndex": 5,
+  "chapterSlug": "image-models",
+  "chapterName": "Image Models",
+  "chapterLessonIndex": 5,
+  "lessonIndex": 23,
+  "lessonSlug": "latent-space-3",
+  "title": "A Space of Faces",
+  "url": "https://brilliant.org/courses/how-llms-work/image-models/latent-space-3/",
+  "description": "Latent space compresses faces into a space where smooth changes create new faces.",
+  "versionName": "v5",
+  "versionId": "109781",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# A Space of Faces\n\nThe compression of faces in an autoencoder bottleneck contains much of the information we'd expect like facial expressions, age, and so on.\n\nThe compressed representation is also robust to noise тАФ up to a point. Let's investigate this space further.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 618,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/Generative-AI---Open-AI-MVP_jellybean_112-20159_3ELVXT.png"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If faces fill the compressed space, we should be able to travel on a **line** from one face to another and see faces the whole way across. But if they don't, we should see garbled images in between them.\n\nMoving smoothly from one vector $$\\mathbf{v}_a$$  to another $$\\mathbf{v}_b$$ is called **interpolation**. \n\nVary the interpolation parameter $$t$$ and explore the space between faces.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "We can see coherent images of faces throughout the trajectory, not garbled images like the ones we made by adding lots of noise to the compressed vector.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonImage",
+                    "caption": null,
+                    "forceLightMode": false,
+                    "width": 540,
+                    "alt": "",
+                    "type": "image",
+                    "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l4-face-morph-LVqhSN.png"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonLatentSpace3V5_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What do you find when you interpolate between faces?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonLatentSpace3V5_Problem1_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonLatentSpace3V5_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The vectors we discovered here are examples of **latent vectors** which live in **latent spaces**. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The latent space compresses the image into a few key numbers that capture the essential features of a face, such as expressions and age.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonLatentSpace3V5_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What does the latent space in an autoencoder for faces primarily capture?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonLatentSpace3V5_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The word тАЬlatentтАЭ describes something that exists but isn't immediately apparent. Likewise, these vectors capture the essential characteristics of the faces in an abstract form while discarding the pixels of the original image.\n\nWhat's more, these vectors live in a space with interesting **geometry**. Traveling between the vectors for two faces, we encounter new faces that blend their properties. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l4-face-morph-bpoGle.png"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We've barely caught a glimpse of how richly this latent space captures the features of faces.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonVideo",
+            "forceLightMode": false,
+            "poster": null,
+            "behavior": "GIF",
+            "type": "video",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/main-glow-export-w-padding-H5Io1c.mp4"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "In the next lesson, we'll further explore the geometry of the latent space and build our own faces through latent superposition.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonLatentSpace3V5_Problem1",
+      "name": "LessonLatentSpace3V5_Problem1",
+      "pageNumber": 2,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What do you find when you interpolate between faces?\n\n[Interactive: LessonLatentSpace3V5_Problem1_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonLatentSpace3V5_Problem1_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonLatentSpace3V5_Problem1_Solvable",
+        "moduleName": "LessonLatentSpace3V5Problem1Solvable"
+      },
+      "options": [
+        "The faces suddenly switch with no gradual change.",
+        "Only random noise appears between the faces.",
+        "One face completely disappears and then reappears.",
+        "You see a smooth transition always showing a face."
+      ],
+      "correctOptionIndices": [
+        3
+      ],
+      "correctAnswers": [
+        "You see a smooth transition always showing a face."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The faces suddenly switch with no gradual change.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Only random noise appears between the faces.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "One face completely disappears and then reappears.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "You see a smooth transition always showing a face.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "We can see coherent images of faces throughout the trajectory, not garbled images like the ones we made by adding lots of noise to the compressed vector.\n\n[Image: image]"
+      ],
+      "solutionText": "We can see coherent images of faces throughout the trajectory, not garbled images like the ones we made by adding lots of noise to the compressed vector.\n\n[Image: image]",
+      "solutionInteractiveAssets": [],
+      "widgetText": "The faces suddenly switch with no gradual change. Only random noise appears between the faces. One face completely disappears and then reappears. You see a smooth transition always showing a face."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonLatentSpace3V5_Problem2",
+      "name": "LessonLatentSpace3V5_Problem2",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What does the latent space in an autoencoder for faces primarily capture?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonLatentSpace3V5_Problem2_Solvable",
+        "moduleName": "LessonLatentSpace3V5Problem2Solvable"
+      },
+      "options": [
+        "Every single pixel of the original image.",
+        "Key facial features like expression and age in a compressed form.",
+        "Only the color distribution of the face.",
+        "Random patterns unrelated to facial details."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "Key facial features like expression and age in a compressed form."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Every single pixel of the original image.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Key facial features like expression and age in a compressed form.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Only the color distribution of the face.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "Random patterns unrelated to facial details.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The latent space compresses the image into a few key numbers that capture the essential features of a face, such as expressions and age."
+      ],
+      "solutionText": "The latent space compresses the image into a few key numbers that capture the essential features of a face, such as expressions and age.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Every single pixel of the original image. Key facial features like expression and age in a compressed form. Only the color distribution of the face. Random patterns unrelated to facial details."
+    }
+  ],
+  "questionCounts": {
+    "total": 2,
+    "lessonProblems": 2,
+    "inlineChoices": 0,
+    "practiceQuestions": 0,
+    "multipleChoice": 2,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/ef48dcfc-8393-4d93-8b74-7153f59f16e6.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonLatentSpace3V5_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace3V5Problem1Solvable"
+        }
+      },
+      "LessonLatentSpace3V5_Problem1_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace3V5Problem1PromptInteractive1"
+        }
+      },
+      "LessonLatentSpace3V5_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace3V5Problem2Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

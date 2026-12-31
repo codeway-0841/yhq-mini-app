@@ -1,0 +1,510 @@
+{
+  "chapterIndex": 3,
+  "chapterSlug": "neural-networks",
+  "chapterName": "Deep Network Models",
+  "chapterLessonIndex": 1,
+  "lessonIndex": 13,
+  "lessonSlug": "deep-networks",
+  "title": "Deep Networks",
+  "url": "https://brilliant.org/courses/how-llms-work/neural-networks/deep-networks/",
+  "description": "Deep networks learn to predict by fine-tuning parameters on training data.",
+  "versionName": "v8",
+  "versionId": "124882",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Deep Networks\n\nAs we've seen, models like GPT can generate eerily human-like text. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l1-scene-setter-anim-v1-VwGcHt.gif"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "But underneath it all, these models are just mathematical functions that turn inputs тАФ not only text, but also video, images, and data тАФ into predictions.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The deep neural networks used by AI models are predictive models. Perhaps the simplest possible predictive model is a line\n\n$$\nf(x|m,b) = mx + b\n$$\n\nwith input $$x$$ and two **parameters**, $$m$$ and $$b.$$ ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonDeepNetworksV8_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This model generates any possible linear model of $$x$$ тАФ but it is only suited for modeling simple, linear data.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Deep networks are powerful due to their flexibility тАФ huge numbers of parameters let them model nearly anything. \n\nGPT-4 is a model with reportedly $$1.7$$ trillion parameters. But it's nothing but a mathematical function $$f(x \\vert \\text{params})$$ where $$\\text{params}$$ is a list of $$1.7$$ trillion numbers.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/fx-params-anim-NKu8jF.gif"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To have a conversation, drive a car, generate video, or fold a protein, a deep net needs its parameters to be set to тАЬappropriateтАЭ values. \n\nLet's follow a deep net model $$f(x \\vert \\text{params})$$ as it learns to recognize handwritten digits. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Deep network models $$f(x \\vert \\text{params})$$ turn **inputs** into **predictions**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/static-digit-classifier-YxJFxp.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "A digit-recognizing model's input is the values of pixels in the drawn image. \n\nThe model outputs ten probabilities, one for each possible digit. The largest output is the model's prediction.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Try drawing a digit in the input field.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonDeepNetworksV8_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "How many input digits did it predict correctly?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Very few predictions were correct.",
+                "response": "Yes, this net isn't good at the task."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Most predictions were correct.",
+                "response": "It's actually getting most of its predictions wrong."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "That's because we've set this model's $$\\text{params}$$ to **random values**, so its predictions are just random guesses.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To find parameters that are right for the task of identifying handwritten digits, this net needs to be **trained** .\n\nDuring training, the net compares its predictions to the right answer in thousands of examples. Then adjusts its parameters to improve a bit every time. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/lesson-1-training-anim-KdSqiN.gif"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Okay, Train it!",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We let the model train on $$10,000$$ examples. Now we have new parameters, and therefore a new model $$f(x \\vert \\text{params}^\\prime).$$\n\nTry feeding it some digits:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonDeepNetworksV8_Interactive3"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "After some training, how's this net's performance? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Very few predictions were correct.",
+                "response": "Actually, a little bit of training goes a long way. \n\nSome tips for creating inputs for this net: make sure you're writing in the center of the input image, and make your digits big!"
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Most predictions were correct.",
+                "response": "It's actually getting about half of its predictions wrong."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The new model $$f(x | \\text{params}^\\prime)$$ is more accurate than the original random $$\\text{params}.$$ The new model still messes up some digits, but by and large it's doing a much better job.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In deep nets, large or small, model parameters are the difference between sensible predictions and nonsense. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/changing-parameters-anim-v3b-sCZ554.gif"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Finding the parameters that make good predictions is like tuning the strings of an instrument тАФ a perfect sound takes a lot of fine-tuning. The same goes for our digit-recognizer model. It improves with more training.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Train it more!",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonDeepNetworksV8_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Now, after seeing $$\\numcomma{200000}$$ examples, it correctly identifies most inputs we throw at it.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The digit-recognizer only has a few tens of thousands of parameters, so training arrives on suitable parameters quickly. However, state-of-the-art deep nets require long and expensive training processes costing billions of dollars. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "deep-networks-p7-choice-1",
+      "name": "deep-networks_page7_choice1",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How many input digits did it predict correctly?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Very few predictions were correct.",
+        "Most predictions were correct."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Very few predictions were correct.",
+          "isCorrect": null,
+          "feedback": "Yes, this net isn't good at the task."
+        },
+        {
+          "index": 1,
+          "label": "Most predictions were correct.",
+          "isCorrect": null,
+          "feedback": "It's actually getting most of its predictions wrong."
+        }
+      ],
+      "solutionSteps": [
+        "Very few predictions were correct. -> Yes, this net isn't good at the task.",
+        "Most predictions were correct. -> It's actually getting most of its predictions wrong."
+      ],
+      "solutionText": "Very few predictions were correct. -> Yes, this net isn't good at the task.\nMost predictions were correct. -> It's actually getting most of its predictions wrong.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "deep-networks-p9-choice-2",
+      "name": "deep-networks_page9_choice2",
+      "pageNumber": 9,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Okay, Train it!"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Okay, Train it!",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "deep-networks-p11-choice-1",
+      "name": "deep-networks_page11_choice1",
+      "pageNumber": 11,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "After some training, how's this net's performance?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Very few predictions were correct.",
+        "Most predictions were correct."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Very few predictions were correct.",
+          "isCorrect": null,
+          "feedback": "Actually, a little bit of training goes a long way. \n\nSome tips for creating inputs for this net: make sure you're writing in the center of the input image, and make your digits big!"
+        },
+        {
+          "index": 1,
+          "label": "Most predictions were correct.",
+          "isCorrect": null,
+          "feedback": "It's actually getting about half of its predictions wrong."
+        }
+      ],
+      "solutionSteps": [
+        "Very few predictions were correct. -> Actually, a little bit of training goes a long way. \n\nSome tips for creating inputs for this net: make sure you're writing in the center of the input image, and make your digits big!",
+        "Most predictions were correct. -> It's actually getting about half of its predictions wrong."
+      ],
+      "solutionText": "Very few predictions were correct. -> Actually, a little bit of training goes a long way. \n\nSome tips for creating inputs for this net: make sure you're writing in the center of the input image, and make your digits big!\nMost predictions were correct. -> It's actually getting about half of its predictions wrong.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "deep-networks-p13-choice-3",
+      "name": "deep-networks_page13_choice3",
+      "pageNumber": 13,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Finding the parameters that make good predictions is like tuning the strings of an instrument тАФ a perfect sound takes a lot of fine-tuning. The same goes for our digit-recognizer model. It improves with more training.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Train it more!"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Train it more!",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 0,
+    "inlineChoices": 4,
+    "practiceQuestions": 0,
+    "multipleChoice": 0,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/6a506161-6867-4312-8f5e-3ee3a169e98d.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonDeepNetworksV8_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonDeepNetworksV8Interactive1"
+        }
+      },
+      "LessonDeepNetworksV8_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonDeepNetworksV8Interactive2"
+        }
+      },
+      "LessonDeepNetworksV8_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonDeepNetworksV8Interactive3"
+        }
+      },
+      "LessonDeepNetworksV8_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonDeepNetworksV8Interactive4"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 4,
+  "lessonIndex": 8,
+  "lessonSlug": "preprocessing-1",
+  "title": "Preprocessing",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/preprocessing-1/",
+  "description": "Before training, language needs to be cleaned, or standardized.",
+  "versionName": "v5",
+  "versionId": "109805",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "english",
+        "label": "English",
+        "definition": "Here, we're using English in our language models, and the examples presented in this lesson are for languages that use capitalization and punctuation. The need to standardize text for computer processing is universal, though the details can vary across languages."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "corpus",
+        "label": "corpus",
+        "definition": "A collection of written texts that a language model is trained on, such as all of Shakespeare's plays or tweets with #brilliant."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "pythia-12b",
+        "label": "Pythia 12B",
+        "definition": "Pythia 12B is a large language model from EleutherAI"
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/assembly-line-2OqhA4.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Preprocessing\n\nThe [^english] language can be quite messy. There are typos, abbreviations, inconsistent capitalization, punctuation, multiple spellings, and more. \n\nComputers depend on consistency. So, to make text computer-readable, we clean it up. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The process of turning raw text into a clean dataset has two stages: **preprocessing** and **tokenization**.\n\nBoth of these steps help standardize text in a [^corpus] before a model is trained on it. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can learn what preprocessing decisions were made by analyzing the output of a language model. \n\nHere is a bigram model trained on the Terms and Conditions (T&C) of Big Tech companies. Try prompting it a few times:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPreprocessing1V5_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonImage",
+                    "caption": null,
+                    "forceLightMode": false,
+                    "width": 540,
+                    "alt": "",
+                    "type": "image",
+                    "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/cleanshot-2023-09-19-at-0916472x-Mn0PpP.png"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The output of the bigram model does not contain uppercase letters or punctuation. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPreprocessing1V5_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How is the output text formatted?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPreprocessing1V5_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In the T&C output, capitalization and punctuation do not appear. \n\nHowever, in the original text, sentences are written like this:\n\n`WeтАЩve updated our Terms of Use, Data Policy, and Cookies Policy to reflect the new name.`",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now let's examine this [^pythia-12b] model. Try generating a few outputs: ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPreprocessing1V5_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonImage",
+                    "caption": null,
+                    "forceLightMode": false,
+                    "width": 540,
+                    "alt": "",
+                    "type": "image",
+                    "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/cleanshot-2023-09-19-at-2256582x-c73GWN.png"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The output text includes a mix of upper- and lowercase letters and punctuation. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPreprocessing1V5_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How is the output text formatted?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPreprocessing1V5_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In the bigram model, capitalization and punctuation were removed during preprocessing. However, both of these elements were preserved in the large language model. \n\nNext, we'll explore why we might keep or remove capitalization. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonPreprocessing1V5_Problem1",
+      "name": "LessonPreprocessing1V5_Problem1",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "How is the output text formatted?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonPreprocessing1V5_Problem1_Solvable",
+        "moduleName": "LessonPreprocessing1V5Problem1Solvable"
+      },
+      "options": [
+        "Both upper- and lowercase letters appear, and there is punctuation.",
+        "Both upper- and lowercase letters appear, and there's no punctuation.",
+        "Letters are all lowercase, and there is punctuation.",
+        "Letters are all lowercase, and there's no punctuation."
+      ],
+      "correctOptionIndices": [
+        3
+      ],
+      "correctAnswers": [
+        "Letters are all lowercase, and there's no punctuation."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Both upper- and lowercase letters appear, and there is punctuation.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Both upper- and lowercase letters appear, and there's no punctuation.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Letters are all lowercase, and there is punctuation.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "Letters are all lowercase, and there's no punctuation.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Image: image]\n\nThe output of the bigram model does not contain uppercase letters or punctuation."
+      ],
+      "solutionText": "[Image: image]\n\nThe output of the bigram model does not contain uppercase letters or punctuation.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Both upper- and lowercase letters appear, and there is punctuation. Both upper- and lowercase letters appear, and there's no punctuation. Letters are all lowercase, and there is punctuation. Letters are all lowercase, and there's no punctuation."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonPreprocessing1V5_Problem2",
+      "name": "LessonPreprocessing1V5_Problem2",
+      "pageNumber": 7,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "How is the output text formatted?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonPreprocessing1V5_Problem2_Solvable",
+        "moduleName": "LessonPreprocessing1V5Problem2Solvable"
+      },
+      "options": [
+        "Both upper- and lowercase letters appear, and there is punctuation.",
+        "Both upper- and lowercase letters appear, and there's no punctuation.",
+        "Letters are all lowercase, and there is punctuation.",
+        "Letters are all lowercase, and there's no punctuation."
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "Both upper- and lowercase letters appear, and there is punctuation."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Both upper- and lowercase letters appear, and there is punctuation.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "Both upper- and lowercase letters appear, and there's no punctuation.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Letters are all lowercase, and there is punctuation.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "Letters are all lowercase, and there's no punctuation.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "[Image: image]\n\nThe output text includes a mix of upper- and lowercase letters and punctuation."
+      ],
+      "solutionText": "[Image: image]\n\nThe output text includes a mix of upper- and lowercase letters and punctuation.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Both upper- and lowercase letters appear, and there is punctuation. Both upper- and lowercase letters appear, and there's no punctuation. Letters are all lowercase, and there is punctuation. Letters are all lowercase, and there's no punctuation."
+    }
+  ],
+  "questionCounts": {
+    "total": 2,
+    "lessonProblems": 2,
+    "inlineChoices": 0,
+    "practiceQuestions": 0,
+    "multipleChoice": 2,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/d4b9a84e-0595-495c-b4f0-aa3d48122490.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonPreprocessing1V5_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing1V5Interactive1"
+        }
+      },
+      "LessonPreprocessing1V5_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing1V5Problem1Solvable"
+        }
+      },
+      "LessonPreprocessing1V5_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing1V5Interactive2"
+        }
+      },
+      "LessonPreprocessing1V5_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing1V5Problem2Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

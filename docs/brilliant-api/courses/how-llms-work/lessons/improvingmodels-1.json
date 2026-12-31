@@ -1,0 +1,402 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 2,
+  "lessonIndex": 6,
+  "lessonSlug": "improvingmodels-1",
+  "title": "Improving Models",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/improvingmodels-1/",
+  "description": "See for yourself how a language model can improve its outputs.",
+  "versionName": "v4",
+  "versionId": "71753",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "epoch",
+        "label": "epoch",
+        "definition": "An epoch is one full pass through the training data."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l21-scene-setting-1QRx5l.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Improving Models\n\nWhen we talk about large language models (LLMs), we often say that we have trained, or exposed, the model to massive amounts of data.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Do you think it's enough for the model to go through the data once? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, if there's a lot of data.",
+                "response": "Actually, the model needs multiple exposures. Each pass through the training data is called an **epoch**."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No, it needs multiple exposures.",
+                "response": "That's right. Each pass through the training data is called an **epoch**."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This LLM has completed one [^epoch] with $$800$$ gigabytes (GB) of English text. Generate a few outputs to see what it can do.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImprovingmodels1V4_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Did this LLM generate a real word? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "That's mostly luck."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Even with $$800$$ GB of training data, the model hasnтАЩt really learned how to make words, what words are most common, or how to string words together in a sentence.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "How is the model predicting its output? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It randomly chooses the next few characters.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It chooses the most popular characters.",
+                "response": "This might be surprising, but it's actually random."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "LLMs are neural networks. Before they're trained, the predictions stored in the model are random, so the output is equally random.\n\nAfter one epoch, the predictions in the model are updated once, but they are still mostly random.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's our model after one thousand epochs.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImprovingmodels1V4_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "How's it doing? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It's perfect!",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It still needs some training.",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The model is making words and putting together sentences, but those sentences don't always make sense.\n\nNext, we'll investigate what it's doing to improve. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-1-p2-choice-1",
+      "name": "improvingmodels-1_page2_choice1",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Do you think it's enough for the model to go through the data once?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes, if there's a lot of data.",
+        "No, it needs multiple exposures."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes, if there's a lot of data.",
+          "isCorrect": null,
+          "feedback": "Actually, the model needs multiple exposures. Each pass through the training data is called an **epoch**."
+        },
+        {
+          "index": 1,
+          "label": "No, it needs multiple exposures.",
+          "isCorrect": null,
+          "feedback": "That's right. Each pass through the training data is called an **epoch**."
+        }
+      ],
+      "solutionSteps": [
+        "Yes, if there's a lot of data. -> Actually, the model needs multiple exposures. Each pass through the training data is called an **epoch**.",
+        "No, it needs multiple exposures. -> That's right. Each pass through the training data is called an **epoch**."
+      ],
+      "solutionText": "Yes, if there's a lot of data. -> Actually, the model needs multiple exposures. Each pass through the training data is called an **epoch**.\nNo, it needs multiple exposures. -> That's right. Each pass through the training data is called an **epoch**.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-1-p4-choice-1",
+      "name": "improvingmodels-1_page4_choice1",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Did this LLM generate a real word?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "That's mostly luck."
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> That's mostly luck."
+      ],
+      "solutionText": "Yes -> That's mostly luck.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-1-p6-choice-1",
+      "name": "improvingmodels-1_page6_choice1",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How is the model predicting its output?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "It randomly chooses the next few characters.",
+        "It chooses the most popular characters."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It randomly chooses the next few characters.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "It chooses the most popular characters.",
+          "isCorrect": null,
+          "feedback": "This might be surprising, but it's actually random."
+        }
+      ],
+      "solutionSteps": [
+        "It randomly chooses the next few characters. -> That's right.",
+        "It chooses the most popular characters. -> This might be surprising, but it's actually random."
+      ],
+      "solutionText": "It randomly chooses the next few characters. -> That's right.\nIt chooses the most popular characters. -> This might be surprising, but it's actually random.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-1-p8-choice-3",
+      "name": "improvingmodels-1_page8_choice3",
+      "pageNumber": 8,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How's it doing?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "It's perfect!",
+        "It still needs some training."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It's perfect!",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "It still needs some training.",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 0,
+    "inlineChoices": 4,
+    "practiceQuestions": 0,
+    "multipleChoice": 0,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/df4b12e9-a95a-4558-88d3-cf0d4ad7fbf2.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonImprovingmodels1V4_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImprovingmodels1V4Interactive1"
+        }
+      },
+      "LessonImprovingmodels1V4_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImprovingmodels1V4Interactive2"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "chapterIndex": 4,
+  "chapterSlug": "neural-networks-1",
+  "chapterName": "Neurons and Layers",
+  "chapterLessonIndex": 2,
+  "lessonIndex": 17,
+  "lessonSlug": "expressivity-3",
+  "title": "Folding Data",
+  "url": "https://brilliant.org/courses/how-llms-work/neural-networks-1/expressivity-3/",
+  "description": "Deep nets measure and fold data to transform it for complex problems.",
+  "versionName": "v8",
+  "versionId": "124886",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Folding Data\n\nVisual problems and data sets typically don't arrive all lined up for us like this simple paint puzzle.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity3V8_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Let's try something more challenging.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's a new problem: the stripe. For a human, it's simple to see how to paint any unpainted points, but it's more difficult for a net.\n\nWith just **one measurement**, is it possible to separate the colors?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity3V8_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "Actually, a measurement can't free the red points from the surrounding blue."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Whatever single measurement we make, the problem remains inseparable. It seems we need more than one measurement to categorize it. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/lesson-2-sad-scissors-1-cFQvLx.gif"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "We need to bring the problem into a higher dimension.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's the same data, but now our network layer has **two measurements** at its disposal.  ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity3V8_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Can two measurements transform the stripe into a form where red is cleanly separable from blue?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "No matter how you fix the measurements, red is surrounded by blue!",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity3V8_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What could you do to the data to make it separable?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Stretch it",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Shrink it",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Fold it",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Rotate it",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "**Folding** is the second action that a layer performs. Folding sets up a cut that can separate red points from blue.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity3V8_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "The fold works by leaving positive measurements alone, and setting negative measurements to zero.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "After the fold, we obtain this transformed data:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "To cleanly separate red from blue, the vector should point at a right angle to the diagonal.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExpressivity3V8_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExpressivity3V8_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Make a single, final measurement to separate red and blue points.",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity3V8_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Using the two building blocks of neural nets тАФ measurements and folds тАФ  we **rationally** solved the stripe problem. \n\nHere's the full sequence of actions:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity3V8_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Although these layer actions are quite simple, measuring and folding data are the **only** fundamental tools deep nets have to process data. \n\nThey use the same operations to recognize handwritten digits, recognize whether someone is smiling, or write a sonnet.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "expressivity-3-p2-choice-2",
+      "name": "expressivity-3_page2_choice2",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "Actually, a measurement can't free the red points from the surrounding blue."
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> Actually, a measurement can't free the red points from the surrounding blue."
+      ],
+      "solutionText": "Yes -> Actually, a measurement can't free the red points from the surrounding blue.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "expressivity-3-p4-choice-3",
+      "name": "expressivity-3_page4_choice3",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Can two measurements transform the stripe into a form where red is cleanly separable from blue?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "expressivity-3-p6-choice-2",
+      "name": "expressivity-3_page6_choice2",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What could you do to the data to make it separable?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Stretch it",
+        "Shrink it",
+        "Fold it",
+        "Rotate it"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Stretch it",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "Shrink it",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Fold it",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "Rotate it",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonExpressivity3V8_Problem1",
+      "name": "LessonExpressivity3V8_Problem1",
+      "pageNumber": 8,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Make a single, final measurement to separate red and blue points.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonExpressivity3V8_Problem1_Solvable",
+        "moduleName": "LessonExpressivity3V8Problem1Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "To cleanly separate red from blue, the vector should point at a right angle to the diagonal.\n\n[Interactive: LessonExpressivity3V8_Problem1_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "To cleanly separate red from blue, the vector should point at a right angle to the diagonal.\n\n[Interactive: LessonExpressivity3V8_Problem1_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonExpressivity3V8_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 1,
+    "inlineChoices": 3,
+    "practiceQuestions": 0,
+    "multipleChoice": 0,
+    "wordBank": 0,
+    "interactive": 1
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/92c4ef28-55cf-4cae-94be-cdf5846505f1.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonExpressivity3V8_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Interactive1"
+        }
+      },
+      "LessonExpressivity3V8_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Interactive2"
+        }
+      },
+      "LessonExpressivity3V8_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Interactive3"
+        }
+      },
+      "LessonExpressivity3V8_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Interactive4"
+        }
+      },
+      "LessonExpressivity3V8_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Interactive5"
+        }
+      },
+      "LessonExpressivity3V8_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Problem1Solvable"
+        }
+      },
+      "LessonExpressivity3V8_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonExpressivity3V8_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity3V8Interactive6"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

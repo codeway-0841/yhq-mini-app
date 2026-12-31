@@ -1,0 +1,955 @@
+{
+  "chapterIndex": 6,
+  "chapterSlug": "dictionaries-and-counters",
+  "chapterName": "Language Analysis with Python",
+  "chapterLessonIndex": 1,
+  "lessonIndex": 25,
+  "lessonSlug": "read-a-book",
+  "title": "Turning Text into Data",
+  "url": "https://brilliant.org/courses/how-llms-work/dictionaries-and-counters/read-a-book/",
+  "description": "Begin your journey in text generation by reading text files in Python.",
+  "versionName": "v18",
+  "versionId": "124891",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "n-gram",
+        "label": "n-gram",
+        "definition": "An **n-gram** is a sequence of words with an unspecified length. The **n** represents an unknown integer."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "method",
+        "label": "**method**",
+        "definition": "A **method** is similar to a function тАУ the difference is that you invoke a method on an object, as in `reader.readlines()` rather than passing the object as an argument, as in `readlines(reader)`."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "list",
+        "label": "list",
+        "definition": "A **list** is a data type in Python containing multiple items in order."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l12-bookend-E7Rxmz.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Turning Text into Data\n\nAnalyzing text is at the core of LLM tools like ChatGPT. LetтАЩs see how a very basic language model тАФ an [^n-gram] model тАФ uses text analysis. \n\nFor the rest of this course, we'll be building basic language model tools using Python.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Type тАЬtheтАЭ (without quotation marks) and press submit to see what text gets generated.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonReadABookV18_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To build any language model, we need to break large text files down into smaller pieces. \n\nWe can then build up new sentences by predicting the most likely next word.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonReadABookV18_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonReadABookV18_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "In this example, the n-gram model starts with the word `the` and generates a list of possible next-word options. It selects `door` from that list and generates another list, repeating the process. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Soon weтАЩll build an n-gram model, but first letтАЩs start with the basics тАФ reading text files and counting words.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/ch1l1-scene-setter-a-3NJQ2M.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "## Counting Lines\n\nThe book *Strange Case of Dr. Jekyll and Mr. Hyde* is stored in a text file named `jekyll.txt`. The code below opens the file and stores it as a variable we've called `reader`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What happens when we print `reader`? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The whole book is printed.",
+                "response": "The book isn't printed тАФ try running the program to see what happens."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We get some kind of Python object.",
+                "response": "Right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We get an error.",
+                "response": "The output of the program wasn't an error, it was a description of the object."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "`open()` doesn't return the file as text, it returns a **file object**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "A **file object** is a special Python data type for accessing and manipulating files stored on a computer or a server.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "File objects provide a [^method] called `readlines()` that returns a [^list] containing all the lines from the file.  Run this program to see `readlines()` in action.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Interactive5"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Usually programs read through many lines, not just one. \n\nWhat tool is useful for going through multiple lines of the file? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A `while` loop",
+                "response": "Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A `for` loop",
+                "response": "Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "An `if` statement",
+                "response": "An `if` statement is useful when deciding between different options. To go through many lines, a `while` loop or a `for` loop would be better. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Update the program below to print out the first $$7$$ lines of the story. Use the output to answer the question below.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Interactive6"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "On line $$4$$ we set up a `for` loop, using the input to `range` to indicate how many times we want the loop to run. Within the loop on line $$5$$ we want to print each line. Printing multiple lines reveals that the story begins by introducing Mr. Utterson.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonReadABookV18_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonReadABookV18_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which character gets mentioned first in the book?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Another approach is to define a `for` loop using the file object itself, which is the most convenient way to read the whole file. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Running this program would display the whole book.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "For the n-gram analysis, it's more helpful to know how many lines are in the file than to print every line. \n\nModify this program to determine how many lines are in the file. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "One way to count the number of lines is to define a variable on line $$2,$$ and then increment it by one inside of the loop on line $$5$$ for each line of text. ",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonReadABookV18_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonReadABookV18_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Use the completed exercise to answer: \n\nHow many lines are in the book?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Next, we'll go a step further and count the number of words in *The Strange Case of Dr. Jekyll and Mr. Hyde*.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/ch1l1-scene-setter-b-nfBk0r.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "## Count the Words\n\nAfter accessing the file, the next step in turning text into data is to count the words. The `split()` method will be helpful here тАФ it converts a string into a list of words.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Press play below to see how `split()` creates a `word_list` from the text string `тАШpoor Harry Jekyll!тАЩ`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonReadABookV18_Interactive9"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Why do you think converting a string to a list could be helpful?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`len()` on this list is more informative.",
+                "response": "Right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Lists can store more than just characters.",
+                "response": "That's true, but not the main reason `split()` is helpful here."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Lists are more efficient.",
+                "response": "Efficiency isn't the main concern here since the task is to count the words. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "After using `split()`, the length of the resulting list is the number of words in the original string. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Notice that `split()` removes the spaces between words, but not punctuation like the exclamation point.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Modify the program so that it counts the number of words instead of the number of lines. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "One approach is to apply `split()` to each line of text in the story (on line $$5$$) and then use `len()` to count the words in the resulting list (on line $$6$$). This shows that there are $$25726$$ words in the book. ",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonReadABookV18_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonReadABookV18_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Use the completed exercise to answer: \n\nHow many words are in the book?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonReadABookV18_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To count the words in a file, we did the following:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "- Created a file object from the file with the function `open()`.\n- Iterated through each line in the file object with a `for` loop.\n- Split each line into a list of words with the string method `split()`.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "read-a-book-p6-choice-4",
+      "name": "read-a-book_page6_choice4",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What happens when we print `reader`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "The whole book is printed.",
+        "We get some kind of Python object.",
+        "We get an error."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The whole book is printed.",
+          "isCorrect": null,
+          "feedback": "The book isn't printed тАФ try running the program to see what happens."
+        },
+        {
+          "index": 1,
+          "label": "We get some kind of Python object.",
+          "isCorrect": null,
+          "feedback": "Right."
+        },
+        {
+          "index": 2,
+          "label": "We get an error.",
+          "isCorrect": null,
+          "feedback": "The output of the program wasn't an error, it was a description of the object."
+        }
+      ],
+      "solutionSteps": [
+        "The whole book is printed. -> The book isn't printed тАФ try running the program to see what happens.",
+        "We get some kind of Python object. -> Right.",
+        "We get an error. -> The output of the program wasn't an error, it was a description of the object."
+      ],
+      "solutionText": "The whole book is printed. -> The book isn't printed тАФ try running the program to see what happens.\nWe get some kind of Python object. -> Right.\nWe get an error. -> The output of the program wasn't an error, it was a description of the object.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "read-a-book-p9-choice-1",
+      "name": "read-a-book_page9_choice1",
+      "pageNumber": 9,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Usually programs read through many lines, not just one. \n\nWhat tool is useful for going through multiple lines of the file?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "A `while` loop",
+        "A `for` loop",
+        "An `if` statement"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "A `while` loop",
+          "isCorrect": null,
+          "feedback": "Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known. "
+        },
+        {
+          "index": 1,
+          "label": "A `for` loop",
+          "isCorrect": null,
+          "feedback": "Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known."
+        },
+        {
+          "index": 2,
+          "label": "An `if` statement",
+          "isCorrect": null,
+          "feedback": "An `if` statement is useful when deciding between different options. To go through many lines, a `while` loop or a `for` loop would be better. "
+        }
+      ],
+      "solutionSteps": [
+        "A `while` loop -> Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known.",
+        "A `for` loop -> Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known.",
+        "An `if` statement -> An `if` statement is useful when deciding between different options. To go through many lines, a `while` loop or a `for` loop would be better."
+      ],
+      "solutionText": "A `while` loop -> Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known.\nA `for` loop -> Both a `while` loop and a `for` loop could be used. It depends on whether or not the number of lines is already known.\nAn `if` statement -> An `if` statement is useful when deciding between different options. To go through many lines, a `while` loop or a `for` loop would be better.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonReadABookV18_Problem1",
+      "name": "LessonReadABookV18_Problem1",
+      "pageNumber": 10,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which character gets mentioned first in the book?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonReadABookV18_Problem1_Solvable",
+        "moduleName": "LessonReadABookV18Problem1Solvable"
+      },
+      "options": [
+        "Mr. Utterson",
+        "Mr. Enfield",
+        "Dr. Lanyon"
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "Mr. Utterson"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Mr. Utterson",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "Mr. Enfield",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Dr. Lanyon",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "On line $$4$$ we set up a `for` loop, using the input to `range` to indicate how many times we want the loop to run. Within the loop on line $$5$$ we want to print each line. Printing multiple lines reveals that the story begins by introducing Mr. Utterson.\n\n[Interactive: LessonReadABookV18_Problem1_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "On line $$4$$ we set up a `for` loop, using the input to `range` to indicate how many times we want the loop to run. Within the loop on line $$5$$ we want to print each line. Printing multiple lines reveals that the story begins by introducing Mr. Utterson.\n\n[Interactive: LessonReadABookV18_Problem1_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonReadABookV18_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "Mr. Utterson Mr. Enfield Dr. Lanyon"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonReadABookV18_Problem2",
+      "name": "LessonReadABookV18_Problem2",
+      "pageNumber": 12,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Use the completed exercise to answer: \n\nHow many lines are in the book?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonReadABookV18_Problem2_Solvable",
+        "moduleName": "LessonReadABookV18Problem2Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "One way to count the number of lines is to define a variable on line $$2,$$ and then increment it by one inside of the loop on line $$5$$ for each line of text. \n\n[Interactive: LessonReadABookV18_Problem2_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "One way to count the number of lines is to define a variable on line $$2,$$ and then increment it by one inside of the loop on line $$5$$ for each line of text. \n\n[Interactive: LessonReadABookV18_Problem2_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonReadABookV18_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "read-a-book-p16-choice-1",
+      "name": "read-a-book_page16_choice1",
+      "pageNumber": 16,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Why do you think converting a string to a list could be helpful?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "`len()` on this list is more informative.",
+        "Lists can store more than just characters.",
+        "Lists are more efficient."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "`len()` on this list is more informative.",
+          "isCorrect": null,
+          "feedback": "Right."
+        },
+        {
+          "index": 1,
+          "label": "Lists can store more than just characters.",
+          "isCorrect": null,
+          "feedback": "That's true, but not the main reason `split()` is helpful here."
+        },
+        {
+          "index": 2,
+          "label": "Lists are more efficient.",
+          "isCorrect": null,
+          "feedback": "Efficiency isn't the main concern here since the task is to count the words. "
+        }
+      ],
+      "solutionSteps": [
+        "`len()` on this list is more informative. -> Right.",
+        "Lists can store more than just characters. -> That's true, but not the main reason `split()` is helpful here.",
+        "Lists are more efficient. -> Efficiency isn't the main concern here since the task is to count the words."
+      ],
+      "solutionText": "`len()` on this list is more informative. -> Right.\nLists can store more than just characters. -> That's true, but not the main reason `split()` is helpful here.\nLists are more efficient. -> Efficiency isn't the main concern here since the task is to count the words.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonReadABookV18_Problem3",
+      "name": "LessonReadABookV18_Problem3",
+      "pageNumber": 18,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Use the completed exercise to answer: \n\nHow many words are in the book?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonReadABookV18_Problem3_Solvable",
+        "moduleName": "LessonReadABookV18Problem3Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "One approach is to apply `split()` to each line of text in the story (on line $$5$$) and then use `len()` to count the words in the resulting list (on line $$6$$). This shows that there are $$25726$$ words in the book. \n\n[Interactive: LessonReadABookV18_Problem3_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "One approach is to apply `split()` to each line of text in the story (on line $$5$$) and then use `len()` to count the words in the resulting list (on line $$6$$). This shows that there are $$25726$$ words in the book. \n\n[Interactive: LessonReadABookV18_Problem3_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonReadABookV18_Problem3_ExplanationStep1Interactive1"
+      ],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 6,
+    "lessonProblems": 3,
+    "inlineChoices": 3,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 2
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/ae783c02-be0f-4105-a730-384560ead4df.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonReadABookV18_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive1"
+        }
+      },
+      "LessonReadABookV18_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive2"
+        }
+      },
+      "LessonReadABookV18_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive3"
+        }
+      },
+      "LessonReadABookV18_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive4"
+        }
+      },
+      "LessonReadABookV18_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive5"
+        }
+      },
+      "LessonReadABookV18_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive6"
+        }
+      },
+      "LessonReadABookV18_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Problem1Solvable"
+        }
+      },
+      "LessonReadABookV18_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonReadABookV18_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive7"
+        }
+      },
+      "LessonReadABookV18_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive8"
+        }
+      },
+      "LessonReadABookV18_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Problem2Solvable"
+        }
+      },
+      "LessonReadABookV18_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Problem2ExplanationStep1Interactive1"
+        }
+      },
+      "LessonReadABookV18_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive9"
+        }
+      },
+      "LessonReadABookV18_Interactive10": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive10"
+        }
+      },
+      "LessonReadABookV18_Interactive11": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Interactive11"
+        }
+      },
+      "LessonReadABookV18_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Problem3Solvable"
+        }
+      },
+      "LessonReadABookV18_Problem3_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonReadABookV18Problem3ExplanationStep1Interactive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

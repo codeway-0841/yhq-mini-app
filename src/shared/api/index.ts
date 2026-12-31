@@ -314,7 +314,7 @@ export interface ApiSettings {
   swipeToNavigate?: boolean
   shakeToClear?: boolean
   chartStyle?: 'line' | 'bars'
-  appIcon?: 'default' | 'red' | 'green' | 'pro'
+  appIcon?: 'default' | 'black' | 'navy' | 'lightBlue' | 'minimal'
   profileGlow?: 'crimson' | 'blue' | 'violet' | 'emerald' | 'gold' | 'amber'
   profileGlowAnim?: 'ripple' | 'breathe' | 'orbit' | 'stars' | 'spiral' | 'wave'
 }
@@ -1392,6 +1392,23 @@ export const api = {
     request<CourseLessonAccessResponse>('GET', `/me/courses/${encodeURIComponent(slug)}/lessons/${lessonId}/access`),
   saveCourseLessonProgress: (lessonId: number, data: { watchedSec: number; completed?: boolean }) =>
     request<CourseLessonProgressItem>('PUT', `/me/courses/lessons/${lessonId}/progress`, data),
+  getInteractiveLesson: (slug: string, lessonId: number) =>
+    request<{
+      lessonId: number
+      lesson: AiCourseLessonPublic
+      grading: AiCourseGrading | null
+    }>('GET', `/me/courses/${encodeURIComponent(slug)}/lessons/${lessonId}/interactive`),
+  completeInteractiveLesson: (slug: string, lessonId: number, data: {
+    answers: AiCourseAnswers
+    clientToken: string
+  }) =>
+    request<{
+      ok: true
+      duplicate: boolean
+      grading: AiCourseGrading
+      coinsAwarded: number
+      balance: number
+    }>('POST', `/me/courses/${encodeURIComponent(slug)}/lessons/${lessonId}/interactive/complete`, data),
   createCourseOrder: (data: {
     courseSlug: string
     provider: 'click' | 'payme'

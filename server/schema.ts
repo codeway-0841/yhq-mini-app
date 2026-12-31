@@ -5,7 +5,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import type { AiTestPayload, AiTestAnswers, AiTestGrading } from '../shared/ai-daily-test'
 import type {
-  AiCoursePayload, AiCourseAnswers, AiCourseGrading,
+  AiCoursePayload, AiCourseLesson, AiCourseAnswers, AiCourseGrading,
 } from '../shared/ai-courses'
 import type { GraphPayload } from '../shared/contracts/graph'
 import type { DarslikCheck } from '../shared/darslik-mastery'
@@ -1510,5 +1510,36 @@ export const courseLessonProgress = pgTable('course_lesson_progress', {
   primaryKey({ columns: [t.userId, t.lessonId] }),
   index('idx_course_lesson_progress_user').on(t.userId),
   check('chk_course_lesson_progress_watched_nonneg', sql`${t.watchedSec} >= 0`),
+])
+
+/**
+ * Umumiy interaktiv darslarning server payloadi (javob kalitlari BILAN).
+ * Client'ga FAQAT toPublicCourseLesson() orqali chiqariladi.
+ */
+export const courseInteractivePayloads = pgTable('course_interactive_payloads', {
+  lessonId:  integer('lesson_id').primaryKey().references(() => courseLessons.id, { onDelete: 'cascade' }),
+  payload:   jsonb('payload').$type<AiCourseLesson>().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+})
+
+/**
+ * Interaktiv dars yakunlari — 1 user + 1 dars = 1 yozuv; coin bir marta
+ * beriladi (CTE award g'olibga), ledger reason 'ai_course', ref
+ * 'ai_course:<courseId>:<lessonId>:<userId>'. client_token — retry idempotency.
+ */
+export const courseInteractiveCompletions = pgTable('course_interactive_completions', {
+  userId:       text('user_id').notNull().references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+  lessonId:     integer('lesson_id').notNull().references(() => courseLessons.id, { onDelete: 'cascade' }),
+  answers:      jsonb('answers').$type<AiCourseAnswers>().notNull(),
+  grading:      jsonb('grading').$type<AiCourseGrading>().notNull(),
+  scoreCorrect: integer('score_correct').notNull(),
+  scoreTotal:   integer('score_total').notNull(),
+  coinsAwarded: integer('coins_awarded').default(0).notNull(),
+  clientToken:  text('client_token').notNull(),
+  completedAt:  timestamp('completed_at').defaultNow().notNull(),
+}, (t) => [
+  primaryKey({ columns: [t.userId, t.lessonId] }),
+  unique('uq_course_interactive_completions_token').on(t.userId, t.clientToken),
+  check('chk_course_interactive_completions_scores', sql`${t.scoreCorrect} >= 0 AND ${t.scoreTotal} > 0 AND ${t.scoreCorrect} <= ${t.scoreTotal} AND ${t.coinsAwarded} >= 0`),
 ])
 

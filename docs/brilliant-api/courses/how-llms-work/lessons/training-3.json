@@ -1,0 +1,531 @@
+{
+  "chapterIndex": 3,
+  "chapterSlug": "neural-networks",
+  "chapterName": "Deep Network Models",
+  "chapterLessonIndex": 2,
+  "lessonIndex": 14,
+  "lessonSlug": "training-3",
+  "title": "Training",
+  "url": "https://brilliant.org/courses/how-llms-work/neural-networks/training-3/",
+  "description": "Training tunes parameters by following loss to a minimum.",
+  "versionName": "v9",
+  "versionId": "124883",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Training\n\nA deep net's predictive ability lives or dies on the values of its parameters. We think of predictions as a mathematical function $$f(x|\\text{params})$$ of inputs $$x$$ that depend on a list of parameters $$\\text{params}.$$ ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/fx-params-anim-nku8jf-qnPWKV.gif"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "The number of parameters in the largest models is in the trillions тАФ which means we have no chance of tuning them by hand.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This algorithm that trains models, **gradient descent**, is hard to visualize for thousands of parameters, so we'll learn about it by training simpler models where $$f(x|\\text{params})$$ is a more ordinary function.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's a set of training data showing a relationship between input and outputs:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTraining3V9_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Do you think a model could make meaningful predictions from this training data?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, there's a pattern in the training data.",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "There's no clear relationship between input and output.",
+                "response": "This training data has a clear peak, so a model should be able to make predictions depending on how close an input is to the peak."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's a two-parameter model $$f(x \\vert w_0, w_1),$$ which is just the bell curve. Its two parameters correspond to the center and width of the curve.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Training the model means finding values for parameters $$w_0$$ and $$w_1.$$ The predictions of the model are closest to the data when the parameters are given these values:",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonTraining3V9_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTraining3V9_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "**Train** the bell-curve model to fit the training data by finding values for $$w_0$$ and $$w_1.$$",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTraining3V9_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "You can build a reasonable model by fiddling with the two parameters until the model's predictions overlap the training data on the plot.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTraining3V9_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This same by-hand approach won't work for a two-million parameter model.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's measure how much the model has missed by drawing a line. The total length of all the lines is called the **loss**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The loss **decreases** as the predictions of the model are improved. The optimal values of the parameters make the best possible predictions, so they **minimize** the loss.\n\nUsually the loss never approaches zero тАФ this would mean the model's prediction is correct for each training example, and this is impossible for real data due to error.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTraining3V9_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What happens to the loss as you set the parameters to their optimal values?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonTraining3V9_Problem2_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTraining3V9_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Try the same task again, but now with a twist: you can't see the **new** set of training data. Let the loss be your guide and invent a method to locate the loss minimum.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The loss is minimized for the optimal model parameters. Without seeing the data, you can search through all values of one parameter (say, $$w_0$$), and set it to the value with minimum loss. Then you can do the same for the second parameter, $$w_1.$$\n\nThis is not the loss minimum, however. Each adjustment of one parameter affects the minimal loss the model can achieve by adjusting the other parameter. Alternating between $$w_0$$ and $$w_1$$ adjustments, minimizing the loss on each iteration, the minimal achievable loss is $$0.00695.$$",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonTraining3V9_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTraining3V9_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Find values for $$w_0$$ and $$w_1$$ to train a model that fits the training data.",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTraining3V9_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "You didn't even need to see the training data тАФ only the loss! \n\nBut in case you're curious, here's the training data and $$f(x \\vert w_0, w_1)$$ that minimized the loss:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTraining3V9_Interactive3"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Every possible pair of parameters, $$w_0$$ and $$w_1,$$ leads to a value for the loss. Models that make good predictions **minimize** loss.\n\nThe big-picture idea of gradient descent is to follow the **decreasing** loss to the minimum, like a ball rolling down a hill, as you did in the last problem.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/Generative-AI---Open-AI-MVP_gradient-descent-analogy-v2_726-2859_wZwnik.png"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "training-3-p3-choice-3",
+      "name": "training-3_page3_choice3",
+      "pageNumber": 3,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Do you think a model could make meaningful predictions from this training data?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes, there's a pattern in the training data.",
+        "There's no clear relationship between input and output."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes, there's a pattern in the training data.",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "There's no clear relationship between input and output.",
+          "isCorrect": null,
+          "feedback": "This training data has a clear peak, so a model should be able to make predictions depending on how close an input is to the peak."
+        }
+      ],
+      "solutionSteps": [
+        "There's no clear relationship between input and output. -> This training data has a clear peak, so a model should be able to make predictions depending on how close an input is to the peak."
+      ],
+      "solutionText": "There's no clear relationship between input and output. -> This training data has a clear peak, so a model should be able to make predictions depending on how close an input is to the peak.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTraining3V9_Problem1",
+      "name": "LessonTraining3V9_Problem1",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "**Train** the bell-curve model to fit the training data by finding values for $$w_0$$ and $$w_1.$$",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTraining3V9_Problem1_Solvable",
+        "moduleName": "LessonTraining3V9Problem1Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "Training the model means finding values for parameters $$w_0$$ and $$w_1.$$ The predictions of the model are closest to the data when the parameters are given these values:\n\n[Interactive: LessonTraining3V9_Problem1_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "Training the model means finding values for parameters $$w_0$$ and $$w_1.$$ The predictions of the model are closest to the data when the parameters are given these values:\n\n[Interactive: LessonTraining3V9_Problem1_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonTraining3V9_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "InputOutputwтВАwтВБ"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTraining3V9_Problem2",
+      "name": "LessonTraining3V9_Problem2",
+      "pageNumber": 6,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What happens to the loss as you set the parameters to their optimal values?\n\n[Interactive: LessonTraining3V9_Problem2_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonTraining3V9_Problem2_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonTraining3V9_Problem2_Solvable",
+        "moduleName": "LessonTraining3V9Problem2Solvable"
+      },
+      "options": [
+        "Loss is zero.",
+        "Loss is minimized.",
+        "Loss is maximized."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "Loss is minimized."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Loss is zero.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Loss is minimized.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Loss is maximized.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The loss **decreases** as the predictions of the model are improved. The optimal values of the parameters make the best possible predictions, so they **minimize** the loss.\n\nUsually the loss never approaches zero тАФ this would mean the model's prediction is correct for each training example, and this is impossible for real data due to error."
+      ],
+      "solutionText": "The loss **decreases** as the predictions of the model are improved. The optimal values of the parameters make the best possible predictions, so they **minimize** the loss.\n\nUsually the loss never approaches zero тАФ this would mean the model's prediction is correct for each training example, and this is impossible for real data due to error.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Loss is zero. Loss is minimized. Loss is maximized."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTraining3V9_Problem3",
+      "name": "LessonTraining3V9_Problem3",
+      "pageNumber": 7,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Find values for $$w_0$$ and $$w_1$$ to train a model that fits the training data.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTraining3V9_Problem3_Solvable",
+        "moduleName": "LessonTraining3V9Problem3Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "The loss is minimized for the optimal model parameters. Without seeing the data, you can search through all values of one parameter (say, $$w_0$$), and set it to the value with minimum loss. Then you can do the same for the second parameter, $$w_1.$$\n\nThis is not the loss minimum, however. Each adjustment of one parameter affects the minimal loss the model can achieve by adjusting the other parameter. Alternating between $$w_0$$ and $$w_1$$ adjustments, minimizing the loss on each iteration, the minimal achievable loss is $$0.00695.$$\n\n[Interactive: LessonTraining3V9_Problem3_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "The loss is minimized for the optimal model parameters. Without seeing the data, you can search through all values of one parameter (say, $$w_0$$), and set it to the value with minimum loss. Then you can do the same for the second parameter, $$w_1.$$\n\nThis is not the loss minimum, however. Each adjustment of one parameter affects the minimal loss the model can achieve by adjusting the other parameter. Alternating between $$w_0$$ and $$w_1$$ adjustments, minimizing the loss on each iteration, the minimal achievable loss is $$0.00695.$$\n\n[Interactive: LessonTraining3V9_Problem3_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonTraining3V9_Problem3_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "Loss = 0.448wтВАwтВБ"
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 3,
+    "inlineChoices": 1,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 2
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/4476ae86-224a-42b0-9874-2505fa22fc39.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonTraining3V9_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Interactive1"
+        }
+      },
+      "LessonTraining3V9_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Problem1Solvable"
+        }
+      },
+      "LessonTraining3V9_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTraining3V9_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Interactive2"
+        }
+      },
+      "LessonTraining3V9_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Problem2Solvable"
+        }
+      },
+      "LessonTraining3V9_Problem2_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Problem2PromptInteractive1"
+        }
+      },
+      "LessonTraining3V9_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Problem3Solvable"
+        }
+      },
+      "LessonTraining3V9_Problem3_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Problem3ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTraining3V9_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining3V9Interactive3"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

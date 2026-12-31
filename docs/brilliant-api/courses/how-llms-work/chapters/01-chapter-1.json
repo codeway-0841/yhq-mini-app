@@ -1,0 +1,40 @@
+{
+  "courseSlug": "how-llms-work",
+  "chapterIndex": 1,
+  "slug": "chapter-1",
+  "name": "Prediction and Probabilities",
+  "descriptionBullets": [
+    "Learn how language models use a corpus to predict text",
+    "Calculate probability of a word using N-gram models"
+  ],
+  "lessons": [
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "intro-to-language-models",
+      "slug": "intro-to-language-models",
+      "title": "Intro to Language Models",
+      "contentUrl": "/courses/how-llms-work/chapter-1/intro-to-language-models/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "ngrams-2-split",
+      "slug": "ngrams-2-split",
+      "title": "Predicting the Next Word",
+      "contentUrl": "/courses/how-llms-work/chapter-1/ngrams-2-split/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "ngrams-morethan2",
+      "slug": "ngrams-morethan2",
+      "title": "Larger Context Windows",
+      "contentUrl": "/courses/how-llms-work/chapter-1/ngrams-morethan2/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "ngrams-2",
+      "slug": "ngrams-2",
+      "title": "Calculating Word Probabilities",
+      "contentUrl": "/courses/how-llms-work/chapter-1/ngrams-2/"
+    }
+  ]
+}

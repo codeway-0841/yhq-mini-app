@@ -1,0 +1,734 @@
+{
+  "chapterIndex": 1,
+  "chapterSlug": "chapter-1",
+  "chapterName": "Prediction and Probabilities",
+  "chapterLessonIndex": 1,
+  "lessonIndex": 1,
+  "lessonSlug": "intro-to-language-models",
+  "title": "Intro to Language Models",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-1/intro-to-language-models/",
+  "description": "Language models, large and small, are all around us.",
+  "versionName": "v9",
+  "versionId": "109777",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "chatgpt",
+        "label": "ChatGPT",
+        "definition": "A large language model chatbot developed by OpenAI. "
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "midjourney",
+        "label": "Midjourney",
+        "definition": "A generative image model built by an independent research lab."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l11-scene-setting-52X0JV.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Intro to Language Models\n\nLately, it seems like generative AI models like [^chatgpt] and [^midjourney] are everywhere. \n\nUnderstanding what's happening тАЬunder the hoodтАЭ of generative AI models will be key to navigating the digital world. \n\nThis course will focus first on language models, then dive into image models.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Start by typing a word in the prompt and hitting submit. You can try new prompts and regenerate responses as many times as you like.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonIntroToLanguageModelsV9_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "If you're wondering why the model isn't producing coherent text, that's because it's not a chatbot like ChatGPT. It's a much smaller language model, trained on a much smaller dataset. \n\nIf you're getting an input error, тАЬMissing text in corpus,тАЭ that means the text the model was trained on didn't include the word you're using. So the model has never seen that word before and won't be able to generate anything. \n\nTo get an output, type the word тАЬtheтАЭ or тАЬuserтАЭ into the prompt. If you're still having trouble, try disabling any keyboard plugins, such as Grammarly.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This language model, which we are calling тАЬT&CтАЭ, was trained on a collection of texts, known as a **corpus**. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonImage",
+                    "caption": null,
+                    "forceLightMode": false,
+                    "width": 400,
+                    "alt": "",
+                    "type": "image",
+                    "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/cleanshot-2023-10-17-at-1545572x-uDANDt.png"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The corpus was terms and conditions agreements for Big Tech companies. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonIntroToLanguageModelsV9_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Can you tell what the corpus тАЬT&CтАЭ was? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonIntroToLanguageModelsV9_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The corpus determines the language model's vocabulary and what words it can generate. \n\nDid you get an тАЬinput errorтАЭ during your testing?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes.",
+                "response": "That's because the word you used in the prompt doesn't exist in the corpus. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No.",
+                "response": "Our demonstration model only knows about Big Tech terms and conditions agreements. An тАЬinput errorтАЭ is returned if the prompt word doesn't exist in the corpus."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l11-word-not-found-1D6Rv2.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "If you give this model a word it didn't see during the training process, it won't be able to suggest what word will come next because it's not storing any information about that word. This model only knows about words in its corpus, large or small. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/llm-vs-slm-jPWKvz.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "For large language models, the corpus is usually a combination of texts from different sources such as chat rooms, Wikipedia, novels, and more. \n\nSmaller language models might have just one type of text, like emails or Pablo Neruda poems.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We'll be interacting with language models like this one throughout the course, but you've probably already interacted with one. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "*All* of these тАФ chatbots, predictive text, and virtual assistants тАФ use language models.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonIntroToLanguageModelsV9_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which of the following relies on a language model? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonIntroToLanguageModelsV9_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Chatbots, predictive text, and virtual assistants all use language models. Each of these models is built differently, but they all turn language into numbers and then back into language. \n\nLet's take a look at predictive text as an example. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/email-autofill-temp-edits-lFUBF6.png"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Modern email programs predict the next word using probability. Manual programming would be a lot of manual work that wouldn't be very effective since everyone writes just a little bit differently. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonIntroToLanguageModelsV9_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Modern email programs try to predict the next word in a sentence. How would you guess they do this?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonIntroToLanguageModelsV9_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Language models all involve storing probabilities about which words might come next, given the preceding words. They calculate these probabilities based on sequences of words in the corpus.\n\nNext, we'll look at how to predict one word from another using a simple language model called an тАЬN-gram model.тАЭ ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonIntroToLanguageModelsV9_Problem1",
+      "name": "LessonIntroToLanguageModelsV9_Problem1",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Can you tell what the corpus тАЬT&CтАЭ was?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonIntroToLanguageModelsV9_Problem1_Solvable",
+        "moduleName": "LessonIntroToLanguageModelsV9Problem1Solvable"
+      },
+      "options": [
+        "Travel and culture books",
+        "Town and Country magazines",
+        "Terms and conditions agreements"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "Terms and conditions agreements"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Travel and culture books",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Town and Country magazines",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Terms and conditions agreements",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Image: image]\n\nThe corpus was terms and conditions agreements for Big Tech companies."
+      ],
+      "solutionText": "[Image: image]\n\nThe corpus was terms and conditions agreements for Big Tech companies.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Travel and culture books Town and Country magazines Terms and conditions agreements"
+    },
+    {
+      "source": "inline_choice",
+      "id": "intro-to-language-models-p4-choice-1",
+      "name": "intro-to-language-models_page4_choice1",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "The corpus determines the language model's vocabulary and what words it can generate. \n\nDid you get an тАЬinput errorтАЭ during your testing?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes.",
+        "No."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes.",
+          "isCorrect": null,
+          "feedback": "That's because the word you used in the prompt doesn't exist in the corpus. "
+        },
+        {
+          "index": 1,
+          "label": "No.",
+          "isCorrect": null,
+          "feedback": "Our demonstration model only knows about Big Tech terms and conditions agreements. An тАЬinput errorтАЭ is returned if the prompt word doesn't exist in the corpus."
+        }
+      ],
+      "solutionSteps": [
+        "Yes. -> That's because the word you used in the prompt doesn't exist in the corpus.",
+        "No. -> Our demonstration model only knows about Big Tech terms and conditions agreements. An тАЬinput errorтАЭ is returned if the prompt word doesn't exist in the corpus."
+      ],
+      "solutionText": "Yes. -> That's because the word you used in the prompt doesn't exist in the corpus.\nNo. -> Our demonstration model only knows about Big Tech terms and conditions agreements. An тАЬinput errorтАЭ is returned if the prompt word doesn't exist in the corpus.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonIntroToLanguageModelsV9_Problem2",
+      "name": "LessonIntroToLanguageModelsV9_Problem2",
+      "pageNumber": 7,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which of the following relies on a language model?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonIntroToLanguageModelsV9_Problem2_Solvable",
+        "moduleName": "LessonIntroToLanguageModelsV9Problem2Solvable"
+      },
+      "options": [
+        "Talking to a customer service chatbot",
+        "Using predictive text on your phone",
+        "Instructing a virtual personal assistant, like Siri or Alexa",
+        "All of these"
+      ],
+      "correctOptionIndices": [
+        3
+      ],
+      "correctAnswers": [
+        "All of these"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Talking to a customer service chatbot",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Using predictive text on your phone",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Instructing a virtual personal assistant, like Siri or Alexa",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "All of these",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "*All* of these тАФ chatbots, predictive text, and virtual assistants тАФ use language models."
+      ],
+      "solutionText": "*All* of these тАФ chatbots, predictive text, and virtual assistants тАФ use language models.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Talking to a customer service chatbot Using predictive text on your phone Instructing a virtual personal assistant, like Siri or Alexa All of these"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonIntroToLanguageModelsV9_Problem3",
+      "name": "LessonIntroToLanguageModelsV9_Problem3",
+      "pageNumber": 9,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Modern email programs try to predict the next word in a sentence. How would you guess they do this?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonIntroToLanguageModelsV9_Problem3_Solvable",
+        "moduleName": "LessonIntroToLanguageModelsV9Problem3Solvable"
+      },
+      "options": [
+        "They have been manually programmed with common sentences.",
+        "They use probability."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "They use probability."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "They have been manually programmed with common sentences.",
+          "isCorrect": false,
+          "feedback": "This would be a lot of manual work that wouldn't be very effective since everyone writes just a little bit differently. "
+        },
+        {
+          "index": 1,
+          "label": "They use probability.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Modern email programs predict the next word using probability. Manual programming would be a lot of manual work that wouldn't be very effective since everyone writes just a little bit differently."
+      ],
+      "solutionText": "Modern email programs predict the next word using probability. Manual programming would be a lot of manual work that wouldn't be very effective since everyone writes just a little bit differently.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "They have been manually programmed with common sentences. They use probability."
+    },
+    {
+      "source": "check_practice",
+      "id": "5x6NGYoabekwQR43aKLaralSmsLkmM4",
+      "name": "PracticeIntroToLanguageModels1V1_Problem1",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Complete the sentence.",
+      "promptContext": "Sentence: The body of text used to train an AI model is called a ___.",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeIntroToLanguageModels1V1_Problem1_Solvable",
+        "moduleName": "PracticeIntroToLanguageModels1V1Problem1Solvable"
+      },
+      "options": [
+        "library",
+        "corpus",
+        "dictionary",
+        "brain"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "library",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "corpus",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "dictionary",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "brain",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "The body of text used to train an AI model is called a corpus.librarycorpusdictionarybrain"
+      ],
+      "solutionText": "The body of text used to train an AI model is called a corpus.librarycorpusdictionarybrain",
+      "solutionInteractiveAssets": [
+        "PracticeIntroToLanguageModels1V1_Problem1_Explanation"
+      ],
+      "widgetText": "The body of text used to train an AI model is called a 0.librarycorpusdictionarybrain"
+    },
+    {
+      "source": "check_practice",
+      "id": "wnEZO8DGBmYXMLWRGNAGbGQtzTQK7v0",
+      "name": "PracticeIntroToLanguageModels1V1_Problem2",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "multiple_choice",
+      "prompt": "Select the technology that does NOT require a language model.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeIntroToLanguageModels1V1_Problem2_Solvable",
+        "moduleName": "PracticeIntroToLanguageModels1V1Problem2Solvable"
+      },
+      "options": [
+        "Spell check.",
+        "Predictive text.",
+        "A chatbot."
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "Spell check."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Spell check.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "Predictive text.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "A chatbot.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Spell checkers can work just by comparing words to entries in a dictionary.\n\nPredictive text and chatbots require some kind of language model."
+      ],
+      "solutionText": "Spell checkers can work just by comparing words to entries in a dictionary.\n\nPredictive text and chatbots require some kind of language model.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Spell check. Predictive text. A chatbot."
+    },
+    {
+      "source": "check_practice",
+      "id": "oXboEmWGZQvn8YOqGzKG3GAFQUOL6WK",
+      "name": "PracticeIntroToLanguageModels1V1_Problem3",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "multiple_choice",
+      "prompt": "Which best describes how predictive text works?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeIntroToLanguageModels1V1_Problem3_Solvable",
+        "moduleName": "PracticeIntroToLanguageModels1V1Problem3Solvable"
+      },
+      "options": [
+        "The most probable next word is chosen based on text in the corpus.",
+        "A sentence is selected from a list of hand-written template messages."
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "The most probable next word is chosen based on text in the corpus."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The most probable next word is chosen based on text in the corpus.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "A sentence is selected from a list of hand-written template messages.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Predictive text selects the most likely next word based on text in its training corpus and previous words in the sentence."
+      ],
+      "solutionText": "Predictive text selects the most likely next word based on text in its training corpus and previous words in the sentence.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "The most probable next word is chosen based on text in the corpus. A sentence is selected from a list of hand-written template messages."
+    }
+  ],
+  "questionCounts": {
+    "total": 7,
+    "lessonProblems": 3,
+    "inlineChoices": 1,
+    "practiceQuestions": 3,
+    "multipleChoice": 5,
+    "wordBank": 1,
+    "interactive": 0
+  },
+  "checkPracticeSet": {
+    "id": "BDQrzpp6zZVv6J0d1HqjmTVWv0x",
+    "slug": "intro-to-language-models-1",
+    "flavor": "LESSON_NODE",
+    "versionInfo": {
+      "__typename": "PracticeSetVersionInfo",
+      "versionName": "v1",
+      "state": "MAIN"
+    },
+    "context": null,
+    "cdnUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/cadfdd57-6355-49e8-80e1-3b8fa89a542f.json",
+    "questionCount": 3
+  },
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/cca1f00b-2e8b-48be-923e-8b7c25ecdc33.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonIntroToLanguageModelsV9_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonIntroToLanguageModelsV9Interactive1"
+        }
+      },
+      "LessonIntroToLanguageModelsV9_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonIntroToLanguageModelsV9Problem1Solvable"
+        }
+      },
+      "LessonIntroToLanguageModelsV9_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonIntroToLanguageModelsV9Problem2Solvable"
+        }
+      },
+      "LessonIntroToLanguageModelsV9_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonIntroToLanguageModelsV9Problem3Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {
+      "PracticeIntroToLanguageModels1V1_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeIntroToLanguageModels1V1Problem1Solvable"
+        }
+      },
+      "PracticeIntroToLanguageModels1V1_Problem1_Explanation": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeIntroToLanguageModels1V1Problem1Explanation"
+        }
+      },
+      "PracticeIntroToLanguageModels1V1_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeIntroToLanguageModels1V1Problem2Solvable"
+        }
+      },
+      "PracticeIntroToLanguageModels1V1_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeIntroToLanguageModels1V1Problem3Solvable"
+        }
+      }
+    },
+    "bundleError": null
+  }
+}

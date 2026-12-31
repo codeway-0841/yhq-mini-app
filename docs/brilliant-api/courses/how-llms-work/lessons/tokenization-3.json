@@ -1,0 +1,788 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 8,
+  "lessonIndex": 12,
+  "lessonSlug": "tokenization-3",
+  "title": "Byte-Pair Encoding",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/tokenization-3/",
+  "description": "Step through the process of a common algorithm used to tokenize text.",
+  "versionName": "v6",
+  "versionId": "124881",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "tokens",
+        "label": "tokens",
+        "definition": "A small unit of text."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Byte-Pair Encoding\n\nByte-Pair Encoding is an algorithm that builds [^tokens] for models to train on.\n\nLet's dive into the process.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "What is the most basic unit of written English?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Sentences",
+                "response": "Nope, it's characters."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Words",
+                "response": "Nope, it's characters."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Characters",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Rather than splitting text into [^tokens], let's use an algorithm that builds tokens from characters. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We'll use a corpus of just four words: \n\n- email\n- emailing\n- imagine\n- imagined\n\nFirst we need to know what letters appear in our corpus. Play the animation to see our starting vocabulary:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization3V6_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTokenization3V6_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What is the most common letter? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`i`",
+                "response": "That's right. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`e`",
+                "response": "`e` only appears four times. `i` is more common, appearing seven times."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`s`",
+                "response": "`s` never appears, so if this was our entire corpus, it wouldnтАЩt be in our vocabulary."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The next step in our algorithm is to look for the most common letter pair. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization3V6_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What is the most common letter pair? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`m+a`",
+                "response": "That's right. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`i+n`",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`e+d`",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The most common letter pair is `m+a`.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now we can add `ma` to our vocabulary:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization3V6_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "How many times does `m` appear separately from `ma`?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Once",
+                "response": "`m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Twice",
+                "response": "`m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It doesn't appear outside of `ma`",
+                "response": "That's right. We have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTokenization3V6_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "The table shows the updated counts. Which of the tokens `ma`, `m` and `a` do we still need?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`ma` only.",
+                "response": "Exactly."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`ma` and `a` only.",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`ma`, `a` and `m`.",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Since they never appear except as part of `ma`, both `m` and `a` can be removed from the table.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTokenization3V6_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now let's iterate through the letters again to find the next most common token.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization3V6_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This time `in` is the next most common group. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Again, we subtract the number of times that `in` appears from both `i` and `n` so we donтАЩt double count. \n\nNow `n` has $$0$$ appearances. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Since `n` only exists as part of `in`, it's not a token on its own anymore. `in` can be added, and `n` is removed.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTokenization3V6_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which should we remove from our vocabulary, `n` or `in`?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTokenization3V6_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTokenization3V6_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This process is called **Byte-Pair Encoding** (BPE), and it's a common method of tokenizing a corpus before an LLM can train on it.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "**Byte-Pair Encoding** is a tokenization algorithm that builds tokens from characters. ",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If the BPE algorithm ran forever, it would eventually rebuild the original text. There are two ways to stop it. \n\n- Specify the vocabulary size (number of tokens).\n- Run the algorithm a certain number of times. \n\nResearchers are split on which approach they use. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Once you've built your token vocabulary with BPE, it can be passed to a neural network for training. \n\nTokenization is essential for building a vocabulary that can be used to train a large language model. In practice, large language models are trained on hundreds of billions of tokens.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "tokenization-3-p2-choice-1",
+      "name": "tokenization-3_page2_choice1",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What is the most basic unit of written English?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Sentences",
+        "Words",
+        "Characters"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Sentences",
+          "isCorrect": null,
+          "feedback": "Nope, it's characters."
+        },
+        {
+          "index": 1,
+          "label": "Words",
+          "isCorrect": null,
+          "feedback": "Nope, it's characters."
+        },
+        {
+          "index": 2,
+          "label": "Characters",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "Sentences -> Nope, it's characters.",
+        "Words -> Nope, it's characters.",
+        "Characters -> That's right."
+      ],
+      "solutionText": "Sentences -> Nope, it's characters.\nWords -> Nope, it's characters.\nCharacters -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tokenization-3-p5-choice-2",
+      "name": "tokenization-3_page5_choice2",
+      "pageNumber": 5,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What is the most common letter?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "`i`",
+        "`e`",
+        "`s`"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "`i`",
+          "isCorrect": null,
+          "feedback": "That's right. "
+        },
+        {
+          "index": 1,
+          "label": "`e`",
+          "isCorrect": null,
+          "feedback": "`e` only appears four times. `i` is more common, appearing seven times."
+        },
+        {
+          "index": 2,
+          "label": "`s`",
+          "isCorrect": null,
+          "feedback": "`s` never appears, so if this was our entire corpus, it wouldnтАЩt be in our vocabulary."
+        }
+      ],
+      "solutionSteps": [
+        "`i` -> That's right.",
+        "`e` -> `e` only appears four times. `i` is more common, appearing seven times.",
+        "`s` -> `s` never appears, so if this was our entire corpus, it wouldnтАЩt be in our vocabulary."
+      ],
+      "solutionText": "`i` -> That's right.\n`e` -> `e` only appears four times. `i` is more common, appearing seven times.\n`s` -> `s` never appears, so if this was our entire corpus, it wouldnтАЩt be in our vocabulary.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tokenization-3-p7-choice-2",
+      "name": "tokenization-3_page7_choice2",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What is the most common letter pair?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "`m+a`",
+        "`i+n`",
+        "`e+d`"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "`m+a`",
+          "isCorrect": null,
+          "feedback": "That's right. "
+        },
+        {
+          "index": 1,
+          "label": "`i+n`",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "`e+d`",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "`m+a` -> That's right."
+      ],
+      "solutionText": "`m+a` -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tokenization-3-p9-choice-3",
+      "name": "tokenization-3_page9_choice3",
+      "pageNumber": 9,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How many times does `m` appear separately from `ma`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Once",
+        "Twice",
+        "It doesn't appear outside of `ma`"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Once",
+          "isCorrect": null,
+          "feedback": "`m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count. "
+        },
+        {
+          "index": 1,
+          "label": "Twice",
+          "isCorrect": null,
+          "feedback": "`m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count. "
+        },
+        {
+          "index": 2,
+          "label": "It doesn't appear outside of `ma`",
+          "isCorrect": null,
+          "feedback": "That's right. We have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count. "
+        }
+      ],
+      "solutionSteps": [
+        "Once -> `m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count.",
+        "Twice -> `m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count.",
+        "It doesn't appear outside of `ma` -> That's right. We have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count."
+      ],
+      "solutionText": "Once -> `m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count.\nTwice -> `m` doesn't appear outside of `ma`, so we have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count.\nIt doesn't appear outside of `ma` -> That's right. We have to subtract the number of times that `ma` appears from both `m` and `a` to be sure we don't double count.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tokenization-3-p10-choice-2",
+      "name": "tokenization-3_page10_choice2",
+      "pageNumber": 10,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "The table shows the updated counts. Which of the tokens `ma`, `m` and `a` do we still need?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "`ma` only.",
+        "`ma` and `a` only.",
+        "`ma`, `a` and `m`."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "`ma` only.",
+          "isCorrect": null,
+          "feedback": "Exactly."
+        },
+        {
+          "index": 1,
+          "label": "`ma` and `a` only.",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "`ma`, `a` and `m`.",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "`ma` only. -> Exactly."
+      ],
+      "solutionText": "`ma` only. -> Exactly.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTokenization3V6_Problem1",
+      "name": "LessonTokenization3V6_Problem1",
+      "pageNumber": 13,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which should we remove from our vocabulary, `n` or `in`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTokenization3V6_Problem1_Solvable",
+        "moduleName": "LessonTokenization3V6Problem1Solvable"
+      },
+      "options": [
+        "n",
+        "in",
+        "Neither, we can keep both in and n",
+        "Both in and n"
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "n"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "n",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "in",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Neither, we can keep both in and n",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "Both in and n",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Since `n` only exists as part of `in`, it's not a token on its own anymore. `in` can be added, and `n` is removed."
+      ],
+      "solutionText": "Since `n` only exists as part of `in`, it's not a token on its own anymore. `in` can be added, and `n` is removed.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "n in Neither, we can keep both in and n Both in and n"
+    }
+  ],
+  "questionCounts": {
+    "total": 6,
+    "lessonProblems": 1,
+    "inlineChoices": 5,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/c20f1145-2d28-48b4-a8b3-0141ab2348e2.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonTokenization3V6_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive1"
+        }
+      },
+      "LessonTokenization3V6_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive2"
+        }
+      },
+      "LessonTokenization3V6_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive3"
+        }
+      },
+      "LessonTokenization3V6_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive4"
+        }
+      },
+      "LessonTokenization3V6_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive5"
+        }
+      },
+      "LessonTokenization3V6_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive6"
+        }
+      },
+      "LessonTokenization3V6_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive7"
+        }
+      },
+      "LessonTokenization3V6_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Problem1Solvable"
+        }
+      },
+      "LessonTokenization3V6_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization3V6Interactive8"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

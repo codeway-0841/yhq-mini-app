@@ -1,0 +1,659 @@
+{
+  "chapterIndex": 5,
+  "chapterSlug": "image-models",
+  "chapterName": "Image Models",
+  "chapterLessonIndex": 6,
+  "lessonIndex": 24,
+  "lessonSlug": "semantic-geometry",
+  "title": "Semantic Geometry",
+  "url": "https://brilliant.org/courses/how-llms-work/image-models/semantic-geometry/",
+  "description": "Shift a faceтАЩs vector and watch a random image burst into a smile.",
+  "versionName": "v11",
+  "versionId": "124890",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Semantic Geometry\n\nAutoencoders are network models that can compress an image, then reconstruct it from the compression. \n\nThe compressed vectors fill a **latent space** where we can move from face to face.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/face-lantent-vector-space-ZxNreZ.png"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Traveling the line connecting the latent vectors for two faces reveals a continuum of faces in between with changing expressions, hair, eyes, and mouth.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonSemanticGeometryV11_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "What if we want to change one characteristic while holding the rest of the face constant? Is there a direction that changes a face from not smiling to smiling?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/face-lantent-vector-space-ixGhGc.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Altering **particular** features in a portrait тАФ smile, hair, or nose, for example тАФ by manipulating the latent vector is our goal.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The latent space for faces has several hundred dimensions, making it hard to think about, e.g., the direction of smiling. To get started, letтАЩs find directions in a lower dimensional space.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/face-lantent-vector-space-PtLWAL.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Colors can be specified by three numbers representing the level of red, green, or blue. This makes a latent space thatтАЩs similar to, but much smaller than the latent space of faces.\n\nWhat is the dimension of color space?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "2",
+                "response": "Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "3",
+                "response": "Right. Colors are points in a $$\\text{3D}$$ vector space."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "4",
+                "response": "Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "More than 4",
+                "response": "Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "For example, yellow is an equal mix of red and green, so $$\\mathbf{v}_\\text{yellow} = \\left(0.5, 0.5, 0\\right).$$  Cyan is an equal mix of blue and green, so $$\\mathbf{v}_\\text{cyan} = \\left(0 , 0.5, 0.5\\right).$$ ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonSemanticGeometryV11_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Say you have a color and you want to add pink to it. Because colors live in a vector space, there's a **direction** you can move that turns any color pink. \n\nWe'll take an empirical approach to find the тАЬpink-ifyтАЭ direction.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Separating into two groups the more-pink colors and the less-pink colors, there's a vector that points from the center of the less-pink set to the center of the more-pink set:",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonSemanticGeometryV11_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonSemanticGeometryV11_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Sort the colors. If a color is more pink than not, drag it into the bin on the left. Otherwise, drag it into the bin on the right.",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonSemanticGeometryV11_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The colors you identified as more pink can be averaged to a color $$\\overline{\\mathbf{v}}_\\text{pink},$$ and the others can be averaged to a non-pink color $$\\overline{\\mathbf{v}}_\\text{not pink}.$$\n\nThe direction of pink in color space is the difference: $$\\overline{\\mathbf{v}}_\\text{pink} - \\overline{\\mathbf{v}}_\\text{not pink}.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonSemanticGeometryV11_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Moving along the direction of this vector should pink-ify any color $$\\mathbf{v}_\\text{col}$$:\n\n$$\n\\mathbf{v}_\\text{col}+ t \\cdot \\left( \\overline{\\mathbf{v}}_\\text{pink} - \\overline{\\mathbf{v}}_\\text{not pink} \\right)\n$$\n\nwhere $$t$$ sets the scale of pinkification.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Try it adding or subtracting the pink-ify vector to arbitrary colors. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonSemanticGeometryV11_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now let's apply the same approach to the latent vectors of faces. \n\nFirst, we sort the inputs by whether or not they're smiling, and form the latent vectors. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonSemanticGeometryV11_Interactive5"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We'll call the average latent vector for smiling faces $$\\overline{\\mathbf{v}}_\\text{smiling}$$ and the average for non-smilers $$\\overline{\\mathbf{v}}_\\text{not smiling}.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The vector in the latent space of faces that points toward smiling faces is\n\n$$\n\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}.\n$$\n\nThis is the average on non-smiling latent vectors subtracted from the average of smiling latent vectors. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonSemanticGeometryV11_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the direction in the latent space of faces toward smiling faces?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonSemanticGeometryV11_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The vector $$\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}$$ a direction in latent space associated with smiling. What do you expect to happen when we add it to a face?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A smile should appear in the middle of the image.",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The person's mouth will be replaced with the average smile from the dataset.",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The person's own mouth will start to smile.",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Okay, try it:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonSemanticGeometryV11_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Starting from a given face, we can use feature latent vectors to тАЬeditтАЭ the facial expressions, features, and even accessories:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonSemanticGeometryV11_Interactive7"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We used an autoencoder net to edit photos of faces by identifying directions in the latent space corresponding to particular attributes of the faces. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/face-lantent-vector-space-hfAEf9.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This is an example of leveraging the underlying **semantic geometry** of latent space. \n\nThis doesn't just work for images. A language deep net learns to encode higher-order information corresponding to meanings of words in the latent vectors тАФ all without any knowledge of human language. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "semantic-geometry-p4-choice-3",
+      "name": "semantic-geometry_page4_choice3",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Colors can be specified by three numbers representing the level of red, green, or blue. This makes a latent space thatтАЩs similar to, but much smaller than the latent space of faces.\n\nWhat is the dimension of color space?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "More than 4"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "2",
+          "isCorrect": null,
+          "feedback": "Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space."
+        },
+        {
+          "index": 1,
+          "label": "3",
+          "isCorrect": null,
+          "feedback": "Right. Colors are points in a $$\\text{3D}$$ vector space."
+        },
+        {
+          "index": 2,
+          "label": "4",
+          "isCorrect": null,
+          "feedback": "Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space."
+        },
+        {
+          "index": 3,
+          "label": "More than 4",
+          "isCorrect": null,
+          "feedback": "Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space."
+        }
+      ],
+      "solutionSteps": [
+        "2 -> Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space.",
+        "3 -> Right. Colors are points in a $$\\text{3D}$$ vector space.",
+        "4 -> Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space.",
+        "More than 4 -> Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space."
+      ],
+      "solutionText": "2 -> Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space.\n3 -> Right. Colors are points in a $$\\text{3D}$$ vector space.\n4 -> Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space.\nMore than 4 -> Color is specified by $$3$$ number forming a $$\\text{3D}$$ vector space.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonSemanticGeometryV11_Problem1",
+      "name": "LessonSemanticGeometryV11_Problem1",
+      "pageNumber": 6,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Sort the colors. If a color is more pink than not, drag it into the bin on the left. Otherwise, drag it into the bin on the right.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonSemanticGeometryV11_Problem1_Solvable",
+        "moduleName": "LessonSemanticGeometryV11Problem1Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "Separating into two groups the more-pink colors and the less-pink colors, there's a vector that points from the center of the less-pink set to the center of the more-pink set:\n\n[Interactive: LessonSemanticGeometryV11_Problem1_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "Separating into two groups the more-pink colors and the less-pink colors, there's a vector that points from the center of the less-pink set to the center of the more-pink set:\n\n[Interactive: LessonSemanticGeometryV11_Problem1_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonSemanticGeometryV11_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "redgreenbluePinkNot PinkNot Labeled(0.3, 0.4, 1.0)(0.2, 0.8, 0.3)(1.0, 0.8, 0.1)(0.8, 0.9, 0.2)(1.0, 0.6, 0.9)(1.0, 0.4, 0.4)(0.6, 0.4, 1.0)(0.0, 0.6, 0.2)(0.4, 0.2, 0.6)(0.0, 0.5, 0.1)"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonSemanticGeometryV11_Problem2",
+      "name": "LessonSemanticGeometryV11_Problem2",
+      "pageNumber": 10,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What is the direction in the latent space of faces toward smiling faces?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonSemanticGeometryV11_Problem2_Solvable",
+        "moduleName": "LessonSemanticGeometryV11Problem2Solvable"
+      },
+      "options": [
+        "$\\overline{\\mathbf{v}}_\\text{smiling}$",
+        "$\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}$",
+        "$\\overline{\\mathbf{v}}_\\text{smiling} + \\overline{\\mathbf{v}}_\\text{not smiling}$"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "$\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}$"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "$\\overline{\\mathbf{v}}_\\text{smiling}$",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "$\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}$",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "$\\overline{\\mathbf{v}}_\\text{smiling} + \\overline{\\mathbf{v}}_\\text{not smiling}$",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The vector in the latent space of faces that points toward smiling faces is\n\n$$\n\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}.\n$$\n\nThis is the average on non-smiling latent vectors subtracted from the average of smiling latent vectors."
+      ],
+      "solutionText": "The vector in the latent space of faces that points toward smiling faces is\n\n$$\n\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}.\n$$\n\nThis is the average on non-smiling latent vectors subtracted from the average of smiling latent vectors.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "semantic-geometry-p11-choice-1",
+      "name": "semantic-geometry_page11_choice1",
+      "pageNumber": 11,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "The vector $$\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}$$ a direction in latent space associated with smiling. What do you expect to happen when we add it to a face?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "A smile should appear in the middle of the image.",
+        "The person's mouth will be replaced with the average smile from the dataset.",
+        "The person's own mouth will start to smile."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "A smile should appear in the middle of the image.",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "The person's mouth will be replaced with the average smile from the dataset.",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "The person's own mouth will start to smile.",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 2,
+    "inlineChoices": 2,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 1
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/80de6e56-106d-4601-a23e-45a78f7ed99b.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonSemanticGeometryV11_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Interactive1"
+        }
+      },
+      "LessonSemanticGeometryV11_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Interactive2"
+        }
+      },
+      "LessonSemanticGeometryV11_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Problem1Solvable"
+        }
+      },
+      "LessonSemanticGeometryV11_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonSemanticGeometryV11_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Interactive3"
+        }
+      },
+      "LessonSemanticGeometryV11_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Interactive4"
+        }
+      },
+      "LessonSemanticGeometryV11_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Interactive5"
+        }
+      },
+      "LessonSemanticGeometryV11_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Problem2Solvable"
+        }
+      },
+      "LessonSemanticGeometryV11_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Interactive6"
+        }
+      },
+      "LessonSemanticGeometryV11_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonSemanticGeometryV11Interactive7"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

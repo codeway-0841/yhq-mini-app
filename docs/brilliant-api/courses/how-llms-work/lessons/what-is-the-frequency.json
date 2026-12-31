@@ -1,0 +1,971 @@
+{
+  "chapterIndex": 6,
+  "chapterSlug": "dictionaries-and-counters",
+  "chapterName": "Language Analysis with Python",
+  "chapterLessonIndex": 3,
+  "lessonIndex": 27,
+  "lessonSlug": "what-is-the-frequency",
+  "title": "Counting Unique Words",
+  "url": "https://brilliant.org/courses/how-llms-work/dictionaries-and-counters/what-is-the-frequency/",
+  "description": "Calculate how often a word appears in the text using dictionaries and counters.",
+  "versionName": "v9",
+  "versionId": "120661",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/c1l3-scene-setter-O2gwBC.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Counting Unique Words\n\nWe've already used a dictionary to count how many times each unique word appears in a text.\n\nBut what do we mean by a тАЬunique wordтАЭ?",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program creates a dictionary with a **key** for each unique word in the text, and a **value** for how many times the word appears.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonWhatIsTheFrequencyV9_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "To get the number of items in a dictionary, we need to use the len() function.\n\nRunning this code shows that there are $$5997$$ unique items in `frequency_dict`.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatIsTheFrequencyV9_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Modify line $$14$$ of the program above to find out the number of items in `frequency_dict`.",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "`frequency_dict` contains $$5997$$ unique keys, but are the words themselves unique?\n\nLet's print some of them and see.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program converts the dictionary into a list of its keys, and prints a few of them, separated by spaces.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What do you notice about keys in the dictionary?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Some keys are identical.",
+                "response": "No two keys should be identical."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Words never appear twice.",
+                "response": "Words can appear twice with different capitalization."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The same word can appear twice with different capitalization.",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Keys need to be unique, but 'OF', 'Of' and 'of' can all appear as keys in the same dictionary.\n\nPunctuation such as a period or a comma can also cause the same word to appear twice.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can use the string methods `strip()` and `lower()` to get around this problem.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Based on this program, what does the `strip()` method do?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Converts capitals to lower case.",
+                "response": "The `lower()` method does this. `strip()` removes characters from the start and end of strings."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Removes specified characters from the start and end of strings.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Removes all punctuation from words.",
+                "response": "Only characters passed as an argument to the method are removed."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To remove punctuation with `strip()`, we have to specify the punctuation characters we want to remove in the form of a string, as in this example.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program is based on the one we started with for creating a dictionary of unique words.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Edit the program to remove punctuation and capitalization from words before they are checked against the `freq_dict`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonWhatIsTheFrequencyV9_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "To find the number of unique words, we must first remove the punctuation and capitalization from each word.\n\nThis can be done using the line\n\n```\ncleaned_word = word.lower().strip(punctuation)\n```\n\nwhere `punctuation` is a string of all punctuation characters that should be removed.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatIsTheFrequencyV9_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Based on the completed program, how many unique words appear in *The Strange Case of Dr. Jekyll and Mr. Hyde*?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "With the `strip()` and `lower()` functions, we can make sure that each key in our dictionary represents a different word.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/c1l3-scene-setter-uq9lAn.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "## Using a Counter\n\nA dictionary works well for counting words, but there is another Python class that is an even better fit.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The `Counter` class must be imported from the `collections` module before use. As the name suggests, a `Counter` is designed specifically for counting.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In many ways, a `Counter` is like a dictionary. The keys in a `Counter` are updated and accessed using the same syntax as a dictionary, however there's one big difference. \n\nInspect the code to find what the difference is.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Would this program work if this was a dictionary instead of a `Counter`? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "Actually it wouldn't."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I'm not sure",
+                "response": "It wouldn't."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If this program used a dictionary it would lead to an error since it attempts to increment the value of a key that didn't exist yet (on line $$10$$). This is an important difference between dictionaries and `Counter` objects. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "What do you think happens if you look up a key that's not in the `Counter`?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`s 0`, because `s` appears zero times in `horror`",
+                "response": "Right. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "An error, because `s` is not a key in `counter`",
+                "response": "That would happen with a dictionary, but not a `Counter`."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I'm not sure",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If the key is not in the `Counter`, it's not an error тАФ the result is `0`. This is why the `+=` operator can be used even if a key does not appear in the `Counter` yet.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive9"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "One useful method for `Counter`┬аobjects is `most_common()` which returns the items with the highest counts.┬аThe argument specifies how many items to return in the list.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This makes a `Counter` useful for quickly seeing the entries that appear most frequently in a sequence.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Modify this program to use a `Counter` rather than a dictionary, and print the $$3$$ most common words in the text. You should be able to get rid of the `if` statement.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The key with the highest count is `'the'`, which appears $$1608$$ times.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonWhatIsTheFrequencyV9_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Use the completed exercise to answer: \n\nWhat is the most common word in the book?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonWhatIsTheFrequencyV9_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The `Counter` object is more useful for keeping track of frequencies, while a dictionary is more flexible since its values can contain any data type. \n\nCalculating word frequencies is at the heart of analyzing and generating text. Next we'll begin to build a simple language model to generate text.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatIsTheFrequencyV9_Problem1",
+      "name": "LessonWhatIsTheFrequencyV9_Problem1",
+      "pageNumber": 2,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Modify line $$14$$ of the program above to find out the number of items in `frequency_dict`.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatIsTheFrequencyV9_Problem1_Solvable",
+        "moduleName": "LessonWhatIsTheFrequencyV9Problem1Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "[Interactive: LessonWhatIsTheFrequencyV9_Problem1_ExplanationStep1Interactive1]\n\nTo get the number of items in a dictionary, we need to use the len() function.\n\nRunning this code shows that there are $$5997$$ unique items in `frequency_dict`."
+      ],
+      "solutionText": "[Interactive: LessonWhatIsTheFrequencyV9_Problem1_ExplanationStep1Interactive1]\n\nTo get the number of items in a dictionary, we need to use the len() function.\n\nRunning this code shows that there are $$5997$$ unique items in `frequency_dict`.",
+      "solutionInteractiveAssets": [
+        "LessonWhatIsTheFrequencyV9_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-is-the-frequency-p4-choice-3",
+      "name": "what-is-the-frequency_page4_choice3",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What do you notice about keys in the dictionary?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Some keys are identical.",
+        "Words never appear twice.",
+        "The same word can appear twice with different capitalization."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Some keys are identical.",
+          "isCorrect": null,
+          "feedback": "No two keys should be identical."
+        },
+        {
+          "index": 1,
+          "label": "Words never appear twice.",
+          "isCorrect": null,
+          "feedback": "Words can appear twice with different capitalization."
+        },
+        {
+          "index": 2,
+          "label": "The same word can appear twice with different capitalization.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "Some keys are identical. -> No two keys should be identical.",
+        "Words never appear twice. -> Words can appear twice with different capitalization.",
+        "The same word can appear twice with different capitalization. -> That's right."
+      ],
+      "solutionText": "Some keys are identical. -> No two keys should be identical.\nWords never appear twice. -> Words can appear twice with different capitalization.\nThe same word can appear twice with different capitalization. -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-is-the-frequency-p6-choice-3",
+      "name": "what-is-the-frequency_page6_choice3",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Based on this program, what does the `strip()` method do?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Converts capitals to lower case.",
+        "Removes specified characters from the start and end of strings.",
+        "Removes all punctuation from words."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Converts capitals to lower case.",
+          "isCorrect": null,
+          "feedback": "The `lower()` method does this. `strip()` removes characters from the start and end of strings."
+        },
+        {
+          "index": 1,
+          "label": "Removes specified characters from the start and end of strings.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 2,
+          "label": "Removes all punctuation from words.",
+          "isCorrect": null,
+          "feedback": "Only characters passed as an argument to the method are removed."
+        }
+      ],
+      "solutionSteps": [
+        "Converts capitals to lower case. -> The `lower()` method does this. `strip()` removes characters from the start and end of strings.",
+        "Removes specified characters from the start and end of strings. -> That's right.",
+        "Removes all punctuation from words. -> Only characters passed as an argument to the method are removed."
+      ],
+      "solutionText": "Converts capitals to lower case. -> The `lower()` method does this. `strip()` removes characters from the start and end of strings.\nRemoves specified characters from the start and end of strings. -> That's right.\nRemoves all punctuation from words. -> Only characters passed as an argument to the method are removed.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatIsTheFrequencyV9_Problem2",
+      "name": "LessonWhatIsTheFrequencyV9_Problem2",
+      "pageNumber": 8,
+      "difficulty": "HARD",
+      "kind": "interactive",
+      "prompt": "Based on the completed program, how many unique words appear in *The Strange Case of Dr. Jekyll and Mr. Hyde*?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatIsTheFrequencyV9_Problem2_Solvable",
+        "moduleName": "LessonWhatIsTheFrequencyV9Problem2Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "[Interactive: LessonWhatIsTheFrequencyV9_Problem2_ExplanationStep1Interactive1]\n\nTo find the number of unique words, we must first remove the punctuation and capitalization from each word.\n\nThis can be done using the line\n\n```\ncleaned_word = word.lower().strip(punctuation)\n```\n\nwhere `punctuation` is a string of all punctuation characters that should be removed."
+      ],
+      "solutionText": "[Interactive: LessonWhatIsTheFrequencyV9_Problem2_ExplanationStep1Interactive1]\n\nTo find the number of unique words, we must first remove the punctuation and capitalization from each word.\n\nThis can be done using the line\n\n```\ncleaned_word = word.lower().strip(punctuation)\n```\n\nwhere `punctuation` is a string of all punctuation characters that should be removed.",
+      "solutionInteractiveAssets": [
+        "LessonWhatIsTheFrequencyV9_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-is-the-frequency-p12-choice-3",
+      "name": "what-is-the-frequency_page12_choice3",
+      "pageNumber": 12,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Would this program work if this was a dictionary instead of a `Counter`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No",
+        "I'm not sure"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "Actually it wouldn't."
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 2,
+          "label": "I'm not sure",
+          "isCorrect": null,
+          "feedback": "It wouldn't."
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> Actually it wouldn't.",
+        "No -> That's right.",
+        "I'm not sure -> It wouldn't."
+      ],
+      "solutionText": "Yes -> Actually it wouldn't.\nNo -> That's right.\nI'm not sure -> It wouldn't.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "what-is-the-frequency-p14-choice-2",
+      "name": "what-is-the-frequency_page14_choice2",
+      "pageNumber": 14,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "`s 0`, because `s` appears zero times in `horror`",
+        "An error, because `s` is not a key in `counter`",
+        "I'm not sure"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "`s 0`, because `s` appears zero times in `horror`",
+          "isCorrect": null,
+          "feedback": "Right. "
+        },
+        {
+          "index": 1,
+          "label": "An error, because `s` is not a key in `counter`",
+          "isCorrect": null,
+          "feedback": "That would happen with a dictionary, but not a `Counter`."
+        },
+        {
+          "index": 2,
+          "label": "I'm not sure",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "`s 0`, because `s` appears zero times in `horror` -> Right.",
+        "An error, because `s` is not a key in `counter` -> That would happen with a dictionary, but not a `Counter`."
+      ],
+      "solutionText": "`s 0`, because `s` appears zero times in `horror` -> Right.\nAn error, because `s` is not a key in `counter` -> That would happen with a dictionary, but not a `Counter`.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonWhatIsTheFrequencyV9_Problem3",
+      "name": "LessonWhatIsTheFrequencyV9_Problem3",
+      "pageNumber": 17,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Use the completed exercise to answer: \n\nWhat is the most common word in the book?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonWhatIsTheFrequencyV9_Problem3_Solvable",
+        "moduleName": "LessonWhatIsTheFrequencyV9Problem3Solvable"
+      },
+      "options": [
+        "'of'",
+        "'and'",
+        "'the'"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "'the'"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "'of'",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "'and'",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "'the'",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "The key with the highest count is `'the'`, which appears $$1608$$ times.\n\n[Interactive: LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "The key with the highest count is `'the'`, which appears $$1608$$ times.\n\n[Interactive: LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "'of' 'and' 'the'"
+    }
+  ],
+  "questionCounts": {
+    "total": 7,
+    "lessonProblems": 3,
+    "inlineChoices": 4,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 2
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/c82d2b15-5a94-452d-9509-fe18d6a33e4b.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonWhatIsTheFrequencyV9_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive1"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Problem1Solvable"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive2"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive3"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive4"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive5"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Problem2Solvable"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Problem2ExplanationStep1Interactive1"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive6"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive7"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive8"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive9"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive10": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive10"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Interactive11": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Interactive11"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Problem3Solvable"
+        }
+      },
+      "LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonWhatIsTheFrequencyV9Problem3ExplanationStep1Interactive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

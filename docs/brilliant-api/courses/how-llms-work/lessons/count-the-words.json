@@ -1,0 +1,1370 @@
+{
+  "chapterIndex": 6,
+  "chapterSlug": "dictionaries-and-counters",
+  "chapterName": "Language Analysis with Python",
+  "chapterLessonIndex": 2,
+  "lessonIndex": 26,
+  "lessonSlug": "count-the-words",
+  "title": "Using Dictionaries",
+  "url": "https://brilliant.org/courses/how-llms-work/dictionaries-and-counters/count-the-words/",
+  "description": "Use the dictionary data structure to count word frequency.",
+  "versionName": "v13",
+  "versionId": "109746",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/c1l2-scene-setter-hJIbMs.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Using Dictionaries\n\nPredictive text works by calculating which word is most likely to come next. To do that, it helps to know how frequently different words appear.\n\nWeтАЩll do that using a dictionary тАФ a data structure that maps **keys** to **values**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "First, let's look at `word_dict`, a dictionary of definitions for certain words. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonCountTheWordsV13_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Select a key to see the corresponding value.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here is the code used to make `word_dict`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "To add an item to the dictionary using 'Doctor' as the key and 'Title for a medical practitioner.' as the value, we use the following format: \n\n`word_dict['Doctor'] = 'Title for a medical practitioner.'`\n\nSpecifically, `word_dict` tells the program which dictionary to store the item in, `['Doctor']` specifies the key, and `'Title for a medical practitioner.'` is the value. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonCountTheWordsV13_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How would we add 'Doctor' to `word_dict`?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "When printing the dictionary, a colon `:` separates the key and value. Together, the key and value are called an **item**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Dictionaries in Python are useful for more than just definitions. `frequency_dict` stores the number of times each word appears in a line of text from *The Strange Case of Dr. Jekyll and Mr. Hyde*.\n\nRun the program to see the `frequency_dict` printed. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "We'll see in more detail how `frequency_dict` is made from the line of text later.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Each word in the text is a **key** and the numbers of times it appears is a **value**.\n\nThis means we can use the dictionary to look up how many times each word appears.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonCountTheWordsV13_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is each **value** in `frequency_dict`?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can run the built-in function `len()` on `frequency_dict` to find the number of items in the dictionary.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Each word only appears in the dictionary once, even if it appears in the text more than once.\n\nThat means the length of the dictionary is the number of **unique** words.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonCountTheWordsV13_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What does the length of `frequency_dict` tell us about the line of text?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If we want to know how many times a specific word appears in `frequency_dict`, we can look it up using the format `frequency_dict[word]`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive6"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What do you think the program will return if you try to look up a key that isn't in the dictionary? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No output",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "An error",
+                "response": "That's right. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If the key isn't in the dictionary, the program produces a `KeyError` тАФ you can run the program yourself and see.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive7"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here is a reminder of the syntax used for dictionaries.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "- Create a dictionary by using empty brackets `{}`.\n- `dictionary_name[key] = value` adds items to a dictionary. \n- `len(dictionary_name)` returns the number of keys in a dictionary. \n- `print(dictionary_name[key])` prints the value associated with the key.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Next we'll see how `frequency_dict` was made, and build a similar dictionary to find how often specific words appear in *The Strange Case of Dr. Jekyll and Mr. Hyde*.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/scene-setter-3jiIiy.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "## Keys are unique\n\nTo convert a string of text into a dictionary of word frequencies, we'll first have to divide the string into a list of words.\n\nWhat operator should we use to do that?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`open()`",
+                "response": "We need `split()` to turn a string into a list of words."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`split()`",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "`read_lines()`",
+                "response": "We need `split()` to turn a string into a list of words."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In this program we make a list of words, then add each word as a key in `frequency_dict`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive8"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "What is wrong with the result?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Some words are missing.",
+                "response": "All $$10$$ words are there, but some of the counts are wrong."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Some words appear as keys more than once.",
+                "response": "Each word appears only once, but some of the counts are wrong."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The count values are incorrect for some words.",
+                "response": "Right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "When words appeared more than once, the program simply added them to the dictionary again, instead of updating the count.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "You can experiment with this program to see what happens when the same key is added to a dictionary with a different value.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "When this program is run, the only entry in `id_dict` is тАЬNameтАЭ: тАЬHydeтАЭ. The original entry тАЬNameтАЭ: тАЬJekyllтАЭ has been overwritten.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonCountTheWordsV13_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What happens to a dictionary when the same key is added more than once?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Keys in a dictionary are unique. When a key is added multiple times, the old value is overwritten by the new one.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "In what situation should our program change its behavior to correct the values in `frequency_dict`?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "When it encounters a word for the first time.",
+                "response": "This behavior is already correct тАФ we add the word to the dictionary with a value of $$1$$ as this is the first time we have seen it."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "When a word is already in the dictionary.",
+                "response": "Right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can check if an item is already in a dictionary using the `in` operator, which returns `True` or `False`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "`\"Name\"` is a key in `id_dict` and `\"Jekyll\"` is a value.\n\n`\"Name\" in id_dict` returns `True` while `\"Jekyll\" in id_dict` returns `False`.\n\nThis shows that the `in` operator checks for keys, not values.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonCountTheWordsV13_Problem5",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "When does the statement `word in dictionary_name` return `True`?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Problem5_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now we know how to check whether a word is already in the dictionary, we can use a conditional statement to count words seen more than once.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive12"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "When the word is already in the dictionary, we should increase the value associated with that word by $$1.$$ We can do this by writing\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\n\n```",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonCountTheWordsV13_Problem6",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What statement should go inside the `if` block?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Problem6_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Our program doesn't need to change much to find out how often each word appears in the whole book. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Interactive13"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Complete the program and use it to answer the following question.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Inside the `for` loops, the program should contain the following lines:\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\nelse:    \n    frequency_dict[word] = 1\n```\n\nIf we include this code we should see that 'Dr.' appears $$38$$ times.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonCountTheWordsV13_Problem7",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many times does 'Dr.' appear in *The Strange Case of Dr Jekyll and Mr Hyde*?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonCountTheWordsV13_Problem7_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Our dictionary contains $$38$$ тАЬDr.тАЭs, $$891$$ тАЬandтАЭs and $$1$$ use of the word тАЬpremonitoryтАЭ.\n\nCounting how many times a unique word appears in text is a foundation of text analysis and generation.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonCountTheWordsV13_Problem1",
+      "name": "LessonCountTheWordsV13_Problem1",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "How would we add 'Doctor' to `word_dict`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonCountTheWordsV13_Problem1_Solvable",
+        "moduleName": "LessonCountTheWordsV13Problem1Solvable"
+      },
+      "options": [
+        "['Doctor'] = 'Title for a medical practitioner.'",
+        "word_dict['Doctor'] = 'Title for a medical practitioner.'",
+        "word_dict['Title for a medical practitioner.'] = 'Doctor'"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "word_dict['Doctor'] = 'Title for a medical practitioner.'"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "['Doctor'] = 'Title for a medical practitioner.'",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "word_dict['Doctor'] = 'Title for a medical practitioner.'",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "word_dict['Title for a medical practitioner.'] = 'Doctor'",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "To add an item to the dictionary using 'Doctor' as the key and 'Title for a medical practitioner.' as the value, we use the following format: \n\n`word_dict['Doctor'] = 'Title for a medical practitioner.'`\n\nSpecifically, `word_dict` tells the program which dictionary to store the item in, `['Doctor']` specifies the key, and `'Title for a medical practitioner.'` is the value."
+      ],
+      "solutionText": "To add an item to the dictionary using 'Doctor' as the key and 'Title for a medical practitioner.' as the value, we use the following format: \n\n`word_dict['Doctor'] = 'Title for a medical practitioner.'`\n\nSpecifically, `word_dict` tells the program which dictionary to store the item in, `['Doctor']` specifies the key, and `'Title for a medical practitioner.'` is the value.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "['Doctor'] = 'Title for a medical practitioner.' word_dict['Doctor'] = 'Title for a medical practitioner.' word_dict['Title for a medical practitioner.'] = 'Doctor'"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonCountTheWordsV13_Problem2",
+      "name": "LessonCountTheWordsV13_Problem2",
+      "pageNumber": 5,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What is each **value** in `frequency_dict`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonCountTheWordsV13_Problem2_Solvable",
+        "moduleName": "LessonCountTheWordsV13Problem2Solvable"
+      },
+      "options": [
+        "Words from the line of text.",
+        "The number of times a specific word appears.",
+        "The total number of words on the line."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "The number of times a specific word appears."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Words from the line of text.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "The number of times a specific word appears.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "The total number of words on the line.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Each word in the text is a **key** and the numbers of times it appears is a **value**.\n\nThis means we can use the dictionary to look up how many times each word appears."
+      ],
+      "solutionText": "Each word in the text is a **key** and the numbers of times it appears is a **value**.\n\nThis means we can use the dictionary to look up how many times each word appears.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Words from the line of text. The number of times a specific word appears. The total number of words on the line."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonCountTheWordsV13_Problem3",
+      "name": "LessonCountTheWordsV13_Problem3",
+      "pageNumber": 6,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What does the length of `frequency_dict` tell us about the line of text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonCountTheWordsV13_Problem3_Solvable",
+        "moduleName": "LessonCountTheWordsV13Problem3Solvable"
+      },
+      "options": [
+        "The total number of words in the text.",
+        "The number of unique words."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "The number of unique words."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The total number of words in the text.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "The number of unique words.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Each word only appears in the dictionary once, even if it appears in the text more than once.\n\nThat means the length of the dictionary is the number of **unique** words."
+      ],
+      "solutionText": "Each word only appears in the dictionary once, even if it appears in the text more than once.\n\nThat means the length of the dictionary is the number of **unique** words.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "The total number of words in the text. The number of unique words."
+    },
+    {
+      "source": "inline_choice",
+      "id": "count-the-words-p7-choice-3",
+      "name": "count-the-words_page7_choice3",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What do you think the program will return if you try to look up a key that isn't in the dictionary?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "No output",
+        "An error"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "No output",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "An error",
+          "isCorrect": null,
+          "feedback": "That's right. "
+        }
+      ],
+      "solutionSteps": [
+        "An error -> That's right."
+      ],
+      "solutionText": "An error -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "count-the-words-p10-choice-2",
+      "name": "count-the-words_page10_choice2",
+      "pageNumber": 10,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "## Keys are unique\n\nTo convert a string of text into a dictionary of word frequencies, we'll first have to divide the string into a list of words.\n\nWhat operator should we use to do that?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "`open()`",
+        "`split()`",
+        "`read_lines()`"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "`open()`",
+          "isCorrect": null,
+          "feedback": "We need `split()` to turn a string into a list of words."
+        },
+        {
+          "index": 1,
+          "label": "`split()`",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 2,
+          "label": "`read_lines()`",
+          "isCorrect": null,
+          "feedback": "We need `split()` to turn a string into a list of words."
+        }
+      ],
+      "solutionSteps": [
+        "`open()` -> We need `split()` to turn a string into a list of words.",
+        "`split()` -> That's right.",
+        "`read_lines()` -> We need `split()` to turn a string into a list of words."
+      ],
+      "solutionText": "`open()` -> We need `split()` to turn a string into a list of words.\n`split()` -> That's right.\n`read_lines()` -> We need `split()` to turn a string into a list of words.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "count-the-words-p12-choice-1",
+      "name": "count-the-words_page12_choice1",
+      "pageNumber": 12,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What is wrong with the result?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Some words are missing.",
+        "Some words appear as keys more than once.",
+        "The count values are incorrect for some words."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Some words are missing.",
+          "isCorrect": null,
+          "feedback": "All $$10$$ words are there, but some of the counts are wrong."
+        },
+        {
+          "index": 1,
+          "label": "Some words appear as keys more than once.",
+          "isCorrect": null,
+          "feedback": "Each word appears only once, but some of the counts are wrong."
+        },
+        {
+          "index": 2,
+          "label": "The count values are incorrect for some words.",
+          "isCorrect": null,
+          "feedback": "Right."
+        }
+      ],
+      "solutionSteps": [
+        "Some words are missing. -> All $$10$$ words are there, but some of the counts are wrong.",
+        "Some words appear as keys more than once. -> Each word appears only once, but some of the counts are wrong.",
+        "The count values are incorrect for some words. -> Right."
+      ],
+      "solutionText": "Some words are missing. -> All $$10$$ words are there, but some of the counts are wrong.\nSome words appear as keys more than once. -> Each word appears only once, but some of the counts are wrong.\nThe count values are incorrect for some words. -> Right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonCountTheWordsV13_Problem4",
+      "name": "LessonCountTheWordsV13_Problem4",
+      "pageNumber": 14,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What happens to a dictionary when the same key is added more than once?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonCountTheWordsV13_Problem4_Solvable",
+        "moduleName": "LessonCountTheWordsV13Problem4Solvable"
+      },
+      "options": [
+        "Only the first value is kept.",
+        "Only the last value is kept.",
+        "Both values are kept.",
+        "An error is returned."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "Only the last value is kept."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Only the first value is kept.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Only the last value is kept.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Both values are kept.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "An error is returned.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1]\n\nWhen this program is run, the only entry in `id_dict` is тАЬNameтАЭ: тАЬHydeтАЭ. The original entry тАЬNameтАЭ: тАЬJekyllтАЭ has been overwritten."
+      ],
+      "solutionText": "[Interactive: LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1]\n\nWhen this program is run, the only entry in `id_dict` is тАЬNameтАЭ: тАЬHydeтАЭ. The original entry тАЬNameтАЭ: тАЬJekyllтАЭ has been overwritten.",
+      "solutionInteractiveAssets": [
+        "LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "Only the first value is kept. Only the last value is kept. Both values are kept. An error is returned."
+    },
+    {
+      "source": "inline_choice",
+      "id": "count-the-words-p16-choice-2",
+      "name": "count-the-words_page16_choice2",
+      "pageNumber": 16,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "In what situation should our program change its behavior to correct the values in `frequency_dict`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "When it encounters a word for the first time.",
+        "When a word is already in the dictionary."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "When it encounters a word for the first time.",
+          "isCorrect": null,
+          "feedback": "This behavior is already correct тАФ we add the word to the dictionary with a value of $$1$$ as this is the first time we have seen it."
+        },
+        {
+          "index": 1,
+          "label": "When a word is already in the dictionary.",
+          "isCorrect": null,
+          "feedback": "Right."
+        }
+      ],
+      "solutionSteps": [
+        "When it encounters a word for the first time. -> This behavior is already correct тАФ we add the word to the dictionary with a value of $$1$$ as this is the first time we have seen it.",
+        "When a word is already in the dictionary. -> Right."
+      ],
+      "solutionText": "When it encounters a word for the first time. -> This behavior is already correct тАФ we add the word to the dictionary with a value of $$1$$ as this is the first time we have seen it.\nWhen a word is already in the dictionary. -> Right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonCountTheWordsV13_Problem5",
+      "name": "LessonCountTheWordsV13_Problem5",
+      "pageNumber": 17,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "When does the statement `word in dictionary_name` return `True`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonCountTheWordsV13_Problem5_Solvable",
+        "moduleName": "LessonCountTheWordsV13Problem5Solvable"
+      },
+      "options": [
+        "When word is a key in dictionary_name",
+        "When word is a value in dictionary_name"
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "When word is a key in dictionary_name"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "When word is a key in dictionary_name",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "When word is a value in dictionary_name",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1]\n\n`\"Name\"` is a key in `id_dict` and `\"Jekyll\"` is a value.\n\n`\"Name\" in id_dict` returns `True` while `\"Jekyll\" in id_dict` returns `False`.\n\nThis shows that the `in` operator checks for keys, not values."
+      ],
+      "solutionText": "[Interactive: LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1]\n\n`\"Name\"` is a key in `id_dict` and `\"Jekyll\"` is a value.\n\n`\"Name\" in id_dict` returns `True` while `\"Jekyll\" in id_dict` returns `False`.\n\nThis shows that the `in` operator checks for keys, not values.",
+      "solutionInteractiveAssets": [
+        "LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "When word is a key in dictionary_name When word is a value in dictionary_name"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonCountTheWordsV13_Problem6",
+      "name": "LessonCountTheWordsV13_Problem6",
+      "pageNumber": 18,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What statement should go inside the `if` block?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonCountTheWordsV13_Problem6_Solvable",
+        "moduleName": "LessonCountTheWordsV13Problem6Solvable"
+      },
+      "options": [
+        "frequency_dict[word] = 1",
+        "frequency_dict[word] = 2",
+        "frequency_dict[word] += 1"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "frequency_dict[word] += 1"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "frequency_dict[word] = 1",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "frequency_dict[word] = 2",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "frequency_dict[word] += 1",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "When the word is already in the dictionary, we should increase the value associated with that word by $$1.$$ We can do this by writing\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\n\n```"
+      ],
+      "solutionText": "When the word is already in the dictionary, we should increase the value associated with that word by $$1.$$ We can do this by writing\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\n\n```",
+      "solutionInteractiveAssets": [],
+      "widgetText": "frequency_dict[word] = 1 frequency_dict[word] = 2 frequency_dict[word] += 1"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonCountTheWordsV13_Problem7",
+      "name": "LessonCountTheWordsV13_Problem7",
+      "pageNumber": 19,
+      "difficulty": "HARD",
+      "kind": "interactive",
+      "prompt": "How many times does 'Dr.' appear in *The Strange Case of Dr Jekyll and Mr Hyde*?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonCountTheWordsV13_Problem7_Solvable",
+        "moduleName": "LessonCountTheWordsV13Problem7Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "Inside the `for` loops, the program should contain the following lines:\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\nelse:    \n    frequency_dict[word] = 1\n```\n\nIf we include this code we should see that 'Dr.' appears $$38$$ times."
+      ],
+      "solutionText": "Inside the `for` loops, the program should contain the following lines:\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\nelse:    \n    frequency_dict[word] = 1\n```\n\nIf we include this code we should see that 'Dr.' appears $$38$$ times.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 11,
+    "lessonProblems": 7,
+    "inlineChoices": 4,
+    "practiceQuestions": 0,
+    "multipleChoice": 6,
+    "wordBank": 0,
+    "interactive": 1
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/70d2bc9c-1e48-484a-a116-f8ec604099c0.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonCountTheWordsV13_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive1"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive2"
+        }
+      },
+      "LessonCountTheWordsV13_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem1Solvable"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive3"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive4"
+        }
+      },
+      "LessonCountTheWordsV13_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem2Solvable"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive5"
+        }
+      },
+      "LessonCountTheWordsV13_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem3Solvable"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive6"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive7"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive8"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive9"
+        }
+      },
+      "LessonCountTheWordsV13_Problem4_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem4Solvable"
+        }
+      },
+      "LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem4ExplanationStep1Interactive1"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive10": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive10"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive11": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive11"
+        }
+      },
+      "LessonCountTheWordsV13_Problem5_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem5Solvable"
+        }
+      },
+      "LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem5ExplanationStep1Interactive1"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive12": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive12"
+        }
+      },
+      "LessonCountTheWordsV13_Problem6_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem6Solvable"
+        }
+      },
+      "LessonCountTheWordsV13_Interactive13": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Interactive13"
+        }
+      },
+      "LessonCountTheWordsV13_Problem7_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonCountTheWordsV13Problem7Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

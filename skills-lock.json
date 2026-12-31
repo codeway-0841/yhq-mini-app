@@ -301,6 +301,13 @@
       "skillPath": "skills/review-animations/SKILL.md",
       "computedHash": "8c2befeb28bb484bf2de7b2fc228774857e266d32a65d76895e78651a536d8cf"
     },
+    "reverse-api-engineer": {
+      "source": "kalil0321/reverse-api-engineer",
+      "sourceType": "github",
+      "skillPath": "skills/reverse-api-engineer/SKILL.md",
+      "computedHash": "3db84bb70eb0b063e525d72c10c377cd78c6699e2869bcf6c7db952129143c5c",
+      "commit": "dca472c9d3ac82ec568c71670dd68b83a2abfd19"
+    },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",

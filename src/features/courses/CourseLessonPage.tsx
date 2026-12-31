@@ -33,6 +33,7 @@ import { track } from '../../shared/lib/analytics'
 import { VideoLessonPlayer } from './components/VideoLessonPlayer'
 import { CourseInlineQuiz } from './components/CourseInlineQuiz'
 import { CourseInteractiveRunner } from './components/CourseInteractiveRunner'
+import { InteractiveLessonRunner } from './components/InteractiveLessonRunner'
 import { CourseCheckoutSheet } from './components/CourseCheckoutSheet'
 
 interface FlatLessonEntry {
@@ -64,6 +65,7 @@ export default function CourseLessonPage() {
 
   const loadReqIdRef = useRef(0)
   const accessReqIdRef = useRef(0)
+  const interactiveReqIdRef = useRef(0)
 
   const [course, setCourse] = useState<CourseDetailItem | null>(null)
   const [myData, setMyData] = useState<MyCoursesResponse | null>(null)
@@ -76,6 +78,12 @@ export default function CourseLessonPage() {
 
   const [activeTab, setActiveTab] = useState<'lessons' | 'about'>('lessons')
   const [expandedModules, setExpandedModules] = useState<Record<number, boolean>>({})
+
+  const [interactiveData, setInteractiveData] = useState<{
+    lessonId: number
+    lesson: import('../../../shared/ai-courses').AiCourseLessonPublic
+    grading: import('../../../shared/ai-courses').AiCourseGrading | null
+  } | null>(null)
 
   const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [certOpen, setCertOpen] = useState(false)
@@ -240,6 +248,22 @@ export default function CourseLessonPage() {
       })
   }, [course, activeLesson, isCourseUnlocked])
 
+  // Brilliant-uslubidagi interaktiv dars payloadi (javob kalitlari serverda qoladi)
+  useEffect(() => {
+    if (!course || !activeLesson || lessonAccess?.interactiveRef !== 'brilliant-style') {
+      setInteractiveData(null)
+      return
+    }
+    const reqId = ++interactiveReqIdRef.current
+    void api.getInteractiveLesson(course.slug, activeLesson.id)
+      .then((res) => {
+        if (reqId === interactiveReqIdRef.current) setInteractiveData(res)
+      })
+      .catch(() => {
+        if (reqId === interactiveReqIdRef.current) setInteractiveData(null)
+      })
+  }, [course, activeLesson, lessonAccess?.interactiveRef])
+
   const persistProgress = useCallback(
     (lesson: CourseLessonItem, watchedSec: number, completed: boolean) => {
       const alreadyDone = Boolean(progressMap.get(lesson.id)?.completedAt)
@@ -301,6 +325,31 @@ export default function CourseLessonPage() {
   )
 
   let globalLessonNum = 0
+
+  if (interactiveData && activeLesson && course) {
+    return (
+      <InteractiveLessonRunner
+        key={activeLesson.id}
+        slug={course.slug}
+        lessonId={activeLesson.id}
+        title={ru ? activeLesson.titleRu : activeLesson.titleUz}
+        lang={lang}
+        initialLesson={interactiveData.lesson}
+        initialGrading={interactiveData.grading}
+        hasNext={Boolean(followingEntry)}
+        onClose={() => navigate(`/kurslar/${course.slug}`)}
+        onComplete={(passed) => {
+          if (passed) {
+            persistProgress(activeLesson, Math.max(60, activeLesson.durationSec || 60), true)
+            if (followingEntry) navigate(`/kurslar/${course.slug}/dars/${followingEntry.lesson.id}`)
+            else navigate(`/kurslar/${course.slug}`)
+          } else {
+            setInteractiveData(null)
+          }
+        }}
+      />
+    )
+  }
 
   return (
     <div className="min-h-dvh bg-pcanvas text-pfg">

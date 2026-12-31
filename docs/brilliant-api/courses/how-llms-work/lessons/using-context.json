@@ -1,0 +1,1591 @@
+{
+  "chapterIndex": 7,
+  "chapterSlug": "text-analysis-and-generation",
+  "chapterName": "Text Generation with Python",
+  "chapterLessonIndex": 4,
+  "lessonIndex": 31,
+  "lessonSlug": "using-context",
+  "title": "Building a Language Model",
+  "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/using-context/",
+  "description": "Improve the model by increasing context.",
+  "versionName": "v20",
+  "versionId": "124893",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "bigram-model",
+        "label": "bigram model",
+        "definition": "A **bigram model** is a way to analyze text by making a mapping from each word to a list of possible successors."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "context",
+        "label": "context",
+        "definition": "**Context** is the word or sequence of words used to choose the next word."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/ch-2-l-3-scene-setter-3pQzJD.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Building a Language Model\n\nPreviously, we built a [^bigram-model] that generated text based on just one word of [^context]. \n\nLet's see if we can improve the generated text by adding more context.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's the `successor_map` we built тАФ looking up a word in this map provides a list of words that followed it in the original text. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "By randomly choosing a word from the list associated with the previous word, it can build new phrases.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "How can the `successor_map` be changed to use two words of context?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Make the keys two words long.",
+                "response": "Right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Make the values lists of two-word sequences.",
+                "response": "To increase context, the keys should be changed, not the values."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Make both these changes.",
+                "response": "To increase context, we only need to change the keys."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To generate text, the program looks up the keys in `successor_map` to see what words could follow. To use two words of context, these keys should be two words long rather than one. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This code scans a $$2$$-word window across the text to create a `successor_map` with single-word keys.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "How many words do we need in the window if the key is two words long?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$2$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$3$$",
+                "response": "That's it. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$4$$",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We need a $$3$$-word window to see what possibilities follow each $$2$$-word key.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "What data type should we use for a $$2$$-word key?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A list",
+                "response": "Lists can't be used as dictionary keys as they are mutable. We should use a **tuple**."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A tuple",
+                "response": "Right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A string",
+                "response": "We could use a string, but a **tuple** would be more convenient."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The key should be a tuple of the first two words in the window, while the value is the third.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Edit lines $$10$$-$$12$$ to build a `successor_map` of two-word keys. Allow the window to reach 3 words long, create a tuple from the first two words in `window` to use as the key, and update the value.\n\nIf your program is correct it should print a list of three possible successors to the bigram тАЬthe strangeтАЭ.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonUsingContextV20_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Your completed program should look something like this. The window is now $$3$$ words long, of which the first two words form the key and the final word the value.\n\nRunning the code shows that the possible successors are тАЬcaseтАЭ, тАЬclausesтАЭ and тАЬ**immunities**тАЭ.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonUsingContextV20_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which of the following words follows тАЬthe strangeтАЭ in the text?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "By changing the size of the window and the length of each key, we have given `successor_map` an extra word of context for generating text.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonUsingContextV20_Interactive5"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program is currently written to generate text from a `successor_map` with single-word keys. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive6"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What should be used instead of `word` as a key to `successor_map` on line $$7?$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A two-word tuple",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A two-word list",
+                "response": "A dictionary key can't be a list."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A whole sentence",
+                "response": "For two words of context, we want a two-word tuple as the key."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The program has been updated to use a $$2$$-word key, but it is still incomplete.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive7"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "What needs to happen before the `for` loop runs for a second time?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We need to change to a $$3$$-word key.",
+                "response": "We can continue to use a two-word key, but we need to change which two words we are using."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We need to reassign `word1` and `word2`.",
+                "response": "Exactly."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Edit this program to generate text with two words of context. After each word is generated, you need to update the key for the next lookup. The word that was `word2` should become the new `word1`, and the newly generated word should become the new `word2`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "At the end of each iteration of the `for` loop, we should\n\n- change the value of `word1` to the previous value of `word2`,\n- change the value of `word2` to the newly generated word.\n\nThese steps may happen in sequence:\n\n```\nword1 = word2\nword2 = word3```\n\nor at the same time:\n\n```\nword1, word2 = word2, word3```\n\nThe latter approach is known as a **tuple assignment**.",
+                    "type": "text"
+                  }
+                ],
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "This completed program yields the correct sequence, in which the $$7$$th word is тАЬshapeтАЭ.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonUsingContextV20_Problem2_ExplanationStep2Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonUsingContextV20_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "With a random seed of `3` and starting words тАЬthe lawyerтАЭ, what is the $$7$$th word in the generated sequence?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In just a few lines of Python, we've built a model that can generate plausible sequences of words in the style of our source text.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "We're still some way from coherent paragraphs though. \n\nLet's look next at what separates this model from more advanced text generation.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "## Context and n-grams\n\nYou can change the random seed to see some different sequences of text that might follow тАЬthe lawyerтАЭ.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What is wrong with the text generated?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "There is no punctuation or capitalization.",
+                "response": "That's true, but this is easy to fix."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "After a few words the text stops making sense.",
+                "response": "That's true, and we also lack punctuation and capitalization."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Both of these.",
+                "response": "Right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program uses a successor map in which `strip()` and `lower()` have not been applied to words.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Run the code to see how the output has changed.\n\nDoes the text make more sense than before?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No.",
+                "response": "Right тАФ it doesn't seem to make sense for more than a few words."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A little, but not much.",
+                "response": "Right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It's like R.L. Stevenson wrote it himself.",
+                "response": "He might contest that."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Previously we used one word of context тАФ a bigram model. Now we're using two words, a trigram model, and the text it generates is a little better.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "How could we generate more coherent text?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Use more words of context.",
+                "response": "Yes, exactly."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Use a different programming language.",
+                "response": "This wouldn't make any difference."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The models we have built are **n-gram** models, where $$n$$ represents the number of words being considered at one time. By increasing $$n,$$ we can increase the amount of context.\n\nThere is a downside to using higher values of $$n$$ though.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive12"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Edit the program to answer the following question.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonUsingContextV20_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "No matter what the random seed is, this program causes an error.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonUsingContextV20_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What word does our model generate to follow the words тАЬCall meтАЭ?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "тАЬCallтАЭ and тАЬmeтАЭ are both common words, but the bigram тАЬCall meтАЭ doesn't appear anywhere in *The Strange Case of Dr. Jekyll and Mr. Hyde*.\n\nThere are millions of unique bigrams in English, but fewer than $$\\numcomma{20000}$$ in our text.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "As we increase the value of $$n,$$ what do you think happens to the number of possible unique n-grams?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It increases.",
+                "response": "It does."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It decreases.",
+                "response": "Actually it increases."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It stays about the same.",
+                "response": "Actually it increases."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To use more context we also need more training data to ensure the model has encountered as many different n-grams as possible.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "There is another kind of problem we can face when our training data is smaller than we would like.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonUsingContextV20_Interactive13"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What happens when the initial text is тАЬembarrassed inтАЭ?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We get another error.",
+                "response": "This shouldn't produce an error тАФ try running the program again."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We get the same next word every time.",
+                "response": "Right, we always get  тАЬdiscourse;тАЭ next."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It depends on the random seed.",
+                "response": "The initial text тАЬembarrassed inтАЭ always results in the next word being тАЬdiscourse;тАЭ."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Since тАЬembarrassed inтАЭ only appears once in the text, we always get the same word following it.\n\nThere are nearly $$\\numcomma{16000}$$ bigrams in our text that appear exactly once.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "You can experiment with this version of the n-gram text generator we've made. Entering a bigram that is not in the text will cause an error, while those present just once will always yield the same next word.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonUsingContextV20_Interactive14"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Allowing more context can result in a better model, but only if the model has access to enough training data to make the context useful.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "using-context-p4-choice-1",
+      "name": "using-context_page4_choice1",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How can the `successor_map` be changed to use two words of context?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Make the keys two words long.",
+        "Make the values lists of two-word sequences.",
+        "Make both these changes."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Make the keys two words long.",
+          "isCorrect": null,
+          "feedback": "Right."
+        },
+        {
+          "index": 1,
+          "label": "Make the values lists of two-word sequences.",
+          "isCorrect": null,
+          "feedback": "To increase context, the keys should be changed, not the values."
+        },
+        {
+          "index": 2,
+          "label": "Make both these changes.",
+          "isCorrect": null,
+          "feedback": "To increase context, we only need to change the keys."
+        }
+      ],
+      "solutionSteps": [
+        "Make the keys two words long. -> Right.",
+        "Make the values lists of two-word sequences. -> To increase context, the keys should be changed, not the values.",
+        "Make both these changes. -> To increase context, we only need to change the keys."
+      ],
+      "solutionText": "Make the keys two words long. -> Right.\nMake the values lists of two-word sequences. -> To increase context, the keys should be changed, not the values.\nMake both these changes. -> To increase context, we only need to change the keys.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p6-choice-3",
+      "name": "using-context_page6_choice3",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How many words do we need in the window if the key is two words long?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "$$2$$",
+        "$$3$$",
+        "$$4$$"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "$$2$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "$$3$$",
+          "isCorrect": null,
+          "feedback": "That's it. "
+        },
+        {
+          "index": 2,
+          "label": "$$4$$",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "$$3$$ -> That's it."
+      ],
+      "solutionText": "$$3$$ -> That's it.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p8-choice-1",
+      "name": "using-context_page8_choice1",
+      "pageNumber": 8,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What data type should we use for a $$2$$-word key?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "A list",
+        "A tuple",
+        "A string"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "A list",
+          "isCorrect": null,
+          "feedback": "Lists can't be used as dictionary keys as they are mutable. We should use a **tuple**."
+        },
+        {
+          "index": 1,
+          "label": "A tuple",
+          "isCorrect": null,
+          "feedback": "Right."
+        },
+        {
+          "index": 2,
+          "label": "A string",
+          "isCorrect": null,
+          "feedback": "We could use a string, but a **tuple** would be more convenient."
+        }
+      ],
+      "solutionSteps": [
+        "A list -> Lists can't be used as dictionary keys as they are mutable. We should use a **tuple**.",
+        "A tuple -> Right.",
+        "A string -> We could use a string, but a **tuple** would be more convenient."
+      ],
+      "solutionText": "A list -> Lists can't be used as dictionary keys as they are mutable. We should use a **tuple**.\nA tuple -> Right.\nA string -> We could use a string, but a **tuple** would be more convenient.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonUsingContextV20_Problem1",
+      "name": "LessonUsingContextV20_Problem1",
+      "pageNumber": 10,
+      "difficulty": "HARD",
+      "kind": "multiple_choice",
+      "prompt": "Which of the following words follows тАЬthe strangeтАЭ in the text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonUsingContextV20_Problem1_Solvable",
+        "moduleName": "LessonUsingContextV20Problem1Solvable"
+      },
+      "options": [
+        "extremities",
+        "immunities",
+        "kinsman"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "immunities"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "extremities",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "immunities",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "kinsman",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonUsingContextV20_Problem1_ExplanationStep1Interactive1]\n\nYour completed program should look something like this. The window is now $$3$$ words long, of which the first two words form the key and the final word the value.\n\nRunning the code shows that the possible successors are тАЬcaseтАЭ, тАЬclausesтАЭ and тАЬ**immunities**тАЭ."
+      ],
+      "solutionText": "[Interactive: LessonUsingContextV20_Problem1_ExplanationStep1Interactive1]\n\nYour completed program should look something like this. The window is now $$3$$ words long, of which the first two words form the key and the final word the value.\n\nRunning the code shows that the possible successors are тАЬcaseтАЭ, тАЬclausesтАЭ and тАЬ**immunities**тАЭ.",
+      "solutionInteractiveAssets": [
+        "LessonUsingContextV20_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "extremities immunities kinsman"
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p12-choice-3",
+      "name": "using-context_page12_choice3",
+      "pageNumber": 12,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What should be used instead of `word` as a key to `successor_map` on line $$7?$$",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "A two-word tuple",
+        "A two-word list",
+        "A whole sentence"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "A two-word tuple",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "A two-word list",
+          "isCorrect": null,
+          "feedback": "A dictionary key can't be a list."
+        },
+        {
+          "index": 2,
+          "label": "A whole sentence",
+          "isCorrect": null,
+          "feedback": "For two words of context, we want a two-word tuple as the key."
+        }
+      ],
+      "solutionSteps": [
+        "A two-word tuple -> That's right.",
+        "A two-word list -> A dictionary key can't be a list.",
+        "A whole sentence -> For two words of context, we want a two-word tuple as the key."
+      ],
+      "solutionText": "A two-word tuple -> That's right.\nA two-word list -> A dictionary key can't be a list.\nA whole sentence -> For two words of context, we want a two-word tuple as the key.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p14-choice-1",
+      "name": "using-context_page14_choice1",
+      "pageNumber": 14,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What needs to happen before the `for` loop runs for a second time?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "We need to change to a $$3$$-word key.",
+        "We need to reassign `word1` and `word2`."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "We need to change to a $$3$$-word key.",
+          "isCorrect": null,
+          "feedback": "We can continue to use a two-word key, but we need to change which two words we are using."
+        },
+        {
+          "index": 1,
+          "label": "We need to reassign `word1` and `word2`.",
+          "isCorrect": null,
+          "feedback": "Exactly."
+        }
+      ],
+      "solutionSteps": [
+        "We need to change to a $$3$$-word key. -> We can continue to use a two-word key, but we need to change which two words we are using.",
+        "We need to reassign `word1` and `word2`. -> Exactly."
+      ],
+      "solutionText": "We need to change to a $$3$$-word key. -> We can continue to use a two-word key, but we need to change which two words we are using.\nWe need to reassign `word1` and `word2`. -> Exactly.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonUsingContextV20_Problem2",
+      "name": "LessonUsingContextV20_Problem2",
+      "pageNumber": 15,
+      "difficulty": "HARD",
+      "kind": "multiple_choice",
+      "prompt": "With a random seed of `3` and starting words тАЬthe lawyerтАЭ, what is the $$7$$th word in the generated sequence?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonUsingContextV20_Problem2_Solvable",
+        "moduleName": "LessonUsingContextV20Problem2Solvable"
+      },
+      "options": [
+        "\"shape\"",
+        "\"envy\"",
+        "\"undemonstrative\""
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "\"shape\""
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "\"shape\"",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "\"envy\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "\"undemonstrative\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "At the end of each iteration of the `for` loop, we should\n\n- change the value of `word1` to the previous value of `word2`,\n- change the value of `word2` to the newly generated word.\n\nThese steps may happen in sequence:\n\n```\nword1 = word2\nword2 = word3```\n\nor at the same time:\n\n```\nword1, word2 = word2, word3```\n\nThe latter approach is known as a **tuple assignment**.",
+        "This completed program yields the correct sequence, in which the $$7$$th word is тАЬshapeтАЭ.\n\n[Interactive: LessonUsingContextV20_Problem2_ExplanationStep2Interactive1]"
+      ],
+      "solutionText": "At the end of each iteration of the `for` loop, we should\n\n- change the value of `word1` to the previous value of `word2`,\n- change the value of `word2` to the newly generated word.\n\nThese steps may happen in sequence:\n\n```\nword1 = word2\nword2 = word3```\n\nor at the same time:\n\n```\nword1, word2 = word2, word3```\n\nThe latter approach is known as a **tuple assignment**.\n\nThis completed program yields the correct sequence, in which the $$7$$th word is тАЬshapeтАЭ.\n\n[Interactive: LessonUsingContextV20_Problem2_ExplanationStep2Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonUsingContextV20_Problem2_ExplanationStep2Interactive1"
+      ],
+      "widgetText": "\"shape\" \"envy\" \"undemonstrative\""
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p17-choice-3",
+      "name": "using-context_page17_choice3",
+      "pageNumber": 17,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What is wrong with the text generated?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "There is no punctuation or capitalization.",
+        "After a few words the text stops making sense.",
+        "Both of these."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "There is no punctuation or capitalization.",
+          "isCorrect": null,
+          "feedback": "That's true, but this is easy to fix."
+        },
+        {
+          "index": 1,
+          "label": "After a few words the text stops making sense.",
+          "isCorrect": null,
+          "feedback": "That's true, and we also lack punctuation and capitalization."
+        },
+        {
+          "index": 2,
+          "label": "Both of these.",
+          "isCorrect": null,
+          "feedback": "Right."
+        }
+      ],
+      "solutionSteps": [
+        "There is no punctuation or capitalization. -> That's true, but this is easy to fix.",
+        "After a few words the text stops making sense. -> That's true, and we also lack punctuation and capitalization.",
+        "Both of these. -> Right."
+      ],
+      "solutionText": "There is no punctuation or capitalization. -> That's true, but this is easy to fix.\nAfter a few words the text stops making sense. -> That's true, and we also lack punctuation and capitalization.\nBoth of these. -> Right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p18-choice-3",
+      "name": "using-context_page18_choice3",
+      "pageNumber": 18,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Run the code to see how the output has changed.\n\nDoes the text make more sense than before?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "No.",
+        "A little, but not much.",
+        "It's like R.L. Stevenson wrote it himself."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "No.",
+          "isCorrect": null,
+          "feedback": "Right тАФ it doesn't seem to make sense for more than a few words."
+        },
+        {
+          "index": 1,
+          "label": "A little, but not much.",
+          "isCorrect": null,
+          "feedback": "Right."
+        },
+        {
+          "index": 2,
+          "label": "It's like R.L. Stevenson wrote it himself.",
+          "isCorrect": null,
+          "feedback": "He might contest that."
+        }
+      ],
+      "solutionSteps": [
+        "No. -> Right тАФ it doesn't seem to make sense for more than a few words.",
+        "A little, but not much. -> Right.",
+        "It's like R.L. Stevenson wrote it himself. -> He might contest that."
+      ],
+      "solutionText": "No. -> Right тАФ it doesn't seem to make sense for more than a few words.\nA little, but not much. -> Right.\nIt's like R.L. Stevenson wrote it himself. -> He might contest that.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p20-choice-1",
+      "name": "using-context_page20_choice1",
+      "pageNumber": 20,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How could we generate more coherent text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Use more words of context.",
+        "Use a different programming language."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Use more words of context.",
+          "isCorrect": null,
+          "feedback": "Yes, exactly."
+        },
+        {
+          "index": 1,
+          "label": "Use a different programming language.",
+          "isCorrect": null,
+          "feedback": "This wouldn't make any difference."
+        }
+      ],
+      "solutionSteps": [
+        "Use more words of context. -> Yes, exactly.",
+        "Use a different programming language. -> This wouldn't make any difference."
+      ],
+      "solutionText": "Use more words of context. -> Yes, exactly.\nUse a different programming language. -> This wouldn't make any difference.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonUsingContextV20_Problem3",
+      "name": "LessonUsingContextV20_Problem3",
+      "pageNumber": 22,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What word does our model generate to follow the words тАЬCall meтАЭ?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonUsingContextV20_Problem3_Solvable",
+        "moduleName": "LessonUsingContextV20Problem3Solvable"
+      },
+      "options": [
+        "\"Ishmael\"",
+        "\"maybe\"",
+        "It depends on the random seed.",
+        "This causes an error."
+      ],
+      "correctOptionIndices": [
+        3
+      ],
+      "correctAnswers": [
+        "This causes an error."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "\"Ishmael\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "\"maybe\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "It depends on the random seed.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "This causes an error.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonUsingContextV20_Problem3_ExplanationStep1Interactive1]\n\nNo matter what the random seed is, this program causes an error."
+      ],
+      "solutionText": "[Interactive: LessonUsingContextV20_Problem3_ExplanationStep1Interactive1]\n\nNo matter what the random seed is, this program causes an error.",
+      "solutionInteractiveAssets": [
+        "LessonUsingContextV20_Problem3_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "\"Ishmael\" \"maybe\" It depends on the random seed. This causes an error."
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p24-choice-1",
+      "name": "using-context_page24_choice1",
+      "pageNumber": 24,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "As we increase the value of $$n,$$ what do you think happens to the number of possible unique n-grams?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "It increases.",
+        "It decreases.",
+        "It stays about the same."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It increases.",
+          "isCorrect": null,
+          "feedback": "It does."
+        },
+        {
+          "index": 1,
+          "label": "It decreases.",
+          "isCorrect": null,
+          "feedback": "Actually it increases."
+        },
+        {
+          "index": 2,
+          "label": "It stays about the same.",
+          "isCorrect": null,
+          "feedback": "Actually it increases."
+        }
+      ],
+      "solutionSteps": [
+        "It increases. -> It does.",
+        "It decreases. -> Actually it increases.",
+        "It stays about the same. -> Actually it increases."
+      ],
+      "solutionText": "It increases. -> It does.\nIt decreases. -> Actually it increases.\nIt stays about the same. -> Actually it increases.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "using-context-p26-choice-3",
+      "name": "using-context_page26_choice3",
+      "pageNumber": 26,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What happens when the initial text is тАЬembarrassed inтАЭ?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "We get another error.",
+        "We get the same next word every time.",
+        "It depends on the random seed."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "We get another error.",
+          "isCorrect": null,
+          "feedback": "This shouldn't produce an error тАФ try running the program again."
+        },
+        {
+          "index": 1,
+          "label": "We get the same next word every time.",
+          "isCorrect": null,
+          "feedback": "Right, we always get  тАЬdiscourse;тАЭ next."
+        },
+        {
+          "index": 2,
+          "label": "It depends on the random seed.",
+          "isCorrect": null,
+          "feedback": "The initial text тАЬembarrassed inтАЭ always results in the next word being тАЬdiscourse;тАЭ."
+        }
+      ],
+      "solutionSteps": [
+        "We get another error. -> This shouldn't produce an error тАФ try running the program again.",
+        "We get the same next word every time. -> Right, we always get  тАЬdiscourse;тАЭ next.",
+        "It depends on the random seed. -> The initial text тАЬembarrassed inтАЭ always results in the next word being тАЬdiscourse;тАЭ."
+      ],
+      "solutionText": "We get another error. -> This shouldn't produce an error тАФ try running the program again.\nWe get the same next word every time. -> Right, we always get  тАЬdiscourse;тАЭ next.\nIt depends on the random seed. -> The initial text тАЬembarrassed inтАЭ always results in the next word being тАЬdiscourse;тАЭ.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 13,
+    "lessonProblems": 3,
+    "inlineChoices": 10,
+    "practiceQuestions": 0,
+    "multipleChoice": 3,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/4820250e-3ef3-47aa-b47b-180427e73624.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonUsingContextV20_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive1"
+        }
+      },
+      "LessonUsingContextV20_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive2"
+        }
+      },
+      "LessonUsingContextV20_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive3"
+        }
+      },
+      "LessonUsingContextV20_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive4"
+        }
+      },
+      "LessonUsingContextV20_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Problem1Solvable"
+        }
+      },
+      "LessonUsingContextV20_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonUsingContextV20_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive5"
+        }
+      },
+      "LessonUsingContextV20_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive6"
+        }
+      },
+      "LessonUsingContextV20_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive7"
+        }
+      },
+      "LessonUsingContextV20_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive8"
+        }
+      },
+      "LessonUsingContextV20_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Problem2Solvable"
+        }
+      },
+      "LessonUsingContextV20_Problem2_ExplanationStep2Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Problem2ExplanationStep2Interactive1"
+        }
+      },
+      "LessonUsingContextV20_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive9"
+        }
+      },
+      "LessonUsingContextV20_Interactive10": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive10"
+        }
+      },
+      "LessonUsingContextV20_Interactive11": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive11"
+        }
+      },
+      "LessonUsingContextV20_Interactive12": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive12"
+        }
+      },
+      "LessonUsingContextV20_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Problem3Solvable"
+        }
+      },
+      "LessonUsingContextV20_Problem3_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Problem3ExplanationStep1Interactive1"
+        }
+      },
+      "LessonUsingContextV20_Interactive13": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive13"
+        }
+      },
+      "LessonUsingContextV20_Interactive14": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonUsingContextV20Interactive14"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

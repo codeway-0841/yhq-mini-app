@@ -1,0 +1,33 @@
+{
+  "courseSlug": "how-llms-work",
+  "chapterIndex": 4,
+  "slug": "neural-networks-1",
+  "name": "Neurons and Layers",
+  "descriptionBullets": [
+    "Visualize the actions of layers in a deep neural network",
+    "Train a multi-layer network to perform a simple classification task"
+  ],
+  "lessons": [
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "expressivity-2",
+      "slug": "expressivity-2",
+      "title": "Neural Networks",
+      "contentUrl": "/courses/how-llms-work/neural-networks-1/expressivity-2/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "expressivity-3",
+      "slug": "expressivity-3",
+      "title": "Folding Data",
+      "contentUrl": "/courses/how-llms-work/neural-networks-1/expressivity-3/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "expressivity-4",
+      "slug": "expressivity-4",
+      "title": "Multiple Layers",
+      "contentUrl": "/courses/how-llms-work/neural-networks-1/expressivity-4/"
+    }
+  ]
+}

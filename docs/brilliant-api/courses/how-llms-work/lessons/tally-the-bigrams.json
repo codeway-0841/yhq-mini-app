@@ -1,0 +1,1355 @@
+{
+  "chapterIndex": 7,
+  "chapterSlug": "text-analysis-and-generation",
+  "chapterName": "Text Generation with Python",
+  "chapterLessonIndex": 1,
+  "lessonIndex": 28,
+  "lessonSlug": "tally-the-bigrams",
+  "title": "Bigrams and Mutability",
+  "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/tally-the-bigrams/",
+  "description": "Find pairs of words in a text.",
+  "versionName": "v10",
+  "versionId": "109830",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/ch-2-l-1-scene-setter-vsGG2p.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Bigrams and Tuples\n\nPreviously, we used a dictionary and a `Counter` to compute the frequency of each word in a text. \n\nIf we picked a word at random from the whole of *The Strange Case Of Dr. Jekyll and Mr Hyde*, which word do you think we'd be most likely to find?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'the'",
+                "response": "That's right. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'and'",
+                "response": "Close тАФ 'and' is the second most likely."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'of'",
+                "response": "Close тАФ 'of' is the third most likely."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'door'",
+                "response": "'door' is much less likely than the other three options."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's imagine we chose a word at random and found 'the'.\n\nOf these options, which word do you think is most likely to come next?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'the'",
+                "response": "The sequence 'the the' appears $$0$$ times in the book."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'and'",
+                "response": "The sequence 'the and' appears $$0$$ times in the book."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'of'",
+                "response": "The sequence 'the of' appears $$0$$ times in the book."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "'door'",
+                "response": "That's right!"
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Although 'door' is much less common than 'the', 'and' or 'of', it is *more* likely than the others if the previous word was 'the'. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To predict the next word, we need to consider **bigrams** тАФ two-word sequences.\n\nConsider this sentence from the story:\n\nтАЬWhere Utterson was liked, he was liked well.тАЭ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "In the sentence:\n\nтАЬWhere Utterson **was liked**, he **was liked** well.тАЭ\n\nthe bigram **was liked** appears twice.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTallyTheBigramsV10_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which bigram appears **twice** in the sentence?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "You may have answered this by considering each bigram in the sentence in turn. A program can do the same thing using a list, which can be thought of as a two-word wide тАЬwindowтАЭ that slides across the text.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The program should start with an empty `window` list and a sentence, in the form of another list, to collect bigrams from. Words can be added in turn to `window` with the list method `append()`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "To prevent the `window` list from getting too long, we need to be taking words out of the window as well as putting them in.\n\nWhich word should be removed from `window` each time?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The last word.",
+                "response": "`append()` adds to the end of a list, so this would mean removing the word added most recently. We want to remove the first word."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The first word.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A random word.",
+                "response": "We want to remove the word that was added first, which is the first word in `window`."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can remove words from the window using the list method `pop()` and the index $$0$$ to indicate the first word in the list.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Now `window` is too short тАФ it holds only one word at a time. How can we fix it?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Only apply `pop(0)` when the list is at least $$2$$ words long.",
+                "response": "That's it."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Only apply `append(word)` when the list is $$1$$ word long.",
+                "response": "That wouldn't help."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We need to remove a word from `window` to make space for the next word, but only if `window` contains two words already.\n\nModify this program so that it prints each bigram in the sentence.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive5"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Your completed program might not look exactly like this, but the output should be the same.    ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To build an n-gram model, the bigrams need to be stored in a data structure. Let's see what happens when a bigram is added as a key in a `Counter`.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What happens when this code is run?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It adds the bigram to `bigram_counter`.",
+                "response": "That's what we were hoping for, but it's an error."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "That's an error.",
+                "response": "Yup, it's an error."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The problem is that dictionaries and `Counter` objects have a restriction on what can be used as a key so that they can be checked efficiently. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "Dictionary and `Counter` keys must be **immutable**. ",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Next, we will see what that means, and how we can get around it.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "## Mutability\n\nWe've used the `lower()` method before for converting a string to lowercase.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What do you think this program will print?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "DR. JEKYLL WAS QUITE AT EASE",
+                "response": "You're right тАФ you can run the program to prove it."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "dr. jekyll was quite at ease",
+                "response": "Let's try it and see."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Something else",
+                "response": "Let's try it and see."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I don't know",
+                "response": "Let's try it and see."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "`lower()` doesn't seem to have changed `my_string` at all, even though we've used `lower()` successfully in the past.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Running this program should show what is happening.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The results of this program show that `my_string` has not changed тАФ it is still uppercase.\n\n`my_new_string` was created with the result of `my_string.lower()`, and prints as lower case.\n\nThis shows that `lower()` does not change the original string, but does return a new string of lower case letters.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTallyTheBigramsV10_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What happens when we use the method `lower()` on `my_string`?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "`my_string` can't change, because strings are an **immutable** data type, which just means unchanging. To keep the result of `lower()` we need to assign it to a new variable.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program applies a method to a list rather than a string.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "When `my_list` is printed, it contains the new element `WAS`. This shows that `my_list` has been changed by the method `append()`.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTallyTheBigramsV10_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What happens when we apply `append()` to `my_list`?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Unlike strings, lists are **mutable** тАФ they can change тАФ and that's why we can't use them as keys in a dictionary.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This program shows an attempt to edit a dictionary with the `pop()` method.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive12"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "When we apply `pop(\"Surname\")` to `my_dict`, and then print `my_dict`, the тАЬSurnameтАЭ item has been removed.\n\nThis shows that dictionaries must be mutable objects, like lists.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTallyTheBigramsV10_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What kind of data type is a dictionary?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Dictionaries and counters are mutable, but their keys can't be. \n\nHow can we create a counter or dictionary with bigrams as keys if lists can't be used?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "We can't тАФ it's impossible.",
+                "response": "It's not impossible! We just need to use a different data type for the keys."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Put the bigrams in a different data type.",
+                "response": "Exactly."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Luckily, Python has an immutable data type very similar to a list тАФ it's called a **tuple**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTallyTheBigramsV10_Interactive13"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "We'll soon be using bigram tuples to start generating predictive text.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "tally-the-bigrams-p1-choice-2",
+      "name": "tally-the-bigrams_page1_choice2",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Bigrams and Tuples\n\nPreviously, we used a dictionary and a `Counter` to compute the frequency of each word in a text. \n\nIf we picked a word at random from the whole of *The Strange Case Of Dr. Jekyll and Mr Hyde*, which word do you think we'd be most likely to find?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "'the'",
+        "'and'",
+        "'of'",
+        "'door'"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "'the'",
+          "isCorrect": null,
+          "feedback": "That's right. "
+        },
+        {
+          "index": 1,
+          "label": "'and'",
+          "isCorrect": null,
+          "feedback": "Close тАФ 'and' is the second most likely."
+        },
+        {
+          "index": 2,
+          "label": "'of'",
+          "isCorrect": null,
+          "feedback": "Close тАФ 'of' is the third most likely."
+        },
+        {
+          "index": 3,
+          "label": "'door'",
+          "isCorrect": null,
+          "feedback": "'door' is much less likely than the other three options."
+        }
+      ],
+      "solutionSteps": [
+        "'the' -> That's right.",
+        "'and' -> Close тАФ 'and' is the second most likely.",
+        "'of' -> Close тАФ 'of' is the third most likely.",
+        "'door' -> 'door' is much less likely than the other three options."
+      ],
+      "solutionText": "'the' -> That's right.\n'and' -> Close тАФ 'and' is the second most likely.\n'of' -> Close тАФ 'of' is the third most likely.\n'door' -> 'door' is much less likely than the other three options.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tally-the-bigrams-p2-choice-1",
+      "name": "tally-the-bigrams_page2_choice1",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Let's imagine we chose a word at random and found 'the'.\n\nOf these options, which word do you think is most likely to come next?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "'the'",
+        "'and'",
+        "'of'",
+        "'door'"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "'the'",
+          "isCorrect": null,
+          "feedback": "The sequence 'the the' appears $$0$$ times in the book."
+        },
+        {
+          "index": 1,
+          "label": "'and'",
+          "isCorrect": null,
+          "feedback": "The sequence 'the and' appears $$0$$ times in the book."
+        },
+        {
+          "index": 2,
+          "label": "'of'",
+          "isCorrect": null,
+          "feedback": "The sequence 'the of' appears $$0$$ times in the book."
+        },
+        {
+          "index": 3,
+          "label": "'door'",
+          "isCorrect": null,
+          "feedback": "That's right!"
+        }
+      ],
+      "solutionSteps": [
+        "'the' -> The sequence 'the the' appears $$0$$ times in the book.",
+        "'and' -> The sequence 'the and' appears $$0$$ times in the book.",
+        "'of' -> The sequence 'the of' appears $$0$$ times in the book.",
+        "'door' -> That's right!"
+      ],
+      "solutionText": "'the' -> The sequence 'the the' appears $$0$$ times in the book.\n'and' -> The sequence 'the and' appears $$0$$ times in the book.\n'of' -> The sequence 'the of' appears $$0$$ times in the book.\n'door' -> That's right!",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTallyTheBigramsV10_Problem1",
+      "name": "LessonTallyTheBigramsV10_Problem1",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which bigram appears **twice** in the sentence?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTallyTheBigramsV10_Problem1_Solvable",
+        "moduleName": "LessonTallyTheBigramsV10Problem1Solvable"
+      },
+      "options": [
+        "'Where Utterson'",
+        "'Utterson was'",
+        "'was liked'",
+        "'he was'"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "'was liked'"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "'Where Utterson'",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "'Utterson was'",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "'was liked'",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "'he was'",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "In the sentence:\n\nтАЬWhere Utterson **was liked**, he **was liked** well.тАЭ\n\nthe bigram **was liked** appears twice."
+      ],
+      "solutionText": "In the sentence:\n\nтАЬWhere Utterson **was liked**, he **was liked** well.тАЭ\n\nthe bigram **was liked** appears twice.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "'Where Utterson' 'Utterson was' 'was liked' 'he was'"
+    },
+    {
+      "source": "inline_choice",
+      "id": "tally-the-bigrams-p7-choice-2",
+      "name": "tally-the-bigrams_page7_choice2",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "To prevent the `window` list from getting too long, we need to be taking words out of the window as well as putting them in.\n\nWhich word should be removed from `window` each time?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "The last word.",
+        "The first word.",
+        "A random word."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The last word.",
+          "isCorrect": null,
+          "feedback": "`append()` adds to the end of a list, so this would mean removing the word added most recently. We want to remove the first word."
+        },
+        {
+          "index": 1,
+          "label": "The first word.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 2,
+          "label": "A random word.",
+          "isCorrect": null,
+          "feedback": "We want to remove the word that was added first, which is the first word in `window`."
+        }
+      ],
+      "solutionSteps": [
+        "The last word. -> `append()` adds to the end of a list, so this would mean removing the word added most recently. We want to remove the first word.",
+        "The first word. -> That's right.",
+        "A random word. -> We want to remove the word that was added first, which is the first word in `window`."
+      ],
+      "solutionText": "The last word. -> `append()` adds to the end of a list, so this would mean removing the word added most recently. We want to remove the first word.\nThe first word. -> That's right.\nA random word. -> We want to remove the word that was added first, which is the first word in `window`.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tally-the-bigrams-p8-choice-3",
+      "name": "tally-the-bigrams_page8_choice3",
+      "pageNumber": 8,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Now `window` is too short тАФ it holds only one word at a time. How can we fix it?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Only apply `pop(0)` when the list is at least $$2$$ words long.",
+        "Only apply `append(word)` when the list is $$1$$ word long."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Only apply `pop(0)` when the list is at least $$2$$ words long.",
+          "isCorrect": null,
+          "feedback": "That's it."
+        },
+        {
+          "index": 1,
+          "label": "Only apply `append(word)` when the list is $$1$$ word long.",
+          "isCorrect": null,
+          "feedback": "That wouldn't help."
+        }
+      ],
+      "solutionSteps": [
+        "Only apply `pop(0)` when the list is at least $$2$$ words long. -> That's it.",
+        "Only apply `append(word)` when the list is $$1$$ word long. -> That wouldn't help."
+      ],
+      "solutionText": "Only apply `pop(0)` when the list is at least $$2$$ words long. -> That's it.\nOnly apply `append(word)` when the list is $$1$$ word long. -> That wouldn't help.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tally-the-bigrams-p11-choice-3",
+      "name": "tally-the-bigrams_page11_choice3",
+      "pageNumber": 11,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What happens when this code is run?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "It adds the bigram to `bigram_counter`.",
+        "That's an error."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It adds the bigram to `bigram_counter`.",
+          "isCorrect": null,
+          "feedback": "That's what we were hoping for, but it's an error."
+        },
+        {
+          "index": 1,
+          "label": "That's an error.",
+          "isCorrect": null,
+          "feedback": "Yup, it's an error."
+        }
+      ],
+      "solutionSteps": [
+        "It adds the bigram to `bigram_counter`. -> That's what we were hoping for, but it's an error.",
+        "That's an error. -> Yup, it's an error."
+      ],
+      "solutionText": "It adds the bigram to `bigram_counter`. -> That's what we were hoping for, but it's an error.\nThat's an error. -> Yup, it's an error.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "tally-the-bigrams-p13-choice-3",
+      "name": "tally-the-bigrams_page13_choice3",
+      "pageNumber": 13,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What do you think this program will print?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "DR. JEKYLL WAS QUITE AT EASE",
+        "dr. jekyll was quite at ease",
+        "Something else",
+        "I don't know"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "DR. JEKYLL WAS QUITE AT EASE",
+          "isCorrect": null,
+          "feedback": "You're right тАФ you can run the program to prove it."
+        },
+        {
+          "index": 1,
+          "label": "dr. jekyll was quite at ease",
+          "isCorrect": null,
+          "feedback": "Let's try it and see."
+        },
+        {
+          "index": 2,
+          "label": "Something else",
+          "isCorrect": null,
+          "feedback": "Let's try it and see."
+        },
+        {
+          "index": 3,
+          "label": "I don't know",
+          "isCorrect": null,
+          "feedback": "Let's try it and see."
+        }
+      ],
+      "solutionSteps": [
+        "DR. JEKYLL WAS QUITE AT EASE -> You're right тАФ you can run the program to prove it.",
+        "dr. jekyll was quite at ease -> Let's try it and see.",
+        "Something else -> Let's try it and see.",
+        "I don't know -> Let's try it and see."
+      ],
+      "solutionText": "DR. JEKYLL WAS QUITE AT EASE -> You're right тАФ you can run the program to prove it.\ndr. jekyll was quite at ease -> Let's try it and see.\nSomething else -> Let's try it and see.\nI don't know -> Let's try it and see.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTallyTheBigramsV10_Problem2",
+      "name": "LessonTallyTheBigramsV10_Problem2",
+      "pageNumber": 15,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What happens when we use the method `lower()` on `my_string`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTallyTheBigramsV10_Problem2_Solvable",
+        "moduleName": "LessonTallyTheBigramsV10Problem2Solvable"
+      },
+      "options": [
+        "my_string is changed to lower case.",
+        "The method returns a lower case string, without changing my_string."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "The method returns a lower case string, without changing my_string."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "my_string is changed to lower case.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "The method returns a lower case string, without changing my_string.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1]\n\nThe results of this program show that `my_string` has not changed тАФ it is still uppercase.\n\n`my_new_string` was created with the result of `my_string.lower()`, and prints as lower case.\n\nThis shows that `lower()` does not change the original string, but does return a new string of lower case letters."
+      ],
+      "solutionText": "[Interactive: LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1]\n\nThe results of this program show that `my_string` has not changed тАФ it is still uppercase.\n\n`my_new_string` was created with the result of `my_string.lower()`, and prints as lower case.\n\nThis shows that `lower()` does not change the original string, but does return a new string of lower case letters.",
+      "solutionInteractiveAssets": [
+        "LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "my_string is changed to lower case. The method returns a lower case string, without changing my_string."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTallyTheBigramsV10_Problem3",
+      "name": "LessonTallyTheBigramsV10_Problem3",
+      "pageNumber": 17,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What happens when we apply `append()` to `my_list`?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTallyTheBigramsV10_Problem3_Solvable",
+        "moduleName": "LessonTallyTheBigramsV10Problem3Solvable"
+      },
+      "options": [
+        "my_list gains a new item.",
+        "my_list is unchanged."
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "my_list gains a new item."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "my_list gains a new item.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "my_list is unchanged.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1]\n\nWhen `my_list` is printed, it contains the new element `WAS`. This shows that `my_list` has been changed by the method `append()`."
+      ],
+      "solutionText": "[Interactive: LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1]\n\nWhen `my_list` is printed, it contains the new element `WAS`. This shows that `my_list` has been changed by the method `append()`.",
+      "solutionInteractiveAssets": [
+        "LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "my_list gains a new item. my_list is unchanged."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTallyTheBigramsV10_Problem4",
+      "name": "LessonTallyTheBigramsV10_Problem4",
+      "pageNumber": 19,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What kind of data type is a dictionary?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTallyTheBigramsV10_Problem4_Solvable",
+        "moduleName": "LessonTallyTheBigramsV10Problem4Solvable"
+      },
+      "options": [
+        "Mutable (changing)",
+        "Immutable (unchanging)"
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "Mutable (changing)"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Mutable (changing)",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "Immutable (unchanging)",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "When we apply `pop(\"Surname\")` to `my_dict`, and then print `my_dict`, the тАЬSurnameтАЭ item has been removed.\n\nThis shows that dictionaries must be mutable objects, like lists."
+      ],
+      "solutionText": "When we apply `pop(\"Surname\")` to `my_dict`, and then print `my_dict`, the тАЬSurnameтАЭ item has been removed.\n\nThis shows that dictionaries must be mutable objects, like lists.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Mutable (changing) Immutable (unchanging)"
+    },
+    {
+      "source": "inline_choice",
+      "id": "tally-the-bigrams-p20-choice-1",
+      "name": "tally-the-bigrams_page20_choice1",
+      "pageNumber": 20,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Dictionaries and counters are mutable, but their keys can't be. \n\nHow can we create a counter or dictionary with bigrams as keys if lists can't be used?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "We can't тАФ it's impossible.",
+        "Put the bigrams in a different data type."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "We can't тАФ it's impossible.",
+          "isCorrect": null,
+          "feedback": "It's not impossible! We just need to use a different data type for the keys."
+        },
+        {
+          "index": 1,
+          "label": "Put the bigrams in a different data type.",
+          "isCorrect": null,
+          "feedback": "Exactly."
+        }
+      ],
+      "solutionSteps": [
+        "We can't тАФ it's impossible. -> It's not impossible! We just need to use a different data type for the keys.",
+        "Put the bigrams in a different data type. -> Exactly."
+      ],
+      "solutionText": "We can't тАФ it's impossible. -> It's not impossible! We just need to use a different data type for the keys.\nPut the bigrams in a different data type. -> Exactly.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 11,
+    "lessonProblems": 4,
+    "inlineChoices": 7,
+    "practiceQuestions": 0,
+    "multipleChoice": 4,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/239de8e4-9b60-4da0-ade6-bb84da107049.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonTallyTheBigramsV10_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Problem1Solvable"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive1"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive2"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive3"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive4"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive5"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive6"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive7"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive8"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive9"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive10": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive10"
+        }
+      },
+      "LessonTallyTheBigramsV10_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Problem2Solvable"
+        }
+      },
+      "LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Problem2ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive11": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive11"
+        }
+      },
+      "LessonTallyTheBigramsV10_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Problem3Solvable"
+        }
+      },
+      "LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Problem3ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive12": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive12"
+        }
+      },
+      "LessonTallyTheBigramsV10_Problem4_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Problem4Solvable"
+        }
+      },
+      "LessonTallyTheBigramsV10_Interactive13": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTallyTheBigramsV10Interactive13"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

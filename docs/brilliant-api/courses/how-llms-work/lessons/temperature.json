@@ -1,0 +1,1049 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 1,
+  "lessonIndex": 5,
+  "lessonSlug": "temperature",
+  "title": "Temperature",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/temperature/",
+  "description": "Control the creativity of a language model's output.",
+  "versionName": "v9",
+  "versionId": "124878",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "pythia-12b-model",
+        "label": "Pythia 12B model",
+        "definition": "Pythia 12B is a large language model from EleutherAI."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "maximum",
+        "label": "maximum",
+        "definition": "We're using $$2$$ as the maximum temperature setting for our LLM. Technically, temperature can be turned as high as $$5,$$ but most LLMs use $$2$$ as the highest temperature setting. "
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l13-temp-scene-setting-ykQgrl.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Temperature\n\n*Late nights fueled by code,*\n\n*A technical ballet unfolds,*\n\n*Heart and work in one ode.*\n\nDo you think this haiku was written by a human or a language model?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Language model",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Human",
+                "response": "Actually, it was written by a large language model."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Even though large language models (LLMs) are built from finite training data, they can regularly produce novel and unexpected sequences. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "See for yourself using this [^pythia-12b-model]. Tap тАЬGenerateтАЭ and тАЬRegenerateтАЭ a few times to see a variety of responses.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTemperatureV9_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "How did the model generate that text?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Magic",
+                "response": "Probably not, though it can sometimes seem that way."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Math",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "It's still just math.\n\nLarge language models predict the next word in a sequence. Humans have a good intuition for this, too. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "How would you finish this sentence?\n\n**The sky isтАж**",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬblue.тАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬthe limit.тАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬpickles.тАЭ",
+                "response": "Probably not anytime soon, unfortunately."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Obviously тАЬblueтАЭ and тАЬthe limitтАЭ are more likely than тАЬpickles.тАЭ However, for an LLM, тАЬpicklesтАЭ is still possible. \n\nLLMs store probabilities for every word that could possibly follow тАЬThe sky isтАжтАЭ ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can adjust the probability of the predicted word with a setting called **temperature**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "**Temperature** controls how random the output of a large language model is.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Use the slider to see how the probability of each word changes as the temperature increases or decreases between $$0$$ (the lowest temperature) and $$2$$ (the [^maximum]). Then generate outputs to see how changes in temperature affect the model.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTemperatureV9_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Which word is most likely to be selected when temperature equals $$2?$$ ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬblueтАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬthe limitтАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬmovingтАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬpicklesтАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It's difficult to tell.",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "It's quite difficult to tell. Blue is only slightly more likely than the other answers. \n\nAt higher temperatures, all words are almost equally likely to be selected, so the model's output is more random.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTemperatureV9_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonTemperatureV9_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "At $$2,$$ all the words become equally likely. \n\nAt $$0,$$ тАЬblueтАЭ is the most likely. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTemperatureV9_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "When the temperature is $$0,$$ what word is most likely after тАЬThe sky isтАжтАЭ?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTemperatureV9_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To illustrate the role of temperature, let's consider the prompt тАЬMy new AI-powered app willтАжтАЭ \n\nThis model's temperature is set to the [^maximum], $$2.$$ Generate an output a few times to see what happens.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTemperatureV9_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "How would you characterize these responses?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Nonsense.",
+                "response": "Pretty much. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Clear and coherent.",
+                "response": "Your skill at interpreting symbols is impressive."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "At maximum temperature, most models are incomprehensible. Let's see what happens at the other extreme. \n\nThis model's temperature is set to $$0.$$ Generate an output a few times to see what happens.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTemperatureV9_Interactive5"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "If you generated a few outputs, you probably noticed that all the responses were the same. Why might this be? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The model chose the most likely output every time. At temperature $$0,$$ the model eliminates all randomness from its predictions.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTemperatureV9_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Why might all the responses be the same?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTemperatureV9_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "At temperature $$0,$$ the model eliminates all randomness from its predictions, so it chooses the most likely output every time. We call this type of model **deterministic**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "A **deterministic** model produces the same output for each given input.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Deterministic models are very reliable, but not the most interesting. Let's see if we can optimize a model for creativity and coherence. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "You're creating an LLM that writes cover letters. \n\nWhat temperature should you set the model to?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A high temperature.",
+                "response": "Probably not, because the output would be too random and produce nonsense."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A medium temperature.",
+                "response": "Probably not, because the output might be too random and produce undesirable results."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A low temperature.",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A low temperature is the safest for writing cover letters, since they should be fairly predictable. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTemperatureV9_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now, tune the model for writing poetry. What temperature should you select?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A high temperature.",
+                "response": "Perhaps. It depends on the coherence of the model, but could produce nonsense. A middle temperature would be better because it balances predictability and randomness."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A medium temperature.",
+                "response": "Good choice. A medium temperature balances predictability and randomness."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "A low temperature.",
+                "response": "Probably not, since the output would be less random, and thus, less creative. A middle temperature would be better because it balances predictability and randomness. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTemperatureV9_Interactive7"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Ultimately, there isn't one perfect temperature, so it depends on the use case. Understanding how temperature affects the output will enable you to use one model for many different purposes. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "temperature-p1-choice-2",
+      "name": "temperature_page1_choice2",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Temperature\n\n*Late nights fueled by code,*\n\n*A technical ballet unfolds,*\n\n*Heart and work in one ode.*\n\nDo you think this haiku was written by a human or a language model?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Language model",
+        "Human"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Language model",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "Human",
+          "isCorrect": null,
+          "feedback": "Actually, it was written by a large language model."
+        }
+      ],
+      "solutionSteps": [
+        "Language model -> That's right.",
+        "Human -> Actually, it was written by a large language model."
+      ],
+      "solutionText": "Language model -> That's right.\nHuman -> Actually, it was written by a large language model.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "temperature-p3-choice-3",
+      "name": "temperature_page3_choice3",
+      "pageNumber": 3,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How did the model generate that text?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Magic",
+        "Math"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Magic",
+          "isCorrect": null,
+          "feedback": "Probably not, though it can sometimes seem that way."
+        },
+        {
+          "index": 1,
+          "label": "Math",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "Magic -> Probably not, though it can sometimes seem that way.",
+        "Math -> That's right."
+      ],
+      "solutionText": "Magic -> Probably not, though it can sometimes seem that way.\nMath -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "temperature-p5-choice-1",
+      "name": "temperature_page5_choice1",
+      "pageNumber": 5,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How would you finish this sentence?\n\n**The sky isтАж**",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "тАЬblue.тАЭ",
+        "тАЬthe limit.тАЭ",
+        "тАЬpickles.тАЭ"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "тАЬblue.тАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "тАЬthe limit.тАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "тАЬpickles.тАЭ",
+          "isCorrect": null,
+          "feedback": "Probably not anytime soon, unfortunately."
+        }
+      ],
+      "solutionSteps": [
+        "тАЬpickles.тАЭ -> Probably not anytime soon, unfortunately."
+      ],
+      "solutionText": "тАЬpickles.тАЭ -> Probably not anytime soon, unfortunately.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "temperature-p8-choice-3",
+      "name": "temperature_page8_choice3",
+      "pageNumber": 8,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Which word is most likely to be selected when temperature equals $$2?$$",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "тАЬblueтАЭ",
+        "тАЬthe limitтАЭ",
+        "тАЬmovingтАЭ",
+        "тАЬpicklesтАЭ",
+        "It's difficult to tell."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "тАЬblueтАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "тАЬthe limitтАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "тАЬmovingтАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "тАЬpicklesтАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 4,
+          "label": "It's difficult to tell.",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTemperatureV9_Problem1",
+      "name": "LessonTemperatureV9_Problem1",
+      "pageNumber": 10,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "When the temperature is $$0,$$ what word is most likely after тАЬThe sky isтАжтАЭ?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTemperatureV9_Problem1_Solvable",
+        "moduleName": "LessonTemperatureV9Problem1Solvable"
+      },
+      "options": [
+        "\"blue.\"",
+        "All words are equally likely.",
+        "\"pickles.\""
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "\"blue.\""
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "\"blue.\"",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "All words are equally likely.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "\"pickles.\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonTemperatureV9_Problem1_ExplanationStep1Interactive1]\n\nAt $$2,$$ all the words become equally likely. \n\nAt $$0,$$ тАЬblueтАЭ is the most likely."
+      ],
+      "solutionText": "[Interactive: LessonTemperatureV9_Problem1_ExplanationStep1Interactive1]\n\nAt $$2,$$ all the words become equally likely. \n\nAt $$0,$$ тАЬblueтАЭ is the most likely.",
+      "solutionInteractiveAssets": [
+        "LessonTemperatureV9_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "\"blue.\" All words are equally likely. \"pickles.\""
+    },
+    {
+      "source": "inline_choice",
+      "id": "temperature-p12-choice-1",
+      "name": "temperature_page12_choice1",
+      "pageNumber": 12,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How would you characterize these responses?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Nonsense.",
+        "Clear and coherent."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Nonsense.",
+          "isCorrect": null,
+          "feedback": "Pretty much. "
+        },
+        {
+          "index": 1,
+          "label": "Clear and coherent.",
+          "isCorrect": null,
+          "feedback": "Your skill at interpreting symbols is impressive."
+        }
+      ],
+      "solutionSteps": [
+        "Nonsense. -> Pretty much.",
+        "Clear and coherent. -> Your skill at interpreting symbols is impressive."
+      ],
+      "solutionText": "Nonsense. -> Pretty much.\nClear and coherent. -> Your skill at interpreting symbols is impressive.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTemperatureV9_Problem2",
+      "name": "LessonTemperatureV9_Problem2",
+      "pageNumber": 14,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Why might all the responses be the same?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTemperatureV9_Problem2_Solvable",
+        "moduleName": "LessonTemperatureV9Problem2Solvable"
+      },
+      "options": [
+        "The training data only contained the phrase \"My new AI-powered app will.\"",
+        "The model chose the most likely output every time."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "The model chose the most likely output every time."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The training data only contained the phrase \"My new AI-powered app will.\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "The model chose the most likely output every time.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "The model chose the most likely output every time. At temperature $$0,$$ the model eliminates all randomness from its predictions."
+      ],
+      "solutionText": "The model chose the most likely output every time. At temperature $$0,$$ the model eliminates all randomness from its predictions.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "The training data only contained the phrase \"My new AI-powered app will.\" The model chose the most likely output every time."
+    },
+    {
+      "source": "inline_choice",
+      "id": "temperature-p16-choice-1",
+      "name": "temperature_page16_choice1",
+      "pageNumber": 16,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "You're creating an LLM that writes cover letters. \n\nWhat temperature should you set the model to?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "A high temperature.",
+        "A medium temperature.",
+        "A low temperature."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "A high temperature.",
+          "isCorrect": null,
+          "feedback": "Probably not, because the output would be too random and produce nonsense."
+        },
+        {
+          "index": 1,
+          "label": "A medium temperature.",
+          "isCorrect": null,
+          "feedback": "Probably not, because the output might be too random and produce undesirable results."
+        },
+        {
+          "index": 2,
+          "label": "A low temperature.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "A high temperature. -> Probably not, because the output would be too random and produce nonsense.",
+        "A medium temperature. -> Probably not, because the output might be too random and produce undesirable results.",
+        "A low temperature. -> That's right."
+      ],
+      "solutionText": "A high temperature. -> Probably not, because the output would be too random and produce nonsense.\nA medium temperature. -> Probably not, because the output might be too random and produce undesirable results.\nA low temperature. -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "temperature-p18-choice-1",
+      "name": "temperature_page18_choice1",
+      "pageNumber": 18,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Now, tune the model for writing poetry. What temperature should you select?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "A high temperature.",
+        "A medium temperature.",
+        "A low temperature."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "A high temperature.",
+          "isCorrect": null,
+          "feedback": "Perhaps. It depends on the coherence of the model, but could produce nonsense. A middle temperature would be better because it balances predictability and randomness."
+        },
+        {
+          "index": 1,
+          "label": "A medium temperature.",
+          "isCorrect": null,
+          "feedback": "Good choice. A medium temperature balances predictability and randomness."
+        },
+        {
+          "index": 2,
+          "label": "A low temperature.",
+          "isCorrect": null,
+          "feedback": "Probably not, since the output would be less random, and thus, less creative. A middle temperature would be better because it balances predictability and randomness. "
+        }
+      ],
+      "solutionSteps": [
+        "A high temperature. -> Perhaps. It depends on the coherence of the model, but could produce nonsense. A middle temperature would be better because it balances predictability and randomness.",
+        "A medium temperature. -> Good choice. A medium temperature balances predictability and randomness.",
+        "A low temperature. -> Probably not, since the output would be less random, and thus, less creative. A middle temperature would be better because it balances predictability and randomness."
+      ],
+      "solutionText": "A high temperature. -> Perhaps. It depends on the coherence of the model, but could produce nonsense. A middle temperature would be better because it balances predictability and randomness.\nA medium temperature. -> Good choice. A medium temperature balances predictability and randomness.\nA low temperature. -> Probably not, since the output would be less random, and thus, less creative. A middle temperature would be better because it balances predictability and randomness.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 9,
+    "lessonProblems": 2,
+    "inlineChoices": 7,
+    "practiceQuestions": 0,
+    "multipleChoice": 2,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/9f8a553f-6482-451e-8af1-513cf1208f64.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonTemperatureV9_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Interactive1"
+        }
+      },
+      "LessonTemperatureV9_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Interactive2"
+        }
+      },
+      "LessonTemperatureV9_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Interactive3"
+        }
+      },
+      "LessonTemperatureV9_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Problem1Solvable"
+        }
+      },
+      "LessonTemperatureV9_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTemperatureV9_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Interactive4"
+        }
+      },
+      "LessonTemperatureV9_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Interactive5"
+        }
+      },
+      "LessonTemperatureV9_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Problem2Solvable"
+        }
+      },
+      "LessonTemperatureV9_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Interactive6"
+        }
+      },
+      "LessonTemperatureV9_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTemperatureV9Interactive7"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

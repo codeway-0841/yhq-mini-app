@@ -1,0 +1,580 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 7,
+  "lessonIndex": 11,
+  "lessonSlug": "tokenization-2",
+  "title": "Tokenization",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/tokenization-2/",
+  "description": "Words are made up of smaller units, called tokens, that models are trained on.",
+  "versionName": "v7",
+  "versionId": "109833",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "affixes",
+        "label": "affixes",
+        "definition": "Affixes, such as prefixes and suffixes, are additions to the stem of words. тАЬ-ingтАЭ is a common affix added to verbs. "
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "affix",
+        "label": "affix",
+        "definition": "Affixes, such as prefixes and suffixes, are additions to the stem of words. тАЬ-ingтАЭ is a common affix added to verbs. "
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/snip-snip-1-qMjJzb.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Tokenization\n\nAfter preprocessing to remove capitalization, the sentence тАЬMy AI did my homework.тАЭ now looks like\n\n`my ai did my homework.`\n\nWhich word appears twice? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "my",
+                "response": "That's right. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "ai",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "did",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "homework",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "тАЬmyтАЭ appears twice, but an LLM would only have to store тАЬmyтАЭ once in its vocabulary. \n\nThe second step in making text more easily digestible for computers is **tokenization**, which breaks a corpus into units that the model can train on. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The first step might be to break the text into units of words and punctuation. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonTokenization2V7_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The words are separated by spaces. The divider for the punctuation mark is between the тАЬlтАЭ and the period.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTokenization2V7_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Drag the markers to break this sentence into four words and a punctuation mark.  ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization2V7_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This method of splitting words in spaces (including tabs and line breaks) is called whitespace tokenization. \n\nWhitespace tokenization is just one of many tokenization methods we can use to convert text into smaller, more manageable units called **tokens**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Consider these three:\n\n- starting\n- started \n- start! \n\nAll three words have similar meanings, but the [^affixes] contain important information, too. We can split the stem of the word from its affixes.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization2V7_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now we can break the text down into stems, [^affixes], and punctuation. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonTokenization2V7_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "тАЬtestтАЭ is the stem of тАЬtestedтАЭ, and тАЬedтАЭ is an [^affix] to make it past tense. The period is segmented as its own unit.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTokenization2V7_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Drag the markers to segment this sentence into stems, affixes, and punctuation.",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization2V7_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTokenization2V7_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "There are six tokens since punctuation counts as a token: тАЬIтАЭ, тАЬtestтАЭ, тАЬedтАЭ, тАЬtheтАЭ, тАЬmodelтАЭ, тАЬ.тАЭ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTokenization2V7_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many tokens do we have now?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTokenization2V7_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "By separating words into stems and [^affixes], our model will have more examples of the stems to learn from. \n\nIt will also be able to learn about the affixes independently from the stems.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "What might be a drawback of this approach? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Different languages have different affixes and rules.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It increases the amount of storage needed.",
+                "response": "Tokenizing stems and [^affixes] actually reduces the amount of storage needed to process a corpus by breaking words down into parts that can be recombined with each other, instead of storing each word individually. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The drawback of this approach is that writing a program to break up words requires knowing a lot about each language's grammar.\n\nFortunately, there are ways to achieve a similar result that are more generalizable.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "tokenization-2-p1-choice-2",
+      "name": "tokenization-2_page1_choice2",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Tokenization\n\nAfter preprocessing to remove capitalization, the sentence тАЬMy AI did my homework.тАЭ now looks like\n\n`my ai did my homework.`\n\nWhich word appears twice?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "my",
+        "ai",
+        "did",
+        "homework"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "my",
+          "isCorrect": null,
+          "feedback": "That's right. "
+        },
+        {
+          "index": 1,
+          "label": "ai",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "did",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "homework",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "my -> That's right."
+      ],
+      "solutionText": "my -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTokenization2V7_Problem1",
+      "name": "LessonTokenization2V7_Problem1",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Drag the markers to break this sentence into four words and a punctuation mark.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTokenization2V7_Problem1_Solvable",
+        "moduleName": "LessonTokenization2V7Problem1Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "[Interactive: LessonTokenization2V7_Problem1_ExplanationStep1Interactive1]\n\nThe words are separated by spaces. The divider for the punctuation mark is between the тАЬlтАЭ and the period."
+      ],
+      "solutionText": "[Interactive: LessonTokenization2V7_Problem1_ExplanationStep1Interactive1]\n\nThe words are separated by spaces. The divider for the punctuation mark is between the тАЬlтАЭ and the period.",
+      "solutionInteractiveAssets": [
+        "LessonTokenization2V7_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "I tested the model."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTokenization2V7_Problem2",
+      "name": "LessonTokenization2V7_Problem2",
+      "pageNumber": 6,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Drag the markers to segment this sentence into stems, affixes, and punctuation.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTokenization2V7_Problem2_Solvable",
+        "moduleName": "LessonTokenization2V7Problem2Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "[Interactive: LessonTokenization2V7_Problem2_ExplanationStep1Interactive1]\n\nтАЬtestтАЭ is the stem of тАЬtestedтАЭ, and тАЬedтАЭ is an [^affix] to make it past tense. The period is segmented as its own unit."
+      ],
+      "solutionText": "[Interactive: LessonTokenization2V7_Problem2_ExplanationStep1Interactive1]\n\nтАЬtestтАЭ is the stem of тАЬtestedтАЭ, and тАЬedтАЭ is an [^affix] to make it past tense. The period is segmented as its own unit.",
+      "solutionInteractiveAssets": [
+        "LessonTokenization2V7_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "I tested the model."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTokenization2V7_Problem3",
+      "name": "LessonTokenization2V7_Problem3",
+      "pageNumber": 7,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "How many tokens do we have now?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTokenization2V7_Problem3_Solvable",
+        "moduleName": "LessonTokenization2V7Problem3Solvable"
+      },
+      "options": [
+        "One",
+        "Five",
+        "Six",
+        "Seven"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "Six"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "One",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Five",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Six",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "Seven",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "There are six tokens since punctuation counts as a token: тАЬIтАЭ, тАЬtestтАЭ, тАЬedтАЭ, тАЬtheтАЭ, тАЬmodelтАЭ, тАЬ.тАЭ"
+      ],
+      "solutionText": "There are six tokens since punctuation counts as a token: тАЬIтАЭ, тАЬtestтАЭ, тАЬedтАЭ, тАЬtheтАЭ, тАЬmodelтАЭ, тАЬ.тАЭ",
+      "solutionInteractiveAssets": [],
+      "widgetText": "One Five Six Seven"
+    },
+    {
+      "source": "inline_choice",
+      "id": "tokenization-2-p9-choice-1",
+      "name": "tokenization-2_page9_choice1",
+      "pageNumber": 9,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What might be a drawback of this approach?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Different languages have different affixes and rules.",
+        "It increases the amount of storage needed."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Different languages have different affixes and rules.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "It increases the amount of storage needed.",
+          "isCorrect": null,
+          "feedback": "Tokenizing stems and [^affixes] actually reduces the amount of storage needed to process a corpus by breaking words down into parts that can be recombined with each other, instead of storing each word individually. "
+        }
+      ],
+      "solutionSteps": [
+        "Different languages have different affixes and rules. -> That's right.",
+        "It increases the amount of storage needed. -> Tokenizing stems and [^affixes] actually reduces the amount of storage needed to process a corpus by breaking words down into parts that can be recombined with each other, instead of storing each word individually."
+      ],
+      "solutionText": "Different languages have different affixes and rules. -> That's right.\nIt increases the amount of storage needed. -> Tokenizing stems and [^affixes] actually reduces the amount of storage needed to process a corpus by breaking words down into parts that can be recombined with each other, instead of storing each word individually.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 5,
+    "lessonProblems": 3,
+    "inlineChoices": 2,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 2
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/16a95bb7-ec62-4c12-a00e-9819f790856c.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonTokenization2V7_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization2V7Problem1Solvable"
+        }
+      },
+      "LessonTokenization2V7_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization2V7Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTokenization2V7_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization2V7Interactive1"
+        }
+      },
+      "LessonTokenization2V7_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization2V7Problem2Solvable"
+        }
+      },
+      "LessonTokenization2V7_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization2V7Problem2ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTokenization2V7_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization2V7Interactive2"
+        }
+      },
+      "LessonTokenization2V7_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTokenization2V7Problem3Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

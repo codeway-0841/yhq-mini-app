@@ -1,0 +1,33 @@
+{
+  "courseSlug": "how-llms-work",
+  "chapterIndex": 6,
+  "slug": "dictionaries-and-counters",
+  "name": "Language Analysis with Python",
+  "descriptionBullets": [
+    "Read, split, and clean text using Python string methods",
+    "Use Python dictionaries and counters to analyze word frequencies"
+  ],
+  "lessons": [
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "read-a-book",
+      "slug": "read-a-book",
+      "title": "Turning Text into Data",
+      "contentUrl": "/courses/how-llms-work/dictionaries-and-counters/read-a-book/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "count-the-words",
+      "slug": "count-the-words",
+      "title": "Using Dictionaries",
+      "contentUrl": "/courses/how-llms-work/dictionaries-and-counters/count-the-words/"
+    },
+    {
+      "type": "GameboardLessonNode",
+      "nodeKey": "what-is-the-frequency",
+      "slug": "what-is-the-frequency",
+      "title": "Counting Unique Words",
+      "contentUrl": "/courses/how-llms-work/dictionaries-and-counters/what-is-the-frequency/"
+    }
+  ]
+}

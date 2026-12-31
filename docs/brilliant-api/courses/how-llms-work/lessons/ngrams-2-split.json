@@ -1,0 +1,652 @@
+{
+  "chapterIndex": 1,
+  "chapterSlug": "chapter-1",
+  "chapterName": "Prediction and Probabilities",
+  "chapterLessonIndex": 2,
+  "lessonIndex": 2,
+  "lessonSlug": "ngrams-2-split",
+  "title": "Predicting the Next Word",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-1/ngrams-2-split/",
+  "description": "How do language models know which word comes next?",
+  "versionName": "v4",
+  "versionId": "109797",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "corpora",
+        "label": "corpora",
+        "definition": "Corpora is plural for тАЬcorpus,тАЭ the body of text a language model is trained on."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "bigram",
+        "label": "bigram",
+        "definition": "A two word sequence."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/email-autofill-temp-edits-pfybCY.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Predicting the Next Word\n\nImagine you are writing an email. You start a sentence тАЬThank you for the updateтАжтАЭ\n\nWhat would you predict the next word to be? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬonтАЭ",
+                "response": "тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬaboutтАЭ",
+                "response": "тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬtruckтАЭ",
+                "response": "Even if you write a lot of emails about trucks, it wouldn't make sense to put the word тАЬtruckтАЭ right after the word тАЬupdate.тАЭ тАЬOnтАЭ and тАЬaboutтАЭ make more sense."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Language models predict the next word by assigning a probability to each possible next word.\n\nN-gram language models, while not the same as large language models (LLMs), are surprisingly simple and offer a good model to understand how this works.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We trained three different n-gram models, each on one of the following [^corpora]: \n\n- Julia Child's *Mastering the Art of French Cooking*\n- Terms and Conditions (T&C) agreements of Big Tech companies\n- Lyrics from Taylor Swift songs",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Pick a model and enter some starting words into the prompt. Try тАЬtheтАЭ if you're lacking inspiration and see what each model gives you.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2SplitV4_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Did the model produce a meaningful response?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No, it was total nonsense",
+                "response": "That happens, it's a pretty basic model."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, it was understandable",
+                "response": "Great! Sometimes a basic model is all you need."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I got an тАЬInput errorтАЭ",
+                "response": "If the word you wrote doesn't appear in the corpus, it will give you an error. Try again using тАЬtheтАЭ.     "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This is a [^bigram] model. Bigram models answer the question тАЬgiven this first word, what is a likely next word?тАЭ \n\nThe last word you gave it provides the **context** for the next word.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "The **context** is the word (or phrase) that the model uses to make predictions.",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The bigram model only considers the last word, тАЬquestion,тАЭ when making its prediction. It ignores the rest of the prompt. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonNgrams2SplitV4_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "If you gave the [^bigram] model a long prompt like тАЬTo be or not to be, that is the question,тАЭ what is the bigram model using as context? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2SplitV4_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The bigram model only considers the last word, тАЬquestion,тАЭ when making its prediction. It ignores the rest of the prompt. \n\nThis is called the **Markov assumption**. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "The **Markov assumption** says that the probability of a future word depends only on the current word. ",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Next, let's see what happens when we use more than one word to make our predictions.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "ngrams-2-split-p1-choice-2",
+      "name": "ngrams-2-split_page1_choice2",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Predicting the Next Word\n\nImagine you are writing an email. You start a sentence тАЬThank you for the updateтАжтАЭ\n\nWhat would you predict the next word to be?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "тАЬonтАЭ",
+        "тАЬaboutтАЭ",
+        "тАЬtruckтАЭ"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "тАЬonтАЭ",
+          "isCorrect": null,
+          "feedback": "тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks."
+        },
+        {
+          "index": 1,
+          "label": "тАЬaboutтАЭ",
+          "isCorrect": null,
+          "feedback": "тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks."
+        },
+        {
+          "index": 2,
+          "label": "тАЬtruckтАЭ",
+          "isCorrect": null,
+          "feedback": "Even if you write a lot of emails about trucks, it wouldn't make sense to put the word тАЬtruckтАЭ right after the word тАЬupdate.тАЭ тАЬOnтАЭ and тАЬaboutтАЭ make more sense."
+        }
+      ],
+      "solutionSteps": [
+        "тАЬonтАЭ -> тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks.",
+        "тАЬaboutтАЭ -> тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks.",
+        "тАЬtruckтАЭ -> Even if you write a lot of emails about trucks, it wouldn't make sense to put the word тАЬtruckтАЭ right after the word тАЬupdate.тАЭ тАЬOnтАЭ and тАЬaboutтАЭ make more sense."
+      ],
+      "solutionText": "тАЬonтАЭ -> тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks.\nтАЬaboutтАЭ -> тАЬOnтАЭ and тАЬaboutтАЭ both make sense, but тАЬtruckтАЭ does not, even if you wrote a lot of emails about trucks.\nтАЬtruckтАЭ -> Even if you write a lot of emails about trucks, it wouldn't make sense to put the word тАЬtruckтАЭ right after the word тАЬupdate.тАЭ тАЬOnтАЭ and тАЬaboutтАЭ make more sense.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "ngrams-2-split-p5-choice-1",
+      "name": "ngrams-2-split_page5_choice1",
+      "pageNumber": 5,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Did the model produce a meaningful response?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "No, it was total nonsense",
+        "Yes, it was understandable",
+        "I got an тАЬInput errorтАЭ"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "No, it was total nonsense",
+          "isCorrect": null,
+          "feedback": "That happens, it's a pretty basic model."
+        },
+        {
+          "index": 1,
+          "label": "Yes, it was understandable",
+          "isCorrect": null,
+          "feedback": "Great! Sometimes a basic model is all you need."
+        },
+        {
+          "index": 2,
+          "label": "I got an тАЬInput errorтАЭ",
+          "isCorrect": null,
+          "feedback": "If the word you wrote doesn't appear in the corpus, it will give you an error. Try again using тАЬtheтАЭ.     "
+        }
+      ],
+      "solutionSteps": [
+        "No, it was total nonsense -> That happens, it's a pretty basic model.",
+        "Yes, it was understandable -> Great! Sometimes a basic model is all you need.",
+        "I got an тАЬInput errorтАЭ -> If the word you wrote doesn't appear in the corpus, it will give you an error. Try again using тАЬtheтАЭ."
+      ],
+      "solutionText": "No, it was total nonsense -> That happens, it's a pretty basic model.\nYes, it was understandable -> Great! Sometimes a basic model is all you need.\nI got an тАЬInput errorтАЭ -> If the word you wrote doesn't appear in the corpus, it will give you an error. Try again using тАЬtheтАЭ.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonNgrams2SplitV4_Problem1",
+      "name": "LessonNgrams2SplitV4_Problem1",
+      "pageNumber": 7,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "If you gave the [^bigram] model a long prompt like тАЬTo be or not to be, that is the question,тАЭ what is the bigram model using as context?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonNgrams2SplitV4_Problem1_Solvable",
+        "moduleName": "LessonNgrams2SplitV4Problem1Solvable"
+      },
+      "options": [
+        "\"To be or not to be, that is the question\"",
+        "\"question\"",
+        "\"To be\""
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "\"question\""
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "\"To be or not to be, that is the question\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "\"question\"",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "\"To be\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The bigram model only considers the last word, тАЬquestion,тАЭ when making its prediction. It ignores the rest of the prompt."
+      ],
+      "solutionText": "The bigram model only considers the last word, тАЬquestion,тАЭ when making its prediction. It ignores the rest of the prompt.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "\"To be or not to be, that is the question\" \"question\" \"To be\""
+    },
+    {
+      "source": "check_practice",
+      "id": "l0WO4RMGEn3Q5mjwGLyGDGATNsvNv",
+      "name": "PracticeNgrams2Practice2V0_Problem1",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Suggest the most likely next word based on only one word of context.",
+      "promptContext": "* Assume the corpus is a wide range of texts.\nSentence: My name is ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeNgrams2Practice2V0_Problem1_Solvable",
+        "moduleName": "PracticeNgrams2Practice2V0Problem1Solvable"
+      },
+      "options": [
+        "Emma",
+        "the",
+        "quintessential"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Emma",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "the",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "quintessential",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Since we have only one word of context, we must compare the likelihood of \"is Emma\", \"is the\", and \"is quintessential\".",
+        "\"is the\" is the more common 2-word sequence, even though \"My name is Emma\" might be a more plausible sentence."
+      ],
+      "solutionText": "Since we have only one word of context, we must compare the likelihood of \"is Emma\", \"is the\", and \"is quintessential\".\n\n\"is the\" is the more common 2-word sequence, even though \"My name is Emma\" might be a more plausible sentence.",
+      "solutionInteractiveAssets": [
+        "PracticeNgrams2Practice2V0_Problem1_ExplanationStep1",
+        "PracticeNgrams2Practice2V0_Problem1_ExplanationStep2"
+      ],
+      "widgetText": "My name is 0Emmathequintessential"
+    },
+    {
+      "source": "check_practice",
+      "id": "BKZQGXyJoRVE5wm3J4xJkJMUJTOyO",
+      "name": "PracticeNgrams2Practice2V0_Problem2",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Suggest the most likely next word based on only one word of context.",
+      "promptContext": "* Assume the corpus is a wide range of texts.\nSentence: Jupiter is a ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeNgrams2Practice2V0_Problem2_Solvable",
+        "moduleName": "PracticeNgrams2Practice2V0Problem2Solvable"
+      },
+      "options": [
+        "time",
+        "planet",
+        "the"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "time",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "planet",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "the",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Since we have only one word of context, we must compare the likelihood of \"a time\", \"a planet\", and \"a the\".",
+        "\"a time\" is a more common two-word sequence than \"a planet\" in most corpuses, as the word \"time\" is so much more common than \"planet\".",
+        "\"the\" is a very common word, but almost never appears after the word \"a\"."
+      ],
+      "solutionText": "Since we have only one word of context, we must compare the likelihood of \"a time\", \"a planet\", and \"a the\".\n\n\"a time\" is a more common two-word sequence than \"a planet\" in most corpuses, as the word \"time\" is so much more common than \"planet\".\n\n\"the\" is a very common word, but almost never appears after the word \"a\".",
+      "solutionInteractiveAssets": [
+        "PracticeNgrams2Practice2V0_Problem2_ExplanationStep1",
+        "PracticeNgrams2Practice2V0_Problem2_ExplanationStep2",
+        "PracticeNgrams2Practice2V0_Problem2_ExplanationStep3"
+      ],
+      "widgetText": "Jupiter is a 0timeplanetthe"
+    },
+    {
+      "source": "check_practice",
+      "id": "EKJBGw0jOm6V8Nn3jEyjxjMUlU0J0",
+      "name": "PracticeNgrams2Practice2V0_Problem3",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Suggest the most likely next word based on only one word of context.",
+      "promptContext": "* Assume the corpus is a wide range of texts.\nSentence: My pet mouse is ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeNgrams2Practice2V0_Problem3_Solvable",
+        "moduleName": "PracticeNgrams2Practice2V0Problem3Solvable"
+      },
+      "options": [
+        "big",
+        "furry",
+        "adorable"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "big",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "furry",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "adorable",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Since we have only one word of context, we must compare the likelihood of the two-word phrases \"is big\", \"is furry\", and \"is adorable\".",
+        "\"is big\" is likely to be the most common in most corpuses as \"big\" is a much more common word than \"furry\" or \"adorable\".",
+        "Since we're only using one word of context, it doesn't matter than the sentence started \"My pet mouse\"."
+      ],
+      "solutionText": "Since we have only one word of context, we must compare the likelihood of the two-word phrases \"is big\", \"is furry\", and \"is adorable\".\n\n\"is big\" is likely to be the most common in most corpuses as \"big\" is a much more common word than \"furry\" or \"adorable\".\n\nSince we're only using one word of context, it doesn't matter than the sentence started \"My pet mouse\".",
+      "solutionInteractiveAssets": [
+        "PracticeNgrams2Practice2V0_Problem3_ExplanationStep1",
+        "PracticeNgrams2Practice2V0_Problem3_ExplanationStep2",
+        "PracticeNgrams2Practice2V0_Problem3_ExplanationStep3"
+      ],
+      "widgetText": "My pet mouse is 0bigfurryadorable"
+    }
+  ],
+  "questionCounts": {
+    "total": 6,
+    "lessonProblems": 1,
+    "inlineChoices": 2,
+    "practiceQuestions": 3,
+    "multipleChoice": 1,
+    "wordBank": 3,
+    "interactive": 0
+  },
+  "checkPracticeSet": {
+    "id": "n7wZYyyvYkDNvGE45SxdnfR1R",
+    "slug": "ngrams-2-practice-2",
+    "flavor": "LESSON_NODE",
+    "versionInfo": {
+      "__typename": "PracticeSetVersionInfo",
+      "versionName": "v0",
+      "state": "MAIN"
+    },
+    "context": null,
+    "cdnUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/79b07935-61ec-417b-a524-0eb6dfb8466a.json",
+    "questionCount": 3
+  },
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/df1105b8-25d5-4fd5-8b1e-1b585de3b449.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonNgrams2SplitV4_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2SplitV4Interactive1"
+        }
+      },
+      "LessonNgrams2SplitV4_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2SplitV4Problem1Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {
+      "PracticeNgrams2Practice2V0_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem1Solvable"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem1_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem1ExplanationStep1"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem1_ExplanationStep2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem1ExplanationStep2"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem2Solvable"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem2_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem2ExplanationStep1"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem2_ExplanationStep2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem2ExplanationStep2"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem2_ExplanationStep3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem2ExplanationStep3"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem3Solvable"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem3_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem3ExplanationStep1"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem3_ExplanationStep2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem3ExplanationStep2"
+        }
+      },
+      "PracticeNgrams2Practice2V0_Problem3_ExplanationStep3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNgrams2Practice2V0Problem3ExplanationStep3"
+        }
+      }
+    },
+    "bundleError": null
+  }
+}

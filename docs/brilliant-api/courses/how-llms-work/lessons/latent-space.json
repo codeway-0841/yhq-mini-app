@@ -1,0 +1,469 @@
+{
+  "chapterIndex": 5,
+  "chapterSlug": "image-models",
+  "chapterName": "Image Models",
+  "chapterLessonIndex": 3,
+  "lessonIndex": 21,
+  "lessonSlug": "latent-space",
+  "title": "Compressing Images",
+  "url": "https://brilliant.org/courses/how-llms-work/image-models/latent-space/",
+  "description": "Autoencoders compress images into latent vectors capturing key features.",
+  "versionName": "v9",
+  "versionId": "109783",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Compressing Images\n\nImage recognition models seem to тАЬseeтАЭ what is in an image. Like all models, they are trained to recognize patterns, people, and objects.\n\nBut what aspects of the training data do they latch on to? What information are they learning to recognize? We'll start with a model called an **autoencoder** that compresses an image.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 533,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/step-1_-neural-network-b4mV4j.png"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "If the net has an intermediate layer that's as wide or wider as the number of pixels in the image, that's fine, but it doesn't force the net to learn to compress.      If we want the net to compress images, there needs to be at least one layer that has **fewer** dimensions than the number of pixels in the image, acting as a **bottleneck**. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonLatentSpaceV9_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "If we want a deep net that can do this, which of the following **must** be true? \n\nOne of its intermediate layers is тАж",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonLatentSpaceV9_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A net trained with a bottleneck like this will force the net to **compress** the image, i.e. represent it using fewer numbers than the original.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/step-2-pixel-face-6Rld8s.gif"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "We'll be using CelebA, an image dataset of a few hundred thousand celebrity faces, each one measuring $$178$$ by $$218$$ pixels. For each image, the ground truth for a slew of characteristics, ranging from `age` to whether or not the face has `eyebags`, are also available.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's an autoencoder. The input and output are both $$\\numcomma{38804}$$ dimensional vectors тАФ one number for each pixel in the image. But at the bottleneck, the net has just an $$8$$ dimensional vector to represent the **compression** of the image.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonLatentSpaceV9_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Try a few faces. What do you notice about the reconstructions?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "They're faithful reconstructions of the original.",
+                "response": "The images certainly look like faces, but it would be hard to be certain which outputs came from which inputs. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The outputs are identical.",
+                "response": "The output faces are similar in appearance, and are low fidelity with respect to the input face, but they aren't identical. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The outputs have limited variety.",
+                "response": "That's right. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/l4-original-reconstruction-d8-o4qJXs.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "It seems like $$8$$ dimensions at the bottleneck doesn't compress the image faithfully. What might explain this?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It's impossible to compress images.",
+                "response": "It's certainly possible to compress images. For example, one of the most common image formats, `PNG`, was designed with compression in mind. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Crucial information is being lost.",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Deep nets canтАЩt represent the complexity of human faces.",
+                "response": "On the basis of what we've seen so far, this is doubtful. And pretty soon, we'll see that deep nets are plenty capable of generating faces. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "More information is needed to describe a specific face than can be transmitted with $$d = 8$$ numbers.\n\nLet's increase the dimension at the bottleneck. At what size do you start to recognize coherent faces in the output?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonLatentSpaceV9_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$d\\approx 64$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$d\\approx 256$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$d\\approx 1024$$",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The reconstructed images are far from perfect, but the model basically works once the middle layer has several hundred dimensions. This amount is less than $$1%$$ of the original number of pixels in the image.\n\nThis means the richness of facial images тАФ their features, expressions, tones, hair, age, and so on тАФ can be captured in a vector of just a few hundred numbers.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/frame-21529-kWTqW5.png"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonLatentSpaceV9_Problem1",
+      "name": "LessonLatentSpaceV9_Problem1",
+      "pageNumber": 1,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "If we want a deep net that can do this, which of the following **must** be true? \n\nOne of its intermediate layers is тАж",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonLatentSpaceV9_Problem1_Solvable",
+        "moduleName": "LessonLatentSpaceV9Problem1Solvable"
+      },
+      "options": [
+        "as wide as the number of pixels in the image",
+        "wider than the number of pixels in the image",
+        "narrower than the number of pixels in the image"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "narrower than the number of pixels in the image"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "as wide as the number of pixels in the image",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "wider than the number of pixels in the image",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "narrower than the number of pixels in the image",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "If the net has an intermediate layer that's as wide or wider as the number of pixels in the image, that's fine, but it doesn't force the net to learn to compress.      If we want the net to compress images, there needs to be at least one layer that has **fewer** dimensions than the number of pixels in the image, acting as a **bottleneck**."
+      ],
+      "solutionText": "If the net has an intermediate layer that's as wide or wider as the number of pixels in the image, that's fine, but it doesn't force the net to learn to compress.      If we want the net to compress images, there needs to be at least one layer that has **fewer** dimensions than the number of pixels in the image, acting as a **bottleneck**.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "as wide as the number of pixels in the image wider than the number of pixels in the image narrower than the number of pixels in the image"
+    },
+    {
+      "source": "inline_choice",
+      "id": "latent-space-p3-choice-3",
+      "name": "latent-space_page3_choice3",
+      "pageNumber": 3,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Try a few faces. What do you notice about the reconstructions?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "They're faithful reconstructions of the original.",
+        "The outputs are identical.",
+        "The outputs have limited variety."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "They're faithful reconstructions of the original.",
+          "isCorrect": null,
+          "feedback": "The images certainly look like faces, but it would be hard to be certain which outputs came from which inputs. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp."
+        },
+        {
+          "index": 1,
+          "label": "The outputs are identical.",
+          "isCorrect": null,
+          "feedback": "The output faces are similar in appearance, and are low fidelity with respect to the input face, but they aren't identical. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp."
+        },
+        {
+          "index": 2,
+          "label": "The outputs have limited variety.",
+          "isCorrect": null,
+          "feedback": "That's right. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp."
+        }
+      ],
+      "solutionSteps": [
+        "They're faithful reconstructions of the original. -> The images certainly look like faces, but it would be hard to be certain which outputs came from which inputs. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp.",
+        "The outputs are identical. -> The output faces are similar in appearance, and are low fidelity with respect to the input face, but they aren't identical. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp.",
+        "The outputs have limited variety. -> That's right. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp."
+      ],
+      "solutionText": "They're faithful reconstructions of the original. -> The images certainly look like faces, but it would be hard to be certain which outputs came from which inputs. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp.\nThe outputs are identical. -> The output faces are similar in appearance, and are low fidelity with respect to the input face, but they aren't identical. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp.\nThe outputs have limited variety. -> That's right. The net is able to reconstruct a basic face, and even retain some details that distinguish one face from another. However, none of the features are sharp.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "latent-space-p4-choice-2",
+      "name": "latent-space_page4_choice2",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "It seems like $$8$$ dimensions at the bottleneck doesn't compress the image faithfully. What might explain this?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "It's impossible to compress images.",
+        "Crucial information is being lost.",
+        "Deep nets canтАЩt represent the complexity of human faces."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It's impossible to compress images.",
+          "isCorrect": null,
+          "feedback": "It's certainly possible to compress images. For example, one of the most common image formats, `PNG`, was designed with compression in mind. "
+        },
+        {
+          "index": 1,
+          "label": "Crucial information is being lost.",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Deep nets canтАЩt represent the complexity of human faces.",
+          "isCorrect": null,
+          "feedback": "On the basis of what we've seen so far, this is doubtful. And pretty soon, we'll see that deep nets are plenty capable of generating faces. "
+        }
+      ],
+      "solutionSteps": [
+        "It's impossible to compress images. -> It's certainly possible to compress images. For example, one of the most common image formats, `PNG`, was designed with compression in mind.",
+        "Deep nets canтАЩt represent the complexity of human faces. -> On the basis of what we've seen so far, this is doubtful. And pretty soon, we'll see that deep nets are plenty capable of generating faces."
+      ],
+      "solutionText": "It's impossible to compress images. -> It's certainly possible to compress images. For example, one of the most common image formats, `PNG`, was designed with compression in mind.\nDeep nets canтАЩt represent the complexity of human faces. -> On the basis of what we've seen so far, this is doubtful. And pretty soon, we'll see that deep nets are plenty capable of generating faces.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "latent-space-p5-choice-2",
+      "name": "latent-space_page5_choice2",
+      "pageNumber": 5,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "$$d\\approx 64$$",
+        "$$d\\approx 256$$",
+        "$$d\\approx 1024$$"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "$$d\\approx 64$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "$$d\\approx 256$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "$$d\\approx 1024$$",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 1,
+    "inlineChoices": 3,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/af04a33f-c6a2-40ce-8c5a-ce34ecbb5721.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonLatentSpaceV9_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpaceV9Problem1Solvable"
+        }
+      },
+      "LessonLatentSpaceV9_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpaceV9Interactive1"
+        }
+      },
+      "LessonLatentSpaceV9_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpaceV9Interactive2"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

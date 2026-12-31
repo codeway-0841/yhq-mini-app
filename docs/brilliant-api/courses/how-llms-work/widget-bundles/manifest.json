@@ -1,0 +1,979 @@
+{
+  "courseSlug": "how-llms-work",
+  "count": 31,
+  "entries": [
+    {
+      "lessonSlug": "intro-to-language-models",
+      "title": "Intro to Language Models",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-1/intro-to-language-models/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "intro-to-language-models.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/cca1f00b-2e8b-48be-923e-8b7c25ecdc33.json",
+          "bytes": 672645,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonIntroToLanguageModelsV9_Interactive1",
+            "LessonIntroToLanguageModelsV9_Problem1_Solvable",
+            "LessonIntroToLanguageModelsV9_Problem2_Solvable",
+            "LessonIntroToLanguageModelsV9_Problem3_Solvable"
+          ],
+          "compiledJsChars": 654316
+        },
+        {
+          "kind": "practice",
+          "file": "intro-to-language-models.practice.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/cadfdd57-6355-49e8-80e1-3b8fa89a542f.json",
+          "bytes": 1047078,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "PracticeIntroToLanguageModels1V1_Problem1_Solvable",
+            "PracticeIntroToLanguageModels1V1_Problem1_Explanation",
+            "PracticeIntroToLanguageModels1V1_Problem2_Solvable",
+            "PracticeIntroToLanguageModels1V1_Problem3_Solvable"
+          ],
+          "compiledJsChars": 1024672
+        }
+      ]
+    },
+    {
+      "lessonSlug": "ngrams-2-split",
+      "title": "Predicting the Next Word",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-1/ngrams-2-split/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "ngrams-2-split.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/df1105b8-25d5-4fd5-8b1e-1b585de3b449.json",
+          "bytes": 670847,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonNgrams2SplitV4_Interactive1",
+            "LessonNgrams2SplitV4_Problem1_Solvable"
+          ],
+          "compiledJsChars": 652888
+        },
+        {
+          "kind": "practice",
+          "file": "ngrams-2-split.practice.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/79b07935-61ec-417b-a524-0eb6dfb8466a.json",
+          "bytes": 823204,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "PracticeNgrams2Practice2V0_Problem1_Solvable",
+            "PracticeNgrams2Practice2V0_Problem1_ExplanationStep1",
+            "PracticeNgrams2Practice2V0_Problem1_ExplanationStep2",
+            "PracticeNgrams2Practice2V0_Problem2_Solvable",
+            "PracticeNgrams2Practice2V0_Problem2_ExplanationStep1",
+            "PracticeNgrams2Practice2V0_Problem2_ExplanationStep2",
+            "PracticeNgrams2Practice2V0_Problem2_ExplanationStep3",
+            "PracticeNgrams2Practice2V0_Problem3_Solvable",
+            "PracticeNgrams2Practice2V0_Problem3_ExplanationStep1",
+            "PracticeNgrams2Practice2V0_Problem3_ExplanationStep2",
+            "PracticeNgrams2Practice2V0_Problem3_ExplanationStep3"
+          ],
+          "compiledJsChars": 806459
+        }
+      ]
+    },
+    {
+      "lessonSlug": "ngrams-morethan2",
+      "title": "Larger Context Windows",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-1/ngrams-morethan2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "ngrams-morethan2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/efe319cc-9545-4f5d-9a83-ee441f7f43a1.json",
+          "bytes": 671936,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonNgramsMorethan2V4_Interactive1",
+            "LessonNgramsMorethan2V4_Problem1_Solvable",
+            "LessonNgramsMorethan2V4_Interactive2",
+            "LessonNgramsMorethan2V4_Interactive3",
+            "LessonNgramsMorethan2V4_Problem2_Solvable"
+          ],
+          "compiledJsChars": 653531
+        },
+        {
+          "kind": "practice",
+          "file": "ngrams-morethan2.practice.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/1490c0be-9a7e-45da-a63c-80a0863ae316.json",
+          "bytes": 822515,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "PracticeTrigramPractice2V0_Problem1_Solvable",
+            "PracticeTrigramPractice2V0_Problem1_ExplanationStep1",
+            "PracticeTrigramPractice2V0_Problem1_ExplanationStep2",
+            "PracticeTrigramPractice2V0_Problem2_Solvable",
+            "PracticeTrigramPractice2V0_Problem2_ExplanationStep1",
+            "PracticeTrigramPractice2V0_Problem2_ExplanationStep2",
+            "PracticeTrigramPractice2V0_Problem3_Solvable",
+            "PracticeTrigramPractice2V0_Problem3_ExplanationStep1",
+            "PracticeTrigramPractice2V0_Problem3_ExplanationStep2"
+          ],
+          "compiledJsChars": 806130
+        }
+      ]
+    },
+    {
+      "lessonSlug": "ngrams-2",
+      "title": "Calculating Word Probabilities",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-1/ngrams-2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "ngrams-2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/f4fa6f74-9035-4890-9432-011283f566cb.json",
+          "bytes": 829821,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonNgrams2V10_Interactive1",
+            "LessonNgrams2V10_Interactive2",
+            "LessonNgrams2V10_Problem1_Solvable",
+            "LessonNgrams2V10_Interactive3",
+            "LessonNgrams2V10_Interactive4",
+            "LessonNgrams2V10_Interactive5",
+            "LessonNgrams2V10_Problem2_Solvable",
+            "LessonNgrams2V10_Problem3_Solvable",
+            "LessonNgrams2V10_Problem3_PromptInteractive1",
+            "LessonNgrams2V10_Interactive6"
+          ],
+          "compiledJsChars": 805231
+        },
+        {
+          "kind": "practice",
+          "file": "ngrams-2.practice.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/859b8e71-3a88-45ea-9486-7df84f87ae5f.json",
+          "bytes": 898732,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "PracticeNGrams2Practice1V0_Problem1_Solvable",
+            "PracticeNGrams2Practice1V0_Problem1_Prompt1",
+            "PracticeNGrams2Practice1V0_Problem1_ExplanationStep1",
+            "PracticeNGrams2Practice1V0_Problem2_Solvable",
+            "PracticeNGrams2Practice1V0_Problem2_Prompt1",
+            "PracticeNGrams2Practice1V0_Problem2_ExplanationStep1",
+            "PracticeNGrams2Practice1V0_Problem3_Solvable",
+            "PracticeNGrams2Practice1V0_Problem3_Prompt1",
+            "PracticeNGrams2Practice1V0_Problem3_ExplanationStep1"
+          ],
+          "compiledJsChars": 880820
+        }
+      ]
+    },
+    {
+      "lessonSlug": "temperature",
+      "title": "Temperature",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/temperature/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "temperature.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/9f8a553f-6482-451e-8af1-513cf1208f64.json",
+          "bytes": 809560,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonTemperatureV9_Interactive1",
+            "LessonTemperatureV9_Interactive2",
+            "LessonTemperatureV9_Interactive3",
+            "LessonTemperatureV9_Problem1_Solvable",
+            "LessonTemperatureV9_Problem1_ExplanationStep1Interactive1",
+            "LessonTemperatureV9_Interactive4",
+            "LessonTemperatureV9_Interactive5",
+            "LessonTemperatureV9_Problem2_Solvable",
+            "LessonTemperatureV9_Interactive6",
+            "LessonTemperatureV9_Interactive7"
+          ],
+          "compiledJsChars": 785417
+        }
+      ]
+    },
+    {
+      "lessonSlug": "improvingmodels-1",
+      "title": "Improving Models",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/improvingmodels-1/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "improvingmodels-1.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/df4b12e9-a95a-4558-88d3-cf0d4ad7fbf2.json",
+          "bytes": 246354,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonImprovingmodels1V4_Interactive1",
+            "LessonImprovingmodels1V4_Interactive2"
+          ],
+          "compiledJsChars": 239078
+        }
+      ]
+    },
+    {
+      "lessonSlug": "improvingmodels-2",
+      "title": "Loss",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/improvingmodels-2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "improvingmodels-2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/201ce157-dabc-4325-8763-c9590d6ec8ca.json",
+          "bytes": 671792,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonImprovingmodels2V4_Interactive1",
+            "LessonImprovingmodels2V4_Interactive2",
+            "LessonImprovingmodels2V4_Problem1_Solvable",
+            "LessonImprovingmodels2V4_Problem2_Solvable"
+          ],
+          "compiledJsChars": 653510
+        }
+      ]
+    },
+    {
+      "lessonSlug": "preprocessing-1",
+      "title": "Preprocessing",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/preprocessing-1/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "preprocessing-1.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/d4b9a84e-0595-495c-b4f0-aa3d48122490.json",
+          "bytes": 672518,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonPreprocessing1V5_Interactive1",
+            "LessonPreprocessing1V5_Problem1_Solvable",
+            "LessonPreprocessing1V5_Interactive2",
+            "LessonPreprocessing1V5_Problem2_Solvable"
+          ],
+          "compiledJsChars": 654252
+        }
+      ]
+    },
+    {
+      "lessonSlug": "preprocessing-2",
+      "title": "Capitalization",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/preprocessing-2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "preprocessing-2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/665be905-825b-4ed7-ad97-731fac2ea942.json",
+          "bytes": 762278,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonPreprocessing2V6_Interactive1",
+            "LessonPreprocessing2V6_Problem1_Solvable",
+            "LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1"
+          ],
+          "compiledJsChars": 739732
+        }
+      ]
+    },
+    {
+      "lessonSlug": "preprocessing-3",
+      "title": "Punctuation",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/preprocessing-3/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "preprocessing-3.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/e03922d4-5a4f-42c7-aa3a-c941d7e89c2c.json",
+          "bytes": 761031,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonPreprocessing3V4_Problem1_Solvable",
+            "LessonPreprocessing3V4_Interactive1"
+          ],
+          "compiledJsChars": 738659
+        }
+      ]
+    },
+    {
+      "lessonSlug": "tokenization-2",
+      "title": "Tokenization",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/tokenization-2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "tokenization-2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/16a95bb7-ec62-4c12-a00e-9819f790856c.json",
+          "bytes": 775017,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonTokenization2V7_Problem1_Solvable",
+            "LessonTokenization2V7_Problem1_ExplanationStep1Interactive1",
+            "LessonTokenization2V7_Interactive1",
+            "LessonTokenization2V7_Problem2_Solvable",
+            "LessonTokenization2V7_Problem2_ExplanationStep1Interactive1",
+            "LessonTokenization2V7_Interactive2",
+            "LessonTokenization2V7_Problem3_Solvable"
+          ],
+          "compiledJsChars": 751712
+        }
+      ]
+    },
+    {
+      "lessonSlug": "tokenization-3",
+      "title": "Byte-Pair Encoding",
+      "url": "https://brilliant.org/courses/how-llms-work/chapter-2/tokenization-3/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "tokenization-3.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/c20f1145-2d28-48b4-a8b3-0141ab2348e2.json",
+          "bytes": 839264,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonTokenization3V6_Interactive1",
+            "LessonTokenization3V6_Interactive2",
+            "LessonTokenization3V6_Interactive3",
+            "LessonTokenization3V6_Interactive4",
+            "LessonTokenization3V6_Interactive5",
+            "LessonTokenization3V6_Interactive6",
+            "LessonTokenization3V6_Interactive7",
+            "LessonTokenization3V6_Problem1_Solvable",
+            "LessonTokenization3V6_Interactive8"
+          ],
+          "compiledJsChars": 815177
+        }
+      ]
+    },
+    {
+      "lessonSlug": "deep-networks",
+      "title": "Deep Networks",
+      "url": "https://brilliant.org/courses/how-llms-work/neural-networks/deep-networks/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "deep-networks.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/6a506161-6867-4312-8f5e-3ee3a169e98d.json",
+          "bytes": 642067,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonDeepNetworksV8_Interactive1",
+            "LessonDeepNetworksV8_Interactive2",
+            "LessonDeepNetworksV8_Interactive3",
+            "LessonDeepNetworksV8_Interactive4"
+          ],
+          "compiledJsChars": 615423
+        }
+      ]
+    },
+    {
+      "lessonSlug": "training-3",
+      "title": "Training",
+      "url": "https://brilliant.org/courses/how-llms-work/neural-networks/training-3/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "training-3.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/4476ae86-224a-42b0-9874-2505fa22fc39.json",
+          "bytes": 959563,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonTraining3V9_Interactive1",
+            "LessonTraining3V9_Problem1_Solvable",
+            "LessonTraining3V9_Problem1_ExplanationStep1Interactive1",
+            "LessonTraining3V9_Interactive2",
+            "LessonTraining3V9_Problem2_Solvable",
+            "LessonTraining3V9_Problem2_PromptInteractive1",
+            "LessonTraining3V9_Problem3_Solvable",
+            "LessonTraining3V9_Problem3_ExplanationStep1Interactive1",
+            "LessonTraining3V9_Interactive3"
+          ],
+          "compiledJsChars": 925962
+        }
+      ]
+    },
+    {
+      "lessonSlug": "training-4",
+      "title": "Gradient Descent",
+      "url": "https://brilliant.org/courses/how-llms-work/neural-networks/training-4/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "training-4.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/b2fe5361-6de3-4167-a877-94c60f401d3f.json",
+          "bytes": 994541,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonTraining4V7_Interactive1",
+            "LessonTraining4V7_Problem1_Solvable",
+            "LessonTraining4V7_Problem1_ExplanationStep1Interactive1",
+            "LessonTraining4V7_Problem2_Solvable",
+            "LessonTraining4V7_Problem2_ExplanationStep1Interactive1",
+            "LessonTraining4V7_Problem3_Solvable",
+            "LessonTraining4V7_Problem3_PromptInteractive1",
+            "LessonTraining4V7_Interactive2"
+          ],
+          "compiledJsChars": 960995
+        }
+      ]
+    },
+    {
+      "lessonSlug": "expressivity-2",
+      "title": "Neural Networks",
+      "url": "https://brilliant.org/courses/how-llms-work/neural-networks-1/expressivity-2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "expressivity-2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/7460ff99-2604-4308-92f5-a23e664de78e.json",
+          "bytes": 973718,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonExpressivity2V12_Problem1_Solvable",
+            "LessonExpressivity2V12_Problem1_PromptInteractive1",
+            "LessonExpressivity2V12_Interactive1",
+            "LessonExpressivity2V12_Problem2_Solvable",
+            "LessonExpressivity2V12_Problem2_ExplanationStep1Interactive1"
+          ],
+          "compiledJsChars": 940831
+        }
+      ]
+    },
+    {
+      "lessonSlug": "expressivity-3",
+      "title": "Folding Data",
+      "url": "https://brilliant.org/courses/how-llms-work/neural-networks-1/expressivity-3/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "expressivity-3.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/92c4ef28-55cf-4cae-94be-cdf5846505f1.json",
+          "bytes": 619783,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonExpressivity3V8_Interactive1",
+            "LessonExpressivity3V8_Interactive2",
+            "LessonExpressivity3V8_Interactive3",
+            "LessonExpressivity3V8_Interactive4",
+            "LessonExpressivity3V8_Interactive5",
+            "LessonExpressivity3V8_Problem1_Solvable",
+            "LessonExpressivity3V8_Problem1_ExplanationStep1Interactive1",
+            "LessonExpressivity3V8_Interactive6"
+          ],
+          "compiledJsChars": 595859
+        }
+      ]
+    },
+    {
+      "lessonSlug": "expressivity-4",
+      "title": "Multiple Layers",
+      "url": "https://brilliant.org/courses/how-llms-work/neural-networks-1/expressivity-4/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "expressivity-4.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/e671719f-3690-4b00-8fa7-b3c58ccc7b42.json",
+          "bytes": 1038363,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonExpressivity4V8_Interactive1",
+            "LessonExpressivity4V8_Problem1_Solvable",
+            "LessonExpressivity4V8_Problem1_PromptInteractive1",
+            "LessonExpressivity4V8_Interactive2",
+            "LessonExpressivity4V8_Interactive3",
+            "LessonExpressivity4V8_Interactive4",
+            "LessonExpressivity4V8_Interactive5",
+            "LessonExpressivity4V8_Interactive6"
+          ],
+          "compiledJsChars": 1004778
+        }
+      ]
+    },
+    {
+      "lessonSlug": "image-recognition",
+      "title": "Reading Digits",
+      "url": "https://brilliant.org/courses/how-llms-work/image-models/image-recognition/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "image-recognition.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/814c0981-3134-4674-be6e-17e5ff833a32.json",
+          "bytes": 1200602,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonImageRecognitionV11_Interactive1",
+            "LessonImageRecognitionV11_Interactive2",
+            "LessonImageRecognitionV11_Interactive3",
+            "LessonImageRecognitionV11_Problem1_Solvable",
+            "LessonImageRecognitionV11_Problem1_PromptInteractive1",
+            "LessonImageRecognitionV11_Interactive4",
+            "LessonImageRecognitionV11_Interactive5",
+            "LessonImageRecognitionV11_Interactive6",
+            "LessonImageRecognitionV11_Problem2_Solvable",
+            "LessonImageRecognitionV11_Problem2_PromptInteractive1",
+            "LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1",
+            "LessonImageRecognitionV11_Interactive7",
+            "LessonImageRecognitionV11_Interactive8",
+            "LessonImageRecognitionV11_Interactive9",
+            "LessonImageRecognitionV11_Problem3_Solvable",
+            "LessonImageRecognitionV11_Problem3_PromptInteractive1"
+          ],
+          "compiledJsChars": 1165639
+        }
+      ]
+    },
+    {
+      "lessonSlug": "image-recognition-2",
+      "title": "Pattern Recognition",
+      "url": "https://brilliant.org/courses/how-llms-work/image-models/image-recognition-2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "image-recognition-2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/1e56d53e-9492-4025-b819-c8c29320319a.json",
+          "bytes": 1215812,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonImageRecognition2V10_Interactive1",
+            "LessonImageRecognition2V10_Problem1_Solvable",
+            "LessonImageRecognition2V10_Problem1_PromptInteractive1",
+            "LessonImageRecognition2V10_Interactive2",
+            "LessonImageRecognition2V10_Problem2_Solvable",
+            "LessonImageRecognition2V10_Problem2_PromptInteractive1",
+            "LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1",
+            "LessonImageRecognition2V10_Problem3_Solvable",
+            "LessonImageRecognition2V10_Problem3_PromptInteractive1",
+            "LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1",
+            "LessonImageRecognition2V10_Interactive3",
+            "LessonImageRecognition2V10_Problem4_Solvable",
+            "LessonImageRecognition2V10_Problem4_PromptInteractive1",
+            "LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1",
+            "LessonImageRecognition2V10_Interactive4",
+            "LessonImageRecognition2V10_Problem5_Solvable",
+            "LessonImageRecognition2V10_Problem5_PromptInteractive1",
+            "LessonImageRecognition2V10_Interactive5",
+            "LessonImageRecognition2V10_Interactive6"
+          ],
+          "compiledJsChars": 1179966
+        }
+      ]
+    },
+    {
+      "lessonSlug": "latent-space",
+      "title": "Compressing Images",
+      "url": "https://brilliant.org/courses/how-llms-work/image-models/latent-space/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "latent-space.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/af04a33f-c6a2-40ce-8c5a-ce34ecbb5721.json",
+          "bytes": 920197,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonLatentSpaceV9_Problem1_Solvable",
+            "LessonLatentSpaceV9_Interactive1",
+            "LessonLatentSpaceV9_Interactive2"
+          ],
+          "compiledJsChars": 887723
+        }
+      ]
+    },
+    {
+      "lessonSlug": "latent-space-2",
+      "title": "Classifying Faces",
+      "url": "https://brilliant.org/courses/how-llms-work/image-models/latent-space-2/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "latent-space-2.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/f5aaf791-9026-4ded-88d1-5a2829b35d20.json",
+          "bytes": 1050584,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonLatentSpace2V6_Interactive1",
+            "LessonLatentSpace2V6_Problem1_Solvable",
+            "LessonLatentSpace2V6_Problem1_PromptInteractive1",
+            "LessonLatentSpace2V6_Interactive2",
+            "LessonLatentSpace2V6_Interactive3",
+            "LessonLatentSpace2V6_Problem2_Solvable",
+            "LessonLatentSpace2V6_Problem2_PromptInteractive1",
+            "LessonLatentSpace2V6_Problem3_Solvable",
+            "LessonLatentSpace2V6_Problem3_PromptInteractive1"
+          ],
+          "compiledJsChars": 1009627
+        }
+      ]
+    },
+    {
+      "lessonSlug": "latent-space-3",
+      "title": "A Space of Faces",
+      "url": "https://brilliant.org/courses/how-llms-work/image-models/latent-space-3/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "latent-space-3.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/ef48dcfc-8393-4d93-8b74-7153f59f16e6.json",
+          "bytes": 919699,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonLatentSpace3V5_Problem1_Solvable",
+            "LessonLatentSpace3V5_Problem1_PromptInteractive1",
+            "LessonLatentSpace3V5_Problem2_Solvable"
+          ],
+          "compiledJsChars": 887149
+        }
+      ]
+    },
+    {
+      "lessonSlug": "semantic-geometry",
+      "title": "Semantic Geometry",
+      "url": "https://brilliant.org/courses/how-llms-work/image-models/semantic-geometry/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "semantic-geometry.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/80de6e56-106d-4601-a23e-45a78f7ed99b.json",
+          "bytes": 999360,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonSemanticGeometryV11_Interactive1",
+            "LessonSemanticGeometryV11_Interactive2",
+            "LessonSemanticGeometryV11_Problem1_Solvable",
+            "LessonSemanticGeometryV11_Problem1_ExplanationStep1Interactive1",
+            "LessonSemanticGeometryV11_Interactive3",
+            "LessonSemanticGeometryV11_Interactive4",
+            "LessonSemanticGeometryV11_Interactive5",
+            "LessonSemanticGeometryV11_Problem2_Solvable",
+            "LessonSemanticGeometryV11_Interactive6",
+            "LessonSemanticGeometryV11_Interactive7"
+          ],
+          "compiledJsChars": 965204
+        }
+      ]
+    },
+    {
+      "lessonSlug": "read-a-book",
+      "title": "Turning Text into Data",
+      "url": "https://brilliant.org/courses/how-llms-work/dictionaries-and-counters/read-a-book/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "read-a-book.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/ae783c02-be0f-4105-a730-384560ead4df.json",
+          "bytes": 918698,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonReadABookV18_Interactive1",
+            "LessonReadABookV18_Interactive2",
+            "LessonReadABookV18_Interactive3",
+            "LessonReadABookV18_Interactive4",
+            "LessonReadABookV18_Interactive5",
+            "LessonReadABookV18_Interactive6",
+            "LessonReadABookV18_Problem1_Solvable",
+            "LessonReadABookV18_Problem1_ExplanationStep1Interactive1",
+            "LessonReadABookV18_Interactive7",
+            "LessonReadABookV18_Interactive8",
+            "LessonReadABookV18_Problem2_Solvable",
+            "LessonReadABookV18_Problem2_ExplanationStep1Interactive1",
+            "LessonReadABookV18_Interactive9",
+            "LessonReadABookV18_Interactive10",
+            "LessonReadABookV18_Interactive11",
+            "LessonReadABookV18_Problem3_Solvable",
+            "LessonReadABookV18_Problem3_ExplanationStep1Interactive1"
+          ],
+          "compiledJsChars": 888064
+        }
+      ]
+    },
+    {
+      "lessonSlug": "count-the-words",
+      "title": "Using Dictionaries",
+      "url": "https://brilliant.org/courses/how-llms-work/dictionaries-and-counters/count-the-words/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "count-the-words.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/70d2bc9c-1e48-484a-a116-f8ec604099c0.json",
+          "bytes": 887772,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonCountTheWordsV13_Interactive1",
+            "LessonCountTheWordsV13_Interactive2",
+            "LessonCountTheWordsV13_Problem1_Solvable",
+            "LessonCountTheWordsV13_Interactive3",
+            "LessonCountTheWordsV13_Interactive4",
+            "LessonCountTheWordsV13_Problem2_Solvable",
+            "LessonCountTheWordsV13_Interactive5",
+            "LessonCountTheWordsV13_Problem3_Solvable",
+            "LessonCountTheWordsV13_Interactive6",
+            "LessonCountTheWordsV13_Interactive7",
+            "LessonCountTheWordsV13_Interactive8",
+            "LessonCountTheWordsV13_Interactive9",
+            "LessonCountTheWordsV13_Problem4_Solvable",
+            "LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1",
+            "LessonCountTheWordsV13_Interactive10",
+            "LessonCountTheWordsV13_Interactive11",
+            "LessonCountTheWordsV13_Problem5_Solvable",
+            "LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1",
+            "LessonCountTheWordsV13_Interactive12",
+            "LessonCountTheWordsV13_Problem6_Solvable",
+            "LessonCountTheWordsV13_Interactive13",
+            "LessonCountTheWordsV13_Problem7_Solvable"
+          ],
+          "compiledJsChars": 856775
+        }
+      ]
+    },
+    {
+      "lessonSlug": "what-is-the-frequency",
+      "title": "Counting Unique Words",
+      "url": "https://brilliant.org/courses/how-llms-work/dictionaries-and-counters/what-is-the-frequency/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "what-is-the-frequency.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/c82d2b15-5a94-452d-9509-fe18d6a33e4b.json",
+          "bytes": 713465,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonWhatIsTheFrequencyV9_Interactive1",
+            "LessonWhatIsTheFrequencyV9_Problem1_Solvable",
+            "LessonWhatIsTheFrequencyV9_Problem1_ExplanationStep1Interactive1",
+            "LessonWhatIsTheFrequencyV9_Interactive2",
+            "LessonWhatIsTheFrequencyV9_Interactive3",
+            "LessonWhatIsTheFrequencyV9_Interactive4",
+            "LessonWhatIsTheFrequencyV9_Interactive5",
+            "LessonWhatIsTheFrequencyV9_Problem2_Solvable",
+            "LessonWhatIsTheFrequencyV9_Problem2_ExplanationStep1Interactive1",
+            "LessonWhatIsTheFrequencyV9_Interactive6",
+            "LessonWhatIsTheFrequencyV9_Interactive7",
+            "LessonWhatIsTheFrequencyV9_Interactive8",
+            "LessonWhatIsTheFrequencyV9_Interactive9",
+            "LessonWhatIsTheFrequencyV9_Interactive10",
+            "LessonWhatIsTheFrequencyV9_Interactive11",
+            "LessonWhatIsTheFrequencyV9_Problem3_Solvable",
+            "LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1"
+          ],
+          "compiledJsChars": 692163
+        }
+      ]
+    },
+    {
+      "lessonSlug": "tally-the-bigrams",
+      "title": "Bigrams and Mutability",
+      "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/tally-the-bigrams/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "tally-the-bigrams.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/239de8e4-9b60-4da0-ade6-bb84da107049.json",
+          "bytes": 848961,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonTallyTheBigramsV10_Problem1_Solvable",
+            "LessonTallyTheBigramsV10_Interactive1",
+            "LessonTallyTheBigramsV10_Interactive2",
+            "LessonTallyTheBigramsV10_Interactive3",
+            "LessonTallyTheBigramsV10_Interactive4",
+            "LessonTallyTheBigramsV10_Interactive5",
+            "LessonTallyTheBigramsV10_Interactive6",
+            "LessonTallyTheBigramsV10_Interactive7",
+            "LessonTallyTheBigramsV10_Interactive8",
+            "LessonTallyTheBigramsV10_Interactive9",
+            "LessonTallyTheBigramsV10_Interactive10",
+            "LessonTallyTheBigramsV10_Problem2_Solvable",
+            "LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1",
+            "LessonTallyTheBigramsV10_Interactive11",
+            "LessonTallyTheBigramsV10_Problem3_Solvable",
+            "LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1",
+            "LessonTallyTheBigramsV10_Interactive12",
+            "LessonTallyTheBigramsV10_Problem4_Solvable",
+            "LessonTallyTheBigramsV10_Interactive13"
+          ],
+          "compiledJsChars": 818910
+        }
+      ]
+    },
+    {
+      "lessonSlug": "tuples-bigram-frequency",
+      "title": "Bigram Frequency and Tuples",
+      "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/tuples-bigram-frequency/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "tuples-bigram-frequency.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/ef294372-70af-41b4-8ab5-4deccf250787.json",
+          "bytes": 893918,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonTuplesBigramFrequencyV12_Interactive1",
+            "LessonTuplesBigramFrequencyV12_Interactive2",
+            "LessonTuplesBigramFrequencyV12_Problem1_Solvable",
+            "LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1",
+            "LessonTuplesBigramFrequencyV12_Interactive3",
+            "LessonTuplesBigramFrequencyV12_Problem2_Solvable",
+            "LessonTuplesBigramFrequencyV12_Interactive4",
+            "LessonTuplesBigramFrequencyV12_Interactive5",
+            "LessonTuplesBigramFrequencyV12_Interactive6",
+            "LessonTuplesBigramFrequencyV12_Problem3_Solvable",
+            "LessonTuplesBigramFrequencyV12_Problem3_ExplanationStep1Interactive1",
+            "LessonTuplesBigramFrequencyV12_Interactive7",
+            "LessonTuplesBigramFrequencyV12_Problem4_Solvable",
+            "LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1",
+            "LessonTuplesBigramFrequencyV12_Interactive8",
+            "LessonTuplesBigramFrequencyV12_Interactive9",
+            "LessonTuplesBigramFrequencyV12_Problem5_Solvable",
+            "LessonTuplesBigramFrequencyV12_Problem5_ExplanationStep1Interactive1",
+            "LessonTuplesBigramFrequencyV12_Interactive10",
+            "LessonTuplesBigramFrequencyV12_Problem6_Solvable",
+            "LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1"
+          ],
+          "compiledJsChars": 862307
+        }
+      ]
+    },
+    {
+      "lessonSlug": "what-comes-next-3",
+      "title": "Bigram Analysis",
+      "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/what-comes-next-3/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "what-comes-next-3.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/f6250276-8830-4c98-99e4-b108a8946905.json",
+          "bytes": 904470,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonWhatComesNext3V16_Interactive1",
+            "LessonWhatComesNext3V16_Problem1_Solvable",
+            "LessonWhatComesNext3V16_Interactive2",
+            "LessonWhatComesNext3V16_Problem2_Solvable",
+            "LessonWhatComesNext3V16_Interactive3",
+            "LessonWhatComesNext3V16_Interactive4",
+            "LessonWhatComesNext3V16_Interactive5",
+            "LessonWhatComesNext3V16_Problem3_Solvable",
+            "LessonWhatComesNext3V16_Problem3_ExplanationStep2Interactive1",
+            "LessonWhatComesNext3V16_Interactive6",
+            "LessonWhatComesNext3V16_Interactive7",
+            "LessonWhatComesNext3V16_Interactive8",
+            "LessonWhatComesNext3V16_Interactive9",
+            "LessonWhatComesNext3V16_Problem4_Solvable",
+            "LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1",
+            "LessonWhatComesNext3V16_Interactive10",
+            "LessonWhatComesNext3V16_Interactive11",
+            "LessonWhatComesNext3V16_Problem5_Solvable",
+            "LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1",
+            "LessonWhatComesNext3V16_Interactive12",
+            "LessonWhatComesNext3V16_Problem6_Solvable",
+            "LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1",
+            "LessonWhatComesNext3V16_Interactive13"
+          ],
+          "compiledJsChars": 872506
+        }
+      ]
+    },
+    {
+      "lessonSlug": "using-context",
+      "title": "Building a Language Model",
+      "url": "https://brilliant.org/courses/how-llms-work/text-analysis-and-generation/using-context/",
+      "bundles": [
+        {
+          "kind": "lesson",
+          "file": "using-context.json",
+          "urlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/4820250e-3ef3-47aa-b47b-180427e73624.json",
+          "bytes": 888198,
+          "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+          "universeState": "RepoState.ELMER_OWNED_REPO",
+          "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+          "manifestKeys": [
+            "LessonUsingContextV20_Interactive1",
+            "LessonUsingContextV20_Interactive2",
+            "LessonUsingContextV20_Interactive3",
+            "LessonUsingContextV20_Interactive4",
+            "LessonUsingContextV20_Problem1_Solvable",
+            "LessonUsingContextV20_Problem1_ExplanationStep1Interactive1",
+            "LessonUsingContextV20_Interactive5",
+            "LessonUsingContextV20_Interactive6",
+            "LessonUsingContextV20_Interactive7",
+            "LessonUsingContextV20_Interactive8",
+            "LessonUsingContextV20_Problem2_Solvable",
+            "LessonUsingContextV20_Problem2_ExplanationStep2Interactive1",
+            "LessonUsingContextV20_Interactive9",
+            "LessonUsingContextV20_Interactive10",
+            "LessonUsingContextV20_Interactive11",
+            "LessonUsingContextV20_Interactive12",
+            "LessonUsingContextV20_Problem3_Solvable",
+            "LessonUsingContextV20_Problem3_ExplanationStep1Interactive1",
+            "LessonUsingContextV20_Interactive13",
+            "LessonUsingContextV20_Interactive14"
+          ],
+          "compiledJsChars": 856908
+        }
+      ]
+    }
+  ]
+}

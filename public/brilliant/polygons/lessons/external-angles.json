@@ -1,0 +1,1875 @@
+{
+  "slug": "external-angles",
+  "url": "https://brilliant.org/courses/geometry-fundamentals/introduction-73/external-angles/",
+  "lesson": {
+    "__typename": "Lesson",
+    "slug": "external-angles",
+    "title": "Exterior and Interior Angles",
+    "versionName": "v12",
+    "description": "See how angles inside and outside of polygons are related.",
+    "coursePageImage": "https://ds055uzetaobb.cloudfront.net/chapter/Math_Foundation_ICP_images-Ho2KAo.png",
+    "percentComplete": 0,
+    "schoolChecksRequired": false,
+    "schoolCheckCompleted": false,
+    "assignmentMinimumCheckScore": null,
+    "assetBundleUrl": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/fb5bed13-b3eb-4937-af01-b234cef94495.json?Expires=1798702169&Signature=JW48fWkBBWGHU52sCsVb3DB0IIOAsCE9IJKAlO9KF1eqf0wghvKthezDT0nM5OemqLiU~vQz8PDJOfH1sy-2f3XY3pgtDMEZ0M-rM7kT9sPY0rt4tqDrOUk1D4yXGoJRYIgvJCACtHbMx2VY935oQsv2765MFCPR76MX49D0vtlVuY4ViJqmErU7T25rk6tLtyaszCUSPdRgCLYIVFi9SothlwAb9JFkQxeGJ-5W3PLfDH4dlqlAlJ~az3rG7lX4uCX8aTjHv9p33RNChoNhH7XEfI40SAk~F80k1RqDB9mjj2FQFLww7jKSj4Jc9q3p~1WRdF~Atp9T0AygGI6RLA__&Key-Pair-Id=APKAIDN2KNUVCZV3F37Q",
+    "versionId": "109315",
+    "state": "PUBLISHED",
+    "isDemo": false,
+    "isReviewLesson": false,
+    "isDesktopOnly": false,
+    "contentCourse": {
+      "__typename": "ContentCourse",
+      "slug": "geometry-fundamentals",
+      "title": "Geometry and Measurement",
+      "versionName": "V25",
+      "tutorEnabled": false
+    },
+    "trainerAccess": {
+      "__typename": "TrainerAccess",
+      "status": "NOT_AVAILABLE_FOR_CONTENT"
+    },
+    "tutorInteractionAccess": {
+      "__typename": "TrainerAccess",
+      "status": "NOT_AVAILABLE_FOR_CONTENT"
+    },
+    "translationCatalogRef": null,
+    "userState": null,
+    "xpConfig": {
+      "__typename": "LessonXPConfig",
+      "canEarnPerSolvableXp": true,
+      "xpPerDifficulty": {
+        "__typename": "LessonXPPerDifficulty",
+        "basic": 15,
+        "hard": 40
+      }
+    },
+    "checkPracticeSet": null,
+    "content": {
+      "__typename": "LessonContent",
+      "glossary": [
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "regular",
+          "label": "regular",
+          "definition": "A **regular** polygon has sides that are all the same length and angles that are the same size."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "adjacent",
+          "label": "adjacent",
+          "definition": "Two sides of a polygon are **adjacent** if they share an endpoint."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "exterior-angle",
+          "label": "exterior angle",
+          "definition": "The line formed by extending the side of a polygon makes an **exterior angle** with an adjacent side."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "pentagons",
+          "label": "pentagon's",
+          "definition": "A **pentagon** is a polygon with five sides."
+        },
+        {
+          "__typename": "LessonGlossaryEntry",
+          "term": "n-gon",
+          "label": "$$n$$-gon",
+          "definition": "An **$$\\bm n$$-gon** is a polygon with $$n$$ sides."
+        }
+      ],
+      "pages": [
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "# Exterior and Interior Angles\n\nLet's investigate the relationship between angles **outside** and **inside** of a polygon.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive1"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem1_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "The two angles combine to form a straight line, so we can write and solve an equation.\n\n$$\n\\begin{align}\n    110\\degree +x &= 180\\degree \\\\\n    x &= 180 \\degree-110 \\degree \\\\\n    &= 70 \\degree.\n    \\end{align}\n$$\n\nThe unknown angle is $$70 \\degree.$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem1",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the unknown angle?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem1_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "When we extend one side of a polygon, it forms an **exterior angle**.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive2"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive3"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem2_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Each angle inside a regular hexagon is $$120 \\degree,$$ and combines with an exterior angle to make a straight line, $$180 \\degree.$$ So the exterior angle measure is\n\n$$\n180 \\degree - 120 \\degree = 60 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem2",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the **exterior** angle measure for a [^regular] hexagon?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem2_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive4"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "One exterior angle of a regular hexagon is $$60 \\degree.$$ \n\nSo, the **exterior angle sum** for a regular hexagon is\n\n$$\n6 \\cdot 60 \\degree = 360 \\degree.\n$$",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "All three shapes have the same exterior angle sum.\n\nStarting with the measure of one interior angle, subtract it from $$180 \\degree.$$ Then, multiply that by the number of angles.\n\n$$\n\\begin{array}{c|c|c}\n    \\text{ \\bf Polygon} & \\text{ \\bf Exterior} & \\text{ \\bf Sum} \\\\ \\hline\n    \\text{Triangle} & 120 \\degree & 3 \\cdot 120 \\degree = 360 \\degree \\\\ \\hline\n    \\text{Square} & 90 \\degree & 4 \\cdot 90 \\degree = 360 \\degree \\\\ \\hline\n    \\text{Hexagon} & 60 \\degree & 6 \\cdot 60 \\degree = 360 \\degree\n    \\end{array}\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem3",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Which of these regular polygons has the **greatest** exterior angle sum?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem3_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "The exterior angle sum is the same for a regular triangle, square, and regular hexagon — each is $$360 \\degree.$$\n\nIs the exterior angle sum equal to $$360 \\degree$$ for **any polygon**?",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive5"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonChoice",
+              "choices": [
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "Yes, it's always $$360 \\degree$$",
+                  "response": "That's right."
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "No, some have a sum less than $$360 \\degree$$",
+                  "response": "Actually, it's always $$360 \\degree.$$"
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "No, some have a sum greater than $$360 \\degree$$",
+                  "response": "Actually, it's always $$360 \\degree.$$"
+                }
+              ],
+              "type": "choice"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Picture a tropical island with an irregular polygonal shape. A plane flies around the island while staying close to the beach.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive6"
+              },
+              "type": "interactive"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "To go from one beach segment to the next, the plane makes a turn. The size of each turn is equal to that exterior angle.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive7"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "Flying completely around the island means turning a full $$360 \\degree.$$",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "The **exterior angle sum** for any polygon is $$360 \\degree.$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "A regular **decagon** has $$10$$ sides.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive8"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem4_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "A regular decagon has $$10$$ exterior angles that are all the same, so each is\n\n$$\n\\frac{360 \\degree}{10} = 36 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem4",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of any exterior angle for a regular decagon?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem4_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "A regular polygon with $$n$$ sides has $$n$$ exterior angles that are all the same size, and they add up to $$360 \\degree.$$\n\nSo, the measurement of each is\n\n$$\n\\frac{360 \\degree}{n}.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem5",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of **one** exterior angle in a regular polygon with $$n$$ sides?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem5_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "A polygon with $$n$$ sides is sometimes called an **$$\\bm n$$-gon**.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Each **exterior angle** of a **regular** $$n$$-gon measures",
+                  "type": "text"
+                },
+                {
+                  "__typename": "LessonText",
+                  "text": "$$\n\\frac{360 \\degree}{n}.\n$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Next, we'll take a look at the **interior** angles of a polygon.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "## Interior Angles",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive9"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "Two [^adjacent] sides of a polygon make an angle inside the polygon — for that reason, it's called an **interior angle**.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive10"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "For this triangle, how are this interior angle and [^exterior-angle] related?",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonChoice",
+              "choices": [
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "The exterior angle is always $$90 \\degree$$ larger than the interior angle.",
+                  "response": "Not quite — interior angles may be larger than their exterior angles."
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "The exterior angle and the interior angle add to exactly $$180 \\degree.$$",
+                  "response": "That's right."
+                },
+                {
+                  "__typename": "LessonChoiceOption",
+                  "label": "They don't have a relationship.",
+                  "response": "Actually, they do."
+                }
+              ],
+              "type": "choice"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "An exterior and interior angle combine to make a straight line. So, their degree measures sum to $$180 \\degree.$$",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive11"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "If the variables $$x$$ and $$y$$ represent the degree measures of a pair of exterior and interior angles, then",
+                  "type": "text"
+                },
+                {
+                  "__typename": "LessonText",
+                  "text": "$$\nx+y=180 \\degree.\n$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "This fact, along with a polygon's exterior angle sum, can be used to calculate interior angle measures.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "We'd like to determine the unknown angle measure.",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive12"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonText",
+              "text": "Let's reason through it in two steps.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem6_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "The exterior angle next to the $$70 \\degree$$ interior angle is $$180\\degree - 70\\degree = 110 \\degree.$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem6",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Select the exterior angle that measures $$110 \\degree.$$",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Problem6_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive13"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "",
+                      "type": "text"
+                    },
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem7_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Since the exterior angles sum to $$360 \\degree,$$ the third exterior angle is \n\n$$\n360 \\degree - 130 \\degree - 110 \\degree = 120 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ],
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "",
+                      "type": "text"
+                    },
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem7_ExplanationStep2Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "That $$120 \\degree$$ exterior angle is next to the unknown interior angle, whose measure is therefore $$180 \\degree - 120 \\degree = 60 \\degree.$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem7",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of the unknown angle?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem7_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "By finding the measure of an exterior angle first, we can then find the interior angle by **subtracting** the exterior angle from $$180 \\degree.$$\n\nLet's use that strategy to find the interior angle of another regular polygon. First, we'll find its exterior angle.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive14"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem8_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "A regular pentagon has $$5$$ exterior angles that are all the same and add up to $$360 \\degree,$$ so each is\n\n$$\n\\frac{360 \\degree}{5} = 72 \\degree.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem8",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of a regular [^pentagons] **exterior** angle?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem8_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonInteractive",
+              "asset": {
+                "__typename": "ElmAsset",
+                "forceLightMode": true,
+                "name": "LessonExternalAnglesV12_Interactive15"
+              },
+              "type": "interactive"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonInteractive",
+                      "asset": {
+                        "__typename": "ElmAsset",
+                        "forceLightMode": true,
+                        "name": "LessonExternalAnglesV12_Problem9_ExplanationStep1Interactive1"
+                      },
+                      "type": "interactive"
+                    },
+                    {
+                      "__typename": "LessonText",
+                      "text": "Each interior angle is\n\n$$\n\\begin{align}\n    180 \\degree - \\frac{360 \\degree}{5} &= 180 \\degree - 72 \\degree\\\\\n    &= 108 \\degree.\n    \\end{align}\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem9",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of a regular pentagon's **interior** angle?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem9_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "By following the same steps that we did for a regular pentagon, we can determine the interior angle measure for **any** regular [^n-gon].\n\nWe already know that each exterior angle measures $$360 \\degree / n.$$",
+              "type": "text"
+            },
+            {
+              "__typename": "LessonProblem",
+              "difficulty": "BASIC",
+              "explanation": {
+                "__typename": "LessonExplanationSteps",
+                "content": [
+                  [
+                    {
+                      "__typename": "LessonText",
+                      "text": "An interior and exterior angle combine to $$180 \\degree.$$ Since each exterior angle measures $$360 \\degree / n,$$ each interior angle must measure\n\n$$\n180 \\degree - \\frac{360 \\degree}{n}.\n$$",
+                      "type": "text"
+                    }
+                  ]
+                ],
+                "type": "explanationSteps"
+              },
+              "name": "LessonExternalAnglesV12_Problem10",
+              "prompt": [
+                {
+                  "__typename": "LessonText",
+                  "text": "What is the measure of one interior angle in a regular $$n$$-gon?",
+                  "type": "text"
+                }
+              ],
+              "solvable": {
+                "__typename": "ElmAsset",
+                "forceLightMode": false,
+                "name": "LessonExternalAnglesV12_Problem10_Solvable"
+              },
+              "type": "problem"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonConceptBox",
+              "contents": [
+                {
+                  "__typename": "LessonText",
+                  "text": "Each interior angle of a **regular** $$n$$-gon measures",
+                  "type": "text"
+                },
+                {
+                  "__typename": "LessonText",
+                  "text": "$$\n180 \\degree - \\frac{360 \\degree}{n}.\n$$",
+                  "type": "text"
+                }
+              ],
+              "icon": null,
+              "type": "conceptBox"
+            }
+          ]
+        },
+        {
+          "__typename": "LessonPage",
+          "components": [
+            {
+              "__typename": "LessonText",
+              "text": "Now we can determine the measure of an interior angle for a regular polygon.\n\nIn the next lesson, we'll find a relationship between the interior angles of **any** polygon, regular or not.",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "chapterSlug": "introduction-73",
+    "courseSlug": "geometry-fundamentals",
+    "type": "logged-in"
+  },
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "regular",
+        "label": "regular",
+        "definition": "A **regular** polygon has sides that are all the same length and angles that are the same size."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "adjacent",
+        "label": "adjacent",
+        "definition": "Two sides of a polygon are **adjacent** if they share an endpoint."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "exterior-angle",
+        "label": "exterior angle",
+        "definition": "The line formed by extending the side of a polygon makes an **exterior angle** with an adjacent side."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "pentagons",
+        "label": "pentagon's",
+        "definition": "A **pentagon** is a polygon with five sides."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "n-gon",
+        "label": "$$n$$-gon",
+        "definition": "An **$$\\bm n$$-gon** is a polygon with $$n$$ sides."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Exterior and Interior Angles\n\nLet's investigate the relationship between angles **outside** and **inside** of a polygon.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The two angles combine to form a straight line, so we can write and solve an equation.\n\n$$\n\\begin{align}\n    110\\degree +x &= 180\\degree \\\\\n    x &= 180 \\degree-110 \\degree \\\\\n    &= 70 \\degree.\n    \\end{align}\n$$\n\nThe unknown angle is $$70 \\degree.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the unknown angle?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "When we extend one side of a polygon, it forms an **exterior angle**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Each angle inside a regular hexagon is $$120 \\degree,$$ and combines with an exterior angle to make a straight line, $$180 \\degree.$$ So the exterior angle measure is\n\n$$\n180 \\degree - 120 \\degree = 60 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the **exterior** angle measure for a [^regular] hexagon?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "One exterior angle of a regular hexagon is $$60 \\degree.$$ \n\nSo, the **exterior angle sum** for a regular hexagon is\n\n$$\n6 \\cdot 60 \\degree = 360 \\degree.\n$$",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "All three shapes have the same exterior angle sum.\n\nStarting with the measure of one interior angle, subtract it from $$180 \\degree.$$ Then, multiply that by the number of angles.\n\n$$\n\\begin{array}{c|c|c}\n    \\text{ \\bf Polygon} & \\text{ \\bf Exterior} & \\text{ \\bf Sum} \\\\ \\hline\n    \\text{Triangle} & 120 \\degree & 3 \\cdot 120 \\degree = 360 \\degree \\\\ \\hline\n    \\text{Square} & 90 \\degree & 4 \\cdot 90 \\degree = 360 \\degree \\\\ \\hline\n    \\text{Hexagon} & 60 \\degree & 6 \\cdot 60 \\degree = 360 \\degree\n    \\end{array}\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which of these regular polygons has the **greatest** exterior angle sum?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The exterior angle sum is the same for a regular triangle, square, and regular hexagon — each is $$360 \\degree.$$\n\nIs the exterior angle sum equal to $$360 \\degree$$ for **any polygon**?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes, it's always $$360 \\degree$$",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No, some have a sum less than $$360 \\degree$$",
+                "response": "Actually, it's always $$360 \\degree.$$"
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No, some have a sum greater than $$360 \\degree$$",
+                "response": "Actually, it's always $$360 \\degree.$$"
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Picture a tropical island with an irregular polygonal shape. A plane flies around the island while staying close to the beach.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To go from one beach segment to the next, the plane makes a turn. The size of each turn is equal to that exterior angle.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive7"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Flying completely around the island means turning a full $$360 \\degree.$$",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "The **exterior angle sum** for any polygon is $$360 \\degree.$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A regular **decagon** has $$10$$ sides.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive8"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem4_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "A regular decagon has $$10$$ exterior angles that are all the same, so each is\n\n$$\n\\frac{360 \\degree}{10} = 36 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of any exterior angle for a regular decagon?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "A regular polygon with $$n$$ sides has $$n$$ exterior angles that are all the same size, and they add up to $$360 \\degree.$$\n\nSo, the measurement of each is\n\n$$\n\\frac{360 \\degree}{n}.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem5",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of **one** exterior angle in a regular polygon with $$n$$ sides?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem5_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A polygon with $$n$$ sides is sometimes called an **$$\\bm n$$-gon**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "Each **exterior angle** of a **regular** $$n$$-gon measures",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonText",
+                "text": "$$\n\\frac{360 \\degree}{n}.\n$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Next, we'll take a look at the **interior** angles of a polygon.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "## Interior Angles",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Two [^adjacent] sides of a polygon make an angle inside the polygon — for that reason, it's called an **interior angle**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive10"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "For this triangle, how are this interior angle and [^exterior-angle] related?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The exterior angle is always $$90 \\degree$$ larger than the interior angle.",
+                "response": "Not quite — interior angles may be larger than their exterior angles."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The exterior angle and the interior angle add to exactly $$180 \\degree.$$",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "They don't have a relationship.",
+                "response": "Actually, they do."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "An exterior and interior angle combine to make a straight line. So, their degree measures sum to $$180 \\degree.$$",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive11"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "If the variables $$x$$ and $$y$$ represent the degree measures of a pair of exterior and interior angles, then",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonText",
+                "text": "$$\nx+y=180 \\degree.\n$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This fact, along with a polygon's exterior angle sum, can be used to calculate interior angle measures.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We'd like to determine the unknown angle measure.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive12"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Let's reason through it in two steps.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem6_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The exterior angle next to the $$70 \\degree$$ interior angle is $$180\\degree - 70\\degree = 110 \\degree.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem6",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Select the exterior angle that measures $$110 \\degree.$$",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Problem6_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive13"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem7_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Since the exterior angles sum to $$360 \\degree,$$ the third exterior angle is \n\n$$\n360 \\degree - 130 \\degree - 110 \\degree = 120 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ],
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem7_ExplanationStep2Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "That $$120 \\degree$$ exterior angle is next to the unknown interior angle, whose measure is therefore $$180 \\degree - 120 \\degree = 60 \\degree.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem7",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of the unknown angle?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem7_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "By finding the measure of an exterior angle first, we can then find the interior angle by **subtracting** the exterior angle from $$180 \\degree.$$\n\nLet's use that strategy to find the interior angle of another regular polygon. First, we'll find its exterior angle.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive14"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem8_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "A regular pentagon has $$5$$ exterior angles that are all the same and add up to $$360 \\degree,$$ so each is\n\n$$\n\\frac{360 \\degree}{5} = 72 \\degree.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem8",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of a regular [^pentagons] **exterior** angle?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem8_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExternalAnglesV12_Interactive15"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonExternalAnglesV12_Problem9_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Each interior angle is\n\n$$\n\\begin{align}\n    180 \\degree - \\frac{360 \\degree}{5} &= 180 \\degree - 72 \\degree\\\\\n    &= 108 \\degree.\n    \\end{align}\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem9",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of a regular pentagon's **interior** angle?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem9_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "By following the same steps that we did for a regular pentagon, we can determine the interior angle measure for **any** regular [^n-gon].\n\nWe already know that each exterior angle measures $$360 \\degree / n.$$",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "An interior and exterior angle combine to $$180 \\degree.$$ Since each exterior angle measures $$360 \\degree / n,$$ each interior angle must measure\n\n$$\n180 \\degree - \\frac{360 \\degree}{n}.\n$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExternalAnglesV12_Problem10",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the measure of one interior angle in a regular $$n$$-gon?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExternalAnglesV12_Problem10_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "Each interior angle of a **regular** $$n$$-gon measures",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonText",
+                "text": "$$\n180 \\degree - \\frac{360 \\degree}{n}.\n$$",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now we can determine the measure of an interior angle for a regular polygon.\n\nIn the next lesson, we'll find a relationship between the interior angles of **any** polygon, regular or not.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "checkPracticeSet": null
+}

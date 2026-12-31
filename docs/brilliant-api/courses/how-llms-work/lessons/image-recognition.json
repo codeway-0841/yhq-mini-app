@@ -1,0 +1,750 @@
+{
+  "chapterIndex": 5,
+  "chapterSlug": "image-models",
+  "chapterName": "Image Models",
+  "chapterLessonIndex": 1,
+  "lessonIndex": 19,
+  "lessonSlug": "image-recognition",
+  "title": "Reading Digits",
+  "url": "https://brilliant.org/courses/how-llms-work/image-models/image-recognition/",
+  "description": "Deep nets transform images through layers to classify handwritten digits.",
+  "versionName": "v11",
+  "versionId": "124888",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Reading Digits\n\nNetworks learn to transform data through a sequence of layers until a final measurement renders a clear prediction. \n\nIn this lesson weтАЩre going to dissect the transformations a network learns when itтАЩs trained to recognize handwriting.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We'll train nets on the famous MNIST dataset, which has some $$\\numcomma{60000}$$ examples of $$28$$ by $$28$$ pixel images of handwritten digits:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognitionV11_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Each pixel in an image is represented by a number between $$0$$ and $$1.$$ ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "These pixel values are the input to the net.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "One key characteristic of a layer is its **dimension** тАФ the number of ways that it can vary. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The dimension of an input corresponds to the number of ways that it can vary. This means that dimensions aren't necessarily physical directions, but the number of pixels in the image. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognitionV11_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many dimensions does the input layer (the images of the handwritten digits) have?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognitionV11_Problem1_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognitionV11_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Dimensions aren't necessarily physical directions like the height and width of the image.\n\nAn image from MNIST is represented as $$28 \\times 28$$ pixels, so the input is a vector with dimension $$784$$:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "High-dimensional spaces are not easy to visualize, so letтАЩs start with something we can. \n\nIf an image had just three pixels, we could think of it as a vector in a $$3\\text{D}$$ space, and plot it like so:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive5"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "For a digit-recognizing net, inputs are vectors living in a $$784$$ dimensional space.\n\nIf we could visualize such a space, it would be no different than the $$3\\text{D}$$ vector:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We've analyzed the inputs. Let's change gears to think about the other end of the net тАФ the prediction.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "To meet the demands of the task, the network has to be able to make $$10$$ different predictions ($$0,1,\\ldots,9$$). Each prediction is a representation of how likely the input is to be each digit $$0,1,\\ldots,9.$$",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognitionV11_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "How many different **predictions** does a digit-classifying network need to be able to make?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognitionV11_Problem2_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognitionV11_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To make predictions, a net performs measurements on the inputs. \n\nWhen the pixel vector and the measurement vector are pointing in the same direction, the measurement will have a more positive result. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive7"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can't picture a $$784$$-dimensional space, but we can see how the measurement vector is тАЬpointingтАЭ by viewing it as an image.\n\nBlue pixels are positive values and gray are negative. A handwritten digit тАЬpointsтАЭ in this direction if it's filled in where there's blue, and empty where there's gray.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive8"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Think about it and make a prediction. Which digits seem like it would point in the same direction as this measurement?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognitionV11_Interactive9"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$0$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$1$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$2$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$3$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$5$$",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "$$7$$",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The result of the measurement is found by colliding with the input image, pixel by pixel:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Digits $$0$$ and $$7$$ avoid the negative values at the center of the measurement, so they align most closely with this measurement, which is just an example we created to help illustrate measurements in $$784$$-dimensional space.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognitionV11_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which characters result in a positive result with this filter?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognitionV11_Problem3_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognitionV11_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Sometimes nets use simple, interpretable filters that extract key features for digit prediction. We'll soon see that filters can evolve into much more complex, nuanced feature extractors.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognitionV11_Problem1",
+      "name": "LessonImageRecognitionV11_Problem1",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "How many dimensions does the input layer (the images of the handwritten digits) have?\n\n[Interactive: LessonImageRecognitionV11_Problem1_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognitionV11_Problem1_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognitionV11_Problem1_Solvable",
+        "moduleName": "LessonImageRecognitionV11Problem1Solvable"
+      },
+      "options": [
+        "$2$",
+        "$10$",
+        "The number of pixels in the image."
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "The number of pixels in the image."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "$2$",
+          "isCorrect": false,
+          "feedback": "That's not enough... can you represent a $28\\times 28$ pixel image with just $2$ numbers?"
+        },
+        {
+          "index": 1,
+          "label": "$10$",
+          "isCorrect": false,
+          "feedback": "That's not enough... can you represent a $28\\times 28$ pixel image with just $10$ numbers?"
+        },
+        {
+          "index": 2,
+          "label": "The number of pixels in the image.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "The dimension of an input corresponds to the number of ways that it can vary. This means that dimensions aren't necessarily physical directions, but the number of pixels in the image."
+      ],
+      "solutionText": "The dimension of an input corresponds to the number of ways that it can vary. This means that dimensions aren't necessarily physical directions, but the number of pixels in the image.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "The number of pixels in the image."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognitionV11_Problem2",
+      "name": "LessonImageRecognitionV11_Problem2",
+      "pageNumber": 8,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "How many different **predictions** does a digit-classifying network need to be able to make?\n\n[Interactive: LessonImageRecognitionV11_Problem2_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognitionV11_Problem2_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognitionV11_Problem2_Solvable",
+        "moduleName": "LessonImageRecognitionV11Problem2Solvable"
+      },
+      "options": [
+        "2",
+        "10",
+        "784"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "10"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "2",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "10",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "784",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "To meet the demands of the task, the network has to be able to make $$10$$ different predictions ($$0,1,\\ldots,9$$). Each prediction is a representation of how likely the input is to be each digit $$0,1,\\ldots,9.$$\n\n[Interactive: LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1]"
+      ],
+      "solutionText": "To meet the demands of the task, the network has to be able to make $$10$$ different predictions ($$0,1,\\ldots,9$$). Each prediction is a representation of how likely the input is to be each digit $$0,1,\\ldots,9.$$\n\n[Interactive: LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1]",
+      "solutionInteractiveAssets": [
+        "LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "2 10 784"
+    },
+    {
+      "source": "inline_choice",
+      "id": "image-recognition-p11-choice-2",
+      "name": "image-recognition_page11_choice2",
+      "pageNumber": 11,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "$$0$$",
+        "$$1$$",
+        "$$2$$",
+        "$$3$$",
+        "$$5$$",
+        "$$7$$"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "$$0$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "$$1$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "$$2$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "$$3$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 4,
+          "label": "$$5$$",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 5,
+          "label": "$$7$$",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognitionV11_Problem3",
+      "name": "LessonImageRecognitionV11_Problem3",
+      "pageNumber": 12,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which characters result in a positive result with this filter?\n\n[Interactive: LessonImageRecognitionV11_Problem3_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognitionV11_Problem3_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognitionV11_Problem3_Solvable",
+        "moduleName": "LessonImageRecognitionV11Problem3Solvable"
+      },
+      "options": [
+        "and",
+        "and",
+        "and"
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "and"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "and",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "and",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "and",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Digits $$0$$ and $$7$$ avoid the negative values at the center of the measurement, so they align most closely with this measurement, which is just an example we created to help illustrate measurements in $$784$$-dimensional space."
+      ],
+      "solutionText": "Digits $$0$$ and $$7$$ avoid the negative values at the center of the measurement, so they align most closely with this measurement, which is just an example we created to help illustrate measurements in $$784$$-dimensional space.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "and and and"
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 3,
+    "inlineChoices": 1,
+    "practiceQuestions": 0,
+    "multipleChoice": 3,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/814c0981-3134-4674-be6e-17e5ff833a32.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonImageRecognitionV11_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive1"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive2"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive3"
+        }
+      },
+      "LessonImageRecognitionV11_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Problem1Solvable"
+        }
+      },
+      "LessonImageRecognitionV11_Problem1_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Problem1PromptInteractive1"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive4"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive5"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive6"
+        }
+      },
+      "LessonImageRecognitionV11_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Problem2Solvable"
+        }
+      },
+      "LessonImageRecognitionV11_Problem2_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Problem2PromptInteractive1"
+        }
+      },
+      "LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Problem2ExplanationStep1Interactive1"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive7": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive7"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive8": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive8"
+        }
+      },
+      "LessonImageRecognitionV11_Interactive9": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Interactive9"
+        }
+      },
+      "LessonImageRecognitionV11_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Problem3Solvable"
+        }
+      },
+      "LessonImageRecognitionV11_Problem3_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognitionV11Problem3PromptInteractive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

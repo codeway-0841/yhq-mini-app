@@ -1,0 +1,317 @@
+{
+  "id": "D7jk7Y4bY7FpLSV06",
+  "title": "How AI Works",
+  "slug": "how-llms-work",
+  "url": "https://brilliant.org/courses/how-llms-work/",
+  "subjects": [
+    {
+      "catalogSection": "PROGRAMMING_CS",
+      "learningPathSlug": "computer-science",
+      "learningPathTitle": "Programming & CS",
+      "levelNumber": 4
+    },
+    {
+      "catalogSection": "PROGRAMMING_CS",
+      "learningPathSlug": "technology",
+      "learningPathTitle": "Technology",
+      "levelNumber": 1
+    }
+  ],
+  "difficulty": null,
+  "description": "Take a peek under the hood of generative AI and LLMs to understand how they work.",
+  "longDescription": null,
+  "lessonCount": 31,
+  "exerciseCount": 94,
+  "isNew": false,
+  "retiringOn": null,
+  "archived": false,
+  "chapters": [
+    {
+      "slug": "chapter-1",
+      "name": "Prediction and Probabilities",
+      "descriptionBullets": [
+        "Learn how language models use a corpus to predict text",
+        "Calculate probability of a word using N-gram models"
+      ],
+      "lessons": [
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "intro-to-language-models",
+          "slug": "intro-to-language-models",
+          "title": "Intro to Language Models",
+          "contentUrl": "/courses/how-llms-work/chapter-1/intro-to-language-models/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "ngrams-2-split",
+          "slug": "ngrams-2-split",
+          "title": "Predicting the Next Word",
+          "contentUrl": "/courses/how-llms-work/chapter-1/ngrams-2-split/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "ngrams-morethan2",
+          "slug": "ngrams-morethan2",
+          "title": "Larger Context Windows",
+          "contentUrl": "/courses/how-llms-work/chapter-1/ngrams-morethan2/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "ngrams-2",
+          "slug": "ngrams-2",
+          "title": "Calculating Word Probabilities",
+          "contentUrl": "/courses/how-llms-work/chapter-1/ngrams-2/"
+        }
+      ]
+    },
+    {
+      "slug": "chapter-2",
+      "name": "Language Model Training",
+      "descriptionBullets": [
+        "Improve models through multiple training steps",
+        "Clean, process, and tokenize text for training"
+      ],
+      "lessons": [
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "temperature",
+          "slug": "temperature",
+          "title": "Temperature",
+          "contentUrl": "/courses/how-llms-work/chapter-2/temperature/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "improvingmodels-1",
+          "slug": "improvingmodels-1",
+          "title": "Improving Models",
+          "contentUrl": "/courses/how-llms-work/chapter-2/improvingmodels-1/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "improvingmodels-2",
+          "slug": "improvingmodels-2",
+          "title": "Loss",
+          "contentUrl": "/courses/how-llms-work/chapter-2/improvingmodels-2/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "preprocessing-1",
+          "slug": "preprocessing-1",
+          "title": "Preprocessing",
+          "contentUrl": "/courses/how-llms-work/chapter-2/preprocessing-1/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "preprocessing-2",
+          "slug": "preprocessing-2",
+          "title": "Capitalization",
+          "contentUrl": "/courses/how-llms-work/chapter-2/preprocessing-2/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "preprocessing-3",
+          "slug": "preprocessing-3",
+          "title": "Punctuation",
+          "contentUrl": "/courses/how-llms-work/chapter-2/preprocessing-3/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "tokenization-2",
+          "slug": "tokenization-2",
+          "title": "Tokenization",
+          "contentUrl": "/courses/how-llms-work/chapter-2/tokenization-2/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "tokenization-3",
+          "slug": "tokenization-3",
+          "title": "Byte-Pair Encoding",
+          "contentUrl": "/courses/how-llms-work/chapter-2/tokenization-3/"
+        }
+      ]
+    },
+    {
+      "slug": "neural-networks",
+      "name": "Deep Network Models",
+      "descriptionBullets": [
+        "Get acquainted with the architecture and function of deep neural networks and LLMs",
+        "Discover a family of algorithms that let deep network models learn to make predictions"
+      ],
+      "lessons": [
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "deep-networks",
+          "slug": "deep-networks",
+          "title": "Deep Networks",
+          "contentUrl": "/courses/how-llms-work/neural-networks/deep-networks/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "training-3",
+          "slug": "training-3",
+          "title": "Training",
+          "contentUrl": "/courses/how-llms-work/neural-networks/training-3/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "training-4",
+          "slug": "training-4",
+          "title": "Gradient Descent",
+          "contentUrl": "/courses/how-llms-work/neural-networks/training-4/"
+        }
+      ]
+    },
+    {
+      "slug": "neural-networks-1",
+      "name": "Neurons and Layers",
+      "descriptionBullets": [
+        "Visualize the actions of layers in a deep neural network",
+        "Train a multi-layer network to perform a simple classification task"
+      ],
+      "lessons": [
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "expressivity-2",
+          "slug": "expressivity-2",
+          "title": "Neural Networks",
+          "contentUrl": "/courses/how-llms-work/neural-networks-1/expressivity-2/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "expressivity-3",
+          "slug": "expressivity-3",
+          "title": "Folding Data",
+          "contentUrl": "/courses/how-llms-work/neural-networks-1/expressivity-3/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "expressivity-4",
+          "slug": "expressivity-4",
+          "title": "Multiple Layers",
+          "contentUrl": "/courses/how-llms-work/neural-networks-1/expressivity-4/"
+        }
+      ]
+    },
+    {
+      "slug": "image-models",
+      "name": "Image Models",
+      "descriptionBullets": [
+        "Learn to think in the mathematical language of vectors used by deep networks",
+        "Morph faces by manipulating points within a latent vector space"
+      ],
+      "lessons": [
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "image-recognition",
+          "slug": "image-recognition",
+          "title": "Reading Digits",
+          "contentUrl": "/courses/how-llms-work/image-models/image-recognition/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "image-recognition-2",
+          "slug": "image-recognition-2",
+          "title": "Pattern Recognition",
+          "contentUrl": "/courses/how-llms-work/image-models/image-recognition-2/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "latent-space",
+          "slug": "latent-space",
+          "title": "Compressing Images",
+          "contentUrl": "/courses/how-llms-work/image-models/latent-space/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "latent-space-2",
+          "slug": "latent-space-2",
+          "title": "Classifying Faces",
+          "contentUrl": "/courses/how-llms-work/image-models/latent-space-2/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "latent-space-3",
+          "slug": "latent-space-3",
+          "title": "A Space of Faces",
+          "contentUrl": "/courses/how-llms-work/image-models/latent-space-3/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "semantic-geometry",
+          "slug": "semantic-geometry",
+          "title": "Semantic Geometry",
+          "contentUrl": "/courses/how-llms-work/image-models/semantic-geometry/"
+        }
+      ]
+    },
+    {
+      "slug": "dictionaries-and-counters",
+      "name": "Language Analysis with Python",
+      "descriptionBullets": [
+        "Read, split, and clean text using Python string methods",
+        "Use Python dictionaries and counters to analyze word frequencies"
+      ],
+      "lessons": [
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "read-a-book",
+          "slug": "read-a-book",
+          "title": "Turning Text into Data",
+          "contentUrl": "/courses/how-llms-work/dictionaries-and-counters/read-a-book/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "count-the-words",
+          "slug": "count-the-words",
+          "title": "Using Dictionaries",
+          "contentUrl": "/courses/how-llms-work/dictionaries-and-counters/count-the-words/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "what-is-the-frequency",
+          "slug": "what-is-the-frequency",
+          "title": "Counting Unique Words",
+          "contentUrl": "/courses/how-llms-work/dictionaries-and-counters/what-is-the-frequency/"
+        }
+      ]
+    },
+    {
+      "slug": "text-analysis-and-generation",
+      "name": "Text Generation with Python",
+      "descriptionBullets": [
+        "Build language models predicting the next word in a sequence",
+        "Generate new text stylistically similar to any corpus"
+      ],
+      "lessons": [
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "tally-the-bigrams",
+          "slug": "tally-the-bigrams",
+          "title": "Bigrams and Mutability",
+          "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/tally-the-bigrams/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "tuples-bigram-frequency",
+          "slug": "tuples-bigram-frequency",
+          "title": "Bigram Frequency and Tuples",
+          "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/tuples-bigram-frequency/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "what-comes-next-3",
+          "slug": "what-comes-next-3",
+          "title": "Bigram Analysis",
+          "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/what-comes-next-3/"
+        },
+        {
+          "type": "GameboardLessonNode",
+          "nodeKey": "using-context",
+          "slug": "using-context",
+          "title": "Building a Language Model",
+          "contentUrl": "/courses/how-llms-work/text-analysis-and-generation/using-context/"
+        }
+      ]
+    }
+  ]
+}

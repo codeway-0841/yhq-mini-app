@@ -1,0 +1,631 @@
+{
+  "chapterIndex": 5,
+  "chapterSlug": "image-models",
+  "chapterName": "Image Models",
+  "chapterLessonIndex": 4,
+  "lessonIndex": 22,
+  "lessonSlug": "latent-space-2",
+  "title": "Classifying Faces",
+  "url": "https://brilliant.org/courses/how-llms-work/image-models/latent-space-2/",
+  "description": "Compressed images have enough information to recognize faces.",
+  "versionName": "v6",
+  "versionId": "109784",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "classifier",
+        "label": "classifier",
+        "definition": "A classifier is a model that learns to categorize vectors into predefined categories based on their features. The categorizations may be probabilistic in nature, assigning more probability to labels that have higher confidence."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "bottleneck",
+        "label": "bottleneck",
+        "definition": "The bottleneck is the layer in the autoencoder that has the smallest dimension. \n\nThe state of the processed image at the bottleneck is called the **compression** of the image."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Classifying Faces\n\nUsing an autoencoder to compress an image renders most of the information in a human face with less than $$1\\%$$ the data of an image.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": true,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/frame-21529-kWTqW5.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "To find out what characteristics is the net learning to store in the compressed image, we'll attach a [^classifier] directly to the [^bottleneck].",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "With access only to the information encoded in $$128$$ dimensional compression of each image, we've trained a classifier to identify smiling faces.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonLatentSpace2V6_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "How is the smile classifier at this task?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Pretty good",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Pretty bad",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The classifier is least certain about this guy:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 250,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/rectangle-12630-tU7DUa.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "It nails the rest of the photos.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The classifierтАЩs success shows that the compressed vector still contains rich, discriminative information about facial features.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonLatentSpace2V6_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "When a classifier attached to the bottleneck accurately detects smiles, what does this imply about the data in the bottleneck?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonLatentSpace2V6_Problem1_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonLatentSpace2V6_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We've added a second classifier trained to recognize youth тАФ a harder-to-assess characteristic тАФ from the bottleneck.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonLatentSpace2V6_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can keep going. Many features we might notice about a face are retained in the bottleneck:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonLatentSpace2V6_Interactive3"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Whatever's in the compression isn't a jumble! The autoencoder compresses information in a way that lets us calculate squishy concepts like smiles, age, and skin-care habits.\n\nHow is the information in the compressed representation organized? Let's bring back the autoencoder and try distorting the compressed image.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The compressions use several hundred numbers to describe each image. What do you think would happen if we had the numbers slightly wrong? \n\nExperiment by adding **a little noise** to the compression, then decode it to form an image.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "While the details may get fuzzy, the same basic face is there.\n\nA little noise only slightly perturbs the compressed representation, so the reconstruction remains essentially the same.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonLatentSpace2V6_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "When a small amount of noise is added to a latent vector, what happens to the reconstructed image?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonLatentSpace2V6_Problem2_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonLatentSpace2V6_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "When a lot of noise is added to the vector, we don't get a new face, we get a jumbled mess. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonLatentSpace2V6_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Now try adding **a lot of noise**. What happens?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonLatentSpace2V6_Problem3_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonLatentSpace2V6_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To recap, the compressions stand up to small amounts of noise, and nearby vectors all decode to roughly the same face. But a vector corrupted by lots of noise doesn't decode to a face at all.\n\nThese observations are consistent with two possibilities:\n\n- there are neighborhoods of similar faces around each face, and everything in between them is garbled\n- there is a volume where everything inside is a face, and everything outside is garbled",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 618,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/Generative-AI---Open-AI-MVP_jellybean_112-20159_3ELVXT.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "We'll decode what's actually going on next.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "latent-space-2-p2-choice-3",
+      "name": "latent-space-2_page2_choice3",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "How is the smile classifier at this task?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Pretty good",
+        "Pretty bad"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Pretty good",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "Pretty bad",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonLatentSpace2V6_Problem1",
+      "name": "LessonLatentSpace2V6_Problem1",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "When a classifier attached to the bottleneck accurately detects smiles, what does this imply about the data in the bottleneck?\n\n[Interactive: LessonLatentSpace2V6_Problem1_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonLatentSpace2V6_Problem1_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonLatentSpace2V6_Problem1_Solvable",
+        "moduleName": "LessonLatentSpace2V6Problem1Solvable"
+      },
+      "options": [
+        "It has lost most facial details.",
+        "It retains meaningful features like expressions.",
+        "It only stores pixel intensity values.",
+        "It is too noisy for practical use."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "It retains meaningful features like expressions."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It has lost most facial details.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "It retains meaningful features like expressions.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "It only stores pixel intensity values.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "It is too noisy for practical use.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The classifierтАЩs success shows that the compressed vector still contains rich, discriminative information about facial features."
+      ],
+      "solutionText": "The classifierтАЩs success shows that the compressed vector still contains rich, discriminative information about facial features.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "It has lost most facial details. It retains meaningful features like expressions. It only stores pixel intensity values. It is too noisy for practical use."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonLatentSpace2V6_Problem2",
+      "name": "LessonLatentSpace2V6_Problem2",
+      "pageNumber": 8,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "When a small amount of noise is added to a latent vector, what happens to the reconstructed image?\n\n[Interactive: LessonLatentSpace2V6_Problem2_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonLatentSpace2V6_Problem2_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonLatentSpace2V6_Problem2_Solvable",
+        "moduleName": "LessonLatentSpace2V6Problem2Solvable"
+      },
+      "options": [
+        "It becomes completely unrecognizable.",
+        "It shows a slight degradation but still resembles the original face.",
+        "It transforms into an entirely different face.",
+        "It improves in clarity."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "It shows a slight degradation but still resembles the original face."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It becomes completely unrecognizable.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "It shows a slight degradation but still resembles the original face.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "It transforms into an entirely different face.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "It improves in clarity.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "While the details may get fuzzy, the same basic face is there.\n\nA little noise only slightly perturbs the compressed representation, so the reconstruction remains essentially the same."
+      ],
+      "solutionText": "While the details may get fuzzy, the same basic face is there.\n\nA little noise only slightly perturbs the compressed representation, so the reconstruction remains essentially the same.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "It becomes completely unrecognizable. It shows a slight degradation but still resembles the original face. It transforms into an entirely different face. It improves in clarity."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonLatentSpace2V6_Problem3",
+      "name": "LessonLatentSpace2V6_Problem3",
+      "pageNumber": 9,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Now try adding **a lot of noise**. What happens?\n\n[Interactive: LessonLatentSpace2V6_Problem3_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonLatentSpace2V6_Problem3_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonLatentSpace2V6_Problem3_Solvable",
+        "moduleName": "LessonLatentSpace2V6Problem3Solvable"
+      },
+      "options": [
+        "It is no longer even a face.",
+        "It still resembles the original face.",
+        "It transforms into an entirely different face.",
+        "It improves in clarity."
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "It is no longer even a face."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It is no longer even a face.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "It still resembles the original face.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "It transforms into an entirely different face.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "It improves in clarity.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "When a lot of noise is added to the vector, we don't get a new face, we get a jumbled mess."
+      ],
+      "solutionText": "When a lot of noise is added to the vector, we don't get a new face, we get a jumbled mess.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "It is no longer even a face. It still resembles the original face. It transforms into an entirely different face. It improves in clarity."
+    }
+  ],
+  "questionCounts": {
+    "total": 4,
+    "lessonProblems": 3,
+    "inlineChoices": 1,
+    "practiceQuestions": 0,
+    "multipleChoice": 3,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/f5aaf791-9026-4ded-88d1-5a2829b35d20.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonLatentSpace2V6_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Interactive1"
+        }
+      },
+      "LessonLatentSpace2V6_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Problem1Solvable"
+        }
+      },
+      "LessonLatentSpace2V6_Problem1_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Problem1PromptInteractive1"
+        }
+      },
+      "LessonLatentSpace2V6_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Interactive2"
+        }
+      },
+      "LessonLatentSpace2V6_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Interactive3"
+        }
+      },
+      "LessonLatentSpace2V6_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Problem2Solvable"
+        }
+      },
+      "LessonLatentSpace2V6_Problem2_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Problem2PromptInteractive1"
+        }
+      },
+      "LessonLatentSpace2V6_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Problem3Solvable"
+        }
+      },
+      "LessonLatentSpace2V6_Problem3_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonLatentSpace2V6Problem3PromptInteractive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

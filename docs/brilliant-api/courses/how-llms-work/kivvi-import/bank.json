@@ -1,0 +1,1456 @@
+{
+  "version": 1,
+  "subjectId": "brilliant-ai",
+  "bankId": "brilliant_how_ai_works_db",
+  "bankName": "Brilliant — How AI Works (English source, translation pending)",
+  "topics": [
+    {
+      "externalId": "chapter-1",
+      "slug": "brilliant-ai-chapter-1",
+      "nameUz": "Prediction and Probabilities",
+      "nameRu": "Prediction and Probabilities"
+    },
+    {
+      "externalId": "chapter-2",
+      "slug": "brilliant-ai-chapter-2",
+      "nameUz": "Language Model Training",
+      "nameRu": "Language Model Training"
+    },
+    {
+      "externalId": "neural-networks",
+      "slug": "brilliant-ai-neural-networks",
+      "nameUz": "Deep Network Models",
+      "nameRu": "Deep Network Models"
+    },
+    {
+      "externalId": "neural-networks-1",
+      "slug": "brilliant-ai-neural-networks-1",
+      "nameUz": "Neurons and Layers",
+      "nameRu": "Neurons and Layers"
+    },
+    {
+      "externalId": "image-models",
+      "slug": "brilliant-ai-image-models",
+      "nameUz": "Image Models",
+      "nameRu": "Image Models"
+    },
+    {
+      "externalId": "dictionaries-and-counters",
+      "slug": "brilliant-ai-dictionaries-and-counters",
+      "nameUz": "Language Analysis with Python",
+      "nameRu": "Language Analysis with Python"
+    },
+    {
+      "externalId": "text-analysis-and-generation",
+      "slug": "brilliant-ai-text-analysis-and-generation",
+      "nameUz": "Text Generation with Python",
+      "nameRu": "Text Generation with Python"
+    }
+  ],
+  "items": [
+    {
+      "externalId": "intro-to-language-models-lessonintrotolanguagemodelsv9-problem1",
+      "topicExternalId": "chapter-1",
+      "questionUz": "Can you tell what the corpus тАЬT&CтАЭ was?",
+      "questionRu": "Can you tell what the corpus тАЬT&CтАЭ was?",
+      "optionsUz": {
+        "A1": "Travel and culture books",
+        "A2": "Town and Country magazines",
+        "A3": "Terms and conditions agreements"
+      },
+      "optionsRu": {
+        "A1": "Travel and culture books",
+        "A2": "Town and Country magazines",
+        "A3": "Terms and conditions agreements"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / intro-to-language-models / LessonIntroToLanguageModelsV9_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "[Image: image]\n\nThe corpus was terms and conditions agreements for Big Tech companies.",
+      "explanationRu": "[Image: image]\n\nThe corpus was terms and conditions agreements for Big Tech companies."
+    },
+    {
+      "externalId": "intro-to-language-models-lessonintrotolanguagemodelsv9-problem2",
+      "topicExternalId": "chapter-1",
+      "questionUz": "Which of the following relies on a language model?",
+      "questionRu": "Which of the following relies on a language model?",
+      "optionsUz": {
+        "A1": "Talking to a customer service chatbot",
+        "A2": "Using predictive text on your phone",
+        "A3": "Instructing a virtual personal assistant, like Siri or Alexa",
+        "A4": "All of these"
+      },
+      "optionsRu": {
+        "A1": "Talking to a customer service chatbot",
+        "A2": "Using predictive text on your phone",
+        "A3": "Instructing a virtual personal assistant, like Siri or Alexa",
+        "A4": "All of these"
+      },
+      "correctAnswer": "A4",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / intro-to-language-models / LessonIntroToLanguageModelsV9_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "*All* of these тАФ chatbots, predictive text, and virtual assistants тАФ use language models.",
+      "explanationRu": "*All* of these тАФ chatbots, predictive text, and virtual assistants тАФ use language models."
+    },
+    {
+      "externalId": "intro-to-language-models-lessonintrotolanguagemodelsv9-problem3",
+      "topicExternalId": "chapter-1",
+      "questionUz": "Modern email programs try to predict the next word in a sentence. How would you guess they do this?",
+      "questionRu": "Modern email programs try to predict the next word in a sentence. How would you guess they do this?",
+      "optionsUz": {
+        "A1": "They have been manually programmed with common sentences.",
+        "A2": "They use probability."
+      },
+      "optionsRu": {
+        "A1": "They have been manually programmed with common sentences.",
+        "A2": "They use probability."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / intro-to-language-models / LessonIntroToLanguageModelsV9_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "Modern email programs predict the next word using probability. Manual programming would be a lot of manual work that wouldn't be very effective since everyone writes just a little bit differently.",
+      "explanationRu": "Modern email programs predict the next word using probability. Manual programming would be a lot of manual work that wouldn't be very effective since everyone writes just a little bit differently."
+    },
+    {
+      "externalId": "intro-to-language-models-practiceintrotolanguagemodels1v1-problem2",
+      "topicExternalId": "chapter-1",
+      "questionUz": "Select the technology that does NOT require a language model.",
+      "questionRu": "Select the technology that does NOT require a language model.",
+      "optionsUz": {
+        "A1": "Spell check.",
+        "A2": "Predictive text.",
+        "A3": "A chatbot."
+      },
+      "optionsRu": {
+        "A1": "Spell check.",
+        "A2": "Predictive text.",
+        "A3": "A chatbot."
+      },
+      "correctAnswer": "A1",
+      "difficulty": "medium",
+      "source": "Brilliant / How AI Works / intro-to-language-models / PracticeIntroToLanguageModels1V1_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "Spell checkers can work just by comparing words to entries in a dictionary.\n\nPredictive text and chatbots require some kind of language model.",
+      "explanationRu": "Spell checkers can work just by comparing words to entries in a dictionary.\n\nPredictive text and chatbots require some kind of language model."
+    },
+    {
+      "externalId": "intro-to-language-models-practiceintrotolanguagemodels1v1-problem3",
+      "topicExternalId": "chapter-1",
+      "questionUz": "Which best describes how predictive text works?",
+      "questionRu": "Which best describes how predictive text works?",
+      "optionsUz": {
+        "A1": "The most probable next word is chosen based on text in the corpus.",
+        "A2": "A sentence is selected from a list of hand-written template messages."
+      },
+      "optionsRu": {
+        "A1": "The most probable next word is chosen based on text in the corpus.",
+        "A2": "A sentence is selected from a list of hand-written template messages."
+      },
+      "correctAnswer": "A1",
+      "difficulty": "medium",
+      "source": "Brilliant / How AI Works / intro-to-language-models / PracticeIntroToLanguageModels1V1_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "Predictive text selects the most likely next word based on text in its training corpus and previous words in the sentence.",
+      "explanationRu": "Predictive text selects the most likely next word based on text in its training corpus and previous words in the sentence."
+    },
+    {
+      "externalId": "ngrams-2-split-lessonngrams2splitv4-problem1",
+      "topicExternalId": "chapter-1",
+      "questionUz": "If you gave the [^bigram] model a long prompt like тАЬTo be or not to be, that is the question,тАЭ what is the bigram model using as context?",
+      "questionRu": "If you gave the [^bigram] model a long prompt like тАЬTo be or not to be, that is the question,тАЭ what is the bigram model using as context?",
+      "optionsUz": {
+        "A1": "\"To be or not to be, that is the question\"",
+        "A2": "\"question\"",
+        "A3": "\"To be\""
+      },
+      "optionsRu": {
+        "A1": "\"To be or not to be, that is the question\"",
+        "A2": "\"question\"",
+        "A3": "\"To be\""
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / ngrams-2-split / LessonNgrams2SplitV4_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "The bigram model only considers the last word, тАЬquestion,тАЭ when making its prediction. It ignores the rest of the prompt.",
+      "explanationRu": "The bigram model only considers the last word, тАЬquestion,тАЭ when making its prediction. It ignores the rest of the prompt."
+    },
+    {
+      "externalId": "ngrams-morethan2-lessonngramsmorethan2v4-problem1",
+      "topicExternalId": "chapter-1",
+      "questionUz": "How large would the context window of an 8-gram model be?",
+      "questionRu": "How large would the context window of an 8-gram model be?",
+      "optionsUz": {
+        "A1": "Six words",
+        "A2": "Seven words",
+        "A3": "Eight words"
+      },
+      "optionsRu": {
+        "A1": "Six words",
+        "A2": "Seven words",
+        "A3": "Eight words"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / ngrams-morethan2 / LessonNgramsMorethan2V4_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "An 8-gram model would use seven words of context to predict one word.",
+      "explanationRu": "An 8-gram model would use seven words of context to predict one word."
+    },
+    {
+      "externalId": "ngrams-morethan2-lessonngramsmorethan2v4-problem2",
+      "topicExternalId": "chapter-1",
+      "questionUz": "Which uses a smaller `n`, plagiarism detection or text autocorrect?",
+      "questionRu": "Which uses a smaller `n`, plagiarism detection or text autocorrect?",
+      "optionsUz": {
+        "A1": "Plagiarism detection",
+        "A2": "Text autocorrect"
+      },
+      "optionsRu": {
+        "A1": "Plagiarism detection",
+        "A2": "Text autocorrect"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "hard",
+      "source": "Brilliant / How AI Works / ngrams-morethan2 / LessonNgramsMorethan2V4_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "A smaller `n` might be used for autocorrect, since fixing a word's spelling or grammar requires a smaller context. Plagiarism detection would require a larger `n` to determine that a string of words is being taken from a source.",
+      "explanationRu": "A smaller `n` might be used for autocorrect, since fixing a word's spelling or grammar requires a smaller context. Plagiarism detection would require a larger `n` to determine that a string of words is being taken from a source."
+    },
+    {
+      "externalId": "ngrams-2-lessonngrams2v10-problem1",
+      "topicExternalId": "chapter-1",
+      "questionUz": "What word would a unigram model predict the most often?",
+      "questionRu": "What word would a unigram model predict the most often?",
+      "optionsUz": {
+        "A1": "\"the\"",
+        "A2": "\"cooking\"",
+        "A3": "All words are predicted equally."
+      },
+      "optionsRu": {
+        "A1": "\"the\"",
+        "A2": "\"cooking\"",
+        "A3": "All words are predicted equally."
+      },
+      "correctAnswer": "A1",
+      "difficulty": "hard",
+      "source": "Brilliant / How AI Works / ngrams-2 / LessonNgrams2V10_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "A unigram model will produce a prediction with no context. Since тАЬtheтАЭ is the most common word in the corpus, тАЬtheтАЭ would be predicted the most often.",
+      "explanationRu": "A unigram model will produce a prediction with no context. Since тАЬtheтАЭ is the most common word in the corpus, тАЬtheтАЭ would be predicted the most often."
+    },
+    {
+      "externalId": "ngrams-2-lessonngrams2v10-problem2",
+      "topicExternalId": "chapter-1",
+      "questionUz": "What percent of the time does тАЬwhitesтАЭ appear after тАЬeggтАЭ?",
+      "questionRu": "What percent of the time does тАЬwhitesтАЭ appear after тАЬeggтАЭ?",
+      "optionsUz": {
+        "A1": "$100%$",
+        "A2": "$34%$",
+        "A3": "Never",
+        "A4": "Not enough information to tell"
+      },
+      "optionsRu": {
+        "A1": "$100%$",
+        "A2": "$34%$",
+        "A3": "Never",
+        "A4": "Not enough information to tell"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / ngrams-2 / LessonNgrams2V10_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "Even though тАЬwhitesтАЭ is the most common next word after тАЬegg,тАЭ according to the table it only appears $$34%$$ of the time.",
+      "explanationRu": "Even though тАЬwhitesтАЭ is the most common next word after тАЬegg,тАЭ according to the table it only appears $$34%$$ of the time."
+    },
+    {
+      "externalId": "ngrams-2-lessonngrams2v10-problem3",
+      "topicExternalId": "chapter-1",
+      "questionUz": "$$8.2%$$ of the time, what will the model predict after тАЬeggтАЭ?\n\n[Interactive: LessonNgrams2V10_Problem3_PromptInteractive1]",
+      "questionRu": "$$8.2%$$ of the time, what will the model predict after тАЬeggтАЭ?\n\n[Interactive: LessonNgrams2V10_Problem3_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "\"and\"",
+        "A2": "\"yolk\"",
+        "A3": "\"bake\"",
+        "A4": "Not enough information to tell."
+      },
+      "optionsRu": {
+        "A1": "\"and\"",
+        "A2": "\"yolk\"",
+        "A3": "\"bake\"",
+        "A4": "Not enough information to tell."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / ngrams-2 / LessonNgrams2V10_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "According to the table, the model will predict тАЬyolkтАЭ $$8.2%$$ of the time, тАЬandтАЭ $$3.4%$$ of the time, and тАЬbakeтАЭ $$0.2%$$ of the time.",
+      "explanationRu": "According to the table, the model will predict тАЬyolkтАЭ $$8.2%$$ of the time, тАЬandтАЭ $$3.4%$$ of the time, and тАЬbakeтАЭ $$0.2%$$ of the time."
+    },
+    {
+      "externalId": "temperature-lessontemperaturev9-problem1",
+      "topicExternalId": "chapter-2",
+      "questionUz": "When the temperature is $$0,$$ what word is most likely after тАЬThe sky isтАжтАЭ?",
+      "questionRu": "When the temperature is $$0,$$ what word is most likely after тАЬThe sky isтАжтАЭ?",
+      "optionsUz": {
+        "A1": "\"blue.\"",
+        "A2": "All words are equally likely.",
+        "A3": "\"pickles.\""
+      },
+      "optionsRu": {
+        "A1": "\"blue.\"",
+        "A2": "All words are equally likely.",
+        "A3": "\"pickles.\""
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / temperature / LessonTemperatureV9_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonTemperatureV9_Problem1_ExplanationStep1Interactive1]\n\nAt $$2,$$ all the words become equally likely. \n\nAt $$0,$$ тАЬblueтАЭ is the most likely.",
+      "explanationRu": "[Interactive: LessonTemperatureV9_Problem1_ExplanationStep1Interactive1]\n\nAt $$2,$$ all the words become equally likely. \n\nAt $$0,$$ тАЬblueтАЭ is the most likely."
+    },
+    {
+      "externalId": "temperature-lessontemperaturev9-problem2",
+      "topicExternalId": "chapter-2",
+      "questionUz": "Why might all the responses be the same?",
+      "questionRu": "Why might all the responses be the same?",
+      "optionsUz": {
+        "A1": "The training data only contained the phrase \"My new AI-powered app will.\"",
+        "A2": "The model chose the most likely output every time."
+      },
+      "optionsRu": {
+        "A1": "The training data only contained the phrase \"My new AI-powered app will.\"",
+        "A2": "The model chose the most likely output every time."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / temperature / LessonTemperatureV9_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "The model chose the most likely output every time. At temperature $$0,$$ the model eliminates all randomness from its predictions.",
+      "explanationRu": "The model chose the most likely output every time. At temperature $$0,$$ the model eliminates all randomness from its predictions."
+    },
+    {
+      "externalId": "improvingmodels-2-lessonimprovingmodels2v4-problem1",
+      "topicExternalId": "chapter-2",
+      "questionUz": "What do you think will happen if you gave an overfitted model a new prompt?",
+      "questionRu": "What do you think will happen if you gave an overfitted model a new prompt?",
+      "optionsUz": {
+        "A1": "The overfit model won't generate novel text.",
+        "A2": "The overfit model will generate repetitive text.",
+        "A3": "Both of these could happen.",
+        "A4": "Neither of these could happen."
+      },
+      "optionsRu": {
+        "A1": "The overfit model won't generate novel text.",
+        "A2": "The overfit model will generate repetitive text.",
+        "A3": "Both of these could happen.",
+        "A4": "Neither of these could happen."
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / improvingmodels-2 / LessonImprovingmodels2V4_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "The model will replicate the training data too closely, resulting in both reproduced text from the training data or repetitive strings from the training data.",
+      "explanationRu": "The model will replicate the training data too closely, resulting in both reproduced text from the training data or repetitive strings from the training data."
+    },
+    {
+      "externalId": "improvingmodels-2-lessonimprovingmodels2v4-problem2",
+      "topicExternalId": "chapter-2",
+      "questionUz": "Which of the following can prevent overfitting?",
+      "questionRu": "Which of the following can prevent overfitting?",
+      "optionsUz": {
+        "A1": "Stop training after one hundred thousand epochs.",
+        "A2": "Stop training after one epoch.",
+        "A3": "Monitor training closely once the model begins performing well."
+      },
+      "optionsRu": {
+        "A1": "Stop training after one hundred thousand epochs.",
+        "A2": "Stop training after one epoch.",
+        "A3": "Monitor training closely once the model begins performing well."
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / improvingmodels-2 / LessonImprovingmodels2V4_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "There is no set number of epochs to train a model, so the ideal amount of training will differ from model to model. \n\nTo prevent overfitting, one effective strategy is to monitor the model's performance after each epoch once it starts performing well. This will allow you to stop training when you cease to see any improvement, or the model begins to degrade.\n\nOnly training the model once will not produce a very effective model.",
+      "explanationRu": "There is no set number of epochs to train a model, so the ideal amount of training will differ from model to model. \n\nTo prevent overfitting, one effective strategy is to monitor the model's performance after each epoch once it starts performing well. This will allow you to stop training when you cease to see any improvement, or the model begins to degrade.\n\nOnly training the model once will not produce a very effective model."
+    },
+    {
+      "externalId": "preprocessing-1-lessonpreprocessing1v5-problem1",
+      "topicExternalId": "chapter-2",
+      "questionUz": "How is the output text formatted?",
+      "questionRu": "How is the output text formatted?",
+      "optionsUz": {
+        "A1": "Both upper- and lowercase letters appear, and there is punctuation.",
+        "A2": "Both upper- and lowercase letters appear, and there's no punctuation.",
+        "A3": "Letters are all lowercase, and there is punctuation.",
+        "A4": "Letters are all lowercase, and there's no punctuation."
+      },
+      "optionsRu": {
+        "A1": "Both upper- and lowercase letters appear, and there is punctuation.",
+        "A2": "Both upper- and lowercase letters appear, and there's no punctuation.",
+        "A3": "Letters are all lowercase, and there is punctuation.",
+        "A4": "Letters are all lowercase, and there's no punctuation."
+      },
+      "correctAnswer": "A4",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / preprocessing-1 / LessonPreprocessing1V5_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "[Image: image]\n\nThe output of the bigram model does not contain uppercase letters or punctuation.",
+      "explanationRu": "[Image: image]\n\nThe output of the bigram model does not contain uppercase letters or punctuation."
+    },
+    {
+      "externalId": "preprocessing-1-lessonpreprocessing1v5-problem2",
+      "topicExternalId": "chapter-2",
+      "questionUz": "How is the output text formatted?",
+      "questionRu": "How is the output text formatted?",
+      "optionsUz": {
+        "A1": "Both upper- and lowercase letters appear, and there is punctuation.",
+        "A2": "Both upper- and lowercase letters appear, and there's no punctuation.",
+        "A3": "Letters are all lowercase, and there is punctuation.",
+        "A4": "Letters are all lowercase, and there's no punctuation."
+      },
+      "optionsRu": {
+        "A1": "Both upper- and lowercase letters appear, and there is punctuation.",
+        "A2": "Both upper- and lowercase letters appear, and there's no punctuation.",
+        "A3": "Letters are all lowercase, and there is punctuation.",
+        "A4": "Letters are all lowercase, and there's no punctuation."
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / preprocessing-1 / LessonPreprocessing1V5_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "[Image: image]\n\nThe output text includes a mix of upper- and lowercase letters and punctuation.",
+      "explanationRu": "[Image: image]\n\nThe output text includes a mix of upper- and lowercase letters and punctuation."
+    },
+    {
+      "externalId": "preprocessing-2-lessonpreprocessing2v6-problem1",
+      "topicExternalId": "chapter-2",
+      "questionUz": "What did preprocessing do?",
+      "questionRu": "What did preprocessing do?",
+      "optionsUz": {
+        "A1": "Made all letters lowercase",
+        "A2": "Removed punctuation",
+        "A3": "Made all letters lowercase and removed punctuation"
+      },
+      "optionsRu": {
+        "A1": "Made all letters lowercase",
+        "A2": "Removed punctuation",
+        "A3": "Made all letters lowercase and removed punctuation"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / preprocessing-2 / LessonPreprocessing2V6_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1]\n\nPreprocessing removed punctuation and made all letters lowercase.",
+      "explanationRu": "[Interactive: LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1]\n\nPreprocessing removed punctuation and made all letters lowercase."
+    },
+    {
+      "externalId": "preprocessing-3-lessonpreprocessing3v4-problem1",
+      "topicExternalId": "chapter-2",
+      "questionUz": "What would be the best way to encode the start and end of sentences?",
+      "questionRu": "What would be the best way to encode the start and end of sentences?",
+      "optionsUz": {
+        "A1": "Keep the periods",
+        "A2": "Add a special character to the start and end of sentences",
+        "A3": "Assume capitalized words after periods start sentences"
+      },
+      "optionsRu": {
+        "A1": "Keep the periods",
+        "A2": "Add a special character to the start and end of sentences",
+        "A3": "Assume capitalized words after periods start sentences"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / preprocessing-3 / LessonPreprocessing3V4_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "Keeping the periods isn't a great solution, since periods can have many different functions, like abbreviations, emphasis, and ellipses. Capitalization appears in lots of other situations, like this name: тАЬMs. Zhang.тАЭ \n\nSo, the best solution would be to add a special character to the start and end of sentences.",
+      "explanationRu": "Keeping the periods isn't a great solution, since periods can have many different functions, like abbreviations, emphasis, and ellipses. Capitalization appears in lots of other situations, like this name: тАЬMs. Zhang.тАЭ \n\nSo, the best solution would be to add a special character to the start and end of sentences."
+    },
+    {
+      "externalId": "tokenization-2-lessontokenization2v7-problem3",
+      "topicExternalId": "chapter-2",
+      "questionUz": "How many tokens do we have now?",
+      "questionRu": "How many tokens do we have now?",
+      "optionsUz": {
+        "A1": "One",
+        "A2": "Five",
+        "A3": "Six",
+        "A4": "Seven"
+      },
+      "optionsRu": {
+        "A1": "One",
+        "A2": "Five",
+        "A3": "Six",
+        "A4": "Seven"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tokenization-2 / LessonTokenization2V7_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "There are six tokens since punctuation counts as a token: тАЬIтАЭ, тАЬtestтАЭ, тАЬedтАЭ, тАЬtheтАЭ, тАЬmodelтАЭ, тАЬ.тАЭ",
+      "explanationRu": "There are six tokens since punctuation counts as a token: тАЬIтАЭ, тАЬtestтАЭ, тАЬedтАЭ, тАЬtheтАЭ, тАЬmodelтАЭ, тАЬ.тАЭ"
+    },
+    {
+      "externalId": "tokenization-3-lessontokenization3v6-problem1",
+      "topicExternalId": "chapter-2",
+      "questionUz": "Which should we remove from our vocabulary, `n` or `in`?",
+      "questionRu": "Which should we remove from our vocabulary, `n` or `in`?",
+      "optionsUz": {
+        "A1": "n",
+        "A2": "in",
+        "A3": "Neither, we can keep both in and n",
+        "A4": "Both in and n"
+      },
+      "optionsRu": {
+        "A1": "n",
+        "A2": "in",
+        "A3": "Neither, we can keep both in and n",
+        "A4": "Both in and n"
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tokenization-3 / LessonTokenization3V6_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "Since `n` only exists as part of `in`, it's not a token on its own anymore. `in` can be added, and `n` is removed.",
+      "explanationRu": "Since `n` only exists as part of `in`, it's not a token on its own anymore. `in` can be added, and `n` is removed."
+    },
+    {
+      "externalId": "training-3-lessontraining3v9-problem2",
+      "topicExternalId": "neural-networks",
+      "questionUz": "What happens to the loss as you set the parameters to their optimal values?\n\n[Interactive: LessonTraining3V9_Problem2_PromptInteractive1]",
+      "questionRu": "What happens to the loss as you set the parameters to their optimal values?\n\n[Interactive: LessonTraining3V9_Problem2_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "Loss is zero.",
+        "A2": "Loss is minimized.",
+        "A3": "Loss is maximized."
+      },
+      "optionsRu": {
+        "A1": "Loss is zero.",
+        "A2": "Loss is minimized.",
+        "A3": "Loss is maximized."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / training-3 / LessonTraining3V9_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "The loss **decreases** as the predictions of the model are improved. The optimal values of the parameters make the best possible predictions, so they **minimize** the loss.\n\nUsually the loss never approaches zero тАФ this would mean the model's prediction is correct for each training example, and this is impossible for real data due to error.",
+      "explanationRu": "The loss **decreases** as the predictions of the model are improved. The optimal values of the parameters make the best possible predictions, so they **minimize** the loss.\n\nUsually the loss never approaches zero тАФ this would mean the model's prediction is correct for each training example, and this is impossible for real data due to error."
+    },
+    {
+      "externalId": "training-4-lessontraining4v7-problem3",
+      "topicExternalId": "neural-networks",
+      "questionUz": "In this plot, what direction does the ball move to arrive at the optimal value of the parameters?\n\n[Interactive: LessonTraining4V7_Problem3_PromptInteractive1]",
+      "questionRu": "In this plot, what direction does the ball move to arrive at the optimal value of the parameters?\n\n[Interactive: LessonTraining4V7_Problem3_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "Uphill",
+        "A2": "Downhill"
+      },
+      "optionsRu": {
+        "A1": "Uphill",
+        "A2": "Downhill"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / training-4 / LessonTraining4V7_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "The lowest point on the surface represents the lowest loss, and the ball moves downhill to reach it.",
+      "explanationRu": "The lowest point on the surface represents the lowest loss, and the ball moves downhill to reach it."
+    },
+    {
+      "externalId": "expressivity-2-lessonexpressivity2v12-problem1",
+      "topicExternalId": "neural-networks-1",
+      "questionUz": "What color do you think the black point should be painted?\n\n[Interactive: LessonExpressivity2V12_Problem1_PromptInteractive1]",
+      "questionRu": "What color do you think the black point should be painted?\n\n[Interactive: LessonExpressivity2V12_Problem1_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "Red",
+        "A2": "Blue"
+      },
+      "optionsRu": {
+        "A1": "Red",
+        "A2": "Blue"
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / expressivity-2 / LessonExpressivity2V12_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "The unpainted point is closer to more red points than blue points.",
+      "explanationRu": "The unpainted point is closer to more red points than blue points."
+    },
+    {
+      "externalId": "expressivity-4-lessonexpressivity4v8-problem1",
+      "topicExternalId": "neural-networks-1",
+      "questionUz": "What is the intrinsic dimension of this classification task?\n\n[Interactive: LessonExpressivity4V8_Problem1_PromptInteractive1]",
+      "questionRu": "What is the intrinsic dimension of this classification task?\n\n[Interactive: LessonExpressivity4V8_Problem1_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "1",
+        "A2": "2",
+        "A3": "More than 2"
+      },
+      "optionsRu": {
+        "A1": "1",
+        "A2": "2",
+        "A3": "More than 2"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / expressivity-4 / LessonExpressivity4V8_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "No matter how you place two measurements, a single straight line cannot separate red from blue. \n\nTwo measurements are not enough, so the intrinsic dimension must be more than $$2.$$",
+      "explanationRu": "No matter how you place two measurements, a single straight line cannot separate red from blue. \n\nTwo measurements are not enough, so the intrinsic dimension must be more than $$2.$$"
+    },
+    {
+      "externalId": "image-recognition-lessonimagerecognitionv11-problem1",
+      "topicExternalId": "image-models",
+      "questionUz": "How many dimensions does the input layer (the images of the handwritten digits) have?\n\n[Interactive: LessonImageRecognitionV11_Problem1_PromptInteractive1]",
+      "questionRu": "How many dimensions does the input layer (the images of the handwritten digits) have?\n\n[Interactive: LessonImageRecognitionV11_Problem1_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "$2$",
+        "A2": "$10$",
+        "A3": "The number of pixels in the image."
+      },
+      "optionsRu": {
+        "A1": "$2$",
+        "A2": "$10$",
+        "A3": "The number of pixels in the image."
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition / LessonImageRecognitionV11_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "The dimension of an input corresponds to the number of ways that it can vary. This means that dimensions aren't necessarily physical directions, but the number of pixels in the image.",
+      "explanationRu": "The dimension of an input corresponds to the number of ways that it can vary. This means that dimensions aren't necessarily physical directions, but the number of pixels in the image."
+    },
+    {
+      "externalId": "image-recognition-lessonimagerecognitionv11-problem2",
+      "topicExternalId": "image-models",
+      "questionUz": "How many different **predictions** does a digit-classifying network need to be able to make?\n\n[Interactive: LessonImageRecognitionV11_Problem2_PromptInteractive1]",
+      "questionRu": "How many different **predictions** does a digit-classifying network need to be able to make?\n\n[Interactive: LessonImageRecognitionV11_Problem2_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "2",
+        "A2": "10",
+        "A3": "784"
+      },
+      "optionsRu": {
+        "A1": "2",
+        "A2": "10",
+        "A3": "784"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition / LessonImageRecognitionV11_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "To meet the demands of the task, the network has to be able to make $$10$$ different predictions ($$0,1,\\ldots,9$$). Each prediction is a representation of how likely the input is to be each digit $$0,1,\\ldots,9.$$\n\n[Interactive: LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1]",
+      "explanationRu": "To meet the demands of the task, the network has to be able to make $$10$$ different predictions ($$0,1,\\ldots,9$$). Each prediction is a representation of how likely the input is to be each digit $$0,1,\\ldots,9.$$\n\n[Interactive: LessonImageRecognitionV11_Problem2_ExplanationStep1Interactive1]"
+    },
+    {
+      "externalId": "image-recognition-lessonimagerecognitionv11-problem3",
+      "topicExternalId": "image-models",
+      "questionUz": "Which characters result in a positive result with this filter?\n\n[Interactive: LessonImageRecognitionV11_Problem3_PromptInteractive1]",
+      "questionRu": "Which characters result in a positive result with this filter?\n\n[Interactive: LessonImageRecognitionV11_Problem3_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "and",
+        "A2": "and",
+        "A3": "and"
+      },
+      "optionsRu": {
+        "A1": "and",
+        "A2": "and",
+        "A3": "and"
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition / LessonImageRecognitionV11_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "Digits $$0$$ and $$7$$ avoid the negative values at the center of the measurement, so they align most closely with this measurement, which is just an example we created to help illustrate measurements in $$784$$-dimensional space.",
+      "explanationRu": "Digits $$0$$ and $$7$$ avoid the negative values at the center of the measurement, so they align most closely with this measurement, which is just an example we created to help illustrate measurements in $$784$$-dimensional space."
+    },
+    {
+      "externalId": "image-recognition-2-lessonimagerecognition2v10-problem1",
+      "topicExternalId": "image-models",
+      "questionUz": "Which of these digits is most closely aligned with the measurement?\n\n[Interactive: LessonImageRecognition2V10_Problem1_PromptInteractive1]",
+      "questionRu": "Which of these digits is most closely aligned with the measurement?\n\n[Interactive: LessonImageRecognition2V10_Problem1_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "1",
+        "A2": "4",
+        "A3": "7",
+        "A4": "9"
+      },
+      "optionsRu": {
+        "A1": "1",
+        "A2": "4",
+        "A3": "7",
+        "A4": "9"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition-2 / LessonImageRecognition2V10_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "$$7$$ and $$9$$ don't cross the negative region of the center of the measurement. However, $$7$$ is more closely aligned than $$9.$$",
+      "explanationRu": "$$7$$ and $$9$$ don't cross the negative region of the center of the measurement. However, $$7$$ is more closely aligned than $$9.$$"
+    },
+    {
+      "externalId": "image-recognition-2-lessonimagerecognition2v10-problem2",
+      "topicExternalId": "image-models",
+      "questionUz": "What can you tell about the digits that the net recognizes well?\n\n[Interactive: LessonImageRecognition2V10_Problem2_PromptInteractive1]",
+      "questionRu": "What can you tell about the digits that the net recognizes well?\n\n[Interactive: LessonImageRecognition2V10_Problem2_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "They tend to have distributions that are broader",
+        "A2": "They tend to have narrow distinct distributions",
+        "A3": "Their distributions are all closely aligned with the measurement"
+      },
+      "optionsRu": {
+        "A1": "They tend to have distributions that are broader",
+        "A2": "They tend to have narrow distinct distributions",
+        "A3": "Their distributions are all closely aligned with the measurement"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition-2 / LessonImageRecognition2V10_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "If we overlap these distributions, we can easily compare them:\n\n[Interactive: LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1]\n\nWe can notice a set of the digits that are recognized by the net $$(1, 4, 7,$$ and $$9)$$ have a characteristic response to the measurement. The others are broad smears.",
+      "explanationRu": "If we overlap these distributions, we can easily compare them:\n\n[Interactive: LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1]\n\nWe can notice a set of the digits that are recognized by the net $$(1, 4, 7,$$ and $$9)$$ have a characteristic response to the measurement. The others are broad smears."
+    },
+    {
+      "externalId": "image-recognition-2-lessonimagerecognition2v10-problem3",
+      "topicExternalId": "image-models",
+      "questionUz": "What digit is the two-measurement net best at recognizing?\n\n[Interactive: LessonImageRecognition2V10_Problem3_PromptInteractive1]",
+      "questionRu": "What digit is the two-measurement net best at recognizing?\n\n[Interactive: LessonImageRecognition2V10_Problem3_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "0",
+        "A2": "1",
+        "A3": "5",
+        "A4": "7"
+      },
+      "optionsRu": {
+        "A1": "0",
+        "A2": "1",
+        "A3": "5",
+        "A4": "7"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition-2 / LessonImageRecognition2V10_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "Both measurements generate sharp distributions for $$1$$\n\n[Interactive: LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1]\n\nAlthough $$6$$'s distribution is also sharp for one measurement, it is broad and flat for the other. We don't expect the net's proficiency to be quite so high for $$6.$$",
+      "explanationRu": "Both measurements generate sharp distributions for $$1$$\n\n[Interactive: LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1]\n\nAlthough $$6$$'s distribution is also sharp for one measurement, it is broad and flat for the other. We don't expect the net's proficiency to be quite so high for $$6.$$"
+    },
+    {
+      "externalId": "image-recognition-2-lessonimagerecognition2v10-problem4",
+      "topicExternalId": "image-models",
+      "questionUz": "Which digit is the $$5$$-measurement net likely to **miscategorize** as a $$3?$$\n\n[Interactive: LessonImageRecognition2V10_Problem4_PromptInteractive1]",
+      "questionRu": "Which digit is the $$5$$-measurement net likely to **miscategorize** as a $$3?$$\n\n[Interactive: LessonImageRecognition2V10_Problem4_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "6",
+        "A2": "8",
+        "A3": "1"
+      },
+      "optionsRu": {
+        "A1": "6",
+        "A2": "8",
+        "A3": "1"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition-2 / LessonImageRecognition2V10_Problem4_Solvable",
+      "image": null,
+      "explanationUz": "Overlapping measurement distributions confusing the digit recognizer.\n\n[Interactive: LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1]\n\nThe two measurements that resolve $$8$$s both produce a similar, overlapping measurements for $$3,$$ so we don't expect the net to recognize $$8$$s well.",
+      "explanationRu": "Overlapping measurement distributions confusing the digit recognizer.\n\n[Interactive: LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1]\n\nThe two measurements that resolve $$8$$s both produce a similar, overlapping measurements for $$3,$$ so we don't expect the net to recognize $$8$$s well."
+    },
+    {
+      "externalId": "image-recognition-2-lessonimagerecognition2v10-problem5",
+      "topicExternalId": "image-models",
+      "questionUz": "What do you notice as the number of measurements increases?\n\n[Interactive: LessonImageRecognition2V10_Problem5_PromptInteractive1]",
+      "questionRu": "What do you notice as the number of measurements increases?\n\n[Interactive: LessonImageRecognition2V10_Problem5_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "The measurement patterns start to resemble individual digits",
+        "A2": "It's harder to figure out what a given measurement is looking for",
+        "A3": "Each measurement is responsible for a single digit"
+      },
+      "optionsRu": {
+        "A1": "The measurement patterns start to resemble individual digits",
+        "A2": "It's harder to figure out what a given measurement is looking for",
+        "A3": "Each measurement is responsible for a single digit"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / image-recognition-2 / LessonImageRecognition2V10_Problem5_Solvable",
+      "image": null,
+      "explanationUz": "By the point of $$10$$ measurements, we're hard-pressed to interpret what any individual measurement is doing. There aren't any clear narrow peaks that are representative of a single digit or set of digits in each layer, and there is a lot of overlapping.",
+      "explanationRu": "By the point of $$10$$ measurements, we're hard-pressed to interpret what any individual measurement is doing. There aren't any clear narrow peaks that are representative of a single digit or set of digits in each layer, and there is a lot of overlapping."
+    },
+    {
+      "externalId": "latent-space-lessonlatentspacev9-problem1",
+      "topicExternalId": "image-models",
+      "questionUz": "If we want a deep net that can do this, which of the following **must** be true? \n\nOne of its intermediate layers is тАж",
+      "questionRu": "If we want a deep net that can do this, which of the following **must** be true? \n\nOne of its intermediate layers is тАж",
+      "optionsUz": {
+        "A1": "as wide as the number of pixels in the image",
+        "A2": "wider than the number of pixels in the image",
+        "A3": "narrower than the number of pixels in the image"
+      },
+      "optionsRu": {
+        "A1": "as wide as the number of pixels in the image",
+        "A2": "wider than the number of pixels in the image",
+        "A3": "narrower than the number of pixels in the image"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / latent-space / LessonLatentSpaceV9_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "If the net has an intermediate layer that's as wide or wider as the number of pixels in the image, that's fine, but it doesn't force the net to learn to compress.      If we want the net to compress images, there needs to be at least one layer that has **fewer** dimensions than the number of pixels in the image, acting as a **bottleneck**.",
+      "explanationRu": "If the net has an intermediate layer that's as wide or wider as the number of pixels in the image, that's fine, but it doesn't force the net to learn to compress.      If we want the net to compress images, there needs to be at least one layer that has **fewer** dimensions than the number of pixels in the image, acting as a **bottleneck**."
+    },
+    {
+      "externalId": "latent-space-2-lessonlatentspace2v6-problem1",
+      "topicExternalId": "image-models",
+      "questionUz": "When a classifier attached to the bottleneck accurately detects smiles, what does this imply about the data in the bottleneck?\n\n[Interactive: LessonLatentSpace2V6_Problem1_PromptInteractive1]",
+      "questionRu": "When a classifier attached to the bottleneck accurately detects smiles, what does this imply about the data in the bottleneck?\n\n[Interactive: LessonLatentSpace2V6_Problem1_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "It has lost most facial details.",
+        "A2": "It retains meaningful features like expressions.",
+        "A3": "It only stores pixel intensity values.",
+        "A4": "It is too noisy for practical use."
+      },
+      "optionsRu": {
+        "A1": "It has lost most facial details.",
+        "A2": "It retains meaningful features like expressions.",
+        "A3": "It only stores pixel intensity values.",
+        "A4": "It is too noisy for practical use."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / latent-space-2 / LessonLatentSpace2V6_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "The classifierтАЩs success shows that the compressed vector still contains rich, discriminative information about facial features.",
+      "explanationRu": "The classifierтАЩs success shows that the compressed vector still contains rich, discriminative information about facial features."
+    },
+    {
+      "externalId": "latent-space-2-lessonlatentspace2v6-problem2",
+      "topicExternalId": "image-models",
+      "questionUz": "When a small amount of noise is added to a latent vector, what happens to the reconstructed image?\n\n[Interactive: LessonLatentSpace2V6_Problem2_PromptInteractive1]",
+      "questionRu": "When a small amount of noise is added to a latent vector, what happens to the reconstructed image?\n\n[Interactive: LessonLatentSpace2V6_Problem2_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "It becomes completely unrecognizable.",
+        "A2": "It shows a slight degradation but still resembles the original face.",
+        "A3": "It transforms into an entirely different face.",
+        "A4": "It improves in clarity."
+      },
+      "optionsRu": {
+        "A1": "It becomes completely unrecognizable.",
+        "A2": "It shows a slight degradation but still resembles the original face.",
+        "A3": "It transforms into an entirely different face.",
+        "A4": "It improves in clarity."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / latent-space-2 / LessonLatentSpace2V6_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "While the details may get fuzzy, the same basic face is there.\n\nA little noise only slightly perturbs the compressed representation, so the reconstruction remains essentially the same.",
+      "explanationRu": "While the details may get fuzzy, the same basic face is there.\n\nA little noise only slightly perturbs the compressed representation, so the reconstruction remains essentially the same."
+    },
+    {
+      "externalId": "latent-space-2-lessonlatentspace2v6-problem3",
+      "topicExternalId": "image-models",
+      "questionUz": "Now try adding **a lot of noise**. What happens?\n\n[Interactive: LessonLatentSpace2V6_Problem3_PromptInteractive1]",
+      "questionRu": "Now try adding **a lot of noise**. What happens?\n\n[Interactive: LessonLatentSpace2V6_Problem3_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "It is no longer even a face.",
+        "A2": "It still resembles the original face.",
+        "A3": "It transforms into an entirely different face.",
+        "A4": "It improves in clarity."
+      },
+      "optionsRu": {
+        "A1": "It is no longer even a face.",
+        "A2": "It still resembles the original face.",
+        "A3": "It transforms into an entirely different face.",
+        "A4": "It improves in clarity."
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / latent-space-2 / LessonLatentSpace2V6_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "When a lot of noise is added to the vector, we don't get a new face, we get a jumbled mess.",
+      "explanationRu": "When a lot of noise is added to the vector, we don't get a new face, we get a jumbled mess."
+    },
+    {
+      "externalId": "latent-space-3-lessonlatentspace3v5-problem1",
+      "topicExternalId": "image-models",
+      "questionUz": "What do you find when you interpolate between faces?\n\n[Interactive: LessonLatentSpace3V5_Problem1_PromptInteractive1]",
+      "questionRu": "What do you find when you interpolate between faces?\n\n[Interactive: LessonLatentSpace3V5_Problem1_PromptInteractive1]",
+      "optionsUz": {
+        "A1": "The faces suddenly switch with no gradual change.",
+        "A2": "Only random noise appears between the faces.",
+        "A3": "One face completely disappears and then reappears.",
+        "A4": "You see a smooth transition always showing a face."
+      },
+      "optionsRu": {
+        "A1": "The faces suddenly switch with no gradual change.",
+        "A2": "Only random noise appears between the faces.",
+        "A3": "One face completely disappears and then reappears.",
+        "A4": "You see a smooth transition always showing a face."
+      },
+      "correctAnswer": "A4",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / latent-space-3 / LessonLatentSpace3V5_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "We can see coherent images of faces throughout the trajectory, not garbled images like the ones we made by adding lots of noise to the compressed vector.\n\n[Image: image]",
+      "explanationRu": "We can see coherent images of faces throughout the trajectory, not garbled images like the ones we made by adding lots of noise to the compressed vector.\n\n[Image: image]"
+    },
+    {
+      "externalId": "latent-space-3-lessonlatentspace3v5-problem2",
+      "topicExternalId": "image-models",
+      "questionUz": "What does the latent space in an autoencoder for faces primarily capture?",
+      "questionRu": "What does the latent space in an autoencoder for faces primarily capture?",
+      "optionsUz": {
+        "A1": "Every single pixel of the original image.",
+        "A2": "Key facial features like expression and age in a compressed form.",
+        "A3": "Only the color distribution of the face.",
+        "A4": "Random patterns unrelated to facial details."
+      },
+      "optionsRu": {
+        "A1": "Every single pixel of the original image.",
+        "A2": "Key facial features like expression and age in a compressed form.",
+        "A3": "Only the color distribution of the face.",
+        "A4": "Random patterns unrelated to facial details."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / latent-space-3 / LessonLatentSpace3V5_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "The latent space compresses the image into a few key numbers that capture the essential features of a face, such as expressions and age.",
+      "explanationRu": "The latent space compresses the image into a few key numbers that capture the essential features of a face, such as expressions and age."
+    },
+    {
+      "externalId": "semantic-geometry-lessonsemanticgeometryv11-problem2",
+      "topicExternalId": "image-models",
+      "questionUz": "What is the direction in the latent space of faces toward smiling faces?",
+      "questionRu": "What is the direction in the latent space of faces toward smiling faces?",
+      "optionsUz": {
+        "A1": "$\\overline{\\mathbf{v}}_\\text{smiling}$",
+        "A2": "$\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}$",
+        "A3": "$\\overline{\\mathbf{v}}_\\text{smiling} + \\overline{\\mathbf{v}}_\\text{not smiling}$"
+      },
+      "optionsRu": {
+        "A1": "$\\overline{\\mathbf{v}}_\\text{smiling}$",
+        "A2": "$\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}$",
+        "A3": "$\\overline{\\mathbf{v}}_\\text{smiling} + \\overline{\\mathbf{v}}_\\text{not smiling}$"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / semantic-geometry / LessonSemanticGeometryV11_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "The vector in the latent space of faces that points toward smiling faces is\n\n$$\n\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}.\n$$\n\nThis is the average on non-smiling latent vectors subtracted from the average of smiling latent vectors.",
+      "explanationRu": "The vector in the latent space of faces that points toward smiling faces is\n\n$$\n\\overline{\\mathbf{v}}_\\text{smiling} - \\overline{\\mathbf{v}}_\\text{not smiling}.\n$$\n\nThis is the average on non-smiling latent vectors subtracted from the average of smiling latent vectors."
+    },
+    {
+      "externalId": "read-a-book-lessonreadabookv18-problem1",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "Which character gets mentioned first in the book?",
+      "questionRu": "Which character gets mentioned first in the book?",
+      "optionsUz": {
+        "A1": "Mr. Utterson",
+        "A2": "Mr. Enfield",
+        "A3": "Dr. Lanyon"
+      },
+      "optionsRu": {
+        "A1": "Mr. Utterson",
+        "A2": "Mr. Enfield",
+        "A3": "Dr. Lanyon"
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / read-a-book / LessonReadABookV18_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "On line $$4$$ we set up a `for` loop, using the input to `range` to indicate how many times we want the loop to run. Within the loop on line $$5$$ we want to print each line. Printing multiple lines reveals that the story begins by introducing Mr. Utterson.\n\n[Interactive: LessonReadABookV18_Problem1_ExplanationStep1Interactive1]",
+      "explanationRu": "On line $$4$$ we set up a `for` loop, using the input to `range` to indicate how many times we want the loop to run. Within the loop on line $$5$$ we want to print each line. Printing multiple lines reveals that the story begins by introducing Mr. Utterson.\n\n[Interactive: LessonReadABookV18_Problem1_ExplanationStep1Interactive1]"
+    },
+    {
+      "externalId": "count-the-words-lessoncountthewordsv13-problem1",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "How would we add 'Doctor' to `word_dict`?",
+      "questionRu": "How would we add 'Doctor' to `word_dict`?",
+      "optionsUz": {
+        "A1": "['Doctor'] = 'Title for a medical practitioner.'",
+        "A2": "word_dict['Doctor'] = 'Title for a medical practitioner.'",
+        "A3": "word_dict['Title for a medical practitioner.'] = 'Doctor'"
+      },
+      "optionsRu": {
+        "A1": "['Doctor'] = 'Title for a medical practitioner.'",
+        "A2": "word_dict['Doctor'] = 'Title for a medical practitioner.'",
+        "A3": "word_dict['Title for a medical practitioner.'] = 'Doctor'"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / count-the-words / LessonCountTheWordsV13_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "To add an item to the dictionary using 'Doctor' as the key and 'Title for a medical practitioner.' as the value, we use the following format: \n\n`word_dict['Doctor'] = 'Title for a medical practitioner.'`\n\nSpecifically, `word_dict` tells the program which dictionary to store the item in, `['Doctor']` specifies the key, and `'Title for a medical practitioner.'` is the value.",
+      "explanationRu": "To add an item to the dictionary using 'Doctor' as the key and 'Title for a medical practitioner.' as the value, we use the following format: \n\n`word_dict['Doctor'] = 'Title for a medical practitioner.'`\n\nSpecifically, `word_dict` tells the program which dictionary to store the item in, `['Doctor']` specifies the key, and `'Title for a medical practitioner.'` is the value."
+    },
+    {
+      "externalId": "count-the-words-lessoncountthewordsv13-problem2",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "What is each **value** in `frequency_dict`?",
+      "questionRu": "What is each **value** in `frequency_dict`?",
+      "optionsUz": {
+        "A1": "Words from the line of text.",
+        "A2": "The number of times a specific word appears.",
+        "A3": "The total number of words on the line."
+      },
+      "optionsRu": {
+        "A1": "Words from the line of text.",
+        "A2": "The number of times a specific word appears.",
+        "A3": "The total number of words on the line."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / count-the-words / LessonCountTheWordsV13_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "Each word in the text is a **key** and the numbers of times it appears is a **value**.\n\nThis means we can use the dictionary to look up how many times each word appears.",
+      "explanationRu": "Each word in the text is a **key** and the numbers of times it appears is a **value**.\n\nThis means we can use the dictionary to look up how many times each word appears."
+    },
+    {
+      "externalId": "count-the-words-lessoncountthewordsv13-problem3",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "What does the length of `frequency_dict` tell us about the line of text?",
+      "questionRu": "What does the length of `frequency_dict` tell us about the line of text?",
+      "optionsUz": {
+        "A1": "The total number of words in the text.",
+        "A2": "The number of unique words."
+      },
+      "optionsRu": {
+        "A1": "The total number of words in the text.",
+        "A2": "The number of unique words."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / count-the-words / LessonCountTheWordsV13_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "Each word only appears in the dictionary once, even if it appears in the text more than once.\n\nThat means the length of the dictionary is the number of **unique** words.",
+      "explanationRu": "Each word only appears in the dictionary once, even if it appears in the text more than once.\n\nThat means the length of the dictionary is the number of **unique** words."
+    },
+    {
+      "externalId": "count-the-words-lessoncountthewordsv13-problem4",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "What happens to a dictionary when the same key is added more than once?",
+      "questionRu": "What happens to a dictionary when the same key is added more than once?",
+      "optionsUz": {
+        "A1": "Only the first value is kept.",
+        "A2": "Only the last value is kept.",
+        "A3": "Both values are kept.",
+        "A4": "An error is returned."
+      },
+      "optionsRu": {
+        "A1": "Only the first value is kept.",
+        "A2": "Only the last value is kept.",
+        "A3": "Both values are kept.",
+        "A4": "An error is returned."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / count-the-words / LessonCountTheWordsV13_Problem4_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1]\n\nWhen this program is run, the only entry in `id_dict` is тАЬNameтАЭ: тАЬHydeтАЭ. The original entry тАЬNameтАЭ: тАЬJekyllтАЭ has been overwritten.",
+      "explanationRu": "[Interactive: LessonCountTheWordsV13_Problem4_ExplanationStep1Interactive1]\n\nWhen this program is run, the only entry in `id_dict` is тАЬNameтАЭ: тАЬHydeтАЭ. The original entry тАЬNameтАЭ: тАЬJekyllтАЭ has been overwritten."
+    },
+    {
+      "externalId": "count-the-words-lessoncountthewordsv13-problem5",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "When does the statement `word in dictionary_name` return `True`?",
+      "questionRu": "When does the statement `word in dictionary_name` return `True`?",
+      "optionsUz": {
+        "A1": "When word is a key in dictionary_name",
+        "A2": "When word is a value in dictionary_name"
+      },
+      "optionsRu": {
+        "A1": "When word is a key in dictionary_name",
+        "A2": "When word is a value in dictionary_name"
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / count-the-words / LessonCountTheWordsV13_Problem5_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1]\n\n`\"Name\"` is a key in `id_dict` and `\"Jekyll\"` is a value.\n\n`\"Name\" in id_dict` returns `True` while `\"Jekyll\" in id_dict` returns `False`.\n\nThis shows that the `in` operator checks for keys, not values.",
+      "explanationRu": "[Interactive: LessonCountTheWordsV13_Problem5_ExplanationStep1Interactive1]\n\n`\"Name\"` is a key in `id_dict` and `\"Jekyll\"` is a value.\n\n`\"Name\" in id_dict` returns `True` while `\"Jekyll\" in id_dict` returns `False`.\n\nThis shows that the `in` operator checks for keys, not values."
+    },
+    {
+      "externalId": "count-the-words-lessoncountthewordsv13-problem6",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "What statement should go inside the `if` block?",
+      "questionRu": "What statement should go inside the `if` block?",
+      "optionsUz": {
+        "A1": "frequency_dict[word] = 1",
+        "A2": "frequency_dict[word] = 2",
+        "A3": "frequency_dict[word] += 1"
+      },
+      "optionsRu": {
+        "A1": "frequency_dict[word] = 1",
+        "A2": "frequency_dict[word] = 2",
+        "A3": "frequency_dict[word] += 1"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / count-the-words / LessonCountTheWordsV13_Problem6_Solvable",
+      "image": null,
+      "explanationUz": "When the word is already in the dictionary, we should increase the value associated with that word by $$1.$$ We can do this by writing\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\n\n```",
+      "explanationRu": "When the word is already in the dictionary, we should increase the value associated with that word by $$1.$$ We can do this by writing\n\n```\nif word in frequency_dict:\n    frequency_dict[word] += 1\n\n```"
+    },
+    {
+      "externalId": "what-is-the-frequency-lessonwhatisthefrequencyv9-problem3",
+      "topicExternalId": "dictionaries-and-counters",
+      "questionUz": "Use the completed exercise to answer: \n\nWhat is the most common word in the book?",
+      "questionRu": "Use the completed exercise to answer: \n\nWhat is the most common word in the book?",
+      "optionsUz": {
+        "A1": "'of'",
+        "A2": "'and'",
+        "A3": "'the'"
+      },
+      "optionsRu": {
+        "A1": "'of'",
+        "A2": "'and'",
+        "A3": "'the'"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / what-is-the-frequency / LessonWhatIsTheFrequencyV9_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "The key with the highest count is `'the'`, which appears $$1608$$ times.\n\n[Interactive: LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1]",
+      "explanationRu": "The key with the highest count is `'the'`, which appears $$1608$$ times.\n\n[Interactive: LessonWhatIsTheFrequencyV9_Problem3_ExplanationStep1Interactive1]"
+    },
+    {
+      "externalId": "tally-the-bigrams-lessontallythebigramsv10-problem1",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "Which bigram appears **twice** in the sentence?",
+      "questionRu": "Which bigram appears **twice** in the sentence?",
+      "optionsUz": {
+        "A1": "'Where Utterson'",
+        "A2": "'Utterson was'",
+        "A3": "'was liked'",
+        "A4": "'he was'"
+      },
+      "optionsRu": {
+        "A1": "'Where Utterson'",
+        "A2": "'Utterson was'",
+        "A3": "'was liked'",
+        "A4": "'he was'"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tally-the-bigrams / LessonTallyTheBigramsV10_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "In the sentence:\n\nтАЬWhere Utterson **was liked**, he **was liked** well.тАЭ\n\nthe bigram **was liked** appears twice.",
+      "explanationRu": "In the sentence:\n\nтАЬWhere Utterson **was liked**, he **was liked** well.тАЭ\n\nthe bigram **was liked** appears twice."
+    },
+    {
+      "externalId": "tally-the-bigrams-lessontallythebigramsv10-problem2",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "What happens when we use the method `lower()` on `my_string`?",
+      "questionRu": "What happens when we use the method `lower()` on `my_string`?",
+      "optionsUz": {
+        "A1": "my_string is changed to lower case.",
+        "A2": "The method returns a lower case string, without changing my_string."
+      },
+      "optionsRu": {
+        "A1": "my_string is changed to lower case.",
+        "A2": "The method returns a lower case string, without changing my_string."
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tally-the-bigrams / LessonTallyTheBigramsV10_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1]\n\nThe results of this program show that `my_string` has not changed тАФ it is still uppercase.\n\n`my_new_string` was created with the result of `my_string.lower()`, and prints as lower case.\n\nThis shows that `lower()` does not change the original string, but does return a new string of lower case letters.",
+      "explanationRu": "[Interactive: LessonTallyTheBigramsV10_Problem2_ExplanationStep1Interactive1]\n\nThe results of this program show that `my_string` has not changed тАФ it is still uppercase.\n\n`my_new_string` was created with the result of `my_string.lower()`, and prints as lower case.\n\nThis shows that `lower()` does not change the original string, but does return a new string of lower case letters."
+    },
+    {
+      "externalId": "tally-the-bigrams-lessontallythebigramsv10-problem3",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "What happens when we apply `append()` to `my_list`?",
+      "questionRu": "What happens when we apply `append()` to `my_list`?",
+      "optionsUz": {
+        "A1": "my_list gains a new item.",
+        "A2": "my_list is unchanged."
+      },
+      "optionsRu": {
+        "A1": "my_list gains a new item.",
+        "A2": "my_list is unchanged."
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tally-the-bigrams / LessonTallyTheBigramsV10_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1]\n\nWhen `my_list` is printed, it contains the new element `WAS`. This shows that `my_list` has been changed by the method `append()`.",
+      "explanationRu": "[Interactive: LessonTallyTheBigramsV10_Problem3_ExplanationStep1Interactive1]\n\nWhen `my_list` is printed, it contains the new element `WAS`. This shows that `my_list` has been changed by the method `append()`."
+    },
+    {
+      "externalId": "tally-the-bigrams-lessontallythebigramsv10-problem4",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "What kind of data type is a dictionary?",
+      "questionRu": "What kind of data type is a dictionary?",
+      "optionsUz": {
+        "A1": "Mutable (changing)",
+        "A2": "Immutable (unchanging)"
+      },
+      "optionsRu": {
+        "A1": "Mutable (changing)",
+        "A2": "Immutable (unchanging)"
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tally-the-bigrams / LessonTallyTheBigramsV10_Problem4_Solvable",
+      "image": null,
+      "explanationUz": "When we apply `pop(\"Surname\")` to `my_dict`, and then print `my_dict`, the тАЬSurnameтАЭ item has been removed.\n\nThis shows that dictionaries must be mutable objects, like lists.",
+      "explanationRu": "When we apply `pop(\"Surname\")` to `my_dict`, and then print `my_dict`, the тАЬSurnameтАЭ item has been removed.\n\nThis shows that dictionaries must be mutable objects, like lists."
+    },
+    {
+      "externalId": "tuples-bigram-frequency-lessontuplesbigramfrequencyv12-problem1",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "Which operation works with a list, but **not** with a tuple?",
+      "questionRu": "Which operation works with a list, but **not** with a tuple?",
+      "optionsUz": {
+        "A1": "Iterating with a for loop.",
+        "A2": "Retrieving an element using an index --- my_tuple[0].",
+        "A3": "Appending a new element --- my_tuple.append(\"Carew\")."
+      },
+      "optionsRu": {
+        "A1": "Iterating with a for loop.",
+        "A2": "Retrieving an element using an index --- my_tuple[0].",
+        "A3": "Appending a new element --- my_tuple.append(\"Carew\")."
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tuples-bigram-frequency / LessonTuplesBigramFrequencyV12_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1]\n\nThis program demonstrates that we can iterate through a tuple and print each element.\n\nWe can also retrieve a specific element with an index тАФ `my_tuple[0]`, `my_tuple[1]`, etc.\n\nHowever, when we try to append an element, an error is thrown.",
+      "explanationRu": "[Interactive: LessonTuplesBigramFrequencyV12_Problem1_ExplanationStep1Interactive1]\n\nThis program demonstrates that we can iterate through a tuple and print each element.\n\nWe can also retrieve a specific element with an index тАФ `my_tuple[0]`, `my_tuple[1]`, etc.\n\nHowever, when we try to append an element, an error is thrown."
+    },
+    {
+      "externalId": "tuples-bigram-frequency-lessontuplesbigramfrequencyv12-problem4",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "What is the most common bigram in the text?",
+      "questionRu": "What is the most common bigram in the text?",
+      "optionsUz": {
+        "A1": "it was",
+        "A2": "in the",
+        "A3": "and the",
+        "A4": "of the"
+      },
+      "optionsRu": {
+        "A1": "it was",
+        "A2": "in the",
+        "A3": "and the",
+        "A4": "of the"
+      },
+      "correctAnswer": "A4",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / tuples-bigram-frequency / LessonTuplesBigramFrequencyV12_Problem4_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1]\n\nRunning this code will print the $$5$$ most common items from the counter, in order.\n\nThe most common bigram is **of the**.",
+      "explanationRu": "[Interactive: LessonTuplesBigramFrequencyV12_Problem4_ExplanationStep1Interactive1]\n\nRunning this code will print the $$5$$ most common items from the counter, in order.\n\nThe most common bigram is **of the**."
+    },
+    {
+      "externalId": "tuples-bigram-frequency-lessontuplesbigramfrequencyv12-problem6",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "Which character's name appears most frequently as a bigram in the text?",
+      "questionRu": "Which character's name appears most frequently as a bigram in the text?",
+      "optionsUz": {
+        "A1": "Mr. Hyde",
+        "A2": "Dr. Jekyll",
+        "A3": "Mr. Utterson"
+      },
+      "optionsRu": {
+        "A1": "Mr. Hyde",
+        "A2": "Dr. Jekyll",
+        "A3": "Mr. Utterson"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "hard",
+      "source": "Brilliant / How AI Works / tuples-bigram-frequency / LessonTuplesBigramFrequencyV12_Problem6_Solvable",
+      "image": null,
+      "explanationUz": "Checking each name individually shows us that Mr. Utterson is the most frequent.\n\n[Interactive: LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1]",
+      "explanationRu": "Checking each name individually shows us that Mr. Utterson is the most frequent.\n\n[Interactive: LessonTuplesBigramFrequencyV12_Problem6_ExplanationStep1Interactive1]"
+    },
+    {
+      "externalId": "what-comes-next-3-lessonwhatcomesnext3v16-problem1",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "What should a dictionary built from just these three bigrams look like?",
+      "questionRu": "What should a dictionary built from just these three bigrams look like?",
+      "optionsUz": {
+        "A1": "{\"the\": [\"honour\", \"sanity\"], \"honour\": [\"the\"]}",
+        "A2": "{\"the\": [\"honour\"], \"honour\": [\"the\"], \"the\": [\"sanity\"]}",
+        "A3": "{\"honour\": [\"the\"], \"the\": [\"sanity\"]}"
+      },
+      "optionsRu": {
+        "A1": "{\"the\": [\"honour\", \"sanity\"], \"honour\": [\"the\"]}",
+        "A2": "{\"the\": [\"honour\"], \"honour\": [\"the\"], \"the\": [\"sanity\"]}",
+        "A3": "{\"honour\": [\"the\"], \"the\": [\"sanity\"]}"
+      },
+      "correctAnswer": "A1",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / what-comes-next-3 / LessonWhatComesNext3V16_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "The dictionary should have keys for тАЬtheтАЭ and тАЬhonourтАЭ, since these each start at least one bigram.\n\nтАЬtheтАЭ is followed by тАЬhonourтАЭ and тАЬsanityтАЭ, so the list `[\"honour\", \"sanity\"]` is the value corresponding to `the`.\n\nтАЬhonourтАЭ starts just one bigram, where it is followed by тАЬtheтАЭ, so the list `[\"the\"]` should be the value corresponding to тАЬhonourтАЭ.",
+      "explanationRu": "The dictionary should have keys for тАЬtheтАЭ and тАЬhonourтАЭ, since these each start at least one bigram.\n\nтАЬtheтАЭ is followed by тАЬhonourтАЭ and тАЬsanityтАЭ, so the list `[\"honour\", \"sanity\"]` is the value corresponding to `the`.\n\nтАЬhonourтАЭ starts just one bigram, where it is followed by тАЬtheтАЭ, so the list `[\"the\"]` should be the value corresponding to тАЬhonourтАЭ."
+    },
+    {
+      "externalId": "what-comes-next-3-lessonwhatcomesnext3v16-problem2",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "Which line of code would have the same effect as line $$3$$ in the program above?",
+      "questionRu": "Which line of code would have the same effect as line $$3$$ in the program above?",
+      "optionsUz": {
+        "A1": "successor_map[bigram[1]] = [bigram[0]]",
+        "A2": "successor_map[bigram[0]] = [bigram[1]]",
+        "A3": "successor_map[bigram[1]] = bigram[0]"
+      },
+      "optionsRu": {
+        "A1": "successor_map[bigram[1]] = [bigram[0]]",
+        "A2": "successor_map[bigram[0]] = [bigram[1]]",
+        "A3": "successor_map[bigram[1]] = bigram[0]"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / what-comes-next-3 / LessonWhatComesNext3V16_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "`bigram[0]` is тАЬtheтАЭ тАФ the first element in `bigram`.\n\n`bigram[1]` is тАЬhonourтАЭ тАФ the second element in `bigram`.\n\n`successor_map[bigram[0]] = [bigram[1]]` is therefore equivalent to `successor_map[\"the\"] = [\"honour\"]`\n\nNotice that тАЬhonourтАЭ, or `bigram[1]`, must be added inside square brackets, since the values part of the dictionary is a list of words.",
+      "explanationRu": "`bigram[0]` is тАЬtheтАЭ тАФ the first element in `bigram`.\n\n`bigram[1]` is тАЬhonourтАЭ тАФ the second element in `bigram`.\n\n`successor_map[bigram[0]] = [bigram[1]]` is therefore equivalent to `successor_map[\"the\"] = [\"honour\"]`\n\nNotice that тАЬhonourтАЭ, or `bigram[1]`, must be added inside square brackets, since the values part of the dictionary is a list of words."
+    },
+    {
+      "externalId": "what-comes-next-3-lessonwhatcomesnext3v16-problem4",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "What code should complete line $$5?$$",
+      "questionRu": "What code should complete line $$5?$$",
+      "optionsUz": {
+        "A1": "random.choice(successor_map[word0])",
+        "A2": "random.choice(successor_map[word1])",
+        "A3": "random.choice(successor_map[\"continued\"])"
+      },
+      "optionsRu": {
+        "A1": "random.choice(successor_map[word0])",
+        "A2": "random.choice(successor_map[word1])",
+        "A3": "random.choice(successor_map[\"continued\"])"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / what-comes-next-3 / LessonWhatComesNext3V16_Problem4_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1]\n\nLine $$5$$ should be \n\n```\nword2 = random.choice(successor_map[word1])`.\n```\n\nThis means that `word2` will be chosen based on `word1`, which came immediately before it. The other options would mean again choosing from the words that most commonly follow тАЬcontinuedтАЭ.",
+      "explanationRu": "[Interactive: LessonWhatComesNext3V16_Problem4_ExplanationStep1Interactive1]\n\nLine $$5$$ should be \n\n```\nword2 = random.choice(successor_map[word1])`.\n```\n\nThis means that `word2` will be chosen based on `word1`, which came immediately before it. The other options would mean again choosing from the words that most commonly follow тАЬcontinuedтАЭ."
+    },
+    {
+      "externalId": "what-comes-next-3-lessonwhatcomesnext3v16-problem5",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "With `n=5`, what $$3$$ words are generated by the above program?",
+      "questionRu": "With `n=5`, what $$3$$ words are generated by the above program?",
+      "optionsUz": {
+        "A1": "continued mr utterson",
+        "A2": "continued the lawyer",
+        "A3": "continued the chimney"
+      },
+      "optionsRu": {
+        "A1": "continued mr utterson",
+        "A2": "continued the lawyer",
+        "A3": "continued the chimney"
+      },
+      "correctAnswer": "A3",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / what-comes-next-3 / LessonWhatComesNext3V16_Problem5_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1]\n\nThis program consistently generates the output `continued the chimney`.",
+      "explanationRu": "[Interactive: LessonWhatComesNext3V16_Problem5_ExplanationStep1Interactive1]\n\nThis program consistently generates the output `continued the chimney`."
+    },
+    {
+      "externalId": "what-comes-next-3-lessonwhatcomesnext3v16-problem6",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "Using `random.seed(6)` at the beginning of the program, what is the 3rd word in the generated sentence?",
+      "questionRu": "Using `random.seed(6)` at the beginning of the program, what is the 3rd word in the generated sentence?",
+      "optionsUz": {
+        "A1": "evil",
+        "A2": "lawyer",
+        "A3": "of",
+        "A4": "thrall"
+      },
+      "optionsRu": {
+        "A1": "evil",
+        "A2": "lawyer",
+        "A3": "of",
+        "A4": "thrall"
+      },
+      "correctAnswer": "A4",
+      "difficulty": "hard",
+      "source": "Brilliant / How AI Works / what-comes-next-3 / LessonWhatComesNext3V16_Problem6_Solvable",
+      "image": null,
+      "explanationUz": "We can get the list of successors to the previous word from `successor_map`, then use `random.choice` to pick a new word from those successors. Starting with a `random.seed` of $$6,$$ you'll see that the $$3$$rd word in the generated sentence is тАЬthrallтАЭ.\n\n[Interactive: LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1]",
+      "explanationRu": "We can get the list of successors to the previous word from `successor_map`, then use `random.choice` to pick a new word from those successors. Starting with a `random.seed` of $$6,$$ you'll see that the $$3$$rd word in the generated sentence is тАЬthrallтАЭ.\n\n[Interactive: LessonWhatComesNext3V16_Problem6_ExplanationStep1Interactive1]"
+    },
+    {
+      "externalId": "using-context-lessonusingcontextv20-problem1",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "Which of the following words follows тАЬthe strangeтАЭ in the text?",
+      "questionRu": "Which of the following words follows тАЬthe strangeтАЭ in the text?",
+      "optionsUz": {
+        "A1": "extremities",
+        "A2": "immunities",
+        "A3": "kinsman"
+      },
+      "optionsRu": {
+        "A1": "extremities",
+        "A2": "immunities",
+        "A3": "kinsman"
+      },
+      "correctAnswer": "A2",
+      "difficulty": "hard",
+      "source": "Brilliant / How AI Works / using-context / LessonUsingContextV20_Problem1_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonUsingContextV20_Problem1_ExplanationStep1Interactive1]\n\nYour completed program should look something like this. The window is now $$3$$ words long, of which the first two words form the key and the final word the value.\n\nRunning the code shows that the possible successors are тАЬcaseтАЭ, тАЬclausesтАЭ and тАЬ**immunities**тАЭ.",
+      "explanationRu": "[Interactive: LessonUsingContextV20_Problem1_ExplanationStep1Interactive1]\n\nYour completed program should look something like this. The window is now $$3$$ words long, of which the first two words form the key and the final word the value.\n\nRunning the code shows that the possible successors are тАЬcaseтАЭ, тАЬclausesтАЭ and тАЬ**immunities**тАЭ."
+    },
+    {
+      "externalId": "using-context-lessonusingcontextv20-problem2",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "With a random seed of `3` and starting words тАЬthe lawyerтАЭ, what is the $$7$$th word in the generated sequence?",
+      "questionRu": "With a random seed of `3` and starting words тАЬthe lawyerтАЭ, what is the $$7$$th word in the generated sequence?",
+      "optionsUz": {
+        "A1": "\"shape\"",
+        "A2": "\"envy\"",
+        "A3": "\"undemonstrative\""
+      },
+      "optionsRu": {
+        "A1": "\"shape\"",
+        "A2": "\"envy\"",
+        "A3": "\"undemonstrative\""
+      },
+      "correctAnswer": "A1",
+      "difficulty": "hard",
+      "source": "Brilliant / How AI Works / using-context / LessonUsingContextV20_Problem2_Solvable",
+      "image": null,
+      "explanationUz": "At the end of each iteration of the `for` loop, we should\n\n- change the value of `word1` to the previous value of `word2`,\n- change the value of `word2` to the newly generated word.\n\nThese steps may happen in sequence:\n\n```\nword1 = word2\nword2 = word3```\n\nor at the same time:\n\n```\nword1, word2 = word2, word3```\n\nThe latter approach is known as a **tuple assignment**.\n\nThis completed program yields the correct sequence, in which the $$7$$th word is тАЬshapeтАЭ.\n\n[Interactive: LessonUsingContextV20_Problem2_ExplanationStep2Interactive1]",
+      "explanationRu": "At the end of each iteration of the `for` loop, we should\n\n- change the value of `word1` to the previous value of `word2`,\n- change the value of `word2` to the newly generated word.\n\nThese steps may happen in sequence:\n\n```\nword1 = word2\nword2 = word3```\n\nor at the same time:\n\n```\nword1, word2 = word2, word3```\n\nThe latter approach is known as a **tuple assignment**.\n\nThis completed program yields the correct sequence, in which the $$7$$th word is тАЬshapeтАЭ.\n\n[Interactive: LessonUsingContextV20_Problem2_ExplanationStep2Interactive1]"
+    },
+    {
+      "externalId": "using-context-lessonusingcontextv20-problem3",
+      "topicExternalId": "text-analysis-and-generation",
+      "questionUz": "What word does our model generate to follow the words тАЬCall meтАЭ?",
+      "questionRu": "What word does our model generate to follow the words тАЬCall meтАЭ?",
+      "optionsUz": {
+        "A1": "\"Ishmael\"",
+        "A2": "\"maybe\"",
+        "A3": "It depends on the random seed.",
+        "A4": "This causes an error."
+      },
+      "optionsRu": {
+        "A1": "\"Ishmael\"",
+        "A2": "\"maybe\"",
+        "A3": "It depends on the random seed.",
+        "A4": "This causes an error."
+      },
+      "correctAnswer": "A4",
+      "difficulty": "easy",
+      "source": "Brilliant / How AI Works / using-context / LessonUsingContextV20_Problem3_Solvable",
+      "image": null,
+      "explanationUz": "[Interactive: LessonUsingContextV20_Problem3_ExplanationStep1Interactive1]\n\nNo matter what the random seed is, this program causes an error.",
+      "explanationRu": "[Interactive: LessonUsingContextV20_Problem3_ExplanationStep1Interactive1]\n\nNo matter what the random seed is, this program causes an error."
+    }
+  ]
+}

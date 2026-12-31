@@ -1,0 +1,599 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 5,
+  "lessonIndex": 9,
+  "lessonSlug": "preprocessing-2",
+  "title": "Capitalization",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/preprocessing-2/",
+  "description": "How should preprocessing treat capitalization?",
+  "versionName": "v6",
+  "versionId": "124879",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "wand",
+        "label": "wand",
+        "definition": "In practice, preprocessing is done by a separate algorithm to clean the text before a model is trained on it. Here, we're using a тАЬmagic wandтАЭ to illustrate what preprocessing does to text."
+      },
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "chatgpt",
+        "label": "ChatGPT",
+        "definition": "ChatGPT is a large language model developed by OpenAI. "
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Capitalization\n\nIn the bigram model, capitalization was removed during the preprocessing stage. Consider the following sentence: \n\n`My AI did my homework.` \n\nIn this sentence, do тАЬMyтАЭ and тАЬmyтАЭ use the same characters? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": "That's right. They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Slide the magic preprocessing [^wand] across the text:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPreprocessing2V6_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": false,
+                      "name": "LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Preprocessing removed punctuation and made all letters lowercase.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPreprocessing2V6_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What did preprocessing do? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPreprocessing2V6_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A preprocessing algorithm might remove punctuation and capitalization, which decreases the vocabulary size.\n\nWhy might a smaller vocabulary be important?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The model sees more examples of each word.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The model will be more informal.",
+                "response": "Not quite."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A smaller vocabulary means that there are more examples of the same word being used, so the model can make more reliable predictions. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Now let's see where capitalization might matter more.  ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/email_spam-oAeijj.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This email is probably spam and should be caught by a spam filter. But why?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Weird capitalization",
+                "response": "That, and there are misspelled words and emojis."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Misspelled words",
+                "response": "That, and there is weird capitalization and emojis."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Emojis",
+                "response": "That, and there is weird capitalization and misspelled words."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "All of these",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In this case, capitalization can help a language model-based spam filter identify this email as spam. How should we treat capitalization in a large language model?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Always make everything lowercase.",
+                "response": "For some use cases, we could lose a lot of valuable information by making everything lowercase."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Never change the capitalization.",
+                "response": "Sometimes itтАЩs in our modelтАЩs best interests to change capitalization."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It depends on the situation.",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "How to handle capitalization depends on what your model will be used for. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Use case isn't the only consideration. How much data you have is another important consideration in preprocessing. \n\nPreprocessing for large language models such as Pythia or [^chatgpt] typically keeps the capitalization as it was in the original text. \n\nWhy do you think that is? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Their datasets are huge.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "To understand the rules of capitalization.",
+                "response": "Not exactly. With enough training, a model will seem to follow capitalization rules, but it's never directly told what the rules of capitalization are. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Large language models are trained with a massive amount of data. If we keep the capitalization as is, they will have enough instances of each word to learn from it. \n\nLet's look at punctuation next. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "preprocessing-2-p1-choice-1",
+      "name": "preprocessing-2_page1_choice1",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Capitalization\n\nIn the bigram model, capitalization was removed during the preprocessing stage. Consider the following sentence: \n\n`My AI did my homework.` \n\nIn this sentence, do тАЬMyтАЭ and тАЬmyтАЭ use the same characters?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that. "
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": "That's right. They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that. "
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that.",
+        "No -> That's right. They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that."
+      ],
+      "solutionText": "Yes -> They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that.\nNo -> That's right. They might *mean* the same thing to a human, but because one `M` is capitalized and the other `m` is not, computers might not know that.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonPreprocessing2V6_Problem1",
+      "name": "LessonPreprocessing2V6_Problem1",
+      "pageNumber": 2,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What did preprocessing do?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonPreprocessing2V6_Problem1_Solvable",
+        "moduleName": "LessonPreprocessing2V6Problem1Solvable"
+      },
+      "options": [
+        "Made all letters lowercase",
+        "Removed punctuation",
+        "Made all letters lowercase and removed punctuation"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "Made all letters lowercase and removed punctuation"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Made all letters lowercase",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Removed punctuation",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Made all letters lowercase and removed punctuation",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "[Interactive: LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1]\n\nPreprocessing removed punctuation and made all letters lowercase."
+      ],
+      "solutionText": "[Interactive: LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1]\n\nPreprocessing removed punctuation and made all letters lowercase.",
+      "solutionInteractiveAssets": [
+        "LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "Made all letters lowercase Removed punctuation Made all letters lowercase and removed punctuation"
+    },
+    {
+      "source": "inline_choice",
+      "id": "preprocessing-2-p3-choice-1",
+      "name": "preprocessing-2_page3_choice1",
+      "pageNumber": 3,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "A preprocessing algorithm might remove punctuation and capitalization, which decreases the vocabulary size.\n\nWhy might a smaller vocabulary be important?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "The model sees more examples of each word.",
+        "The model will be more informal."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The model sees more examples of each word.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "The model will be more informal.",
+          "isCorrect": null,
+          "feedback": "Not quite."
+        }
+      ],
+      "solutionSteps": [
+        "The model sees more examples of each word. -> That's right.",
+        "The model will be more informal. -> Not quite."
+      ],
+      "solutionText": "The model sees more examples of each word. -> That's right.\nThe model will be more informal. -> Not quite.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "preprocessing-2-p5-choice-3",
+      "name": "preprocessing-2_page5_choice3",
+      "pageNumber": 5,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "This email is probably spam and should be caught by a spam filter. But why?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Weird capitalization",
+        "Misspelled words",
+        "Emojis",
+        "All of these"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Weird capitalization",
+          "isCorrect": null,
+          "feedback": "That, and there are misspelled words and emojis."
+        },
+        {
+          "index": 1,
+          "label": "Misspelled words",
+          "isCorrect": null,
+          "feedback": "That, and there is weird capitalization and emojis."
+        },
+        {
+          "index": 2,
+          "label": "Emojis",
+          "isCorrect": null,
+          "feedback": "That, and there is weird capitalization and misspelled words."
+        },
+        {
+          "index": 3,
+          "label": "All of these",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "Weird capitalization -> That, and there are misspelled words and emojis.",
+        "Misspelled words -> That, and there is weird capitalization and emojis.",
+        "Emojis -> That, and there is weird capitalization and misspelled words.",
+        "All of these -> That's right."
+      ],
+      "solutionText": "Weird capitalization -> That, and there are misspelled words and emojis.\nMisspelled words -> That, and there is weird capitalization and emojis.\nEmojis -> That, and there is weird capitalization and misspelled words.\nAll of these -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "preprocessing-2-p6-choice-1",
+      "name": "preprocessing-2_page6_choice1",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "In this case, capitalization can help a language model-based spam filter identify this email as spam. How should we treat capitalization in a large language model?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Always make everything lowercase.",
+        "Never change the capitalization.",
+        "It depends on the situation."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Always make everything lowercase.",
+          "isCorrect": null,
+          "feedback": "For some use cases, we could lose a lot of valuable information by making everything lowercase."
+        },
+        {
+          "index": 1,
+          "label": "Never change the capitalization.",
+          "isCorrect": null,
+          "feedback": "Sometimes itтАЩs in our modelтАЩs best interests to change capitalization."
+        },
+        {
+          "index": 2,
+          "label": "It depends on the situation.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "Always make everything lowercase. -> For some use cases, we could lose a lot of valuable information by making everything lowercase.",
+        "Never change the capitalization. -> Sometimes itтАЩs in our modelтАЩs best interests to change capitalization.",
+        "It depends on the situation. -> That's right."
+      ],
+      "solutionText": "Always make everything lowercase. -> For some use cases, we could lose a lot of valuable information by making everything lowercase.\nNever change the capitalization. -> Sometimes itтАЩs in our modelтАЩs best interests to change capitalization.\nIt depends on the situation. -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "preprocessing-2-p8-choice-1",
+      "name": "preprocessing-2_page8_choice1",
+      "pageNumber": 8,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Use case isn't the only consideration. How much data you have is another important consideration in preprocessing. \n\nPreprocessing for large language models such as Pythia or [^chatgpt] typically keeps the capitalization as it was in the original text. \n\nWhy do you think that is?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Their datasets are huge.",
+        "To understand the rules of capitalization."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Their datasets are huge.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "To understand the rules of capitalization.",
+          "isCorrect": null,
+          "feedback": "Not exactly. With enough training, a model will seem to follow capitalization rules, but it's never directly told what the rules of capitalization are. "
+        }
+      ],
+      "solutionSteps": [
+        "Their datasets are huge. -> That's right.",
+        "To understand the rules of capitalization. -> Not exactly. With enough training, a model will seem to follow capitalization rules, but it's never directly told what the rules of capitalization are."
+      ],
+      "solutionText": "Their datasets are huge. -> That's right.\nTo understand the rules of capitalization. -> Not exactly. With enough training, a model will seem to follow capitalization rules, but it's never directly told what the rules of capitalization are.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 6,
+    "lessonProblems": 1,
+    "inlineChoices": 5,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/665be905-825b-4ed7-ad97-731fac2ea942.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonPreprocessing2V6_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing2V6Interactive1"
+        }
+      },
+      "LessonPreprocessing2V6_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing2V6Problem1Solvable"
+        }
+      },
+      "LessonPreprocessing2V6_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing2V6Problem1ExplanationStep1Interactive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

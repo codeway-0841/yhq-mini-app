@@ -1,0 +1,391 @@
+{
+  "chapterIndex": 3,
+  "chapterSlug": "neural-networks",
+  "chapterName": "Deep Network Models",
+  "chapterLessonIndex": 3,
+  "lessonIndex": 15,
+  "lessonSlug": "training-4",
+  "title": "Gradient Descent",
+  "url": "https://brilliant.org/courses/how-llms-work/neural-networks/training-4/",
+  "description": "Gradient descent automates training by iteratively nudging parameters downhill.",
+  "versionName": "v7",
+  "versionId": "124884",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Gradient Descent\n\nIt takes some fiddling to minimize loss and find the right model for this hidden data. \n\nWe'll build an algorithm to perform that same fiddling for much bigger models.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTraining4V7_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In this plot, the values of $$w_0$$ and $$w_1$$ correspond to two axes, and loss is displayed as height.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The model with the lowest loss is most likely to make the most accurate predictions.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonTraining4V7_Problem1_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "In this plot, loss is plotted along the vertical axis, so this model is $$\\text{Model 2}.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTraining4V7_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Here are three different models. Which one likely makes the best predictions?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTraining4V7_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We can compare losses across the **space** of possible models to find parameters that make good predictions. If you try a large number of models, a landscape emerges.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "One way to explore the space of models is to change $$w_0$$ by a small amount, and then scroll $$w_1$$ through its entire range.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonTraining4V7_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Then do the same by setting a few different $$w_1$$ values and scrolling through the entire range of $$w_0.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTraining4V7_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Compare the losses for $$1000$$ different models by fiddling with the values of $$w_0$$ and $$w_1.$$",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTraining4V7_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's the loss plotted for all possible values of the parameters from the data.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The lowest point on the surface represents the lowest loss, and the ball moves downhill to reach it.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonTraining4V7_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "In this plot, what direction does the ball move to arrive at the optimal value of the parameters?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonTraining4V7_Problem3_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonTraining4V7_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "This principle is called **gradient descent**. It's simple enough that it can be encapsulated in a computer program and automated. \n\nAll the deep nets in use in today's technology are trained by some flavor of it. Give it a try!",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonTraining4V7_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonTraining4V7_Problem1",
+      "name": "LessonTraining4V7_Problem1",
+      "pageNumber": 2,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Here are three different models. Which one likely makes the best predictions?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTraining4V7_Problem1_Solvable",
+        "moduleName": "LessonTraining4V7Problem1Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "The model with the lowest loss is most likely to make the most accurate predictions.\n\n[Interactive: LessonTraining4V7_Problem1_ExplanationStep1Interactive1]\n\nIn this plot, loss is plotted along the vertical axis, so this model is $$\\text{Model 2}.$$"
+      ],
+      "solutionText": "The model with the lowest loss is most likely to make the most accurate predictions.\n\n[Interactive: LessonTraining4V7_Problem1_ExplanationStep1Interactive1]\n\nIn this plot, loss is plotted along the vertical axis, so this model is $$\\text{Model 2}.$$",
+      "solutionInteractiveAssets": [
+        "LessonTraining4V7_Problem1_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "wтВАLosswтВБSelect a modelModel 1Model 2Model 3"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTraining4V7_Problem2",
+      "name": "LessonTraining4V7_Problem2",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "interactive",
+      "prompt": "Compare the losses for $$1000$$ different models by fiddling with the values of $$w_0$$ and $$w_1.$$",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonTraining4V7_Problem2_Solvable",
+        "moduleName": "LessonTraining4V7Problem2Solvable"
+      },
+      "options": [],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [],
+      "solutionSteps": [
+        "One way to explore the space of models is to change $$w_0$$ by a small amount, and then scroll $$w_1$$ through its entire range.\n\n[Interactive: LessonTraining4V7_Problem2_ExplanationStep1Interactive1]\n\nThen do the same by setting a few different $$w_1$$ values and scrolling through the entire range of $$w_0.$$"
+      ],
+      "solutionText": "One way to explore the space of models is to change $$w_0$$ by a small amount, and then scroll $$w_1$$ through its entire range.\n\n[Interactive: LessonTraining4V7_Problem2_ExplanationStep1Interactive1]\n\nThen do the same by setting a few different $$w_1$$ values and scrolling through the entire range of $$w_0.$$",
+      "solutionInteractiveAssets": [
+        "LessonTraining4V7_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "wтВАLosswтВБModel Explored: 1Loss = 0.418wтВАwтВБ"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonTraining4V7_Problem3",
+      "name": "LessonTraining4V7_Problem3",
+      "pageNumber": 4,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "In this plot, what direction does the ball move to arrive at the optimal value of the parameters?\n\n[Interactive: LessonTraining4V7_Problem3_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonTraining4V7_Problem3_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonTraining4V7_Problem3_Solvable",
+        "moduleName": "LessonTraining4V7Problem3Solvable"
+      },
+      "options": [
+        "Uphill",
+        "Downhill"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "Downhill"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Uphill",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Downhill",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "The lowest point on the surface represents the lowest loss, and the ball moves downhill to reach it."
+      ],
+      "solutionText": "The lowest point on the surface represents the lowest loss, and the ball moves downhill to reach it.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Uphill Downhill"
+    }
+  ],
+  "questionCounts": {
+    "total": 3,
+    "lessonProblems": 3,
+    "inlineChoices": 0,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 2
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/b2fe5361-6de3-4167-a877-94c60f401d3f.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonTraining4V7_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Interactive1"
+        }
+      },
+      "LessonTraining4V7_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Problem1Solvable"
+        }
+      },
+      "LessonTraining4V7_Problem1_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Problem1ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTraining4V7_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Problem2Solvable"
+        }
+      },
+      "LessonTraining4V7_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Problem2ExplanationStep1Interactive1"
+        }
+      },
+      "LessonTraining4V7_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Problem3Solvable"
+        }
+      },
+      "LessonTraining4V7_Problem3_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Problem3PromptInteractive1"
+        }
+      },
+      "LessonTraining4V7_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonTraining4V7Interactive2"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

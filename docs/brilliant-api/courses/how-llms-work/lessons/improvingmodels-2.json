@@ -1,0 +1,611 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 3,
+  "lessonIndex": 7,
+  "lessonSlug": "improvingmodels-2",
+  "title": "Loss",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/improvingmodels-2/",
+  "description": "Predictions are off by some amount. This is known as loss.",
+  "versionName": "v4",
+  "versionId": "109773",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "loss",
+        "label": "loss",
+        "definition": "The difference between the predicted value by the model and the actual values in the training data "
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Loss\n\nHow might the neural network of an LLM improve over each training session? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "An engineer corrects the model.",
+                "response": "The model will need to undergo many thousand more epochs, so it wouldn't be feasible for a human to manually correct it. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "The model compares its prediction to the original data.",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "During each epoch, the neural network compares its prediction with the original data. \n\nThe model's prediction is likely off by some amount. The difference between the predicted and actual values is called the **loss**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Each training epoch reduces the loss. LetтАЩs revisit our model after $$120,000$$ epochs. Try it out. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImprovingmodels2V4_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "It's gotten much better. Will the [^loss] decrease even more if we continue training the model? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "At this point, each epoch is only going to make a small improvement to the model, so the loss will decrease ever so slightly. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": "Actually, it will. Even though each epoch is only going to make a small improvement to the model, the loss will still decrease ever so slightly. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's see how our model does after being trained $$143,000$$ times.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImprovingmodels2V4_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The model has learned the patterns of English and is able to create completely new coherent sequences. Does this mean the [^loss] is zero? \n\nIn other words, is the model predicting the training data exactly? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "No, loss isn't zero yet because the output is not the exact text the model was trained on. It's still producing novel strings of words. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": "That's right, loss isn't zero yet. The model is still producing novel strings of words. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Should we train the model until loss is equal to zero? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Yes",
+                "response": "Surprisingly, that will make the model somewhat useless."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "No",
+                "response": "That's right. "
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "When loss is zero, the model's predictions fit the training data exactly, and it cannot generate *novel* text. This is known as **overfitting**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonConceptBox",
+            "contents": [
+              {
+                "__typename": "LessonText",
+                "text": "A model is **overfit** when it replicates patterns in the training data so well that it cannot account for new data or generate new patterns. ",
+                "type": "text"
+              }
+            ],
+            "icon": null,
+            "type": "conceptBox"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "The model will replicate the training data too closely, resulting in both reproduced text from the training data or repetitive strings from the training data. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImprovingmodels2V4_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What do you think will happen if you gave an overfitted model a new prompt? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImprovingmodels2V4_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The model will replicate the training data too closely, resulting in both reproduced text from the training data or repetitive strings from the training data. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "There is no set number of epochs to train a model, so the ideal amount of training will differ from model to model. \n\nTo prevent overfitting, one effective strategy is to monitor the model's performance after each epoch once it starts performing well. This will allow you to stop training when you cease to see any improvement, or the model begins to degrade.\n\nOnly training the model once will not produce a very effective model. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImprovingmodels2V4_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which of the following can prevent overfitting?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImprovingmodels2V4_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Getting the training right for a large language model is a complicated task тАФ however, training epochs is not the only thing that affects performance. Before training even begins, decisions must be made about what the model is training on.\n\nNext, we'll explore how the text in a corpus is prepared for training.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-2-p1-choice-1",
+      "name": "improvingmodels-2_page1_choice1",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Loss\n\nHow might the neural network of an LLM improve over each training session?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "An engineer corrects the model.",
+        "The model compares its prediction to the original data."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "An engineer corrects the model.",
+          "isCorrect": null,
+          "feedback": "The model will need to undergo many thousand more epochs, so it wouldn't be feasible for a human to manually correct it. "
+        },
+        {
+          "index": 1,
+          "label": "The model compares its prediction to the original data.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "An engineer corrects the model. -> The model will need to undergo many thousand more epochs, so it wouldn't be feasible for a human to manually correct it.",
+        "The model compares its prediction to the original data. -> That's right."
+      ],
+      "solutionText": "An engineer corrects the model. -> The model will need to undergo many thousand more epochs, so it wouldn't be feasible for a human to manually correct it.\nThe model compares its prediction to the original data. -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-2-p4-choice-1",
+      "name": "improvingmodels-2_page4_choice1",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "It's gotten much better. Will the [^loss] decrease even more if we continue training the model?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "At this point, each epoch is only going to make a small improvement to the model, so the loss will decrease ever so slightly. "
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": "Actually, it will. Even though each epoch is only going to make a small improvement to the model, the loss will still decrease ever so slightly. "
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> At this point, each epoch is only going to make a small improvement to the model, so the loss will decrease ever so slightly.",
+        "No -> Actually, it will. Even though each epoch is only going to make a small improvement to the model, the loss will still decrease ever so slightly."
+      ],
+      "solutionText": "Yes -> At this point, each epoch is only going to make a small improvement to the model, so the loss will decrease ever so slightly.\nNo -> Actually, it will. Even though each epoch is only going to make a small improvement to the model, the loss will still decrease ever so slightly.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-2-p6-choice-1",
+      "name": "improvingmodels-2_page6_choice1",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "The model has learned the patterns of English and is able to create completely new coherent sequences. Does this mean the [^loss] is zero? \n\nIn other words, is the model predicting the training data exactly?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "No, loss isn't zero yet because the output is not the exact text the model was trained on. It's still producing novel strings of words. "
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": "That's right, loss isn't zero yet. The model is still producing novel strings of words. "
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> No, loss isn't zero yet because the output is not the exact text the model was trained on. It's still producing novel strings of words.",
+        "No -> That's right, loss isn't zero yet. The model is still producing novel strings of words."
+      ],
+      "solutionText": "Yes -> No, loss isn't zero yet because the output is not the exact text the model was trained on. It's still producing novel strings of words.\nNo -> That's right, loss isn't zero yet. The model is still producing novel strings of words.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "improvingmodels-2-p7-choice-1",
+      "name": "improvingmodels-2_page7_choice1",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Should we train the model until loss is equal to zero?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Yes",
+          "isCorrect": null,
+          "feedback": "Surprisingly, that will make the model somewhat useless."
+        },
+        {
+          "index": 1,
+          "label": "No",
+          "isCorrect": null,
+          "feedback": "That's right. "
+        }
+      ],
+      "solutionSteps": [
+        "Yes -> Surprisingly, that will make the model somewhat useless.",
+        "No -> That's right."
+      ],
+      "solutionText": "Yes -> Surprisingly, that will make the model somewhat useless.\nNo -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImprovingmodels2V4_Problem1",
+      "name": "LessonImprovingmodels2V4_Problem1",
+      "pageNumber": 10,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What do you think will happen if you gave an overfitted model a new prompt?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonImprovingmodels2V4_Problem1_Solvable",
+        "moduleName": "LessonImprovingmodels2V4Problem1Solvable"
+      },
+      "options": [
+        "The overfit model won't generate novel text.",
+        "The overfit model will generate repetitive text.",
+        "Both of these could happen.",
+        "Neither of these could happen."
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "Both of these could happen."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The overfit model won't generate novel text.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "The overfit model will generate repetitive text.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Both of these could happen.",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "Neither of these could happen.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "The model will replicate the training data too closely, resulting in both reproduced text from the training data or repetitive strings from the training data."
+      ],
+      "solutionText": "The model will replicate the training data too closely, resulting in both reproduced text from the training data or repetitive strings from the training data.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "The overfit model won't generate novel text. The overfit model will generate repetitive text. Both of these could happen. Neither of these could happen."
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImprovingmodels2V4_Problem2",
+      "name": "LessonImprovingmodels2V4_Problem2",
+      "pageNumber": 11,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which of the following can prevent overfitting?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonImprovingmodels2V4_Problem2_Solvable",
+        "moduleName": "LessonImprovingmodels2V4Problem2Solvable"
+      },
+      "options": [
+        "Stop training after one hundred thousand epochs.",
+        "Stop training after one epoch.",
+        "Monitor training closely once the model begins performing well."
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "Monitor training closely once the model begins performing well."
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Stop training after one hundred thousand epochs.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Stop training after one epoch.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "Monitor training closely once the model begins performing well.",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "There is no set number of epochs to train a model, so the ideal amount of training will differ from model to model. \n\nTo prevent overfitting, one effective strategy is to monitor the model's performance after each epoch once it starts performing well. This will allow you to stop training when you cease to see any improvement, or the model begins to degrade.\n\nOnly training the model once will not produce a very effective model."
+      ],
+      "solutionText": "There is no set number of epochs to train a model, so the ideal amount of training will differ from model to model. \n\nTo prevent overfitting, one effective strategy is to monitor the model's performance after each epoch once it starts performing well. This will allow you to stop training when you cease to see any improvement, or the model begins to degrade.\n\nOnly training the model once will not produce a very effective model.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Stop training after one hundred thousand epochs. Stop training after one epoch. Monitor training closely once the model begins performing well."
+    }
+  ],
+  "questionCounts": {
+    "total": 6,
+    "lessonProblems": 2,
+    "inlineChoices": 4,
+    "practiceQuestions": 0,
+    "multipleChoice": 2,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/201ce157-dabc-4325-8763-c9590d6ec8ca.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonImprovingmodels2V4_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImprovingmodels2V4Interactive1"
+        }
+      },
+      "LessonImprovingmodels2V4_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImprovingmodels2V4Interactive2"
+        }
+      },
+      "LessonImprovingmodels2V4_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImprovingmodels2V4Problem1Solvable"
+        }
+      },
+      "LessonImprovingmodels2V4_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImprovingmodels2V4Problem2Solvable"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

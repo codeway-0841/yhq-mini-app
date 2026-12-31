@@ -1,0 +1,469 @@
+{
+  "chapterIndex": 4,
+  "chapterSlug": "neural-networks-1",
+  "chapterName": "Neurons and Layers",
+  "chapterLessonIndex": 3,
+  "lessonIndex": 18,
+  "lessonSlug": "expressivity-4",
+  "title": "Multiple Layers",
+  "url": "https://brilliant.org/courses/how-llms-work/neural-networks-1/expressivity-4/",
+  "description": "Stacked layers let deep nets overcome intrinsic dimension limits.",
+  "versionName": "v8",
+  "versionId": "124887",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Multiple Layers\n\nNeural networks are often represented in an abstract fashion using layers. Let's take one more look at the stripe classifier and build up the equivalent **layer representation**.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity4V8_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "To categorize the data, the network needed two measurements in the middle step. The minimum number of measurements needed to solve a problem is called its **intrinsic dimension**.\n\nIn more realistic problems, the intrinsic dimension can be large. For example, digit recognition networks use **dozens** of measurements while transformers like GPT use **thousands**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's try one more paint puzzle before moving on: the circle. \n\nTry to find two measurements to separate red from blue, just like the stripe.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "No matter how you place two measurements, a single straight line cannot separate red from blue. \n\nTwo measurements are not enough, so the intrinsic dimension must be more than $$2.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonExpressivity4V8_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What is the intrinsic dimension of this classification task?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonExpressivity4V8_Problem1_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonExpressivity4V8_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "So we'll give the network one more measurement. Now the transformed data lives in three dimensions. \n\nCan you place the measurements that will separate red from blue?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity4V8_Interactive2"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "This is possible but very challenging.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I got it!",
+                "response": "Solving by hand is great, but the real power of deep nets is training them to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm.    "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "I give up.",
+                "response": "Solving the circle by hand is an exceptionally hard problem. The real power of deep nets is that they are trained to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's try using the algorithm.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity4V8_Interactive3"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Gradient descent's solution is close to a rational, symmetric solution.\n\nOne final measurement separates the red from the blue.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity4V8_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "With gradient descent to find the measurements, we can dream up all kinds of paint puzzles challenges that we wouldn't want to attempt by hand. \n\nWhat do you think is the intrinsic dimension of this problem?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity4V8_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "1",
+                "response": "This would mean a single straight line can separate red from blue, so no."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "2",
+                "response": "Unlike the stripe, two measurements are not enough."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "3",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "More than 3",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Three measurements are not enough. And it turns out that the best solutions to this problem require more than one layer.\n\nHere's the solution discovered by gradient descent with two layers with three measurements each:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonExpressivity4V8_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "In general, measurements can rotate and stretch the data, collapse it into a lower dimension, or project it into a higher one, while folds can bring distant parts of the space close together.\n\nStacked one after the other, deep nets can make predictions far more complex than these paint puzzles. Next we'll solve puzzles like these by training a network to recognize handwritten digits.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "lesson_problem",
+      "id": "LessonExpressivity4V8_Problem1",
+      "name": "LessonExpressivity4V8_Problem1",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What is the intrinsic dimension of this classification task?\n\n[Interactive: LessonExpressivity4V8_Problem1_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonExpressivity4V8_Problem1_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonExpressivity4V8_Problem1_Solvable",
+        "moduleName": "LessonExpressivity4V8Problem1Solvable"
+      },
+      "options": [
+        "1",
+        "2",
+        "More than 2"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "More than 2"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "1",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "More than 2",
+          "isCorrect": true,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "No matter how you place two measurements, a single straight line cannot separate red from blue. \n\nTwo measurements are not enough, so the intrinsic dimension must be more than $$2.$$"
+      ],
+      "solutionText": "No matter how you place two measurements, a single straight line cannot separate red from blue. \n\nTwo measurements are not enough, so the intrinsic dimension must be more than $$2.$$",
+      "solutionInteractiveAssets": [],
+      "widgetText": "1 2 More than 2"
+    },
+    {
+      "source": "inline_choice",
+      "id": "expressivity-4-p4-choice-3",
+      "name": "expressivity-4_page4_choice3",
+      "pageNumber": 4,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "This is possible but very challenging.",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "I got it!",
+        "I give up."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "I got it!",
+          "isCorrect": null,
+          "feedback": "Solving by hand is great, but the real power of deep nets is training them to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm.    "
+        },
+        {
+          "index": 1,
+          "label": "I give up.",
+          "isCorrect": null,
+          "feedback": "Solving the circle by hand is an exceptionally hard problem. The real power of deep nets is that they are trained to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm."
+        }
+      ],
+      "solutionSteps": [
+        "I got it! -> Solving by hand is great, but the real power of deep nets is training them to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm.",
+        "I give up. -> Solving the circle by hand is an exceptionally hard problem. The real power of deep nets is that they are trained to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm."
+      ],
+      "solutionText": "I got it! -> Solving by hand is great, but the real power of deep nets is training them to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm.\nI give up. -> Solving the circle by hand is an exceptionally hard problem. The real power of deep nets is that they are trained to make predictions without any knob-tweaking by humans тАФ with the gradient descent algorithm.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "inline_choice",
+      "id": "expressivity-4-p7-choice-2",
+      "name": "expressivity-4_page7_choice2",
+      "pageNumber": 7,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "More than 3"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "1",
+          "isCorrect": null,
+          "feedback": "This would mean a single straight line can separate red from blue, so no."
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "isCorrect": null,
+          "feedback": "Unlike the stripe, two measurements are not enough."
+        },
+        {
+          "index": 2,
+          "label": "3",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "More than 3",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "1 -> This would mean a single straight line can separate red from blue, so no.",
+        "2 -> Unlike the stripe, two measurements are not enough."
+      ],
+      "solutionText": "1 -> This would mean a single straight line can separate red from blue, so no.\n2 -> Unlike the stripe, two measurements are not enough.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 3,
+    "lessonProblems": 1,
+    "inlineChoices": 2,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/e671719f-3690-4b00-8fa7-b3c58ccc7b42.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonExpressivity4V8_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Interactive1"
+        }
+      },
+      "LessonExpressivity4V8_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Problem1Solvable"
+        }
+      },
+      "LessonExpressivity4V8_Problem1_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Problem1PromptInteractive1"
+        }
+      },
+      "LessonExpressivity4V8_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Interactive2"
+        }
+      },
+      "LessonExpressivity4V8_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Interactive3"
+        }
+      },
+      "LessonExpressivity4V8_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Interactive4"
+        }
+      },
+      "LessonExpressivity4V8_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Interactive5"
+        }
+      },
+      "LessonExpressivity4V8_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonExpressivity4V8Interactive6"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

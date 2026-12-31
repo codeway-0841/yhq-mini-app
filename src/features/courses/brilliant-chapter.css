@@ -1,0 +1,112 @@
+/* Brilliant Android ilovasi 1:1 — obsidian qorong'i (#141414), yashil progress, Koji */
+@font-face {
+  font-family: 'CoFo Brilliant';
+  font-display: swap;
+  src: url('/brilliant/polygons/assets/media/cofo-brilliant-regular.0x-1wd4a7iit8.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'CoFo Brilliant';
+  font-weight: 700;
+  src: url('/brilliant/polygons/assets/media/cofo-brilliant-bold.00peqb48xfqwb.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'CoFo Robert';
+  font-weight: 500;
+  src: url('/brilliant/polygons/assets/media/cofo-robert-medium.3krozkcg6qt-u.woff2') format('woff2');
+}
+
+body[data-theme='dark'] .bch-root .brilliant-practice-progress,
+.bch-root .brilliant-practice-progress {
+  height: 8px;
+  background: #333333;
+}
+body[data-theme='dark'] .bch-root .brilliant-practice-progress span,
+.bch-root .brilliant-practice-progress span { background: #21c65b; }
+
+.bch-root {
+  --p-canvas: #141414;
+  --p-card: #1e1e1e;
+  --p-surface: #1e1e1e;
+  --p-line: #333333;
+  --p-line-strong: #494949;
+  --p-fg: #ffffff;
+  --p-muted: #a1a1a1;
+  --p-primary: #3557ff;
+  background: #141414;
+  color: #ffffff;
+  font-family: 'CoFo Robert', system-ui, sans-serif;
+}
+.bch-text {
+  font-size: 17px;
+  line-height: 1.62;
+  color: #ffffff;
+}
+.bch-text h1 {
+  font-family: 'CoFo Brilliant', system-ui, sans-serif;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+.bch-text h2 {
+  font-family: 'CoFo Brilliant', system-ui, sans-serif;
+  font-size: 22px;
+  margin: 18px 0 10px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.bch-text p { margin: 0 0 16px; }
+.bch-text strong { font-weight: 700; }
+.bch-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 14px auto;
+  border-radius: 12px;
+}
+.bch-concept {
+  border-radius: 18px;
+  background: #1e1e1e;
+  padding: 16px 18px;
+  margin: 14px 0;
+  color: #ffffff;
+}
+.bch-concept-title {
+  font-family: 'CoFo Brilliant', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #7491ff;
+  margin-bottom: 6px;
+}
+.bch-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.bch-choice button {
+  text-align: left;
+  border: 2px solid #333333;
+  background: #1e1e1e;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #ffffff;
+}
+.bch-choice button:hover { border-color: #3557ff; }
+.bch-widget-card {
+  width: 100%;
+  height: 340px;
+  border-radius: 16px;
+  background: #efefef;
+  color: #141414;
+  --p-fg: #141414;
+  overflow: hidden;
+}
+.bch-widget-card custom-interactive {
+  color: #141414 !important;
+}

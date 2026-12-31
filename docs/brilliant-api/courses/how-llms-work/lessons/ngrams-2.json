@@ -1,0 +1,1014 @@
+{
+  "chapterIndex": 1,
+  "chapterSlug": "chapter-1",
+  "chapterName": "Prediction and Probabilities",
+  "chapterLessonIndex": 4,
+  "lessonIndex": 4,
+  "lessonSlug": "ngrams-2",
+  "title": "Calculating Word Probabilities",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-1/ngrams-2/",
+  "description": "Learn how n-gram models calculate the probability of the next word.",
+  "versionName": "v10",
+  "versionId": "124877",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [
+      {
+        "__typename": "LessonGlossaryEntry",
+        "term": "unigram",
+        "label": "unigram",
+        "definition": "тАЬUniтАЭ $$= 1,$$ so a unigram model will produce a prediction with no context."
+      }
+    ],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonImage",
+            "caption": null,
+            "forceLightMode": false,
+            "width": 540,
+            "alt": "",
+            "type": "image",
+            "url": "https://ds055uzetaobb.cloudfront.net/brioche/uploads/lessons/n-gram-part-two-scene-setter-pRyqXG.png"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "# Calculating Word Probabilities\n\nIn an n-gram model, predictions are based on the most likely next word. To figure out what that word is, we'll have to translate words into numbers, or probabilities. ",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's use *Mastering the Art of French Cooking* as an example. The n-gram algorithm first goes through the entire book and counts how many times each word is used. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonNgrams2V10_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What might you expect to be the most common word in the book? ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬtheтАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬeggтАЭ",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬstirтАЭ",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here are the top one hundred words. It turns out that тАЬtheтАЭ is the most common word. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2V10_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "We could stop here and build a [^unigram] model from this table of word counts. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "HARD",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "A unigram model will produce a prediction with no context. Since тАЬtheтАЭ is the most common word in the corpus, тАЬtheтАЭ would be predicted the most often.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonNgrams2V10_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What word would a unigram model predict the most often? ",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2V10_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "For a bigram model, we'll need to make a list of all the two-word pairs (bigrams).\n\nHere's all the bigrams in the sentence тАЬTurn off the heat and stir in the butter and herbs.тАЭ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonNgrams2V10_Interactive3"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The table below shows top $$100$$ most frequent bigrams in *Mastering the Art of French Cooking*.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2V10_Interactive4"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What word is the most likely to follow тАЬtheтАЭ?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬinтАЭ",
+                "response": "тАЬSauceтАЭ is the most likely word to appear after тАЬthe.тАЭ "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬsauceтАЭ",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "тАЬbutterтАЭ",
+                "response": "A lot of French cooking is about butter, but the most likely next word is тАЬsauce.тАЭ"
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Imagine a prompt that ends with the word тАЬegg.тАЭ This table shows all the words that appear after тАЬegg,тАЭ and how many times each bigram appears in the book.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2V10_Interactive5"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Even though тАЬwhitesтАЭ is the most common next word after тАЬegg,тАЭ according to the table it only appears $$34%$$ of the time. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonNgrams2V10_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What percent of the time does тАЬwhitesтАЭ appear after тАЬeggтАЭ?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2V10_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The model uses $$34%$$┬аas a weight when predicting the next word. So approximately $$34%$$┬аof the time, it will predict┬атАЬwhitesтАЭ.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "According to the table, the model will predict тАЬyolkтАЭ $$8.2%$$ of the time, тАЬandтАЭ $$3.4%$$ of the time, and тАЬbakeтАЭ $$0.2%$$ of the time. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonNgrams2V10_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "$$8.2%$$ of the time, what will the model predict after тАЬeggтАЭ?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": false,
+                  "name": "LessonNgrams2V10_Problem3_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonNgrams2V10_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "N-gram models are simple models that are good at predicting the next word, but not at more complicated tasks. \n\nConsider this sentence:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonNgrams2V10_Interactive6"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What would a bigram model **not** be able to do?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Connect тАЬitтАЭ to prior information",
+                "response": "Yes, and it would not be able to identify who is making the cake, or when the cake will be made."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Identify who is making the cake",
+                "response": "Yes, and it would not be able to connect тАЬitтАЭ to prior information, or when the cake will be made. "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Identify when the cake will be made",
+                "response": "Yes, and it would not be able to identify who is making the cake, or connect тАЬitтАЭ to prior information."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "All of these",
+                "response": "That's right."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "N-gram models cannot connect pieces of information that are separated by a lot of words.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Because of this limitation, they have been replaced by more complex models such as neural networks for a lot of tasks.\n\nNext, we will turn our attention to these more complex models, keeping in mind that counting words is at the center of them all. ",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "ngrams-2-p2-choice-3",
+      "name": "ngrams-2_page2_choice3",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What might you expect to be the most common word in the book?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "тАЬtheтАЭ",
+        "тАЬeggтАЭ",
+        "тАЬstirтАЭ"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "тАЬtheтАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "тАЬeggтАЭ",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "тАЬstirтАЭ",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonNgrams2V10_Problem1",
+      "name": "LessonNgrams2V10_Problem1",
+      "pageNumber": 4,
+      "difficulty": "HARD",
+      "kind": "multiple_choice",
+      "prompt": "What word would a unigram model predict the most often?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonNgrams2V10_Problem1_Solvable",
+        "moduleName": "LessonNgrams2V10Problem1Solvable"
+      },
+      "options": [
+        "\"the\"",
+        "\"cooking\"",
+        "All words are predicted equally."
+      ],
+      "correctOptionIndices": [
+        0
+      ],
+      "correctAnswers": [
+        "\"the\""
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "\"the\"",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "\"cooking\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "All words are predicted equally.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "A unigram model will produce a prediction with no context. Since тАЬtheтАЭ is the most common word in the corpus, тАЬtheтАЭ would be predicted the most often."
+      ],
+      "solutionText": "A unigram model will produce a prediction with no context. Since тАЬtheтАЭ is the most common word in the corpus, тАЬtheтАЭ would be predicted the most often.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "\"the\" \"cooking\" All words are predicted equally."
+    },
+    {
+      "source": "inline_choice",
+      "id": "ngrams-2-p6-choice-3",
+      "name": "ngrams-2_page6_choice3",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What word is the most likely to follow тАЬtheтАЭ?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "тАЬinтАЭ",
+        "тАЬsauceтАЭ",
+        "тАЬbutterтАЭ"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "тАЬinтАЭ",
+          "isCorrect": null,
+          "feedback": "тАЬSauceтАЭ is the most likely word to appear after тАЬthe.тАЭ "
+        },
+        {
+          "index": 1,
+          "label": "тАЬsauceтАЭ",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 2,
+          "label": "тАЬbutterтАЭ",
+          "isCorrect": null,
+          "feedback": "A lot of French cooking is about butter, but the most likely next word is тАЬsauce.тАЭ"
+        }
+      ],
+      "solutionSteps": [
+        "тАЬinтАЭ -> тАЬSauceтАЭ is the most likely word to appear after тАЬthe.тАЭ",
+        "тАЬsauceтАЭ -> That's right.",
+        "тАЬbutterтАЭ -> A lot of French cooking is about butter, but the most likely next word is тАЬsauce.тАЭ"
+      ],
+      "solutionText": "тАЬinтАЭ -> тАЬSauceтАЭ is the most likely word to appear after тАЬthe.тАЭ\nтАЬsauceтАЭ -> That's right.\nтАЬbutterтАЭ -> A lot of French cooking is about butter, but the most likely next word is тАЬsauce.тАЭ",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonNgrams2V10_Problem2",
+      "name": "LessonNgrams2V10_Problem2",
+      "pageNumber": 7,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What percent of the time does тАЬwhitesтАЭ appear after тАЬeggтАЭ?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonNgrams2V10_Problem2_Solvable",
+        "moduleName": "LessonNgrams2V10Problem2Solvable"
+      },
+      "options": [
+        "$100%$",
+        "$34%$",
+        "Never",
+        "Not enough information to tell"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "$34%$"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "$100%$",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "$34%$",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Never",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "Not enough information to tell",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Even though тАЬwhitesтАЭ is the most common next word after тАЬegg,тАЭ according to the table it only appears $$34%$$ of the time."
+      ],
+      "solutionText": "Even though тАЬwhitesтАЭ is the most common next word after тАЬegg,тАЭ according to the table it only appears $$34%$$ of the time.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Never Not enough information to tell"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonNgrams2V10_Problem3",
+      "name": "LessonNgrams2V10_Problem3",
+      "pageNumber": 9,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "$$8.2%$$ of the time, what will the model predict after тАЬeggтАЭ?\n\n[Interactive: LessonNgrams2V10_Problem3_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonNgrams2V10_Problem3_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonNgrams2V10_Problem3_Solvable",
+        "moduleName": "LessonNgrams2V10Problem3Solvable"
+      },
+      "options": [
+        "\"and\"",
+        "\"yolk\"",
+        "\"bake\"",
+        "Not enough information to tell."
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "\"yolk\""
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "\"and\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "\"yolk\"",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "\"bake\"",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "Not enough information to tell.",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "According to the table, the model will predict тАЬyolkтАЭ $$8.2%$$ of the time, тАЬandтАЭ $$3.4%$$ of the time, and тАЬbakeтАЭ $$0.2%$$ of the time."
+      ],
+      "solutionText": "According to the table, the model will predict тАЬyolkтАЭ $$8.2%$$ of the time, тАЬandтАЭ $$3.4%$$ of the time, and тАЬbakeтАЭ $$0.2%$$ of the time.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "\"and\" \"yolk\" \"bake\" Not enough information to tell."
+    },
+    {
+      "source": "inline_choice",
+      "id": "ngrams-2-p10-choice-3",
+      "name": "ngrams-2_page10_choice3",
+      "pageNumber": 10,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What would a bigram model **not** be able to do?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Connect тАЬitтАЭ to prior information",
+        "Identify who is making the cake",
+        "Identify when the cake will be made",
+        "All of these"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Connect тАЬitтАЭ to prior information",
+          "isCorrect": null,
+          "feedback": "Yes, and it would not be able to identify who is making the cake, or when the cake will be made."
+        },
+        {
+          "index": 1,
+          "label": "Identify who is making the cake",
+          "isCorrect": null,
+          "feedback": "Yes, and it would not be able to connect тАЬitтАЭ to prior information, or when the cake will be made. "
+        },
+        {
+          "index": 2,
+          "label": "Identify when the cake will be made",
+          "isCorrect": null,
+          "feedback": "Yes, and it would not be able to identify who is making the cake, or connect тАЬitтАЭ to prior information."
+        },
+        {
+          "index": 3,
+          "label": "All of these",
+          "isCorrect": null,
+          "feedback": "That's right."
+        }
+      ],
+      "solutionSteps": [
+        "Connect тАЬitтАЭ to prior information -> Yes, and it would not be able to identify who is making the cake, or when the cake will be made.",
+        "Identify who is making the cake -> Yes, and it would not be able to connect тАЬitтАЭ to prior information, or when the cake will be made.",
+        "Identify when the cake will be made -> Yes, and it would not be able to identify who is making the cake, or connect тАЬitтАЭ to prior information.",
+        "All of these -> That's right."
+      ],
+      "solutionText": "Connect тАЬitтАЭ to prior information -> Yes, and it would not be able to identify who is making the cake, or when the cake will be made.\nIdentify who is making the cake -> Yes, and it would not be able to connect тАЬitтАЭ to prior information, or when the cake will be made.\nIdentify when the cake will be made -> Yes, and it would not be able to identify who is making the cake, or connect тАЬitтАЭ to prior information.\nAll of these -> That's right.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "check_practice",
+      "id": "REB8ljYGR0ZqWKomGNbGrGnupsX0G",
+      "name": "PracticeNGrams2Practice1V0_Problem1",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Select the most likely next word in the sentence based on 1 word of context..",
+      "promptContext": "* The table lists the most common bigrams in the corpus.\nSentence: Fry the vegetables in ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeNGrams2Practice1V0_Problem1_Solvable",
+        "moduleName": "PracticeNGrams2Practice1V0Problem1Solvable"
+      },
+      "options": [
+        "butter",
+        "and",
+        "the"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "butter",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "and",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "the",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "\"in the\" is the most common bigram, so \"the\" will be predicted most often after \"in\"."
+      ],
+      "solutionText": "\"in the\" is the most common bigram, so \"the\" will be predicted most often after \"in\".",
+      "solutionInteractiveAssets": [
+        "PracticeNGrams2Practice1V0_Problem1_ExplanationStep1"
+      ],
+      "widgetText": "Fry the vegetables in 0butterandthe"
+    },
+    {
+      "source": "check_practice",
+      "id": "LYq6bjyJdoNwZ8ElJXWJ7JMcoTO1D",
+      "name": "PracticeNGrams2Practice1V0_Problem2",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Select the most likely next word in the sentence based on 1 word of context..",
+      "promptContext": "* The table lists the most common bigrams in the corpus.\nSentence: Prepare the ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeNGrams2Practice1V0_Problem2_Solvable",
+        "moduleName": "PracticeNGrams2Practice1V0Problem2Solvable"
+      },
+      "options": [
+        "sauce",
+        "butter",
+        "casserole"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "sauce",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "butter",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "casserole",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Of bigrams that start \"the\", \"the sauce\" is the most common."
+      ],
+      "solutionText": "Of bigrams that start \"the\", \"the sauce\" is the most common.",
+      "solutionInteractiveAssets": [
+        "PracticeNGrams2Practice1V0_Problem2_ExplanationStep1"
+      ],
+      "widgetText": "Prepare the 0saucebuttercasserole"
+    },
+    {
+      "source": "check_practice",
+      "id": "VpVDLjlJk0n4AdzOJvQJrJxSjUA6j",
+      "name": "PracticeNGrams2Practice1V0_Problem3",
+      "pageNumber": null,
+      "difficulty": null,
+      "kind": "word_bank",
+      "prompt": "Select the most likely next word in the sentence based on 1 word of context..",
+      "promptContext": "* The table lists the most common bigrams in the corpus.\nSentence: Add salt ___",
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "PracticeNGrams2Practice1V0_Problem3_Solvable",
+        "moduleName": "PracticeNGrams2Practice1V0Problem3Solvable"
+      },
+      "options": [
+        "the",
+        "and",
+        "pepper"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "the",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "and",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "pepper",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "Of bigrams that start \"salt\", \"salt and\" is the most common."
+      ],
+      "solutionText": "Of bigrams that start \"salt\", \"salt and\" is the most common.",
+      "solutionInteractiveAssets": [
+        "PracticeNGrams2Practice1V0_Problem3_ExplanationStep1"
+      ],
+      "widgetText": "Add salt 0theandpepper"
+    }
+  ],
+  "questionCounts": {
+    "total": 9,
+    "lessonProblems": 3,
+    "inlineChoices": 3,
+    "practiceQuestions": 3,
+    "multipleChoice": 3,
+    "wordBank": 3,
+    "interactive": 0
+  },
+  "checkPracticeSet": {
+    "id": "4D8VW00bWzkrbapw1Hz0aCLj3",
+    "slug": "n-grams-2-practice-1",
+    "flavor": "LESSON_NODE",
+    "versionInfo": {
+      "__typename": "PracticeSetVersionInfo",
+      "versionName": "v0",
+      "state": "MAIN"
+    },
+    "context": null,
+    "cdnUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/practice/2026-12-24/859b8e71-3a88-45ea-9486-7df84f87ae5f.json",
+    "questionCount": 3
+  },
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/f4fa6f74-9035-4890-9432-011283f566cb.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonNgrams2V10_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Interactive1"
+        }
+      },
+      "LessonNgrams2V10_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Interactive2"
+        }
+      },
+      "LessonNgrams2V10_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Problem1Solvable"
+        }
+      },
+      "LessonNgrams2V10_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Interactive3"
+        }
+      },
+      "LessonNgrams2V10_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Interactive4"
+        }
+      },
+      "LessonNgrams2V10_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Interactive5"
+        }
+      },
+      "LessonNgrams2V10_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Problem2Solvable"
+        }
+      },
+      "LessonNgrams2V10_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Problem3Solvable"
+        }
+      },
+      "LessonNgrams2V10_Problem3_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Problem3PromptInteractive1"
+        }
+      },
+      "LessonNgrams2V10_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonNgrams2V10Interactive6"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {
+      "PracticeNGrams2Practice1V0_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem1Solvable"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem1_Prompt1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem1Prompt1"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem1_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem1ExplanationStep1"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem2Solvable"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem2_Prompt1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem2Prompt1"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem2_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem2ExplanationStep1"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem3Solvable"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem3_Prompt1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem3Prompt1"
+        }
+      },
+      "PracticeNGrams2Practice1V0_Problem3_ExplanationStep1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "PracticeNGrams2Practice1V0Problem3ExplanationStep1"
+        }
+      }
+    },
+    "bundleError": null
+  }
+}

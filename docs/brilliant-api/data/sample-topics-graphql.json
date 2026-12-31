@@ -1,0 +1,154 @@
+{
+  "operationName": "GetTopicsPage",
+  "variables": {
+    "includeArchivedCourses": true,
+    "includePlans": false
+  },
+  "data": {
+    "learningPathCatalogSections": [
+      "YOUNGEST_LEARNERS",
+      "MATH",
+      "PROGRAMMING_CS",
+      "DATA_SCIENCE",
+      "TEST_PREP",
+      "OTHER"
+    ],
+    "learningPaths": [
+      {
+        "__typename": "LearningPath",
+        "id": "R7ZxQLlAeLb0v7vb88ATmTeZz",
+        "levels": [
+          {
+            "__typename": "LearningPathLevel",
+            "courses": [
+              {
+                "__typename": "Course",
+                "id": "LdY7dLzGLduomiEq8",
+                "description": "In this course, we'll build your understanding of fractions using visuals. You'll improve your intuition for fractions and fluency working with them.",
+                "slug": "math-fundamentals",
+                "title": "Fractions",
+                "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/Arithmetic_Thinking-KaQBTB.png",
+                "percentComplete": 0,
+                "isNew": true,
+                "retiringOn": null
+              }
+            ],
+            "number": 1
+          },
+          {
+            "__typename": "LearningPathLevel",
+            "courses": [
+              {
+                "__typename": "Course",
+                "id": "7Y6ZYK5WKYUo5HQJp",
+                "description": "Use diagrams and words to explore the very start of algebra, with puzzles and intuition guiding the way.\r\n\r\nBy the end of the course, you'll be able to simplify expressions and solve equations using methods that impart deep understanding rather than just procedures. You'll sharpen your problem solving strategies and explore what's really useful about algebra in the first place.",
+                "slug": "pre-algebra",
+                "title": "Solving Equations",
+                "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/pre-algebra-LxbQq6.png",
+                "percentComplete": 0,
+                "isNew": false,
+                "retiringOn": null
+              }
+            ],
+            "number": 2
+          },
+          {
+            "__typename": "LearningPathLevel",
+            "courses": [
+              {
+                "__typename": "Course",
+                "id": "EOKxOdlqdOSewxSkDE",
+                "description": "In this course, you will learn the meaning of a negative number, and build a visual intuition for how the rules of addition, subtraction, multiplication, and division extend to integers. You will also learn about representing positive and negative numbers on the number line, a powerful tool for picturing numbers and their relationships.",
+                "slug": "negative-numbers",
+                "title": "Negative Numbers",
+                "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/Negative_Numbers-KDpY7n.png",
+                "percentComplete": 0,
+                "isNew": false,
+                "retiringOn": null
+              }
+            ],
+            "number": 3
+          },
+          {
+            "__typename": "LearningPathLevel",
+            "courses": [
+              {
+                "__typename": "Course",
+                "id": "oZX3Z4Nd4ZTEm3cJG0",
+                "description": "We'll first learn coordinate notation to place points in the coordinate plane. We'll then move on to describing lines and regions with equality and inequality expressions, before moving on to finding the distance between points in the plane.",
+                "slug": "coordinate-plane",
+                "title": "Coordinate Plane",
+                "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/Coordinate_Plane-TjmV5y.png",
+                "percentComplete": 0,
+                "isNew": false,
+                "retiringOn": null
+              }
+            ],
+            "number": 4
+          },
+          {
+            "__typename": "LearningPathLevel",
+            "courses": [
+              {
+                "__typename": "Course",
+                "id": "D7jk7Y4bY7F6ybtYno",
+                "description": "We'll first find percentages of numbers by relating them to common fractions such as fourths, fifths and tenths. We'll work with percentage increase and percentage decrease, and use percentages to calculate the price of items in a sale, the amount of charge left in a battery and the total for a bill after including tips and taxes.",
+                "slug": "percentages",
+                "title": "Percents",
+                "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/Percents-m6xEg2.png",
+                "percentComplete": 0,
+                "isNew": false,
+                "retiringOn": null
+              },
+              {
+                "__typename": "Course",
+                "id": "8d6kdJweJduarAhmzd",
+                "description": "Through mixing paints, mixing juice drinks, and reasoning about the price of goods and services, you'll build understanding of scaling ratios up and down. You'll develop the powerful tools of graphs and equations for describing these situations.",
+                "slug": "proportional-relationships",
+                "title": "Proportional Reasoning",
+                "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/Proportional_Reasoning-5aofQr.png",
+                "percentComplete": 0,
+                "isNew": false,
+                "retiringOn": null
+              }
+            ],
+            "number": 5
+          }
+        ],
+        "isPinned": false,
+        "defaultOrder": 1,
+        "slug": "foundational-math",
+        "catalogSection": "MATH",
+        "title": "Math Foundations",
+        "description": "Strengthen pre-algebra skills in later elementary and early middle school",
+        "gradeLevel": null,
+        "imageUrl": "https://ds055uzetaobb.cloudfront.net/category-images/Foundations_of_Algebra-6MUKk8.png",
+        "versionName": "v28"
+      }
+    ],
+    "archivedCourses": [
+      {
+        "__typename": "Course",
+        "id": "MQdrQV6ZVQCxHJE4",
+        "slug": "dynamics-bootcamp",
+        "title": "Classical Mechanics",
+        "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/dynamics-bootcamp-gkdXbO.png",
+        "percentComplete": 0,
+        "isNew": false,
+        "retiringOn": null
+      },
+      {
+        "__typename": "Course",
+        "id": "Y8pb8xL4x8Sxs6MK",
+        "slug": "group-theory",
+        "title": "Group Theory",
+        "imageUrl": "https://ds055uzetaobb.cloudfront.net/brioche/chapter/group-theory-dO7cDP.png",
+        "percentComplete": 0,
+        "isNew": false,
+        "retiringOn": null
+      }
+    ],
+    "learningPathCount": 13,
+    "archivedCourseCount": 6
+  }
+}

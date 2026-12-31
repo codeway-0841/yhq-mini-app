@@ -1,0 +1,1019 @@
+{
+  "chapterIndex": 5,
+  "chapterSlug": "image-models",
+  "chapterName": "Image Models",
+  "chapterLessonIndex": 2,
+  "lessonIndex": 20,
+  "lessonSlug": "image-recognition-2",
+  "title": "Pattern Recognition",
+  "url": "https://brilliant.org/courses/how-llms-work/image-models/image-recognition-2/",
+  "description": "Deep nets learn measurement patterns that extract and combine features.",
+  "versionName": "v10",
+  "versionId": "124889",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Pattern Recognition\n\nLet's train some nets to recognize handwriting and see what patterns a net uses to predict digits.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "When we train a net on MNIST data, we can decide how many measurements it gets. Let's start simple with one layer and **one measurement** to work with.\n\nWhat we get back from gradient descent will be the measurement that gives us the best distinguishing power between the digits.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognition2V10_Interactive1"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "What do you notice about the network's predictions?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It does well across the board.",
+                "response": "Actually, it didn't make any correct predictions on $$0, 2, 3, 5, 6,$$ and $$8.$$ "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It does well on some digits and worse on others.",
+                "response": "Yes, it completely misses $$0, 2, 3, 5, 6,$$ and $$8.$$"
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It refuses to predict some digits, but aces the ones that it does.",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "It does a pretty good job predicting $$1, 4, 7,$$ and $$9$$ and is completely off on the rest.\n\nWe can make some sense of this by measuring digits with the single measurement it came up with.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "$$7$$ and $$9$$ don't cross the negative region of the center of the measurement. However, $$7$$ is more closely aligned than $$9.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognition2V10_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which of these digits is most closely aligned with the measurement?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognition2V10_Problem1_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognition2V10_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Digit $$7$$ points strongly in the direction because it often avoids the negative patch in the middle.\n\nTo get a better picture, we can measure all the examples of a particular digit and look at the **distribution** of measurement results:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognition2V10_Interactive2"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here's how all the digits fare under this measurement:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "If we overlap these distributions, we can easily compare them:",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "We can notice a set of the digits that are recognized by the net $$(1, 4, 7,$$ and $$9)$$ have a characteristic response to the measurement. The others are broad smears. ",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognition2V10_Problem2",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What can you tell about the digits that the net recognizes well?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognition2V10_Problem2_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognition2V10_Problem2_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's check if this is a pattern тАФ that nets can recognize classes of digits that have distinguishable response to measurements.\n\nNow we'll add a **second measurement** to the network, and re-train it.\n\nHow do you expect this network to perform on the classification task?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It will ignore more digits.",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "It will ace more digits.",
+                "response": null
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Its overall accuracy won't change.",
+                "response": null
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here are the two measurements the net learned:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Both measurements generate sharp distributions for $$1$$",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "Although $$6$$'s distribution is also sharp for one measurement, it is broad and flat for the other. We don't expect the net's proficiency to be quite so high for $$6.$$",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognition2V10_Problem3",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What digit is the two-measurement net best at recognizing?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognition2V10_Problem3_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognition2V10_Problem3_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The result is that two measurements can effectively distinguish most of the digits, with the best performance on $$1$$s:",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognition2V10_Interactive3"
+            },
+            "type": "interactive"
+          },
+          {
+            "__typename": "LessonText",
+            "text": "Several digits hover around $$80\\%$$ accuracy, which means net misinterprets the measurement results, likely because the broader distributions tend to **overlap**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Here are the results for $$5$$ measurements.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Overlapping measurement distributions confusing the digit recognizer.",
+                    "type": "text"
+                  },
+                  {
+                    "__typename": "LessonInteractive",
+                    "asset": {
+                      "__typename": "ElmAsset",
+                      "forceLightMode": true,
+                      "name": "LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1"
+                    },
+                    "type": "interactive"
+                  },
+                  {
+                    "__typename": "LessonText",
+                    "text": "The two measurements that resolve $$8$$s both produce a similar, overlapping measurements for $$3,$$ so we don't expect the net to recognize $$8$$s well.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognition2V10_Problem4",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "Which digit is the $$5$$-measurement net likely to **miscategorize** as a $$3?$$",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognition2V10_Problem4_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognition2V10_Problem4_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The two measurements that resolve $$8$$s both produce a similar measurement for $$3,$$ so we don't expect the net to recognize $$8$$s well.\n\nIn fact, this net's accuracy on $$8$$s is near zero.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognition2V10_Interactive4"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Let's try $$10$$ measurements.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "By the point of $$10$$ measurements, we're hard-pressed to interpret what any individual measurement is doing. There aren't any clear narrow peaks that are representative of a single digit or set of digits in each layer, and there is a lot of overlapping.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonImageRecognition2V10_Problem5",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What do you notice as the number of measurements increases?",
+                "type": "text"
+              },
+              {
+                "__typename": "LessonInteractive",
+                "asset": {
+                  "__typename": "ElmAsset",
+                  "forceLightMode": true,
+                  "name": "LessonImageRecognition2V10_Problem5_PromptInteractive1"
+                },
+                "type": "interactive"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonImageRecognition2V10_Problem5_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The measurements are difficult to decipher by eye, nevertheless each one provides more information, enabling higher quality decisions.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognition2V10_Interactive5"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Sometimes it is straightforward to infer what a neural net is тАЬlooking forтАЭ in its measurements, other times it's impossible to decipher.\n\nNext, we'll move from digits to faces and explore the features a net is tracking in a database of photos.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonImageRecognition2V10_Interactive6"
+            },
+            "type": "interactive"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "image-recognition-2-p2-choice-3",
+      "name": "image-recognition-2_page2_choice3",
+      "pageNumber": 2,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "What do you notice about the network's predictions?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "It does well across the board.",
+        "It does well on some digits and worse on others.",
+        "It refuses to predict some digits, but aces the ones that it does."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It does well across the board.",
+          "isCorrect": null,
+          "feedback": "Actually, it didn't make any correct predictions on $$0, 2, 3, 5, 6,$$ and $$8.$$ "
+        },
+        {
+          "index": 1,
+          "label": "It does well on some digits and worse on others.",
+          "isCorrect": null,
+          "feedback": "Yes, it completely misses $$0, 2, 3, 5, 6,$$ and $$8.$$"
+        },
+        {
+          "index": 2,
+          "label": "It refuses to predict some digits, but aces the ones that it does.",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [
+        "It does well across the board. -> Actually, it didn't make any correct predictions on $$0, 2, 3, 5, 6,$$ and $$8.$$",
+        "It does well on some digits and worse on others. -> Yes, it completely misses $$0, 2, 3, 5, 6,$$ and $$8.$$"
+      ],
+      "solutionText": "It does well across the board. -> Actually, it didn't make any correct predictions on $$0, 2, 3, 5, 6,$$ and $$8.$$\nIt does well on some digits and worse on others. -> Yes, it completely misses $$0, 2, 3, 5, 6,$$ and $$8.$$",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognition2V10_Problem1",
+      "name": "LessonImageRecognition2V10_Problem1",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which of these digits is most closely aligned with the measurement?\n\n[Interactive: LessonImageRecognition2V10_Problem1_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem1_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognition2V10_Problem1_Solvable",
+        "moduleName": "LessonImageRecognition2V10Problem1Solvable"
+      },
+      "options": [
+        "1",
+        "4",
+        "7",
+        "9"
+      ],
+      "correctOptionIndices": [
+        2
+      ],
+      "correctAnswers": [
+        "7"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "1",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "4",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 2,
+          "label": "7",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 3,
+          "label": "9",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "$$7$$ and $$9$$ don't cross the negative region of the center of the measurement. However, $$7$$ is more closely aligned than $$9.$$"
+      ],
+      "solutionText": "$$7$$ and $$9$$ don't cross the negative region of the center of the measurement. However, $$7$$ is more closely aligned than $$9.$$",
+      "solutionInteractiveAssets": [],
+      "widgetText": "1 4 7 9"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognition2V10_Problem2",
+      "name": "LessonImageRecognition2V10_Problem2",
+      "pageNumber": 5,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What can you tell about the digits that the net recognizes well?\n\n[Interactive: LessonImageRecognition2V10_Problem2_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem2_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognition2V10_Problem2_Solvable",
+        "moduleName": "LessonImageRecognition2V10Problem2Solvable"
+      },
+      "options": [
+        "They tend to have distributions that are broader",
+        "They tend to have narrow distinct distributions",
+        "Their distributions are all closely aligned with the measurement"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "They tend to have narrow distinct distributions"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "They tend to have distributions that are broader",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "They tend to have narrow distinct distributions",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Their distributions are all closely aligned with the measurement",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "If we overlap these distributions, we can easily compare them:\n\n[Interactive: LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1]\n\nWe can notice a set of the digits that are recognized by the net $$(1, 4, 7,$$ and $$9)$$ have a characteristic response to the measurement. The others are broad smears."
+      ],
+      "solutionText": "If we overlap these distributions, we can easily compare them:\n\n[Interactive: LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1]\n\nWe can notice a set of the digits that are recognized by the net $$(1, 4, 7,$$ and $$9)$$ have a characteristic response to the measurement. The others are broad smears.",
+      "solutionInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "They tend to have distributions that are broader They tend to have narrow distinct distributions Their distributions are all closely aligned with the measurement"
+    },
+    {
+      "source": "inline_choice",
+      "id": "image-recognition-2-p6-choice-1",
+      "name": "image-recognition-2_page6_choice1",
+      "pageNumber": 6,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Let's check if this is a pattern тАФ that nets can recognize classes of digits that have distinguishable response to measurements.\n\nNow we'll add a **second measurement** to the network, and re-train it.\n\nHow do you expect this network to perform on the classification task?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "It will ignore more digits.",
+        "It will ace more digits.",
+        "Its overall accuracy won't change."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "It will ignore more digits.",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 1,
+          "label": "It will ace more digits.",
+          "isCorrect": null,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Its overall accuracy won't change.",
+          "isCorrect": null,
+          "feedback": null
+        }
+      ],
+      "solutionSteps": [],
+      "solutionText": "",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognition2V10_Problem3",
+      "name": "LessonImageRecognition2V10_Problem3",
+      "pageNumber": 7,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What digit is the two-measurement net best at recognizing?\n\n[Interactive: LessonImageRecognition2V10_Problem3_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem3_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognition2V10_Problem3_Solvable",
+        "moduleName": "LessonImageRecognition2V10Problem3Solvable"
+      },
+      "options": [
+        "0",
+        "1",
+        "5",
+        "7"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "1"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "0",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "1",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "5",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 3,
+          "label": "7",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Both measurements generate sharp distributions for $$1$$\n\n[Interactive: LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1]\n\nAlthough $$6$$'s distribution is also sharp for one measurement, it is broad and flat for the other. We don't expect the net's proficiency to be quite so high for $$6.$$"
+      ],
+      "solutionText": "Both measurements generate sharp distributions for $$1$$\n\n[Interactive: LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1]\n\nAlthough $$6$$'s distribution is also sharp for one measurement, it is broad and flat for the other. We don't expect the net's proficiency to be quite so high for $$6.$$",
+      "solutionInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "0 1 5 7"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognition2V10_Problem4",
+      "name": "LessonImageRecognition2V10_Problem4",
+      "pageNumber": 9,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "Which digit is the $$5$$-measurement net likely to **miscategorize** as a $$3?$$\n\n[Interactive: LessonImageRecognition2V10_Problem4_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem4_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognition2V10_Problem4_Solvable",
+        "moduleName": "LessonImageRecognition2V10Problem4Solvable"
+      },
+      "options": [
+        "6",
+        "8",
+        "1"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "8"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "6",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "8",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "1",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Overlapping measurement distributions confusing the digit recognizer.\n\n[Interactive: LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1]\n\nThe two measurements that resolve $$8$$s both produce a similar, overlapping measurements for $$3,$$ so we don't expect the net to recognize $$8$$s well."
+      ],
+      "solutionText": "Overlapping measurement distributions confusing the digit recognizer.\n\n[Interactive: LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1]\n\nThe two measurements that resolve $$8$$s both produce a similar, overlapping measurements for $$3,$$ so we don't expect the net to recognize $$8$$s well.",
+      "solutionInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1"
+      ],
+      "widgetText": "6 8 1"
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonImageRecognition2V10_Problem5",
+      "name": "LessonImageRecognition2V10_Problem5",
+      "pageNumber": 11,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What do you notice as the number of measurements increases?\n\n[Interactive: LessonImageRecognition2V10_Problem5_PromptInteractive1]",
+      "promptContext": null,
+      "promptInteractiveAssets": [
+        "LessonImageRecognition2V10_Problem5_PromptInteractive1"
+      ],
+      "widget": {
+        "assetName": "LessonImageRecognition2V10_Problem5_Solvable",
+        "moduleName": "LessonImageRecognition2V10Problem5Solvable"
+      },
+      "options": [
+        "The measurement patterns start to resemble individual digits",
+        "It's harder to figure out what a given measurement is looking for",
+        "Each measurement is responsible for a single digit"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "It's harder to figure out what a given measurement is looking for"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "The measurement patterns start to resemble individual digits",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "It's harder to figure out what a given measurement is looking for",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Each measurement is responsible for a single digit",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "By the point of $$10$$ measurements, we're hard-pressed to interpret what any individual measurement is doing. There aren't any clear narrow peaks that are representative of a single digit or set of digits in each layer, and there is a lot of overlapping."
+      ],
+      "solutionText": "By the point of $$10$$ measurements, we're hard-pressed to interpret what any individual measurement is doing. There aren't any clear narrow peaks that are representative of a single digit or set of digits in each layer, and there is a lot of overlapping.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "The measurement patterns start to resemble individual digits It's harder to figure out what a given measurement is looking for Each measurement is responsible for a single digit"
+    }
+  ],
+  "questionCounts": {
+    "total": 7,
+    "lessonProblems": 5,
+    "inlineChoices": 2,
+    "practiceQuestions": 0,
+    "multipleChoice": 5,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/1e56d53e-9492-4025-b819-c8c29320319a.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonImageRecognition2V10_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Interactive1"
+        }
+      },
+      "LessonImageRecognition2V10_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem1Solvable"
+        }
+      },
+      "LessonImageRecognition2V10_Problem1_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem1PromptInteractive1"
+        }
+      },
+      "LessonImageRecognition2V10_Interactive2": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Interactive2"
+        }
+      },
+      "LessonImageRecognition2V10_Problem2_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem2Solvable"
+        }
+      },
+      "LessonImageRecognition2V10_Problem2_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem2PromptInteractive1"
+        }
+      },
+      "LessonImageRecognition2V10_Problem2_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem2ExplanationStep1Interactive1"
+        }
+      },
+      "LessonImageRecognition2V10_Problem3_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem3Solvable"
+        }
+      },
+      "LessonImageRecognition2V10_Problem3_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem3PromptInteractive1"
+        }
+      },
+      "LessonImageRecognition2V10_Problem3_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem3ExplanationStep1Interactive1"
+        }
+      },
+      "LessonImageRecognition2V10_Interactive3": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Interactive3"
+        }
+      },
+      "LessonImageRecognition2V10_Problem4_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem4Solvable"
+        }
+      },
+      "LessonImageRecognition2V10_Problem4_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem4PromptInteractive1"
+        }
+      },
+      "LessonImageRecognition2V10_Problem4_ExplanationStep1Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem4ExplanationStep1Interactive1"
+        }
+      },
+      "LessonImageRecognition2V10_Interactive4": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Interactive4"
+        }
+      },
+      "LessonImageRecognition2V10_Problem5_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem5Solvable"
+        }
+      },
+      "LessonImageRecognition2V10_Problem5_PromptInteractive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Problem5PromptInteractive1"
+        }
+      },
+      "LessonImageRecognition2V10_Interactive5": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Interactive5"
+        }
+      },
+      "LessonImageRecognition2V10_Interactive6": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonImageRecognition2V10Interactive6"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}

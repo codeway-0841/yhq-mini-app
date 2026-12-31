@@ -1,0 +1,341 @@
+{
+  "chapterIndex": 2,
+  "chapterSlug": "chapter-2",
+  "chapterName": "Language Model Training",
+  "chapterLessonIndex": 6,
+  "lessonIndex": 10,
+  "lessonSlug": "preprocessing-3",
+  "title": "Punctuation",
+  "url": "https://brilliant.org/courses/how-llms-work/chapter-2/preprocessing-3/",
+  "description": "How should preprocessing treat punctuation?",
+  "versionName": "v4",
+  "versionId": "124880",
+  "lessonContent": {
+    "__typename": "LessonContent",
+    "glossary": [],
+    "pages": [
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "# Punctuation\n\nJust like capitalization, we need a strategy for managing punctuation to effectively train a language model.\n\nWhich sentence is more enthusiastic?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "IтАЩll take the job.",
+                "response": "Typically exclamation points convey excitement."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "IтАЩll take the job!",
+                "response": "Great! "
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "IтАЩll take the job?",
+                "response": "Typically exclamation points convey excitement."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Punctuation doesnтАЩt usually have a meaning of its own, but sometimes it can contain valuable information. For example, periods can indicate where sentences end.\n\nThis kind of information can help a language model too, if processed in the right way.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Not all punctuation is the same. For example, periods can also indicate abbreviations.",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonProblem",
+            "difficulty": "BASIC",
+            "explanation": {
+              "__typename": "LessonExplanationSteps",
+              "content": [
+                [
+                  {
+                    "__typename": "LessonText",
+                    "text": "Keeping the periods isn't a great solution, since periods can have many different functions, like abbreviations, emphasis, and ellipses. Capitalization appears in lots of other situations, like this name: тАЬMs. Zhang.тАЭ \n\nSo, the best solution would be to add a special character to the start and end of sentences.",
+                    "type": "text"
+                  }
+                ]
+              ],
+              "type": "explanationSteps"
+            },
+            "name": "LessonPreprocessing3V4_Problem1",
+            "prompt": [
+              {
+                "__typename": "LessonText",
+                "text": "What would be the best way to encode the start and end of sentences?",
+                "type": "text"
+              }
+            ],
+            "solvable": {
+              "__typename": "ElmAsset",
+              "forceLightMode": false,
+              "name": "LessonPreprocessing3V4_Problem1_Solvable"
+            },
+            "type": "problem"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "A preprocessing algorithm might add a special character like <s> and </s> to the start and end of a sentence to retain the information we want without creating confusion. ",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonInteractive",
+            "asset": {
+              "__typename": "ElmAsset",
+              "forceLightMode": true,
+              "name": "LessonPreprocessing3V4_Interactive1"
+            },
+            "type": "interactive"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Punctuation has a lot of uses beyond marking sentences. How should we treat it in a large language model?",
+            "type": "text"
+          },
+          {
+            "__typename": "LessonChoice",
+            "choices": [
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Treat it like words and train the model on it.",
+                "response": "That's right."
+              },
+              {
+                "__typename": "LessonChoiceOption",
+                "label": "Never keep it, always remove it.",
+                "response": "Punctuation may not mean much for certain use cases, but it can mean a great deal for others."
+              }
+            ],
+            "type": "choice"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "Treating punctuation marks like individual words lets us create definitions, similar to other items in our training data.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "__typename": "LessonPage",
+        "components": [
+          {
+            "__typename": "LessonText",
+            "text": "The choices we make in preprocessing determine how a language model will behave.\n\nNext, we will learn how to break apart words to create a fine-grained dataset to train our model on.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "source": "inline_choice",
+      "id": "preprocessing-3-p1-choice-1",
+      "name": "preprocessing-3_page1_choice1",
+      "pageNumber": 1,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "# Punctuation\n\nJust like capitalization, we need a strategy for managing punctuation to effectively train a language model.\n\nWhich sentence is more enthusiastic?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "IтАЩll take the job.",
+        "IтАЩll take the job!",
+        "IтАЩll take the job?"
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "IтАЩll take the job.",
+          "isCorrect": null,
+          "feedback": "Typically exclamation points convey excitement."
+        },
+        {
+          "index": 1,
+          "label": "IтАЩll take the job!",
+          "isCorrect": null,
+          "feedback": "Great! "
+        },
+        {
+          "index": 2,
+          "label": "IтАЩll take the job?",
+          "isCorrect": null,
+          "feedback": "Typically exclamation points convey excitement."
+        }
+      ],
+      "solutionSteps": [
+        "IтАЩll take the job. -> Typically exclamation points convey excitement.",
+        "IтАЩll take the job! -> Great!",
+        "IтАЩll take the job? -> Typically exclamation points convey excitement."
+      ],
+      "solutionText": "IтАЩll take the job. -> Typically exclamation points convey excitement.\nIтАЩll take the job! -> Great!\nIтАЩll take the job? -> Typically exclamation points convey excitement.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    },
+    {
+      "source": "lesson_problem",
+      "id": "LessonPreprocessing3V4_Problem1",
+      "name": "LessonPreprocessing3V4_Problem1",
+      "pageNumber": 3,
+      "difficulty": "BASIC",
+      "kind": "multiple_choice",
+      "prompt": "What would be the best way to encode the start and end of sentences?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": {
+        "assetName": "LessonPreprocessing3V4_Problem1_Solvable",
+        "moduleName": "LessonPreprocessing3V4Problem1Solvable"
+      },
+      "options": [
+        "Keep the periods",
+        "Add a special character to the start and end of sentences",
+        "Assume capitalized words after periods start sentences"
+      ],
+      "correctOptionIndices": [
+        1
+      ],
+      "correctAnswers": [
+        "Add a special character to the start and end of sentences"
+      ],
+      "answerVerifiedLocally": true,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Keep the periods",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        },
+        {
+          "index": 1,
+          "label": "Add a special character to the start and end of sentences",
+          "isCorrect": true,
+          "feedback": null
+        },
+        {
+          "index": 2,
+          "label": "Assume capitalized words after periods start sentences",
+          "isCorrect": false,
+          "feedback": "ThatтАЩs incorrect."
+        }
+      ],
+      "solutionSteps": [
+        "Keeping the periods isn't a great solution, since periods can have many different functions, like abbreviations, emphasis, and ellipses. Capitalization appears in lots of other situations, like this name: тАЬMs. Zhang.тАЭ \n\nSo, the best solution would be to add a special character to the start and end of sentences."
+      ],
+      "solutionText": "Keeping the periods isn't a great solution, since periods can have many different functions, like abbreviations, emphasis, and ellipses. Capitalization appears in lots of other situations, like this name: тАЬMs. Zhang.тАЭ \n\nSo, the best solution would be to add a special character to the start and end of sentences.",
+      "solutionInteractiveAssets": [],
+      "widgetText": "Keep the periods Add a special character to the start and end of sentences Assume capitalized words after periods start sentences"
+    },
+    {
+      "source": "inline_choice",
+      "id": "preprocessing-3-p5-choice-1",
+      "name": "preprocessing-3_page5_choice1",
+      "pageNumber": 5,
+      "difficulty": null,
+      "kind": "inline_choice",
+      "prompt": "Punctuation has a lot of uses beyond marking sentences. How should we treat it in a large language model?",
+      "promptContext": null,
+      "promptInteractiveAssets": [],
+      "widget": null,
+      "options": [
+        "Treat it like words and train the model on it.",
+        "Never keep it, always remove it."
+      ],
+      "correctOptionIndices": [],
+      "correctAnswers": null,
+      "answerVerifiedLocally": false,
+      "optionDetails": [
+        {
+          "index": 0,
+          "label": "Treat it like words and train the model on it.",
+          "isCorrect": null,
+          "feedback": "That's right."
+        },
+        {
+          "index": 1,
+          "label": "Never keep it, always remove it.",
+          "isCorrect": null,
+          "feedback": "Punctuation may not mean much for certain use cases, but it can mean a great deal for others."
+        }
+      ],
+      "solutionSteps": [
+        "Treat it like words and train the model on it. -> That's right.",
+        "Never keep it, always remove it. -> Punctuation may not mean much for certain use cases, but it can mean a great deal for others."
+      ],
+      "solutionText": "Treat it like words and train the model on it. -> That's right.\nNever keep it, always remove it. -> Punctuation may not mean much for certain use cases, but it can mean a great deal for others.",
+      "solutionInteractiveAssets": [],
+      "widgetText": null
+    }
+  ],
+  "questionCounts": {
+    "total": 3,
+    "lessonProblems": 1,
+    "inlineChoices": 2,
+    "practiceQuestions": 0,
+    "multipleChoice": 1,
+    "wordBank": 0,
+    "interactive": 0
+  },
+  "checkPracticeSet": null,
+  "widgets": {
+    "assetBundleUrlBase": "https://d3qtux3n0ri1y4.cloudfront.net/2026-12-24/e03922d4-5a4f-42c7-aa3a-c941d7e89c2c.json",
+    "universeCommit": "7f3623561bea0d34314f1910aeb0fb526f1c40e9",
+    "universeState": "RepoState.ELMER_OWNED_REPO",
+    "packageUniverseHash": "01a2a967-f41d-75c2-b4b6-2fa61823159d",
+    "interactivesManifest": {
+      "LessonPreprocessing3V4_Problem1_Solvable": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing3V4Problem1Solvable"
+        }
+      },
+      "LessonPreprocessing3V4_Interactive1": {
+        "toolkit": "ElmConfigElmToolkit",
+        "data": {
+          "moduleName": "LessonPreprocessing3V4Interactive1"
+        }
+      }
+    },
+    "practiceInteractivesManifest": {},
+    "bundleError": null
+  }
+}
