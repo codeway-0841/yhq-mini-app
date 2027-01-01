@@ -322,4 +322,27 @@ describe('ReturningUserFlow — tayyor Darslik/Test komponentlari bilan RUX oqim
     expect(optA).toHaveClass('border-[#21c65b]')
     expect(optB).toHaveClass('border-[#eab308]')
   })
+
+  it('rasmli savolda loading paytida preload qiladi va aspect-[16/10] konteynerda eager yuklaydi', async () => {
+    useQuestionsStore.setState((s) => ({
+      ...s,
+      questions: s.questions.map((q) => ({ ...q, image: '/images/yhq/1.jpg' })),
+    }))
+
+    const onFinish = vi.fn()
+    const { container } = render(<ReturningUserFlow tier="short" preview onFinish={onFinish} />)
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tezkor takrorlash/i }))
+    })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1600)
+    })
+
+    const img = container.querySelector('img')
+    expect(img).not.toBeNull()
+    expect(img).toHaveAttribute('loading', 'eager')
+    expect(img).toHaveAttribute('decoding', 'async')
+    expect(img?.parentElement).toHaveClass('aspect-[16/10]')
+  })
 })

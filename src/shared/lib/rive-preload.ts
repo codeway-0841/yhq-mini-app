@@ -13,6 +13,8 @@ export const SECONDARY_PROD_RIVE_FILES = [
   'personalized-practice-nudge.8d7e7c26.riv',
   'level-insertion-intro.fb376b71.riv',
   'post-checkout-flow-premium-pro.a15dbd04.riv',
+  'rux_short_apr_22_26.riv',
+  'rux_long_apr_22_26.riv',
 ] as const
 
 let warmed = false

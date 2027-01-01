@@ -22,7 +22,7 @@ import {
 import { BrilliantWhyModal } from '../../shared/components/BrilliantLessonChrome'
 import MathText from '../../shared/components/MathText'
 import { PathMascot } from '../lessons'
-import { OptionButton, formatImageSrc } from '../test'
+import { OptionButton, formatImageSrc, useImagePreload } from '../test'
 import { api, type Question } from '../../shared/api'
 import { useT } from '../../shared/i18n'
 import { useAppStore } from '../../shared/store/useAppStore'
@@ -47,6 +47,70 @@ type SlotResult = 'pending' | 'correct' | 'wrong'
 
 const REVIEW_COUNT = 3
 const LOADER_MIN_MS = 750
+const FIRST_IMAGE_PRELOAD_TIMEOUT_MS = 1500
+
+/**
+ * Rasmni yuklab, brauzer xotirasida decode qiladi — `quiz` ekrani ochilgandayoq
+ * rasm 0ms da tayyor turishi uchun (timeout bilan: sekin tarmoqda oqim qotmaydi).
+ */
+function preloadAndDecodeImage(
+  src: string | undefined,
+  keepAlive?: HTMLImageElement[],
+  timeoutMs = FIRST_IMAGE_PRELOAD_TIMEOUT_MS,
+): Promise<boolean> {
+  if (!src || typeof Image === 'undefined') return Promise.resolve(false)
+  return new Promise((resolve) => {
+    let settled = false
+    const done = (loaded: boolean) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      resolve(loaded)
+    }
+    const timer = setTimeout(() => done(false), timeoutMs)
+    const img = new Image()
+    img.decoding = 'async'
+    keepAlive?.push(img)
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(() => done(true), () => done(true))
+      } else {
+        done(true)
+      }
+    }
+    img.onerror = () => done(false)
+    img.src = src
+    if (img.complete && img.naturalWidth > 0) {
+      if (typeof img.decode === 'function') {
+        img.decode().then(() => done(true), () => done(true))
+      } else {
+        done(true)
+      }
+    }
+  })
+}
+
+/** Rive WASM / .riv yuklanguncha 0ms da chiqadigan yengil inline SVG Koji posteri. */
+function InstantKojiPoster({ tone = 'green' }: { tone?: 'green' | 'gold' }) {
+  const fill = tone === 'gold' ? '#f5c417' : '#29cc57'
+  const glow = tone === 'gold' ? 'rgba(245,196,23,0.18)' : 'rgba(41,204,87,0.18)'
+  return (
+    <div
+      aria-hidden="true"
+      className="grid size-28 place-items-center rounded-full"
+      style={{ background: `radial-gradient(circle, ${glow} 0%, transparent 72%)` }}
+    >
+      <svg viewBox="0 0 80 80" width="76" height="76" fill="none">
+        <path
+          d="M40 8C48.5 8 55 15.5 61 21.5C67 27.5 72 32.5 72 40C72 47.5 67 52.5 61 58.5C55 64.5 48.5 72 40 72C31.5 72 25 64.5 19 58.5C13 52.5 8 47.5 8 40C8 32.5 13 27.5 19 21.5C25 15.5 31.5 8 40 8Z"
+          fill={fill}
+        />
+        <rect x="27" y="30" width="26" height="17" rx="8.5" fill="#ffffff" />
+        <rect x="34" y="35" width="12" height="12" rx="3" fill="#141414" />
+      </svg>
+    </div>
+  )
+}
 
 function resolveDark(theme: 'dark' | 'light' | 'system'): boolean {
   if (theme === 'dark') return true
@@ -153,7 +217,15 @@ export default function ReturningUserFlow({
     chargeSaved: false,
   })
   const [loadFailed, setLoadFailed] = useState(false)
+  const [imageReadyId, setImageReadyId] = useState<number | null>(null)
   const mountedRef = useRef(true)
+  const preloadedImgsRef = useRef<HTMLImageElement[]>([])
+  const prefetchedRef = useRef<{
+    key: string
+    promise: Promise<{ questions: Question[]; firstImagePromise: Promise<boolean> } | null>
+  } | null>(null)
+
+  useImagePreload(reviewQuestions, index)
 
   useEffect(() => {
     mountedRef.current = true
@@ -165,10 +237,47 @@ export default function ReturningUserFlow({
       'streak',
       'charge',
     ])
+
+    // Welcome ekrani ko'rinib turgan 1–3 soniyada savollar va ularning rasmlarini
+    // oldindan yuklab qo'yamiz — foydalanuvchi tugmani bosganda rasm 0ms da tayyor turadi.
+    const cacheKey = `${subjectId}::${language}`
+    let cancelled = false
+    const promise = (async () => {
+      try {
+        const store = useQuestionsStore.getState()
+        if (!store.loaded || store.subjectId !== subjectId || store.questions.length === 0) {
+          await store.load(language, subjectId)
+        }
+        if (cancelled) return null
+        const ready = useQuestionsStore.getState().questions
+        const state = useAppStore.getState()
+        const picked = pickQuickReviewQuestions(ready, subjectId, state.wrongByTicket, state.solvedQuestions)
+        if (picked.length === 0) return null
+
+        const firstImgSrc = formatImageSrc(picked[0]?.image)
+        const firstImagePromise = preloadAndDecodeImage(firstImgSrc, preloadedImgsRef.current, 3500)
+        picked.slice(1).forEach((q) => {
+          const src = formatImageSrc(q.image)
+          if (src && typeof Image !== 'undefined') {
+            const pre = new Image()
+            pre.decoding = 'async'
+            pre.src = src
+            preloadedImgsRef.current.push(pre)
+          }
+        })
+        return { questions: picked, firstImagePromise }
+      } catch {
+        return null
+      }
+    })()
+    prefetchedRef.current = { key: cacheKey, promise }
+
     return () => {
+      cancelled = true
       mountedRef.current = false
+      preloadedImgsRef.current = []
     }
-  }, [tier])
+  }, [tier, subjectId, language])
 
   const totalCount = reviewQuestions.length || REVIEW_COUNT
   const correctCount = useMemo(() => slots.filter((s) => s === 'correct').length, [slots])
@@ -194,17 +303,48 @@ export default function ReturningUserFlow({
     const startedAt = Date.now()
 
     try {
-      const store = useQuestionsStore.getState()
-      if (!store.loaded || store.subjectId !== subjectId || store.questions.length === 0) {
-        await store.load(language, subjectId)
+      const cacheKey = `${subjectId}::${language}`
+      let picked: Question[]
+      let firstImagePromise: Promise<boolean>
+
+      const prefetched =
+        prefetchedRef.current?.key === cacheKey
+          ? await prefetchedRef.current.promise
+          : null
+
+      if (prefetched && prefetched.questions.length > 0) {
+        picked = prefetched.questions
+        firstImagePromise = prefetched.firstImagePromise
+      } else {
+        const store = useQuestionsStore.getState()
+        if (!store.loaded || store.subjectId !== subjectId || store.questions.length === 0) {
+          await store.load(language, subjectId)
+        }
+        const ready = useQuestionsStore.getState().questions
+        picked = pickQuickReviewQuestions(ready, subjectId, wrongByTicket, solvedQuestions)
+
+        const firstImgSrc = formatImageSrc(picked[0]?.image)
+        firstImagePromise = preloadAndDecodeImage(firstImgSrc, preloadedImgsRef.current)
+        picked.slice(1).forEach((q) => {
+          const src = formatImageSrc(q.image)
+          if (src && typeof Image !== 'undefined') {
+            const pre = new Image()
+            pre.decoding = 'async'
+            pre.src = src
+            preloadedImgsRef.current.push(pre)
+          }
+        })
       }
-      const ready = useQuestionsStore.getState().questions
-      const picked = pickQuickReviewQuestions(ready, subjectId, wrongByTicket, solvedQuestions)
 
       const elapsed = Date.now() - startedAt
-      if (elapsed < LOADER_MIN_MS) {
-        await new Promise((r) => setTimeout(r, LOADER_MIN_MS - elapsed))
-      }
+      const remainingMinMs = Math.max(0, LOADER_MIN_MS - elapsed)
+      const [, firstImgLoaded] = await Promise.all([
+        remainingMinMs > 0 ? new Promise((r) => setTimeout(r, remainingMinMs)) : Promise.resolve(),
+        Promise.race([
+          firstImagePromise,
+          new Promise<boolean>((r) => setTimeout(() => r(false), FIRST_IMAGE_PRELOAD_TIMEOUT_MS)),
+        ]),
+      ])
       if (!mountedRef.current) return
 
       if (picked.length === 0) {
@@ -219,6 +359,7 @@ export default function ReturningUserFlow({
       setSelectedOpt(null)
       setCheckedState(null)
       setShowWhy(false)
+      setImageReadyId(firstImgLoaded ? picked[0].id : null)
       setStage('quiz')
     } catch {
       if (!mountedRef.current) return
@@ -398,7 +539,7 @@ export default function ReturningUserFlow({
               dark={isDark}
               label={ru ? 'С возвращением' : 'Qaytganingiz bilan'}
               className="size-full"
-              fallback={<PathMascot variant="avatar" animation="happy" />}
+              fallback={<InstantKojiPoster />}
             />
           </BrilliantRiveContainer>
 
@@ -477,15 +618,32 @@ export default function ReturningUserFlow({
                 className="mb-6 text-left font-display text-[20px] font-bold leading-[1.35] tracking-[-0.015em] text-pfg"
               />
 
-              {currentQuestion.image && (
-                <div className="mb-4 flex items-center justify-center overflow-hidden rounded-2xl bg-psurface shadow-xs">
-                  <img
-                    src={formatImageSrc(currentQuestion.image)}
-                    alt=""
-                    className="block h-auto max-h-[min(30svh,240px)] w-full object-contain"
-                  />
-                </div>
-              )}
+              {currentQuestion.image && (() => {
+                const imgSrc = formatImageSrc(currentQuestion.image)
+                const isLoaded = imageReadyId === currentQuestion.id
+                return (
+                  <div className="relative mb-4 aspect-[16/10] max-h-[min(30svh,240px)] w-full overflow-hidden rounded-2xl bg-psurface shadow-xs">
+                    {!isLoaded && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 animate-pulse bg-psurface"
+                      />
+                    )}
+                    <img
+                      key={imgSrc}
+                      src={imgSrc}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      onLoad={() => setImageReadyId(currentQuestion.id)}
+                      onError={() => setImageReadyId(currentQuestion.id)}
+                      className={`block size-full object-contain transition-opacity duration-150 ${
+                        isLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </div>
+                )
+              })()}
 
               <div>
                 {currentQuestion.options.map((opt, optIdx) => (
@@ -578,7 +736,7 @@ export default function ReturningUserFlow({
               lessonTrigger={correctCount >= 2 ? 'kojiFlip' : 'kojiFail'}
               label={ru ? 'Результат обзора' : 'Takrorlash natijasi'}
               className="size-full"
-              fallback={<PathMascot variant="avatar" animation={correctCount >= 2 ? 'celebrate' : 'oops'} />}
+              fallback={<InstantKojiPoster />}
             />
           </BrilliantRiveContainer>
 
@@ -627,7 +785,7 @@ export default function ReturningUserFlow({
               }
               label={ru ? 'Заработанный опыт' : 'Olingan XP'}
               className="size-full"
-              fallback={<PathMascot variant="avatar" animation={earnedXp > 0 ? 'happy' : 'idle'} />}
+              fallback={<InstantKojiPoster />}
             />
           </BrilliantRiveContainer>
 
@@ -687,6 +845,7 @@ export default function ReturningUserFlow({
               dark={isDark}
               label={ru ? 'Серия запущена' : 'Seriya boshlandi'}
               className="size-full"
+              fallback={<InstantKojiPoster tone="gold" />}
             />
           </BrilliantRiveContainer>
 
