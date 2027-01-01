@@ -127,13 +127,30 @@ const MOCK_LESSON_1 = {
         components: [
           {
             __typename: 'LessonProblem',
+            difficulty: 'BASIC',
             prompt: [{ __typename: 'LessonText', text: 'Rotate the [^hexagon] into the target.' }],
-            solvable: { name: 'LessonPolygonsAngles3V17_Problem1_Solvable' },
+            solvable: { name: 'LessonPolygonsAngles3V17_Problem1_Solvable', forceLightMode: true },
             explanation: {
               content: [
                 [{ __typename: 'LessonText', text: 'A regular hexagon fits every **60** degrees.' }],
               ],
             },
+          },
+        ],
+      },
+      {
+        components: [
+          {
+            __typename: 'LessonInteractive',
+            asset: { name: 'LessonPolygonsAngles3V17_Interactive4', forceLightMode: true },
+          },
+          {
+            __typename: 'LessonProblem',
+            difficulty: 'BASIC',
+            prompt: [
+              { __typename: 'LessonText', text: 'How many regular hexagons can touch point **A**?' },
+            ],
+            solvable: { name: 'LessonPolygonsAngles3V17_Problem2_Solvable', forceLightMode: false },
           },
         ],
       },
@@ -147,8 +164,14 @@ const MOCK_BUNDLE_1 = {
     LessonPolygonsAngles3V17_Interactive1: {
       data: { moduleName: 'LessonPolygonsAngles3V17Interactive1' },
     },
+    LessonPolygonsAngles3V17_Interactive4: {
+      data: { moduleName: 'LessonPolygonsAngles3V17Interactive4' },
+    },
     LessonPolygonsAngles3V17_Problem1_Solvable: {
       data: { moduleName: 'LessonPolygonsAngles3V17Problem1Solvable' },
+    },
+    LessonPolygonsAngles3V17_Problem2_Solvable: {
+      data: { moduleName: 'LessonPolygonsAngles3V17Problem2Solvable' },
     },
   },
 }
@@ -288,5 +311,14 @@ describe('BrilliantChapterPage — Geometriya 1:1 (xarita + full-bleed dars)', (
       )
     })
     expect(screen.getByTestId('practice-feedback-dock')).toHaveAttribute('data-state', 'correct')
+    expect(screen.getByText('+15 XP')).toBeInTheDocument()
+
+    // 3-bet: forceLightMode=false (2x2 variant kartalari) -> .bch-widget-adaptive va Start over yo'q
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+    await waitFor(() => {
+      expect(screen.getByText(/How many regular hexagons/i)).toBeInTheDocument()
+    })
+    expect(document.querySelector('.bch-widget-adaptive[data-force-light="false"]')).not.toBeNull()
+    expect(screen.queryByRole('button', { name: /Start over/i })).not.toBeInTheDocument()
   })
 })

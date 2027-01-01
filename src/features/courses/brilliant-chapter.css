@@ -128,12 +128,13 @@ body[data-theme='dark'] .bch-root .brilliant-practice-progress span,
   background: rgb(var(--p-primary-rgb) / 0.08);
 }
 
-/* Brilliant 1:1 full-bleed chetdan-chetga #efefef interaktiv vidjet tasmasi (ramkasiz, kesilmasdan) */
+/* Brilliant 1:1 full-bleed chetdan-chetga #efefef interaktiv vidjet tasmasi (forceLightMode=true) */
 .bch-widget-band {
   width: 100%;
   min-height: 220px;
   height: auto;
   background: #efefef;
+  color-scheme: light;
   color: #141414;
   --p-fg: #141414;
   overflow: hidden;
@@ -153,6 +154,23 @@ body[data-theme='dark'] .bch-root .brilliant-practice-progress span,
   color: #141414 !important;
 }
 
+/* Tema-moslashuvchan (forceLightMode=false) Elm vidjetlar — 2x2 variant kartalari (light-dark() CSS) */
+.bch-widget-adaptive {
+  width: 100%;
+  min-height: 120px;
+  height: auto;
+  background: transparent;
+  color: var(--p-fg);
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bch-widget-adaptive custom-interactive {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Tushuntirish kartasi ichidagi ixcham vidjet */
 .bch-widget-inline {
   width: 100%;
@@ -160,6 +178,7 @@ body[data-theme='dark'] .bch-root .brilliant-practice-progress span,
   height: auto;
   border-radius: 14px;
   background: #efefef;
+  color-scheme: light;
   color: #141414;
   --p-fg: #141414;
   overflow: hidden;

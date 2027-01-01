@@ -25,6 +25,7 @@ interface GlossaryEntry {
 
 interface ChapterComponent {
   __typename: string
+  difficulty?: string
   text?: string
   url?: string
   alt?: string
@@ -32,9 +33,9 @@ interface ChapterComponent {
   caption?: string | null
   content?: unknown[]
   choices?: Array<{ label: string; response: string }>
-  asset?: { name?: string }
-  solvable?: { name?: string }
-  prompt?: unknown[]
+  asset?: { name?: string; forceLightMode?: boolean }
+  solvable?: { name?: string; forceLightMode?: boolean }
+  prompt?: ChapterComponent[]
   explanation?: { content?: unknown[][] }
 }
 
@@ -274,20 +275,23 @@ function BrilliantLessonOverlay({
     }
   }, [manager, slug, bundle, ru])
 
-  // Shadow DOM ichida och fonda ko'rinmay qolishi mumkin bo'lgan matn rangi himoyasi
+  // Faqat forceLightMode=true (och #efefef fonli) vidjetlar ichida qora matn himoyasi;
+  // forceLightMode=false (masalan, 2x2 variant kartalari) esa CSS light-dark() orqali Dark/Light temaga o'zi moslashadi
   useEffect(() => {
     if (!managerReady) return
     const styleText = ':host{color:#141414} ._6370514a,._6370514a *{color:#141414 !important}'
     const inject = () => {
-      document.querySelectorAll('custom-interactive').forEach((el) => {
-        const sr = (el as HTMLElement & { shadowRoot?: ShadowRoot }).shadowRoot
-        if (sr && !sr.querySelector('style[data-bch-fix]')) {
-          const st = document.createElement('style')
-          st.dataset.bchFix = '1'
-          st.textContent = styleText
-          sr.appendChild(st)
-        }
-      })
+      document
+        .querySelectorAll('.bch-widget-band custom-interactive, .bch-widget-inline custom-interactive')
+        .forEach((el) => {
+          const sr = (el as HTMLElement & { shadowRoot?: ShadowRoot }).shadowRoot
+          if (sr && !sr.querySelector('style[data-bch-fix]')) {
+            const st = document.createElement('style')
+            st.dataset.bchFix = '1'
+            st.textContent = styleText
+            sr.appendChild(st)
+          }
+        })
     }
     inject()
     const observer = new MutationObserver(inject)
@@ -578,41 +582,101 @@ function BrilliantLessonOverlay({
                 )
               }
               if (c.__typename === 'LessonInteractive' || c.__typename === 'LessonProblem') {
-                const asset =
-                  c.__typename === 'LessonInteractive' ? c.asset?.name : c.solvable?.name
+                const isSolvable = c.__typename === 'LessonProblem'
+                const assetObj = isSolvable ? c.solvable : c.asset
+                const asset = assetObj?.name
+                const forceLight = assetObj?.forceLightMode !== false
                 const entry = findWidgetEntry(bundle, asset)
-                const solvable = c.__typename === 'LessonProblem'
-                return (
-                  <div key={idx} className="w-full space-y-4">
-                    {solvable && c.prompt && (
+
+                const renderWidgetElement = (
+                  targetEntry: { authoredName: string; moduleName: string } | null,
+                  targetAsset: string | undefined,
+                  targetForceLight: boolean,
+                  keySuffix: string,
+                ) => {
+                  if (targetEntry && widgetsMounted) {
+                    if (targetForceLight) {
+                      return (
+                        <div className="bch-widget-band" data-theme="light">
+                          <div className="bch-widget-inner">
+                            <custom-interactive
+                              key={`${slug}:${pageIdx}:${keySuffix}:${targetEntry.authoredName}`}
+                              authored-name={targetEntry.authoredName}
+                            />
+                          </div>
+                        </div>
+                      )
+                    }
+                    return (
                       <div className="mx-auto w-full max-w-[540px] px-5">
-                        <div
-                          className="bch-text"
-                          dangerouslySetInnerHTML={{ __html: compText(c.prompt) }}
-                        />
-                      </div>
-                    )}
-                    {entry && widgetsMounted ? (
-                      <div className="bch-widget-band" data-theme="light">
-                        <div className="bch-widget-inner">
+                        <div className="bch-widget-adaptive" data-force-light="false">
                           <custom-interactive
-                            key={`${slug}:${pageIdx}:${idx}:${entry.authoredName}`}
-                            authored-name={entry.authoredName}
+                            key={`${slug}:${pageIdx}:${keySuffix}:${targetEntry.authoredName}`}
+                            authored-name={targetEntry.authoredName}
                           />
                         </div>
                       </div>
-                    ) : (
-                      <div className="bch-widget-band flex items-center justify-center" data-theme="light">
-                        <p className="text-sm font-semibold text-[#666666]">
-                          {widgetsMounted
-                            ? `${ru ? 'Виджет не найден' : 'Vidjet topilmadi'}: ${asset ?? '?'}`
-                            : ru
-                              ? 'Загрузка интерактива...'
-                              : 'Interaktiv vidjet yuklanmoqda...'}
-                        </p>
-                      </div>
-                    )}
-                    {solvable && entry && widgetsMounted && (
+                    )
+                  }
+                  return (
+                    <div
+                      className={
+                        targetForceLight
+                          ? 'bch-widget-band flex items-center justify-center'
+                          : 'mx-auto w-full max-w-[540px] px-5'
+                      }
+                      data-theme={targetForceLight ? 'light' : undefined}
+                    >
+                      <p className="py-6 text-center text-sm font-semibold text-pmuted">
+                        {widgetsMounted
+                          ? `${ru ? 'Виджет не найден' : 'Vidjet topilmadi'}: ${targetAsset ?? '?'}`
+                          : ru
+                            ? 'Загрузка интерактива...'
+                            : 'Interaktiv vidjet yuklanmoqda...'}
+                      </p>
+                    </div>
+                  )
+                }
+
+                return (
+                  <div key={idx} className="w-full space-y-4">
+                    {isSolvable &&
+                      (c.prompt ?? []).map((pr, pIdx) => {
+                        if (pr.__typename === 'LessonText') {
+                          return (
+                            <div key={pIdx} className="mx-auto w-full max-w-[540px] px-5">
+                              <div
+                                className="bch-text"
+                                dangerouslySetInnerHTML={{ __html: md(pr.text ?? '') }}
+                              />
+                            </div>
+                          )
+                        }
+                        if (pr.__typename === 'LessonImage') {
+                          return (
+                            <div key={pIdx} className="mx-auto w-full max-w-[540px] px-5">
+                              <img
+                                className="bch-img"
+                                src={pr.url}
+                                alt={pr.alt ?? ''}
+                                width={pr.width ?? 540}
+                              />
+                            </div>
+                          )
+                        }
+                        if (pr.__typename === 'LessonInteractive') {
+                          const prEntry = findWidgetEntry(bundle, pr.asset?.name)
+                          const prLight = pr.asset?.forceLightMode !== false
+                          return (
+                            <div key={pIdx} className="w-full">
+                              {renderWidgetElement(prEntry, pr.asset?.name, prLight, `p:${idx}:${pIdx}`)}
+                            </div>
+                          )
+                        }
+                        return null
+                      })}
+                    {renderWidgetElement(entry, asset, forceLight, `w:${idx}`)}
+                    {isSolvable && forceLight && entry && widgetsMounted && (
                       <div className="mx-auto flex w-full max-w-[540px] justify-end px-5">
                         <button
                           type="button"
@@ -721,6 +785,7 @@ function BrilliantLessonOverlay({
         <BrilliantPracticeFeedbackDock
           answeredStatus={answeredStatus}
           isPhase2={false}
+          xpEarned={widgetStatus === 'correct' ? (problemComponent?.difficulty === 'HARD' ? 40 : 15) : 0}
           language={lang}
           mascotSlot={<PathMascot animation={mascotAnim} variant="avatar" />}
           canCheck={widgetStatus === 'canCheck'}
