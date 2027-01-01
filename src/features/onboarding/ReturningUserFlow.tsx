@@ -406,7 +406,7 @@ export default function ReturningUserFlow({
 
       if (outcome && !('fatal' in outcome) && outcome.correct !== null) {
         const isCorrect = outcome.correct === true
-        const xpDelta = outcome.xpEarned > 0 ? outcome.xpEarned : isCorrect ? 15 : 0
+        const xpDelta = outcome.xpEarned ?? 0
         setSlots((prev) => prev.map((v, i) => (i === index ? (isCorrect ? 'correct' : 'wrong') : v)))
         if (xpDelta > 0) setEarnedXp((x) => x + xpDelta)
         if (isCorrect) {

@@ -16,7 +16,7 @@ import { BrilliantStreakIcon } from '../../shared/components/BrilliantStreakIcon
 import { goBack } from '../../shared/lib/navigation'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { type DailyHistory } from '../../shared/api'
-import { fetchGlobalDailyHistory, peekGlobalDailyHistory } from '../../shared/lib/dashboard-cache'
+import { fetchGlobalDailyHistory, peekDailyBestStreak, peekGlobalDailyHistory } from '../../shared/lib/dashboard-cache'
 import { selectDailyCharges, selectDailyStreak, useDailyStore, todayStr } from '../../shared/store/useDailyStore'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
@@ -125,6 +125,7 @@ export default function StreakPage() {
 
   const sel    = byDate.get(selected) ?? { answered: 0, correct: 0, fixed: 0 }
   const streak = history?.dailyStreak ?? cachedStreak
+  const bestStreak = Math.max(history?.bestStreak ?? peekDailyBestStreak(userId), streak)
   const months = tt('monthsList').split('|')
   const weeks  = tt('weekdaysList').split('|')
 
@@ -230,7 +231,7 @@ export default function StreakPage() {
         <div className="mt-2.5 sm:mt-3 flex items-center gap-1.5 bg-psurface rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5">
           <Trophy size={13} strokeWidth={1.75} className="text-pwarning" />
           <span className="text-[11.5px] sm:text-[12px] font-semibold text-psubtle">
-            {tt('intizomBest')}: {history?.bestStreak ?? 0} {tt('daysWord')}
+            {tt('intizomBest')}: {bestStreak} {tt('daysWord')}
           </span>
         </div>
         {/* Seriya zaryadi (Streak Charge) — yagona himoya ko'rsatkichi */}

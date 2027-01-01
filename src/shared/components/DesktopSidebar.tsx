@@ -17,6 +17,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useAppStore } from '../store/useAppStore'
+import { selectDailyStreak, useDailyStore } from '../store/useDailyStore'
+import { useSubjectStore } from '../store/useSubjectStore'
 import { useSidebarStore } from '../store/useSidebarStore'
 import { resetAccountToLoggedOut } from '../store/account'
 import { avatarSrcFor } from '../api'
@@ -68,7 +70,8 @@ export default function DesktopSidebar() {
   const user = useAppStore((s) => s.user)
   const displayName = useAppStore((s) => s.displayName)
   const customAvatar = useAppStore((s) => s.customAvatar)
-  const streak = useAppStore((s) => s.streak)
+  const subjectId = useSubjectStore((s) => s.subjectId)
+  const streak = useDailyStore((s) => selectDailyStreak(s, subjectId))
   const coins = useAppStore((s) => s.coins)
   const tariff = useAppStore((s) => s.tariff)
   const isPremium = tariff === 'premium'

@@ -74,4 +74,19 @@ describe('StreakPage', () => {
 
     expect(dialog.querySelector('[data-drag-handle]')).toBeInTheDocument()
   })
+
+  it('never shows bestStreak lower than current streak even before history resolves', async () => {
+    mockHistory.mockImplementation(() => new Promise(() => {}))
+    useAppStore.setState({
+      user: { id: 'test_fresh_6', firstName: 'Ali' } as any,
+      tariff: 'free',
+    })
+    useDailyStore.setState({ globalStreak: 6, streaks: { yhq: 6 } })
+
+    render(<StreakPage />)
+
+    // Current streak (6) and bestStreak (>= 6) both avoid flickering to 0
+    expect(screen.getByText('6')).toBeInTheDocument()
+    expect(screen.getByText(/:\s*6\s/i)).toBeInTheDocument()
+  })
 })

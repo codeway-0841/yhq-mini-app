@@ -99,6 +99,24 @@ export function calcBestStreak(dates: string[]): number {
   return best
 }
 
+/**
+ * Duolingo / Brilliant 1:1 yagona all-time maksimal seriya (SSOT):
+ *  - barcha fanlar bo'yicha `daily_records` dagi eng uzun ketma-ket kunlar seriyasi
+ *  - `daily_streaks` dagi eng katta qayd etilgan seriya (zaryad bilan saqlanganlari ham)
+ *  - joriy faol `dailyStreak`
+ */
+export function resolveCanonicalBestStreak(
+  activeDates: string[],
+  maxRecordedStreak: number,
+  currentDailyStreak = 0,
+): number {
+  return Math.max(
+    calcBestStreak(activeDates),
+    Math.max(0, Math.trunc(maxRecordedStreak)),
+    Math.max(0, Math.trunc(currentDailyStreak)),
+  )
+}
+
 export interface DailyRecordRow {
   date: string
   subjectId: string
@@ -126,7 +144,33 @@ async function readStreak(userId: string) {
   return row ?? null
 }
 
+async function readMaxRecordedStreak(userId: string): Promise<number> {
+  const [row] = await db.select({
+    maxStreak: sql<number>`COALESCE(MAX(${dailyStreaks.streak}), 0)::int`,
+  }).from(dailyStreaks).where(eq(dailyStreaks.userId, userId))
+  return Number(row?.maxStreak ?? 0)
+}
+
+async function readGlobalActiveDates(userId: string): Promise<string[]> {
+  const rows = await db.select({
+    date: dailyRecords.date,
+  }).from(dailyRecords)
+    .where(eq(dailyRecords.userId, userId))
+    .groupBy(dailyRecords.date)
+    .having(sql`COALESCE(SUM(${dailyRecords.answered}), 0) > 0`)
+    .orderBy(asc(dailyRecords.date))
+  return rows.map((r) => r.date)
+}
+
 export const dailyRepository = {
+  /** Barcha fanlar bo'yicha yagona all-time maksimal seriya (Profil, Intizom va Yutuqlar uchun SSOT) */
+  async getGlobalBestStreak(userId: string, currentDailyStreak = 0): Promise<number> {
+    const [activeDates, maxRecorded] = await Promise.all([
+      readGlobalActiveDates(userId),
+      readMaxRecordedStreak(userId),
+    ])
+    return resolveCanonicalBestStreak(activeDates, maxRecorded, currentDailyStreak)
+  },
   /** Bugungi yozuv (barcha fanlar bo'yicha faollik jamlanmasi) + global dailyStreak + charges */
   async getToday(userId: string, date: string, subjectId: string): Promise<{
     record: DailyRecordRow | null
@@ -275,17 +319,23 @@ export const dailyRepository = {
           .where(and(eq(dailyRecords.userId, userId), eq(dailyRecords.subjectId, subjectId)))
           .orderBy(asc(dailyRecords.date))
 
-    const row = await readStreak(userId)
-    // Yozuvda answered > 0 bo'lsa o'sha kun faol hisoblanadi (addFixed answered=0 yozadi)
-    const activeDates = rows.filter((r) => r.answered > 0).map((r) => r.date)
+    const [row, maxRecorded] = await Promise.all([
+      readStreak(userId),
+      readMaxRecordedStreak(userId),
+    ])
     const rawCharges = row?.charges ?? 0
     const dailyStreak = effectiveStreak(row?.lastDailyDate ?? null, date, row?.streak ?? 0, rawCharges)
     const streakCharges = effectiveCharges(row?.lastDailyDate ?? null, date, rawCharges)
+    // Yozuvda answered > 0 bo'lsa o'sha kun faol hisoblanadi (addFixed answered=0 yozadi).
+    // bestStreak doimo GLOBAL (barcha fanlar kesimida) hisoblanadi — Profil, Intizom va Yutuqlar bir xil.
+    const globalActiveDates = scope === 'global'
+      ? rows.filter((r) => r.answered > 0).map((r) => r.date)
+      : await readGlobalActiveDates(userId)
 
     return {
       rows,
       dailyStreak,
-      bestStreak:  Math.max(calcBestStreak(activeDates), dailyStreak),
+      bestStreak:  resolveCanonicalBestStreak(globalActiveDates, maxRecorded, dailyStreak),
       streakCharges,
     }
   },

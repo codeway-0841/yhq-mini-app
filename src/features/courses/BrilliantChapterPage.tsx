@@ -1,10 +1,27 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import katex from 'katex'
+import { RotateCcw, X } from 'lucide-react'
 import { BrilliantPracticeHeader, BrilliantPracticeFeedbackDock } from '../../shared/components/BrilliantPracticeChrome'
+import { Button } from '../../shared/components/ui/button'
+import { goBack } from '../../shared/lib/navigation'
 import { useAppStore } from '../../shared/store/useAppStore'
-import { loadBrilliantManager, mountBrilliantWidgets, checkBrilliantWidget, type BrilliantManagerExports } from './brilliantManager'
+import { BrilliantCourseMap, PathMascot, type CourseBlockMeta } from '../lessons'
+import {
+  loadBrilliantManager,
+  mountBrilliantWidgets,
+  checkBrilliantWidget,
+  dismissBrilliantFeedback,
+  startOverBrilliantWidget,
+  type BrilliantManagerExports,
+} from './brilliantManager'
 import './brilliant-chapter.css'
+
+interface GlossaryEntry {
+  term: string
+  label: string
+  definition: string
+}
 
 interface ChapterComponent {
   __typename: string
@@ -27,15 +44,23 @@ interface ChapterPage {
 
 interface ChapterLesson {
   slug: string
-  lesson: { title: string }
+  lesson: {
+    title: string
+    content?: { glossary?: GlossaryEntry[] }
+  }
   lessonContent: { pages: ChapterPage[] }
+}
+
+interface ChapterManifestLesson {
+  slug: string
+  pages?: number
 }
 
 interface ChapterManifest {
   course: string
   chapter: string
   chapterName: string
-  lessons: Array<{ slug: string }>
+  lessons: ChapterManifestLesson[]
 }
 
 interface WidgetBundle {
@@ -43,7 +68,50 @@ interface WidgetBundle {
   interactivesManifest?: Record<string, { data?: { moduleName?: string } }>
 }
 
+interface HostEventDetail {
+  assetAuthoredName?: string
+  message?: Record<string, unknown>
+}
+
 const BASE = '/brilliant/polygons'
+const PASSED_STORAGE_KEY = 'kivvi-brilliant-polygons-passed'
+
+const POLYGONS_LESSONS_META = [
+  { slug: 'polygons-angles-3', title: 'Angles in Polygons' },
+  { slug: 'external-angles', title: 'Exterior and Interior Angles' },
+  { slug: 'polygon-angle-relationships', title: 'Polygon Angle Relationships' },
+] as const
+
+const POLYGONS_BLOCKS: readonly CourseBlockMeta[] = [
+  {
+    id: 1,
+    titleUz: 'Polygons',
+    titleRu: 'Polygons',
+    sections: POLYGONS_LESSONS_META.map((l) => ({ key: l.slug, title: l.title })),
+  },
+]
+
+function readPassedSet(): Set<string> {
+  if (typeof window === 'undefined') return new Set()
+  try {
+    const raw = localStorage.getItem(PASSED_STORAGE_KEY)
+    if (!raw) return new Set()
+    const parsed = JSON.parse(raw)
+    if (Array.isArray(parsed)) return new Set(parsed.filter((x): x is string => typeof x === 'string'))
+  } catch {
+    // ignore storage errors
+  }
+  return new Set()
+}
+
+function savePassedSet(next: Set<string>): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(PASSED_STORAGE_KEY, JSON.stringify([...next]))
+  } catch {
+    // ignore storage errors
+  }
+}
 
 function esc(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] ?? c))
@@ -58,97 +126,158 @@ function renderMath(expr: string): string {
   }
 }
 
-function md(s: string): string {
+function inlineMd(s: string): string {
   const parts = esc(s).split(/(\$\$[^$]+\$\$)/g)
-  const t = parts.map((part) => part.startsWith('$$') && part.endsWith('$$')
-    ? renderMath(part.slice(2, -2))
-    : part.replace(/\[\^([^\]]+)\]/g, '[$1]').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-  ).join('')
-  return t.split(/\n{2,}/).map((block) => {
-    if (block.startsWith('# ')) return `<h1>${block.slice(2)}</h1>`
-    if (block.startsWith('## ')) return `<h2>${block.slice(3)}</h2>`
-    return `<p>${block.replace(/\n/g, '<br/>')}</p>`
-  }).join('')
+  return parts
+    .map((part) =>
+      part.startsWith('$$') && part.endsWith('$$')
+        ? renderMath(part.slice(2, -2))
+        : part
+            .replace(
+              /\[\^([^\]]+)\]/g,
+              (_, term: string) =>
+                `<button type="button" class="bch-glossary-btn" data-glossary="${term}">${term}</button>`,
+            )
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'),
+    )
+    .join('')
 }
 
-function KojiMascot() {
-  return (
-    <svg viewBox="0 0 48 52" width="48" height="52" aria-hidden="true" className="shrink-0">
-      <defs>
-        <linearGradient id="bch-koji" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#20d957" />
-          <stop offset="100%" stopColor="#d8f547" />
-        </linearGradient>
-      </defs>
-      <path d="M24 3c4 0 6 3 10 4s8 1 9 5 1 7 2 11-1 8-3 12-5 6-9 7-6 3-9 3-6-1-9-3-7-3-9-7-4-8-3-12 1-7 2-11 5-4 9-5 6-4 10-4Z" fill="url(#bch-koji)" />
-      <rect x="15" y="17" width="18" height="18" rx="4" fill="#ffffff" />
-      <rect x="19" y="21" width="10" height="10" rx="2" fill="#141414" />
-    </svg>
-  )
+function md(s: string): string {
+  const t = inlineMd(s)
+  return t
+    .split(/\n{2,}/)
+    .map((block) => {
+      if (block.startsWith('# ')) return `<h1>${block.slice(2)}</h1>`
+      if (block.startsWith('## ')) return `<h2>${block.slice(3)}</h2>`
+      return `<p>${block.replace(/\n/g, '<br/>')}</p>`
+    })
+    .join('')
 }
 
 function compText(parts: unknown[] | undefined): string {
   if (!Array.isArray(parts)) return ''
-  return parts.map((c) => {
-    const x = c as ChapterComponent
-    return x?.__typename === 'LessonText' && typeof x.text === 'string' ? md(x.text) : ''
-  }).join('')
+  return parts
+    .map((c) => {
+      const x = c as ChapterComponent
+      return x?.__typename === 'LessonText' && typeof x.text === 'string' ? md(x.text) : ''
+    })
+    .join('')
 }
 
-function findWidgetEntry(bundle: WidgetBundle | null, assetName: string | undefined): { authoredName: string; moduleName: string } | null {
+function findWidgetEntry(
+  bundle: WidgetBundle | null,
+  assetName: string | undefined,
+): { authoredName: string; moduleName: string } | null {
   if (!assetName || !bundle?.interactivesManifest) return null
   const man = bundle.interactivesManifest
-  if (man[assetName]?.data?.moduleName) return { authoredName: assetName, moduleName: man[assetName].data.moduleName }
+  if (man[assetName]?.data?.moduleName) {
+    return { authoredName: assetName, moduleName: man[assetName].data.moduleName }
+  }
   for (const [authoredName, entry] of Object.entries(man)) {
-    if (entry?.data?.moduleName === assetName) return { authoredName, moduleName: assetName }
+    if (entry?.data?.moduleName === assetName) {
+      return { authoredName, moduleName: assetName }
+    }
   }
   return null
 }
 
-/** Brilliant 1:1 bob: asl Elm widget bundle'lari + KIVVI dagi Brilliant 1:1 practice chrome. */
-export default function BrilliantChapterPage() {
-  const navigate = useNavigate()
+async function fetchLessonPair(slug: string): Promise<readonly [ChapterLesson, WidgetBundle]> {
+  const [lessonResp, bundleResp] = await Promise.all([
+    fetch(`${BASE}/lessons/${slug}.json`),
+    fetch(`${BASE}/widget-bundles/${slug}.json`),
+  ])
+  if (!lessonResp.ok || !bundleResp.ok) {
+    throw new Error(`HTTP ${lessonResp.status}/${bundleResp.status} (${slug})`)
+  }
+  return Promise.all([
+    lessonResp.json() as Promise<ChapterLesson>,
+    bundleResp.json() as Promise<WidgetBundle>,
+  ])
+}
+
+interface BrilliantLessonOverlayProps {
+  slug: string
+  lesson: ChapterLesson | null
+  bundle: WidgetBundle | null
+  manager: BrilliantManagerExports | null
+  managerReady: boolean
+  managerError: string | null
+  onRequestLesson: (slug: string) => void
+  onRetryManager: () => void
+  onComplete: () => void
+  onClose: () => void
+}
+
+/**
+ * Brilliant 1:1 dars ekrani:
+ * - Yuqorida faqat X + yashil progress bar + chaqmoq
+ * - Chetdan-chetga full-bleed #efefef Elm vidjet tasmasi
+ * - Glossariy so'zi bosilganda ta'rif kartasi
+ * - Masala tagida o'ngda "Start over" tugmasi
+ * - Pastda real Koji + Brilliant 1:1 Inverted 3D Continue / Check dock
+ */
+function BrilliantLessonOverlay({
+  slug,
+  lesson,
+  bundle,
+  manager,
+  managerReady,
+  managerError,
+  onRequestLesson,
+  onRetryManager,
+  onComplete,
+  onClose,
+}: BrilliantLessonOverlayProps) {
   const lang = useAppStore((s) => s.settings.language)
   const ru = lang === 'ru'
 
-  const [manifest, setManifest] = useState<ChapterManifest | null>(null)
-  const [lessons, setLessons] = useState<Record<string, ChapterLesson>>({})
-  const [bundles, setBundles] = useState<Record<string, WidgetBundle>>({})
-  const [lessonIdx, setLessonIdx] = useState(0)
+  const mainRef = useRef<HTMLElement | null>(null)
   const [pageIdx, setPageIdx] = useState(0)
   const [widgetStatus, setWidgetStatus] = useState<'none' | 'canCheck' | 'correct' | 'wrong'>('none')
   const [feedbackText, setFeedbackText] = useState<string | null>(null)
-  const [choiceResponse, setChoiceResponse] = useState<string | null>(null)
-  const onPortRef = useRef<(msg: Record<string, unknown>) => void>(() => {})
-  const [manager, setManager] = useState<BrilliantManagerExports | null>(null)
-  const [managerReady, setManagerReady] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [showExplanation, setShowExplanation] = useState(false)
+  const [selectedChoiceIdx, setSelectedChoiceIdx] = useState<number | null>(null)
+  const [activeGlossary, setActiveGlossary] = useState<GlossaryEntry | null>(null)
+  const [bundleReadyForSlug, setBundleReadyForSlug] = useState<string | null>(null)
+  const [mountError, setMountError] = useState<string | null>(null)
 
-  const slug = manifest?.lessons[lessonIdx]?.slug ?? ''
-  const lesson = lessons[slug] ?? null
-  const bundle = bundles[slug] ?? null
+  const onPortRef = useRef<(detail: HostEventDetail) => void>(() => {})
 
   useEffect(() => {
-    let active = true
-    void loadBrilliantManager()
-      .then((m) => { if (active) { setManager(m); setManagerReady(true) } })
-      .catch(() => { if (active) setError('Widget manager yuklanmadi') })
-    return () => { active = false }
-  }, [])
+    setPageIdx(0)
+    setWidgetStatus('none')
+    setFeedbackText(null)
+    setShowExplanation(false)
+    setSelectedChoiceIdx(null)
+    setActiveGlossary(null)
+    setMountError(null)
+  }, [slug])
 
   useEffect(() => {
-    if (!manager || !bundle?.compiledJs || !bundle.interactivesManifest) return
+    if (!lesson || !bundle) onRequestLesson(slug)
+  }, [slug, lesson, bundle, onRequestLesson])
+
+  useEffect(() => {
+    if (!manager || !slug || !bundle?.compiledJs || !bundle.interactivesManifest) return
     try {
-      mountBrilliantWidgets(manager, bundle.compiledJs, bundle.interactivesManifest)
+      mountBrilliantWidgets(manager, slug, bundle.compiledJs, bundle.interactivesManifest)
+      setBundleReadyForSlug(slug)
+      setMountError(null)
     } catch (e) {
-      console.warn('[brilliant-chapter] mount failed', e)
+      console.error('[brilliant-chapter] mount failed', e)
+      setMountError(
+        ru
+          ? 'Не удалось запустить интерактивный виджет.'
+          : 'Interaktiv vidjetni ishga tushirib bo‘lmadi.',
+      )
     }
-  }, [manager, bundle])
+  }, [manager, slug, bundle, ru])
 
-  // Asl widget shadow DOM ichidagi javob matnini och fon ustida qora qilish
+  // Shadow DOM ichida och fonda ko'rinmay qolishi mumkin bo'lgan matn rangi himoyasi
   useEffect(() => {
     if (!managerReady) return
-    const styleText = '._6370514a,._6370514a *{color:#141414 !important}'
+    const styleText = ':host{color:#141414} ._6370514a,._6370514a *{color:#141414 !important}'
     const inject = () => {
       document.querySelectorAll('custom-interactive').forEach((el) => {
         const sr = (el as HTMLElement & { shadowRoot?: ShadowRoot }).shadowRoot
@@ -160,181 +289,340 @@ export default function BrilliantChapterPage() {
         }
       })
     }
-    const timer = window.setInterval(inject, 300)
-    return () => window.clearInterval(timer)
-  }, [managerReady])
+    inject()
+    const observer = new MutationObserver(inject)
+    if (mainRef.current) {
+      observer.observe(mainRef.current, { childList: true, subtree: true })
+    }
+    const timer = window.setInterval(inject, 400)
+    return () => {
+      observer.disconnect()
+      window.clearInterval(timer)
+    }
+  }, [managerReady, slug, pageIdx, showExplanation])
 
   useEffect(() => {
     const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ message?: Record<string, unknown> }>).detail
-      if (detail?.message) onPortRef.current(detail.message)
+      const detail = (e as CustomEvent<HostEventDetail>).detail
+      if (detail?.message) onPortRef.current(detail)
     }
     window.addEventListener('bch-host-message', handler)
     return () => window.removeEventListener('bch-host-message', handler)
   }, [])
 
-  useEffect(() => {
-    let active = true
-    void (async () => {
-      try {
-        const m = await fetch(`${BASE}/manifest.json`).then((r) => r.json()) as ChapterManifest
-        const entries = await Promise.all(m.lessons.map(async (l) => {
-          const [lesson, bundle] = await Promise.all([
-            fetch(`${BASE}/lessons/${l.slug}.json`).then((r) => r.json()) as Promise<ChapterLesson>,
-            fetch(`${BASE}/widget-bundles/${l.slug}.json`).then((r) => r.json()) as Promise<WidgetBundle>,
-          ])
-          return [l.slug, lesson, bundle] as const
-        }))
-        if (!active) return
-        const lMap: Record<string, ChapterLesson> = {}
-        const bMap: Record<string, WidgetBundle> = {}
-        for (const [slug, lesson, bundle] of entries) { lMap[slug] = lesson; bMap[slug] = bundle }
-        setManifest(m)
-        setLessons(lMap)
-        setBundles(bMap)
-      } catch {
-        if (active) setError(ru ? 'Bob ma\'lumotlari yuklanmadi' : 'Bob ma\'lumotlari yuklanmadi')
-      }
-    })()
-    return () => { active = false }
-  }, [ru])
+  const glossaryMap = useMemo(() => {
+    const map = new Map<string, GlossaryEntry>()
+    for (const g of lesson?.lesson?.content?.glossary ?? []) {
+      map.set(g.term.toLowerCase(), g)
+      if (g.label) map.set(g.label.toLowerCase(), g)
+    }
+    return map
+  }, [lesson])
 
   const pages = lesson?.lessonContent.pages ?? []
   const page = pages[pageIdx]
-  const totalPages = useMemo(() => Object.values(lessons).reduce((n, l) => n + l.lessonContent.pages.length, 0), [lessons])
-  const currentGlobal = useMemo(() => {
-    if (!manifest) return 0
-    let n = 0
-    for (let i = 0; i < lessonIdx; i++) n += lessons[manifest.lessons[i].slug]?.lessonContent.pages.length ?? 0
-    return n + pageIdx + 1
-  }, [manifest, lessons, lessonIdx, pageIdx])
+  const totalPages = Math.max(1, pages.length)
 
   const widgets = useMemo(() => {
     if (!page || !bundle) return []
     const out: Array<{ authoredName: string; moduleName: string; solvable: boolean }> = []
     for (const c of page.components ?? []) {
-      const asset = c.__typename === 'LessonInteractive' ? c.asset?.name
-        : c.__typename === 'LessonProblem' ? c.solvable?.name : undefined
+      const asset =
+        c.__typename === 'LessonInteractive'
+          ? c.asset?.name
+          : c.__typename === 'LessonProblem'
+            ? c.solvable?.name
+            : undefined
       const entry = findWidgetEntry(bundle, asset)
       if (entry) out.push({ ...entry, solvable: c.__typename === 'LessonProblem' })
     }
     return out
   }, [page, bundle])
 
-  const explanation = useMemo(() => {
-    const prob = page?.components?.find((c) => c.__typename === 'LessonProblem')
-    return compText((prob?.explanation?.content ?? []).flat())
-  }, [page])
+  const solvableWidget = useMemo(() => widgets.find((w) => w.solvable) ?? null, [widgets])
+  const problemComponent = useMemo(
+    () => page?.components?.find((c) => c.__typename === 'LessonProblem') ?? null,
+    [page],
+  )
+  const explanationSteps = useMemo(
+    () => (problemComponent?.explanation?.content ?? []).flat() as ChapterComponent[],
+    [problemComponent],
+  )
+  const hasExplanation = explanationSteps.length > 0
+
+  const scrollMainTo = useCallback((top: number) => {
+    if (!mainRef.current) return
+    if (typeof mainRef.current.scrollTo === 'function') {
+      mainRef.current.scrollTo({ top, behavior: 'smooth' })
+    } else {
+      mainRef.current.scrollTop = top
+    }
+  }, [])
 
   const resetStage = useCallback(() => {
     setWidgetStatus('none')
     setFeedbackText(null)
-    setChoiceResponse(null)
-  }, [])
+    setShowExplanation(false)
+    setSelectedChoiceIdx(null)
+    setActiveGlossary(null)
+    scrollMainTo(0)
+  }, [scrollMainTo])
 
-  const onPort = useCallback((msg: Record<string, unknown>) => {
-    if (msg.tag === 'CanCheckCorrectnessChanged') {
-      setWidgetStatus((prev) => (prev === 'correct' || prev === 'wrong') ? prev : (msg.canCheckCorrectness ? 'canCheck' : 'none'))
-    } else if (msg.tag === 'MarkCorrect') {
-      setWidgetStatus('correct')
-      setFeedbackText(ru ? 'To‘g‘ri!' : 'To‘g‘ri!')
-    } else if (msg.tag === 'MarkIncorrect') {
-      setWidgetStatus('wrong')
-      setFeedbackText(typeof msg.customMessage === 'string' && msg.customMessage
-        ? msg.customMessage
-        : (ru ? 'Biroz xato — qayta urining.' : 'Biroz xato — qayta urining.'))
-    }
-  }, [ru])
+  const onPort = useCallback(
+    (detail: HostEventDetail) => {
+      const msg = detail.message
+      if (!msg) return
+
+      if (
+        solvableWidget &&
+        detail.assetAuthoredName &&
+        detail.assetAuthoredName !== solvableWidget.authoredName
+      ) {
+        return
+      }
+
+      if (msg.tag === 'CanCheckCorrectnessChanged') {
+        const canCheck = Boolean(msg.canCheckCorrectness)
+        setWidgetStatus((prev) => {
+          if (prev === 'correct') return prev
+          if (prev === 'wrong') return canCheck ? 'canCheck' : prev
+          return canCheck ? 'canCheck' : 'none'
+        })
+      } else if (msg.tag === 'UserActionPerformed') {
+        setWidgetStatus((prev) => {
+          if (prev !== 'wrong') return prev
+          const canNow =
+            solvableWidget && manager ? Boolean(manager.getCanCheckCorrectness(solvableWidget.authoredName)) : true
+          return canNow ? 'canCheck' : 'none'
+        })
+      } else if (msg.tag === 'MarkCorrect') {
+        setWidgetStatus('correct')
+        setFeedbackText(null)
+      } else if (msg.tag === 'MarkIncorrect' || msg.tag === 'MarkIncorrectLastTry') {
+        setWidgetStatus('wrong')
+        setFeedbackText(
+          typeof msg.customMessage === 'string' && msg.customMessage.trim()
+            ? msg.customMessage
+            : null,
+        )
+      }
+    },
+    [solvableWidget, manager],
+  )
   onPortRef.current = onPort
 
-  const next = () => {
-    if (pageIdx + 1 < pages.length) setPageIdx((p) => p + 1)
-    else if (lessonIdx + 1 < (manifest?.lessons.length ?? 0)) { setLessonIdx((i) => i + 1); setPageIdx(0) }
-    resetStage()
-  }
-  const prev = () => {
-    if (pageIdx > 0) setPageIdx((p) => p - 1)
-    else if (lessonIdx > 0) {
-      const i = lessonIdx - 1
-      setLessonIdx(i)
-      setPageIdx((lessons[manifest!.lessons[i].slug]?.lessonContent.pages.length ?? 1) - 1)
-    }
-    resetStage()
-  }
+  const handleTextClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-glossary]')
+      if (!target) return
+      const key = (target.dataset.glossary ?? '').toLowerCase()
+      const found = glossaryMap.get(key)
+      if (found) {
+        setActiveGlossary((prev) => (prev?.term === found.term ? null : found))
+      }
+    },
+    [glossaryMap],
+  )
 
-  const answeredStatus = widgetStatus === 'correct' ? 'correct' : widgetStatus === 'wrong' ? 'wrong' : (widgetStatus === 'canCheck' ? 'pending' : null)
-  const hasNext = Boolean(manifest && (pageIdx + 1 < pages.length || lessonIdx + 1 < manifest.lessons.length))
+  const next = useCallback(() => {
+    if (pageIdx + 1 < pages.length) {
+      setPageIdx((p) => p + 1)
+      resetStage()
+    } else {
+      onComplete()
+    }
+  }, [pageIdx, pages.length, resetStage, onComplete])
+
+  const handleRetryProblem = useCallback(() => {
+    if (solvableWidget) {
+      dismissBrilliantFeedback(solvableWidget.authoredName)
+      const canNow = manager ? Boolean(manager.getCanCheckCorrectness(solvableWidget.authoredName)) : true
+      setWidgetStatus(canNow ? 'canCheck' : 'none')
+    } else {
+      setWidgetStatus('none')
+    }
+    setFeedbackText(null)
+  }, [solvableWidget, manager])
+
+  const handleStartOver = useCallback(() => {
+    if (!solvableWidget) return
+    startOverBrilliantWidget(solvableWidget.authoredName)
+    setWidgetStatus('none')
+    setFeedbackText(null)
+    setShowExplanation(false)
+  }, [solvableWidget])
+
+  const handleExplain = useCallback(() => {
+    if (!hasExplanation) return
+    setShowExplanation(true)
+    window.setTimeout(() => {
+      if (mainRef.current) scrollMainTo(mainRef.current.scrollHeight)
+    }, 60)
+  }, [hasExplanation, scrollMainTo])
+
+  const error = managerError || mountError
+  const hasProblemOnPage = Boolean(problemComponent && solvableWidget)
+  const widgetsMounted = managerReady && bundleReadyForSlug === slug
+  const answeredStatus =
+    widgetStatus === 'correct'
+      ? 'correct'
+      : widgetStatus === 'wrong'
+        ? 'wrong'
+        : widgetStatus === 'canCheck'
+          ? 'pending'
+          : null
+  const hasNext = pageIdx + 1 < pages.length
+  const progressPct = Math.max(6, Math.round(((pageIdx + 1) / totalPages) * 100))
+  const mascotAnim = widgetStatus === 'correct' ? 'happy' : widgetStatus === 'wrong' ? 'oops' : 'idle'
 
   return (
-    <div className="bch-root flex min-h-dvh flex-col bg-pcanvas">
+    <div className="bch-root fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
       <BrilliantPracticeHeader
-        currentIndex={currentGlobal}
-        total={Math.max(1, totalPages)}
+        currentIndex={pageIdx + 1}
+        total={totalPages}
         answeredCount={0}
         outcomes={{}}
-        onClose={() => navigate('/kurslar')}
-        closeLabel={ru ? 'Yopish' : 'Yopish'}
+        onClose={onClose}
+        closeLabel={ru ? 'Закрыть' : 'Yopish'}
         language={lang}
         dots={[]}
-        progressPct={Math.max(6, Math.round((currentGlobal / Math.max(1, totalPages)) * 100))}
+        progressPct={progressPct}
         streakHot={widgetStatus === 'correct'}
+        inFixedOverlay
       />
 
-      <main className="mx-auto w-full max-w-[540px] flex-1 px-4 pt-5 pb-44">
-        {error && <p className="rounded-2xl bg-rose-500/10 p-4 text-sm font-bold text-rose-600">{error}</p>}
-        {!lesson && !error && <p className="text-sm font-bold text-pmuted">{ru ? 'Yuklanmoqda...' : 'Yuklanmoqda...'}</p>}
-        {lesson && pageIdx === pages.length - 1 && lessonIdx === (manifest?.lessons.length ?? 1) - 1 && widgets.length === 0 && (
-          <div className="rounded-3xl bg-pcard p-5 text-center">
-            <h1 className="text-xl font-extrabold text-pfg">{ru ? 'Bob yakunlandi!' : 'Bob yakunlandi!'}</h1>
-            <p className="mt-2 text-sm text-pmuted">{manifest?.chapterName} · {lesson.lesson.title}</p>
+      <main
+        ref={mainRef}
+        onClick={handleTextClick}
+        className="flex w-full flex-1 flex-col overflow-y-auto pb-36"
+      >
+        {error && (
+          <div className="mx-auto my-4 w-full max-w-[540px] px-5">
+            <div className="space-y-3 rounded-2xl bg-psurface p-4">
+              <p className="text-sm font-bold text-pdanger">{error}</p>
+              <Button variant="secondary" size="sm" onClick={onRetryManager}>
+                {ru ? 'Повторить' : 'Qayta yuklash'}
+              </Button>
+            </div>
           </div>
         )}
+
+        {!lesson && !error && (
+          <div className="mx-auto my-auto w-full max-w-[540px] space-y-4 px-5 py-6" role="status">
+            <div className="h-8 w-2/3 animate-pulse rounded-xl bg-psurface" />
+            <div className="h-64 w-full animate-pulse rounded-2xl bg-psurface" />
+            <div className="h-4 w-5/6 animate-pulse rounded-lg bg-psurface" />
+          </div>
+        )}
+
         {page && (
-          <div className="brilliant-practice-run space-y-4">
-            {(pageIdx > 0 || lessonIdx > 0) && (
-              <button type="button" onClick={prev} className="cursor-pointer text-xs font-bold text-pprimary">
-                ← {ru ? 'Orqaga' : 'Orqaga'}
-              </button>
-            )}
+          <div className="brilliant-practice-run my-auto flex w-full flex-col gap-5 py-4">
             {(page.components ?? []).map((c, idx) => {
               if (c.__typename === 'LessonText') {
-                return <div key={idx} className="bch-text" dangerouslySetInnerHTML={{ __html: md(c.text ?? '') }} />
+                return (
+                  <div key={idx} className="mx-auto w-full max-w-[540px] px-5">
+                    <div
+                      className="bch-text"
+                      dangerouslySetInnerHTML={{ __html: md(c.text ?? '') }}
+                    />
+                  </div>
+                )
               }
               if (c.__typename === 'LessonImage') {
-                return <img key={idx} className="bch-img" src={c.url} alt={c.alt ?? ''} width={c.width ?? 540} />
+                return (
+                  <div key={idx} className="mx-auto w-full max-w-[540px] px-5">
+                    <img
+                      className="bch-img"
+                      src={c.url}
+                      alt={c.alt ?? ''}
+                      width={c.width ?? 540}
+                    />
+                  </div>
+                )
               }
               if (c.__typename === 'LessonConceptBox') {
-                return <div key={idx} className="bch-concept"><div className="bch-concept-title">Concept</div><div className="bch-text" dangerouslySetInnerHTML={{ __html: compText(c.content) }} /></div>
+                return (
+                  <div key={idx} className="mx-auto w-full max-w-[540px] px-5">
+                    <div className="bch-concept">
+                      <div className="bch-concept-title">{ru ? 'Концепт' : 'Konsept'}</div>
+                      <div
+                        className="bch-text"
+                        dangerouslySetInnerHTML={{ __html: compText(c.content) }}
+                      />
+                    </div>
+                  </div>
+                )
               }
               if (c.__typename === 'LessonChoice') {
+                const chosen = selectedChoiceIdx !== null ? c.choices?.[selectedChoiceIdx] : null
                 return (
-                  <div key={idx} className="bch-choice">
-                    {(c.choices ?? []).map((ch, ci) => (
-                      <button key={ci} type="button" onClick={() => setChoiceResponse(ch.response)}>{ch.label}</button>
-                    ))}
-                    {choiceResponse && <div className="bch-concept">{choiceResponse}</div>}
+                  <div key={idx} className="mx-auto w-full max-w-[540px] px-5">
+                    <div className="bch-choice">
+                      {(c.choices ?? []).map((ch, ci) => (
+                        <button
+                          key={ci}
+                          type="button"
+                          data-selected={selectedChoiceIdx === ci ? 'true' : 'false'}
+                          onClick={() => setSelectedChoiceIdx(ci)}
+                          dangerouslySetInnerHTML={{ __html: inlineMd(ch.label) }}
+                        />
+                      ))}
+                      {chosen && (
+                        <div
+                          className="bch-concept bch-text mt-1"
+                          dangerouslySetInnerHTML={{ __html: md(chosen.response) }}
+                        />
+                      )}
+                    </div>
                   </div>
                 )
               }
               if (c.__typename === 'LessonInteractive' || c.__typename === 'LessonProblem') {
-                const asset = c.__typename === 'LessonInteractive' ? c.asset?.name : c.solvable?.name
+                const asset =
+                  c.__typename === 'LessonInteractive' ? c.asset?.name : c.solvable?.name
                 const entry = findWidgetEntry(bundle, asset)
                 const solvable = c.__typename === 'LessonProblem'
                 return (
-                  <div key={idx} className="space-y-3">
+                  <div key={idx} className="w-full space-y-4">
                     {solvable && c.prompt && (
-                      <div className="bch-text" dangerouslySetInnerHTML={{ __html: compText(c.prompt) }} />
-                    )}
-                    {entry && managerReady ? (
-                      <div className="bch-widget-card" data-theme="light">
-                        <custom-interactive
-                          key={`${slug}:${pageIdx}:${idx}:${entry.authoredName}`}
-                          authored-name={entry.authoredName}
-                          style={{ display: 'block', width: '100%', height: '100%' }}
+                      <div className="mx-auto w-full max-w-[540px] px-5">
+                        <div
+                          className="bch-text"
+                          dangerouslySetInnerHTML={{ __html: compText(c.prompt) }}
                         />
                       </div>
+                    )}
+                    {entry && widgetsMounted ? (
+                      <div className="bch-widget-band" data-theme="light">
+                        <div className="bch-widget-inner">
+                          <custom-interactive
+                            key={`${slug}:${pageIdx}:${idx}:${entry.authoredName}`}
+                            authored-name={entry.authoredName}
+                          />
+                        </div>
+                      </div>
                     ) : (
-                      <div className="bch-concept">{managerReady ? `${ru ? 'Widget topilmadi' : 'Widget topilmadi'}: ${asset ?? '?'}` : (ru ? 'Widget yuklanmoqda...' : 'Widget yuklanmoqda...')}</div>
+                      <div className="bch-widget-band flex items-center justify-center" data-theme="light">
+                        <p className="text-sm font-semibold text-[#666666]">
+                          {widgetsMounted
+                            ? `${ru ? 'Виджет не найден' : 'Vidjet topilmadi'}: ${asset ?? '?'}`
+                            : ru
+                              ? 'Загрузка интерактива...'
+                              : 'Interaktiv vidjet yuklanmoqda...'}
+                        </p>
+                      </div>
+                    )}
+                    {solvable && entry && widgetsMounted && (
+                      <div className="mx-auto flex w-full max-w-[540px] justify-end px-5">
+                        <button
+                          type="button"
+                          onClick={handleStartOver}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full px-2.5 py-1.5 text-[14.5px] font-bold text-pfg transition-opacity hover:opacity-80 active:scale-95"
+                        >
+                          <RotateCcw size={16} strokeWidth={2.25} />
+                          <span>{ru ? 'Начать заново' : 'Start over'}</span>
+                        </button>
+                      </div>
                     )}
                   </div>
                 )
@@ -342,32 +630,91 @@ export default function BrilliantChapterPage() {
               return null
             })}
 
-            {(feedbackText || (explanation && (widgetStatus === 'correct' || widgetStatus === 'wrong'))) && (
-              <div className="bch-concept">
-                {feedbackText && <p className="mb-2 text-[14px] font-extrabold text-pfg">{feedbackText}</p>}
-                {explanation && (widgetStatus === 'correct' || widgetStatus === 'wrong') && (
-                  <>
-                    <div className="bch-concept-title">{ru ? 'Nima uchun?' : 'Nima uchun?'}</div>
-                    <div className="bch-text" dangerouslySetInnerHTML={{ __html: explanation }} />
-                  </>
-                )}
+            {activeGlossary && (
+              <div className="mx-auto w-full max-w-[540px] px-5">
+                <div className="bch-concept relative pr-10" role="note">
+                  <button
+                    type="button"
+                    aria-label={ru ? 'Закрыть' : 'Yopish'}
+                    onClick={() => setActiveGlossary(null)}
+                    className="absolute right-3 top-3 grid size-7 cursor-pointer place-items-center rounded-full text-pmuted hover:text-pfg"
+                  >
+                    <X size={16} />
+                  </button>
+                  <div className="bch-concept-title capitalize">{activeGlossary.label || activeGlossary.term}</div>
+                  <div
+                    className="bch-text text-[15px]"
+                    dangerouslySetInnerHTML={{ __html: md(activeGlossary.definition) }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {feedbackText && widgetStatus === 'wrong' && (
+              <div className="mx-auto w-full max-w-[540px] px-5">
+                <div className="bch-concept">
+                  <p className="text-[14.5px] font-bold text-pfg">{feedbackText}</p>
+                </div>
+              </div>
+            )}
+
+            {showExplanation && hasExplanation && (
+              <div className="mx-auto w-full max-w-[540px] px-5">
+                <div className="bch-concept space-y-3">
+                  <div className="bch-concept-title">{ru ? 'Объяснение' : 'Tushuntirish'}</div>
+                  {explanationSteps.map((step, sIdx) => {
+                    if (step.__typename === 'LessonText') {
+                      return (
+                        <div
+                          key={sIdx}
+                          className="bch-text"
+                          dangerouslySetInnerHTML={{ __html: md(step.text ?? '') }}
+                        />
+                      )
+                    }
+                    if (step.__typename === 'LessonInteractive') {
+                      const expEntry = findWidgetEntry(bundle, step.asset?.name)
+                      if (!expEntry || !widgetsMounted) return null
+                      return (
+                        <div key={sIdx} className="bch-widget-inline" data-theme="light">
+                          <custom-interactive
+                            key={`${slug}:${pageIdx}:exp:${sIdx}:${expEntry.authoredName}`}
+                            authored-name={expEntry.authoredName}
+                          />
+                        </div>
+                      )
+                    }
+                    return null
+                  })}
+                  {widgetStatus === 'wrong' && (
+                    <div className="pt-1">
+                      <Button variant="secondary" size="sm" onClick={next}>
+                        {hasNext
+                          ? ru
+                            ? 'Перейти дальше →'
+                            : 'Keyingi qadamga o‘tish →'
+                          : ru
+                            ? 'Завершить'
+                            : 'Tugatish'}
+                      </Button>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
         )}
       </main>
 
-      {widgetStatus === 'none' ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 bg-[#141414] px-4 pb-[calc(0.875rem+var(--safe-bottom,0px))] pt-2.5">
+      {!hasProblemOnPage ? (
+        <div className="shrink-0 bg-pcanvas px-4 pb-[calc(0.875rem+var(--safe-bottom,0px))] pt-2.5">
           <div className="mx-auto flex w-full max-w-[540px] items-center gap-3">
-            <KojiMascot />
-            <button
-              type="button"
-              onClick={next}
-              className="h-[52px] flex-1 cursor-pointer rounded-full bg-[#242424] font-bold text-white/85 active:scale-[0.99]"
-            >
-              {hasNext ? (ru ? 'Продолжить' : 'Davom etish') : (ru ? 'Завершить' : 'Tugatish')}
-            </button>
+            <div aria-hidden="true" className="relative block size-12 shrink-0">
+              <PathMascot animation="idle" variant="avatar" />
+            </div>
+            <Button variant="secondary" className="h-[52px] flex-1 text-[16px]" onClick={next}>
+              {hasNext ? (ru ? 'Продолжить' : 'Davom etish') : ru ? 'Завершить' : 'Tugatish'}
+            </Button>
           </div>
         </div>
       ) : (
@@ -375,16 +722,208 @@ export default function BrilliantChapterPage() {
           answeredStatus={answeredStatus}
           isPhase2={false}
           language={lang}
+          mascotSlot={<PathMascot animation={mascotAnim} variant="avatar" />}
           canCheck={widgetStatus === 'canCheck'}
           onCheck={() => {
-            const solvable = widgets.find((w) => w.solvable)
-            if (solvable) checkBrilliantWidget(solvable.authoredName)
+            if (solvableWidget) checkBrilliantWidget(solvableWidget.authoredName)
           }}
-          onExplain={() => { if (explanation) setWidgetStatus((s) => s === 'correct' ? 'correct' : 'wrong') }}
-          onContinue={next}
-          continueLabel={hasNext ? (ru ? 'Далее' : 'Davom etish') : (ru ? 'Готово' : 'Tugatish')}
+          onExplain={handleExplain}
+          onContinue={widgetStatus === 'wrong' ? handleRetryProblem : next}
+          continueLabel={
+            widgetStatus === 'wrong'
+              ? ru
+                ? 'Попробовать снова'
+                : 'Qayta urinish'
+              : hasNext
+                ? ru
+                  ? 'Далее'
+                  : 'Davom etish'
+                : ru
+                  ? 'Готово'
+                  : 'Tugatish'
+          }
         />
       )}
     </div>
+  )
+}
+
+/**
+ * Brilliant 1:1 Geometry and Measurement — Unit 1: Polygons.
+ * Avval Brilliant 1:1 kurs xaritasi (BrilliantCourseMap) ochiladi va shu vaqtda
+ * Elm widget manager hamda 1-dars fonda tayyorlanadi; tugunni bosib Start qilganda
+ * full-bleed interaktiv dars darhol ochiladi.
+ */
+export default function BrilliantChapterPage() {
+  const navigate = useNavigate()
+  const lang = useAppStore((s) => s.settings.language)
+  const ru = lang === 'ru'
+
+  const [manifest, setManifest] = useState<ChapterManifest | null>(null)
+  const [lessons, setLessons] = useState<Record<string, ChapterLesson>>({})
+  const [bundles, setBundles] = useState<Record<string, WidgetBundle>>({})
+  const [manager, setManager] = useState<BrilliantManagerExports | null>(null)
+  const [managerReady, setManagerReady] = useState(false)
+  const [managerError, setManagerError] = useState<string | null>(null)
+  const [reloadNonce, setReloadNonce] = useState(0)
+  const [passed, setPassed] = useState<Set<string>>(() => readPassedSet())
+
+  const ensureLessonLoaded = useCallback(
+    (slug: string) => {
+      if (!slug || (lessons[slug] && bundles[slug])) return
+      void fetchLessonPair(slug)
+        .then(([lData, bData]) => {
+          setLessons((prev) => (prev[slug] ? prev : { ...prev, [slug]: lData }))
+          setBundles((prev) => (prev[slug] ? prev : { ...prev, [slug]: bData }))
+        })
+        .catch(() => {
+          // Overlay ichida qayta urinish imkoniyati bor
+        })
+    },
+    [lessons, bundles],
+  )
+
+  // Xarita ochilishi bilanoq manager va 1-darsni fonda yuklab tayyorlab qo'yish
+  useEffect(() => {
+    let active = true
+    setManagerError(null)
+    void loadBrilliantManager()
+      .then((m) => {
+        if (active) {
+          setManager(m)
+          setManagerReady(true)
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setManagerError(
+            ru
+              ? 'Интерактивный движок не загрузился. Проверьте соединение и попробуйте снова.'
+              : 'Interaktiv dvigatel yuklanmadi. Internetni tekshirib qayta urining.',
+          )
+        }
+      })
+    return () => {
+      active = false
+    }
+  }, [ru, reloadNonce])
+
+  useEffect(() => {
+    let active = true
+    void (async () => {
+      try {
+        const resp = await fetch(`${BASE}/manifest.json`)
+        if (!resp.ok) return
+        const m = (await resp.json()) as ChapterManifest
+        if (!active) return
+        setManifest(m)
+        const firstSlug = m.lessons[0]?.slug
+        if (firstSlug) {
+          const [firstLesson, firstBundle] = await fetchLessonPair(firstSlug)
+          if (!active) return
+          setLessons((prev) => ({ ...prev, [firstSlug]: firstLesson }))
+          setBundles((prev) => ({ ...prev, [firstSlug]: firstBundle }))
+        }
+      } catch {
+        // ignore prefetch errors on map
+      }
+    })()
+    return () => {
+      active = false
+    }
+  }, [reloadNonce])
+
+  // 1-dars tayyor bo'lgach qolgan 2 ta darsni fonda keshlab qo'yish
+  useEffect(() => {
+    if (!manifest || !managerReady) return
+    let active = true
+    const timer = window.setTimeout(() => {
+      for (const item of manifest.lessons.slice(1)) {
+        if (lessons[item.slug] && bundles[item.slug]) continue
+        void fetchLessonPair(item.slug)
+          .then(([lData, bData]) => {
+            if (!active) return
+            setLessons((prev) => (prev[item.slug] ? prev : { ...prev, [item.slug]: lData }))
+            setBundles((prev) => (prev[item.slug] ? prev : { ...prev, [item.slug]: bData }))
+          })
+          .catch(() => {})
+      }
+    }, 300)
+    return () => {
+      active = false
+      window.clearTimeout(timer)
+    }
+  }, [manifest, managerReady, lessons, bundles])
+
+  const blocks = useMemo<readonly CourseBlockMeta[]>(() => {
+    if (!manifest?.lessons?.length) return POLYGONS_BLOCKS
+    return [
+      {
+        id: 1,
+        titleUz: manifest.chapterName || 'Polygons',
+        titleRu: manifest.chapterName || 'Polygons',
+        sections: manifest.lessons.map((item) => {
+          const meta = POLYGONS_LESSONS_META.find((m) => m.slug === item.slug)
+          return {
+            key: item.slug,
+            title: lessons[item.slug]?.lesson?.title ?? meta?.title ?? item.slug,
+          }
+        }),
+      },
+    ]
+  }, [manifest, lessons])
+
+  const progress = useMemo(
+    () => ({
+      passed,
+      lockSequential: false,
+      loading: false,
+      error: false,
+      refresh: () => setReloadNonce((n) => n + 1),
+    }),
+    [passed],
+  )
+
+  return (
+    <BrilliantCourseMap
+      subjectId="matematika"
+      blocks={blocks}
+      progress={progress}
+      courseTitle="Geometry and Measurement"
+      courseSubtitle="Start exploring geometry with an intuitive introduction to the essentials."
+      sectionCountLabel={ru ? 'уроков' : 'dars'}
+      unitLabelUz="UNIT"
+      unitLabelRu="UNIT"
+      includeUnitCheck={false}
+      onBackHome={() => goBack(navigate)}
+      trackEventPrefix="brilliant_polygons"
+      dataCourse="geometry"
+      renderOverlay={(ctx) => {
+        const activeSlug = String(ctx.section.key)
+        return (
+          <BrilliantLessonOverlay
+            slug={activeSlug}
+            lesson={lessons[activeSlug] ?? null}
+            bundle={bundles[activeSlug] ?? null}
+            manager={manager}
+            managerReady={managerReady}
+            managerError={managerError}
+            onRequestLesson={ensureLessonLoaded}
+            onRetryManager={() => setReloadNonce((n) => n + 1)}
+            onComplete={() => {
+              const key = `${ctx.block.id}:${ctx.sectionIdx}`
+              setPassed((prev) => {
+                const nextSet = new Set(prev)
+                nextSet.add(key)
+                savePassedSet(nextSet)
+                return nextSet
+              })
+              ctx.close()
+            }}
+            onClose={ctx.close}
+          />
+        )
+      }}
+    />
   )
 }

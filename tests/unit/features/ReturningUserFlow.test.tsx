@@ -345,4 +345,33 @@ describe('ReturningUserFlow — tayyor Darslik/Test komponentlari bilan RUX oqim
     expect(img).toHaveAttribute('decoding', 'async')
     expect(img?.parentElement).toHaveClass('aspect-[16/10]')
   })
+
+  it('server duplicate javobda xpEarned=0 qaytarsa soxta +15 XP ko‘rsatmaydi', async () => {
+    useAppStore.setState((s) => ({
+      ...s,
+      submitAnswer: vi.fn().mockResolvedValue({
+        correct: true,
+        correctAnswer: 'F1',
+        duplicate: true,
+        coinsEarned: 0,
+        xpEarned: 0,
+      }),
+    }))
+
+    render(<ReturningUserFlow tier="short" onFinish={vi.fn()} />)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tezkor takrorlash/i }))
+    })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(800)
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: /A\s*To‘g‘ri javob/i }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    })
+
+    expect(screen.getByTestId('practice-feedback-dock')).toHaveAttribute('data-state', 'correct')
+    expect(screen.queryByText(/\+15 XP/i)).not.toBeInTheDocument()
+  })
 })

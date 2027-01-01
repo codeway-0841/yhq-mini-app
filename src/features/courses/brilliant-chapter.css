@@ -1,4 +1,4 @@
-/* Brilliant Android ilovasi 1:1 — obsidian qorong'i (#141414), yashil progress, Koji */
+/* Brilliant 1:1 Polygons dars stillari — full-bleed #efefef vidjet tasmasi, glossary, KIVVI Light/Dark */
 @font-face {
   font-family: 'CoFo Brilliant';
   font-display: swap;
@@ -7,106 +7,169 @@
 @font-face {
   font-family: 'CoFo Brilliant';
   font-weight: 700;
+  font-display: swap;
   src: url('/brilliant/polygons/assets/media/cofo-brilliant-bold.00peqb48xfqwb.woff2') format('woff2');
 }
 @font-face {
   font-family: 'CoFo Robert';
   font-weight: 500;
+  font-display: swap;
   src: url('/brilliant/polygons/assets/media/cofo-robert-medium.3krozkcg6qt-u.woff2') format('woff2');
 }
 
 body[data-theme='dark'] .bch-root .brilliant-practice-progress,
 .bch-root .brilliant-practice-progress {
   height: 8px;
-  background: #333333;
 }
 body[data-theme='dark'] .bch-root .brilliant-practice-progress span,
-.bch-root .brilliant-practice-progress span { background: #21c65b; }
+.bch-root .brilliant-practice-progress span {
+  background: #21c65b;
+}
 
 .bch-root {
-  --p-canvas: #141414;
-  --p-card: #1e1e1e;
-  --p-surface: #1e1e1e;
-  --p-line: #333333;
-  --p-line-strong: #494949;
-  --p-fg: #ffffff;
-  --p-muted: #a1a1a1;
-  --p-primary: #3557ff;
-  background: #141414;
-  color: #ffffff;
-  font-family: 'CoFo Robert', system-ui, sans-serif;
+  background: var(--p-canvas);
+  color: var(--p-fg);
+  font-family: 'CoFo Robert', var(--font-sans, system-ui, sans-serif);
 }
+
 .bch-text {
   font-size: 17px;
-  line-height: 1.62;
-  color: #ffffff;
+  line-height: 1.58;
+  color: var(--p-fg);
 }
 .bch-text h1 {
-  font-family: 'CoFo Brilliant', system-ui, sans-serif;
-  font-size: 28px;
-  line-height: 1.2;
-  margin: 0 0 16px;
+  font-family: 'CoFo Brilliant', var(--font-display, system-ui, sans-serif);
+  font-size: 30px;
+  line-height: 1.18;
+  margin: 0 0 8px;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #ffffff;
+  letter-spacing: -0.02em;
+  color: var(--p-fg);
 }
 .bch-text h2 {
-  font-family: 'CoFo Brilliant', system-ui, sans-serif;
+  font-family: 'CoFo Brilliant', var(--font-display, system-ui, sans-serif);
   font-size: 22px;
-  margin: 18px 0 10px;
+  margin: 12px 0 8px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--p-fg);
 }
-.bch-text p { margin: 0 0 16px; }
-.bch-text strong { font-weight: 700; }
+.bch-text p {
+  margin: 0 0 14px;
+}
+.bch-text p:last-child {
+  margin-bottom: 0;
+}
+.bch-text strong {
+  font-weight: 700;
+}
+
+/* Brilliant 1:1 glossary so'zi — qattiq royal-blue tag chiziq (#3557ff), bosilganda ta'rif chiqadi */
+.bch-glossary-btn {
+  display: inline;
+  padding: 0 0 2px;
+  margin: 0;
+  border: 0;
+  border-bottom: 2.5px solid #3557ff;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+.bch-glossary-btn:active {
+  opacity: 0.7;
+}
+
 .bch-img {
   display: block;
   max-width: 100%;
   height: auto;
   margin: 14px auto;
-  border-radius: 12px;
+  border-radius: 14px;
 }
+
 .bch-concept {
   border-radius: 18px;
-  background: #1e1e1e;
-  padding: 16px 18px;
-  margin: 14px 0;
-  color: #ffffff;
+  background: var(--p-card);
+  border: 1.5px solid var(--p-line);
+  padding: 15px 17px;
+  color: var(--p-fg);
 }
 .bch-concept-title {
-  font-family: 'CoFo Brilliant', system-ui, sans-serif;
+  font-family: 'CoFo Brilliant', var(--font-display, system-ui, sans-serif);
   font-weight: 700;
-  font-size: 14px;
-  color: #7491ff;
+  font-size: 13.5px;
+  color: var(--p-primary);
   margin-bottom: 6px;
 }
+
 .bch-choice {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 14px 0;
 }
 .bch-choice button {
   text-align: left;
-  border: 2px solid #333333;
-  background: #1e1e1e;
+  border: 2px solid var(--p-line-strong);
+  background: var(--p-card);
   border-radius: 16px;
   padding: 14px 16px;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
-  color: #ffffff;
+  color: var(--p-fg);
+  transition: border-color 140ms ease, background-color 140ms ease, transform 100ms ease;
 }
-.bch-choice button:hover { border-color: #3557ff; }
-.bch-widget-card {
+.bch-choice button:active {
+  transform: scale(0.99);
+}
+.bch-choice button[data-selected='true'] {
+  border-color: var(--p-primary);
+  background: rgb(var(--p-primary-rgb) / 0.08);
+}
+
+/* Brilliant 1:1 full-bleed chetdan-chetga #efefef interaktiv vidjet tasmasi (ramkasiz, kesilmasdan) */
+.bch-widget-band {
   width: 100%;
-  height: 340px;
-  border-radius: 16px;
+  min-height: 220px;
+  height: auto;
   background: #efefef;
   color: #141414;
   --p-fg: #141414;
   overflow: hidden;
+  padding: 10px 0;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.bch-widget-card custom-interactive {
+.bch-widget-inner {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.bch-widget-band custom-interactive {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #141414 !important;
+}
+
+/* Tushuntirish kartasi ichidagi ixcham vidjet */
+.bch-widget-inline {
+  width: 100%;
+  min-height: 180px;
+  height: auto;
+  border-radius: 14px;
+  background: #efefef;
+  color: #141414;
+  --p-fg: #141414;
+  overflow: hidden;
+  padding: 8px 4px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bch-widget-inline custom-interactive {
+  display: block;
+  width: 100%;
+  height: auto;
   color: #141414 !important;
 }

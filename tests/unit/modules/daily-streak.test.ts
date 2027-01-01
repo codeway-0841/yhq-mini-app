@@ -6,6 +6,7 @@ import {
   effectiveStreak,
   effectiveCharges,
   calcBestStreak,
+  resolveCanonicalBestStreak,
 } from '../../../server/modules/daily/daily.repository'
 
 describe('Daily Streak Temporal State Machine & Freeze Protection', () => {
@@ -147,6 +148,28 @@ describe('Daily Streak Temporal State Machine & Freeze Protection', () => {
         '2026-08-14', '2026-08-15', '2026-08-16',             // run = 3
       ]
       expect(calcBestStreak(dates)).toBe(4)
+    })
+  })
+
+  describe('resolveCanonicalBestStreak — Unified All-Time Record (Duolingo/Brilliant rule)', () => {
+    it('preserves charge-saved streak record when maxRecordedStreak exceeds unbroken daily_records run', () => {
+      // 4 consecutive days in daily_records, but user held a 6-day streak protected by a streak charge
+      const activeDates = ['2026-08-01', '2026-08-02', '2026-08-04', '2026-08-05', '2026-08-06', '2026-08-07']
+      expect(calcBestStreak(activeDates)).toBe(4)
+      expect(resolveCanonicalBestStreak(activeDates, 6, 6)).toBe(6)
+      expect(resolveCanonicalBestStreak(activeDates, 6, 2)).toBe(6)
+    })
+
+    it('uses historical consecutive daily_records run when it exceeds current/recorded streak', () => {
+      const activeDates = [
+        '2026-07-01', '2026-07-02', '2026-07-03', '2026-07-04',
+        '2026-07-05', '2026-07-06', '2026-07-07',
+      ]
+      expect(resolveCanonicalBestStreak(activeDates, 3, 2)).toBe(7)
+    })
+
+    it('never returns a bestStreak lower than currentDailyStreak', () => {
+      expect(resolveCanonicalBestStreak([], 0, 5)).toBe(5)
     })
   })
 })

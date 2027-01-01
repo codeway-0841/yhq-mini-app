@@ -5,7 +5,8 @@
 
 import { eq, sql } from 'drizzle-orm'
 import { db } from '../../db/connection'
-import { progress, dailyRecords, dailyStreaks } from '../../schema'
+import { progress, dailyRecords } from '../../schema'
+import { dailyRepository } from '../daily/daily.repository'
 
 export interface RawProgressRow {
   totalCorrect:  number
@@ -32,7 +33,7 @@ export const achievementsRepository = {
    * Read-only: qatorlar mavjud bo'lmasa xato tashlamaydi (service fallback qiymatlarni qo'llaydi).
    */
   async getRawMetrics(uid: string): Promise<RawAchievementMetrics> {
-    const [progQuery, bestQuery, fixQuery, perSubjectQuery] = await Promise.all([
+    const [progQuery, bestStreak, fixQuery, perSubjectQuery] = await Promise.all([
       db
         .select({
           totalCorrect:  progress.totalCorrect,
@@ -42,12 +43,7 @@ export const achievementsRepository = {
         .from(progress)
         .where(eq(progress.userId, uid)),
 
-      db
-        .select({
-          bestStreak: sql<number>`COALESCE(MAX(${dailyStreaks.streak}), 0)`,
-        })
-        .from(dailyStreaks)
-        .where(eq(dailyStreaks.userId, uid)),
+      dailyRepository.getGlobalBestStreak(uid),
 
       db
         .select({
@@ -68,7 +64,6 @@ export const achievementsRepository = {
     ])
 
     const prog = progQuery[0]
-    const best = bestQuery[0]
     const fix  = fixQuery[0]
 
     return {
@@ -77,7 +72,7 @@ export const achievementsRepository = {
         totalAnswered: prog.totalAnswered,
         octagonWins:   prog.octagonWins,
       } : undefined,
-      bestStreak: Number(best?.bestStreak ?? 0),
+      bestStreak,
       totalFixed: Number(fix?.totalFixed ?? 0),
       perSubject: perSubjectQuery.map((s) => ({
         subjectId: s.subjectId,
