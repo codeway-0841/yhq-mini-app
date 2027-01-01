@@ -1,0 +1,1199 @@
+{
+  "generatedAt": "2027-01-01",
+  "sections": {
+    "widget_bundles": {
+      "fileCount": 40,
+      "totalBytes": 31918554,
+      "files": [
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/widget-bundles/external-angles.json",
+          "bytes": 781860
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/widget-bundles/polygon-angle-relationships.json",
+          "bytes": 752689
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/widget-bundles/polygons-angles-3.json",
+          "bytes": 760915
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/count-the-words.json",
+          "bytes": 888624
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/deep-networks.json",
+          "bytes": 642235
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/expressivity-2.json",
+          "bytes": 973924
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/expressivity-3.json",
+          "bytes": 620103
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/expressivity-4.json",
+          "bytes": 1038683
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/image-recognition-2.json",
+          "bytes": 1216550
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/image-recognition.json",
+          "bytes": 1201226
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/improvingmodels-1.json",
+          "bytes": 246446
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/improvingmodels-2.json",
+          "bytes": 671960
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/intro-to-language-models.json",
+          "bytes": 672813
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/intro-to-language-models.practice.json",
+          "bytes": 1047246
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/latent-space-2.json",
+          "bytes": 1050942
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/latent-space-3.json",
+          "bytes": 919829
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/latent-space.json",
+          "bytes": 920327
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/manifest.json",
+          "bytes": 43809
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/ngrams-2-split.json",
+          "bytes": 670939
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/ngrams-2-split.practice.json",
+          "bytes": 823638
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/ngrams-2.json",
+          "bytes": 830217
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/ngrams-2.practice.json",
+          "bytes": 899090
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/ngrams-morethan2.json",
+          "bytes": 672142
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/ngrams-morethan2.practice.json",
+          "bytes": 822873
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/preprocessing-1.json",
+          "bytes": 672686
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/preprocessing-2.json",
+          "bytes": 762408
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/preprocessing-3.json",
+          "bytes": 761123
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/read-a-book.json",
+          "bytes": 919360
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/README.md",
+          "bytes": 1590
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/semantic-geometry.json",
+          "bytes": 999756
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/tally-the-bigrams.json",
+          "bytes": 849699
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/temperature.json",
+          "bytes": 809956
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/tokenization-2.json",
+          "bytes": 775299
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/tokenization-3.json",
+          "bytes": 839622
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/training-3.json",
+          "bytes": 959921
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/training-4.json",
+          "bytes": 994861
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/tuples-bigram-frequency.json",
+          "bytes": 894732
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/using-context.json",
+          "bytes": 888974
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/what-comes-next-3.json",
+          "bytes": 905360
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/widget-bundles/what-is-the-frequency.json",
+          "bytes": 714127
+        }
+      ]
+    },
+    "lesson_content": {
+      "fileCount": 34,
+      "totalBytes": 1067577,
+      "files": [
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/lessons/external-angles.json",
+          "bytes": 69180
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/lessons/polygon-angle-relationships.json",
+          "bytes": 65867
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/lessons/polygons-angles-3.json",
+          "bytes": 46905
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/count-the-words.json",
+          "bytes": 51822
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/deep-networks.json",
+          "bytes": 18773
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/expressivity-2.json",
+          "bytes": 13128
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/expressivity-3.json",
+          "bytes": 17051
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/expressivity-4.json",
+          "bytes": 17506
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/image-recognition-2.json",
+          "bytes": 39031
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/image-recognition.json",
+          "bytes": 26590
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/improvingmodels-1.json",
+          "bytes": 13418
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/improvingmodels-2.json",
+          "bytes": 24070
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/intro-to-language-models.json",
+          "bytes": 28135
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/latent-space-2.json",
+          "bytes": 23188
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/latent-space-3.json",
+          "bytes": 13519
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/latent-space.json",
+          "bytes": 21420
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/ngrams-2-split.json",
+          "bytes": 26181
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/ngrams-2.json",
+          "bytes": 35537
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/ngrams-morethan2.json",
+          "bytes": 31447
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/preprocessing-1.json",
+          "bytes": 14396
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/preprocessing-2.json",
+          "bytes": 23573
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/preprocessing-3.json",
+          "bytes": 13185
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/read-a-book.json",
+          "bytes": 36764
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/semantic-geometry.json",
+          "bytes": 26461
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/tally-the-bigrams.json",
+          "bytes": 49865
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/temperature.json",
+          "bytes": 37162
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/tokenization-2.json",
+          "bytes": 21542
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/tokenization-3.json",
+          "bytes": 26447
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/training-3.json",
+          "bytes": 22283
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/training-4.json",
+          "bytes": 14973
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/tuples-bigram-frequency.json",
+          "bytes": 41842
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/using-context.json",
+          "bytes": 58222
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/what-comes-next-3.json",
+          "bytes": 61428
+        },
+        {
+          "path": "docs/brilliant-api/courses/how-llms-work/lessons/what-is-the-frequency.json",
+          "bytes": 36666
+        }
+      ]
+    },
+    "engine_chunks": {
+      "fileCount": 88,
+      "totalBytes": 7703965,
+      "files": [
+        {
+          "path": "public/_next/static/chunks/01whd87s8fjy8.js",
+          "bytes": 34252
+        },
+        {
+          "path": "public/_next/static/chunks/03mb_s963pb7x.js",
+          "bytes": 43754
+        },
+        {
+          "path": "public/_next/static/chunks/08sgqh2ek7gb4.js",
+          "bytes": 33057
+        },
+        {
+          "path": "public/_next/static/chunks/0b3xisichm7un.js",
+          "bytes": 28690
+        },
+        {
+          "path": "public/_next/static/chunks/0e9ekuc51aq49.js",
+          "bytes": 41794
+        },
+        {
+          "path": "public/_next/static/chunks/0ed43u623g73f.js",
+          "bytes": 26686
+        },
+        {
+          "path": "public/_next/static/chunks/0fm8jd27h_gu8.js",
+          "bytes": 104716
+        },
+        {
+          "path": "public/_next/static/chunks/0gcsg2lnty846.js",
+          "bytes": 44424
+        },
+        {
+          "path": "public/_next/static/chunks/0ib6r245scul4.js",
+          "bytes": 32289
+        },
+        {
+          "path": "public/_next/static/chunks/0iucou8z59vyq.js",
+          "bytes": 60913
+        },
+        {
+          "path": "public/_next/static/chunks/0kot9adv8ax1o.js",
+          "bytes": 38027
+        },
+        {
+          "path": "public/_next/static/chunks/0ohkzo56hvmac.js",
+          "bytes": 30475
+        },
+        {
+          "path": "public/_next/static/chunks/0om-0pmsie59n.js",
+          "bytes": 113954
+        },
+        {
+          "path": "public/_next/static/chunks/0qa_mxe0x99ei.js",
+          "bytes": 56453
+        },
+        {
+          "path": "public/_next/static/chunks/0r67x3csql1x4.js",
+          "bytes": 232418
+        },
+        {
+          "path": "public/_next/static/chunks/0rdq7dwprx095.js",
+          "bytes": 46704
+        },
+        {
+          "path": "public/_next/static/chunks/0rjbfljxu-7sl.js",
+          "bytes": 89359
+        },
+        {
+          "path": "public/_next/static/chunks/0sbm-y0htbqdv.js",
+          "bytes": 44163
+        },
+        {
+          "path": "public/_next/static/chunks/0vakc2tvqcdkp.js",
+          "bytes": 188340
+        },
+        {
+          "path": "public/_next/static/chunks/0vrdnk2fmw9uj.js",
+          "bytes": 47783
+        },
+        {
+          "path": "public/_next/static/chunks/0x6j2zgbz0ab6.js",
+          "bytes": 30703
+        },
+        {
+          "path": "public/_next/static/chunks/0ybw0qf9kzyi_.js",
+          "bytes": 25239
+        },
+        {
+          "path": "public/_next/static/chunks/102nl_iqz3yf4.js",
+          "bytes": 24467
+        },
+        {
+          "path": "public/_next/static/chunks/119tcahs9g2c5.js",
+          "bytes": 56243
+        },
+        {
+          "path": "public/_next/static/chunks/12qjw2zvlra7r.js",
+          "bytes": 19453
+        },
+        {
+          "path": "public/_next/static/chunks/13g_s_ec-4l_0.js",
+          "bytes": 33303
+        },
+        {
+          "path": "public/_next/static/chunks/167pzysfp1xge.js",
+          "bytes": 24529
+        },
+        {
+          "path": "public/_next/static/chunks/1cz1ll0vzc5xp.js",
+          "bytes": 164533
+        },
+        {
+          "path": "public/_next/static/chunks/1di0-_9be_nap.js",
+          "bytes": 390322
+        },
+        {
+          "path": "public/_next/static/chunks/1dw1cdwcj7yqr.js",
+          "bytes": 372755
+        },
+        {
+          "path": "public/_next/static/chunks/1ft98c1645mzo.js",
+          "bytes": 20803
+        },
+        {
+          "path": "public/_next/static/chunks/1itly2xg0lzxa.js",
+          "bytes": 60471
+        },
+        {
+          "path": "public/_next/static/chunks/1j5d6ft205154.js",
+          "bytes": 48031
+        },
+        {
+          "path": "public/_next/static/chunks/1j6ah5rdtlzfy.js",
+          "bytes": 20792
+        },
+        {
+          "path": "public/_next/static/chunks/1mrs5l5mbg9sl.js",
+          "bytes": 176351
+        },
+        {
+          "path": "public/_next/static/chunks/1oqy3_3aj3tdb.js",
+          "bytes": 12054
+        },
+        {
+          "path": "public/_next/static/chunks/1teb30yv9hg-p.js",
+          "bytes": 31127
+        },
+        {
+          "path": "public/_next/static/chunks/1v2nig11m48d3.js",
+          "bytes": 50588
+        },
+        {
+          "path": "public/_next/static/chunks/1xczw7nby7wck.js",
+          "bytes": 50250
+        },
+        {
+          "path": "public/_next/static/chunks/1_d2q5y431qjf.js",
+          "bytes": 31450
+        },
+        {
+          "path": "public/_next/static/chunks/1_u67-hhmubwi.js",
+          "bytes": 34317
+        },
+        {
+          "path": "public/_next/static/chunks/2-8elgzik_we9.js",
+          "bytes": 37869
+        },
+        {
+          "path": "public/_next/static/chunks/2-pgs4krs30nr.js",
+          "bytes": 11497
+        },
+        {
+          "path": "public/_next/static/chunks/2298b7r_3g3c2.js",
+          "bytes": 144407
+        },
+        {
+          "path": "public/_next/static/chunks/22m-wz35oabhp.js",
+          "bytes": 61357
+        },
+        {
+          "path": "public/_next/static/chunks/24xa8foamao71.js",
+          "bytes": 20981
+        },
+        {
+          "path": "public/_next/static/chunks/25zlmlw0jvpmz.js",
+          "bytes": 59034
+        },
+        {
+          "path": "public/_next/static/chunks/27rblcx0m_ocl.js",
+          "bytes": 28345
+        },
+        {
+          "path": "public/_next/static/chunks/28zd039dldgyb.js",
+          "bytes": 32374
+        },
+        {
+          "path": "public/_next/static/chunks/29algqmgctbmw.js",
+          "bytes": 2889
+        },
+        {
+          "path": "public/_next/static/chunks/2do9x9ej6ezb8.js",
+          "bytes": 45693
+        },
+        {
+          "path": "public/_next/static/chunks/2duu0jssk60se.js",
+          "bytes": 15586
+        },
+        {
+          "path": "public/_next/static/chunks/2ex6nldc4v48e.js",
+          "bytes": 44727
+        },
+        {
+          "path": "public/_next/static/chunks/2excu03s19zpd.js",
+          "bytes": 28938
+        },
+        {
+          "path": "public/_next/static/chunks/2frzwdq-x6x17.js",
+          "bytes": 31836
+        },
+        {
+          "path": "public/_next/static/chunks/2gje3k1ek4laa.js",
+          "bytes": 36500
+        },
+        {
+          "path": "public/_next/static/chunks/2hflcpw09dklt.js",
+          "bytes": 95528
+        },
+        {
+          "path": "public/_next/static/chunks/2i1vle__ssjbc.js",
+          "bytes": 23134
+        },
+        {
+          "path": "public/_next/static/chunks/2qmo8bqop2_w4.js",
+          "bytes": 31418
+        },
+        {
+          "path": "public/_next/static/chunks/2qw4fkker401v.js",
+          "bytes": 47609
+        },
+        {
+          "path": "public/_next/static/chunks/2ry-fy0tys3o3.js",
+          "bytes": 66126
+        },
+        {
+          "path": "public/_next/static/chunks/2ts3vdqach2fa.js",
+          "bytes": 23870
+        },
+        {
+          "path": "public/_next/static/chunks/2_7ogh37bz7d9.js",
+          "bytes": 19400
+        },
+        {
+          "path": "public/_next/static/chunks/34328qnvqq3w8.js",
+          "bytes": 39356
+        },
+        {
+          "path": "public/_next/static/chunks/347__--e8lleh.js",
+          "bytes": 127526
+        },
+        {
+          "path": "public/_next/static/chunks/34d99mlq_oi73.js",
+          "bytes": 24341
+        },
+        {
+          "path": "public/_next/static/chunks/36g99rnlmc3wt.js",
+          "bytes": 50915
+        },
+        {
+          "path": "public/_next/static/chunks/36wdmly46efcc.js",
+          "bytes": 45535
+        },
+        {
+          "path": "public/_next/static/chunks/38r1qh8z2ip8x.js",
+          "bytes": 53001
+        },
+        {
+          "path": "public/_next/static/chunks/3a0k2__8iq2nj.js",
+          "bytes": 126266
+        },
+        {
+          "path": "public/_next/static/chunks/3bk672fkw5678.js",
+          "bytes": 82365
+        },
+        {
+          "path": "public/_next/static/chunks/3exx-rhuabco0.js",
+          "bytes": 129556
+        },
+        {
+          "path": "public/_next/static/chunks/3iv44ah_b8zgp.js",
+          "bytes": 594
+        },
+        {
+          "path": "public/_next/static/chunks/3le2_n9r7vttf.js",
+          "bytes": 112062
+        },
+        {
+          "path": "public/_next/static/chunks/3malh0z6bp88e.js",
+          "bytes": 31232
+        },
+        {
+          "path": "public/_next/static/chunks/3mf_9h2u02pik.js",
+          "bytes": 22580
+        },
+        {
+          "path": "public/_next/static/chunks/3oj6kyz2zxiul.js",
+          "bytes": 353408
+        },
+        {
+          "path": "public/_next/static/chunks/3p0aumbrjl_nt.js",
+          "bytes": 2201442
+        },
+        {
+          "path": "public/_next/static/chunks/3v2tlui2pn3f8.js",
+          "bytes": 47644
+        },
+        {
+          "path": "public/_next/static/chunks/3xv9hz4bsf0zl.js",
+          "bytes": 31972
+        },
+        {
+          "path": "public/_next/static/chunks/3z687splnc5bm.js",
+          "bytes": 45576
+        },
+        {
+          "path": "public/_next/static/chunks/3zbgg2na_ugr_.js",
+          "bytes": 43087
+        },
+        {
+          "path": "public/_next/static/chunks/41-f249jg7em7.js",
+          "bytes": 1479
+        },
+        {
+          "path": "public/_next/static/chunks/41h4tphu-h0ok.js",
+          "bytes": 1442
+        },
+        {
+          "path": "public/_next/static/chunks/427na2jbyyukd.js",
+          "bytes": 49077
+        },
+        {
+          "path": "public/_next/static/chunks/42vsd_4x4juvj.js",
+          "bytes": 133077
+        },
+        {
+          "path": "public/_next/static/chunks/turbopack-44c5wv7w62ctt.js",
+          "bytes": 12871
+        },
+        {
+          "path": "public/_next/static/chunks/turbopack-44vobrl133pfd.js",
+          "bytes": 12411
+        }
+      ]
+    },
+    "css_fonts": {
+      "fileCount": 120,
+      "totalBytes": 8303434,
+      "files": [
+        {
+          "path": "public/brilliant/polygons/assets/157prbu77y-tm.css",
+          "bytes": 2843
+        },
+        {
+          "path": "public/brilliant/polygons/assets/25j833ur1vg3n.css",
+          "bytes": 24837
+        },
+        {
+          "path": "public/brilliant/polygons/assets/2hflcpw09dklt.js",
+          "bytes": 95528
+        },
+        {
+          "path": "public/brilliant/polygons/assets/3p0aumbrjl_nt.js",
+          "bytes": 2201442
+        },
+        {
+          "path": "public/brilliant/polygons/assets/43nwnwjr8-pl-.css",
+          "bytes": 1331536
+        },
+        {
+          "path": "public/brilliant/polygons/assets/turbopack-08ylkkoqzz_ed.js",
+          "bytes": 12632
+        },
+        {
+          "path": "public/brilliant/polygons/assets/turbopack-44vobrl133pfd.js",
+          "bytes": 12520
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-brilliant-bold-italic.3orrcir-ph8bn.woff2",
+          "bytes": 36968
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-brilliant-bold.00peqb48xfqwb.woff2",
+          "bytes": 35764
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-brilliant-italic.01uthtfhv3qu6.woff2",
+          "bytes": 36556
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-brilliant-medium-italic.30ni91w93hr35.woff2",
+          "bytes": 37252
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-brilliant-medium.1vop2d5y_jpw2.woff2",
+          "bytes": 35988
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-brilliant-regular.0x-1wd4a7iit8.woff2",
+          "bytes": 35348
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-robert-medium-italic.2b_znar3654ya.woff2",
+          "bytes": 109492
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-robert-medium.3krozkcg6qt-u.woff2",
+          "bytes": 105536
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-semi-mono-bold.1qe0sfg4gp6lt.woff2",
+          "bytes": 40324
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-semi-mono-medium.1iddyc_5734lg.woff2",
+          "bytes": 40252
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo-semi-mono-regular.3v9k946ik-em8.woff2",
+          "bytes": 39644
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_brilliant_bold-s.p.00peqb48xfqwb.woff2",
+          "bytes": 35764
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_brilliant_bold_italic-s.p.3orrcir-ph8bn.woff2",
+          "bytes": 36968
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_brilliant_italic-s.p.01uthtfhv3qu6.woff2",
+          "bytes": 36556
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_brilliant_medium-s.p.1vop2d5y_jpw2.woff2",
+          "bytes": 35988
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_brilliant_medium_italic-s.p.30ni91w93hr35.woff2",
+          "bytes": 37252
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_brilliant_regular-s.p.0x-1wd4a7iit8.woff2",
+          "bytes": 35348
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_robert_medium-s.p.3krozkcg6qt-u.woff2",
+          "bytes": 105536
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/cofo_robert_medium_italic-s.p.2b_znar3654ya.woff2",
+          "bytes": 109492
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_AMS-Regular.25ieegmnh38ts.woff2",
+          "bytes": 28076
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Caligraphic-Bold.06b-ya9t43ioz.woff2",
+          "bytes": 6912
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Caligraphic-Regular.2eph4dlhid_m9.woff2",
+          "bytes": 6908
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Fraktur-Bold.2sasz-d-jtw8y.woff2",
+          "bytes": 11348
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Fraktur-Regular.2d10y4xmjvzlf.woff2",
+          "bytes": 11316
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Main-Bold.0n6oi11axpkvx.woff2",
+          "bytes": 21608
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Main-BoldItalic.14r2naom8mrec.woff2",
+          "bytes": 16780
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Main-Italic.0lig0v9j0700p.woff2",
+          "bytes": 16988
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Main-Regular.3tdhqncfyz6v_.woff2",
+          "bytes": 21152
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Math-BoldItalic.42kxjidd8c439.woff2",
+          "bytes": 8624
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Math-Italic.01p18qqkhiku9.woff2",
+          "bytes": 8552
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_SansSerif-Bold.0h3wi2z_eouyg.woff2",
+          "bytes": 12216
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_SansSerif-Italic.0wkjc4dm2kcit.woff2",
+          "bytes": 12028
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_SansSerif-Regular.2peiewu59z3d-.woff2",
+          "bytes": 10344
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Script-Regular.11h14300o9pd0.woff2",
+          "bytes": 9644
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Size1-Regular.03lhvx36ekcou.woff2",
+          "bytes": 5468
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Size2-Regular.14s5gg-puz6h-.woff2",
+          "bytes": 5208
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Size3-Regular.1n1rgzz84z8r9.woff2",
+          "bytes": 3624
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Size4-Regular.2sgotkdv3dcyv.woff2",
+          "bytes": 4928
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/KaTeX_Typewriter-Regular.11gr2d2wuwz77.woff2",
+          "bytes": 13568
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/soleil-bold-webfont.1l9tu7y5buvzg.woff2",
+          "bytes": 65260
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/soleil-italic-webfont.00ef2mv5_w_9u.woff2",
+          "bytes": 58152
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/soleil-regular-webfont.24o-c-ixr_l-p.woff2",
+          "bytes": 63004
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/soleil-semibold-webfont.3wa1wtzfcmcus.woff2",
+          "bytes": 64176
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source-code-pro-bold.05unrvrd219vv.woff2",
+          "bytes": 13908
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source-code-pro-bolditalic.447_bjs8ef4vm.woff2",
+          "bytes": 14492
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source-code-pro-italic.2uutxim5qrm63.woff2",
+          "bytes": 14548
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source-code-pro-medium.0k2a2_pd11ndo.woff2",
+          "bytes": 11008
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source-code-pro-mediumitalic.15pt67uudl65v.woff2",
+          "bytes": 11636
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source-code-pro-regular.1nc1izk0q8l8t.woff2",
+          "bytes": 14172
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source_code_pro_bold.p.05unrvrd219vv.woff2",
+          "bytes": 13908
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source_code_pro_bolditalic.p.447_bjs8ef4vm.woff2",
+          "bytes": 14492
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source_code_pro_italic.p.2uutxim5qrm63.woff2",
+          "bytes": 14548
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source_code_pro_medium.p.0k2a2_pd11ndo.woff2",
+          "bytes": 11008
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source_code_pro_mediumitalic.p.15pt67uudl65v.woff2",
+          "bytes": 11636
+        },
+        {
+          "path": "public/brilliant/polygons/assets/media/source_code_pro_regular.p.1nc1izk0q8l8t.woff2",
+          "bytes": 14172
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/157prbu77y-tm.css",
+          "bytes": 2843
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/25j833ur1vg3n.css",
+          "bytes": 24837
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/43nwnwjr8-pl-.css",
+          "bytes": 1331536
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-brilliant-bold-italic.3orrcir-ph8bn.woff2",
+          "bytes": 36968
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-brilliant-bold.00peqb48xfqwb.woff2",
+          "bytes": 35764
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-brilliant-italic.01uthtfhv3qu6.woff2",
+          "bytes": 36556
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-brilliant-medium-italic.30ni91w93hr35.woff2",
+          "bytes": 37252
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-brilliant-medium.1vop2d5y_jpw2.woff2",
+          "bytes": 35988
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-brilliant-regular.0x-1wd4a7iit8.woff2",
+          "bytes": 35348
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-robert-medium-italic.2b_znar3654ya.woff2",
+          "bytes": 109492
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-robert-medium.3krozkcg6qt-u.woff2",
+          "bytes": 105536
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-semi-mono-bold.1qe0sfg4gp6lt.woff2",
+          "bytes": 40324
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-semi-mono-medium.1iddyc_5734lg.woff2",
+          "bytes": 40252
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo-semi-mono-regular.3v9k946ik-em8.woff2",
+          "bytes": 39644
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_brilliant_bold-s.p.00peqb48xfqwb.woff2",
+          "bytes": 35764
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_brilliant_bold_italic-s.p.3orrcir-ph8bn.woff2",
+          "bytes": 36968
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_brilliant_italic-s.p.01uthtfhv3qu6.woff2",
+          "bytes": 36556
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_brilliant_medium-s.p.1vop2d5y_jpw2.woff2",
+          "bytes": 35988
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_brilliant_medium_italic-s.p.30ni91w93hr35.woff2",
+          "bytes": 37252
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_brilliant_regular-s.p.0x-1wd4a7iit8.woff2",
+          "bytes": 35348
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_robert_medium-s.p.3krozkcg6qt-u.woff2",
+          "bytes": 105536
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/cofo_robert_medium_italic-s.p.2b_znar3654ya.woff2",
+          "bytes": 109492
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_AMS-Regular.25ieegmnh38ts.woff2",
+          "bytes": 28076
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Caligraphic-Bold.06b-ya9t43ioz.woff2",
+          "bytes": 6912
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Caligraphic-Regular.2eph4dlhid_m9.woff2",
+          "bytes": 6908
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Fraktur-Bold.2sasz-d-jtw8y.woff2",
+          "bytes": 11348
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Fraktur-Regular.2d10y4xmjvzlf.woff2",
+          "bytes": 11316
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Main-Bold.0n6oi11axpkvx.woff2",
+          "bytes": 21608
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Main-BoldItalic.14r2naom8mrec.woff2",
+          "bytes": 16780
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Main-Italic.0lig0v9j0700p.woff2",
+          "bytes": 16988
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Main-Regular.3tdhqncfyz6v_.woff2",
+          "bytes": 21152
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Math-BoldItalic.42kxjidd8c439.woff2",
+          "bytes": 8624
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Math-Italic.01p18qqkhiku9.woff2",
+          "bytes": 8552
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_SansSerif-Bold.0h3wi2z_eouyg.woff2",
+          "bytes": 12216
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_SansSerif-Italic.0wkjc4dm2kcit.woff2",
+          "bytes": 12028
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_SansSerif-Regular.2peiewu59z3d-.woff2",
+          "bytes": 10344
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Script-Regular.11h14300o9pd0.woff2",
+          "bytes": 9644
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Size1-Regular.03lhvx36ekcou.woff2",
+          "bytes": 5468
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Size2-Regular.14s5gg-puz6h-.woff2",
+          "bytes": 5208
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Size3-Regular.1n1rgzz84z8r9.woff2",
+          "bytes": 3624
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Size4-Regular.2sgotkdv3dcyv.woff2",
+          "bytes": 4928
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/KaTeX_Typewriter-Regular.11gr2d2wuwz77.woff2",
+          "bytes": 13568
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/soleil-bold-webfont.1l9tu7y5buvzg.woff2",
+          "bytes": 65260
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/soleil-italic-webfont.00ef2mv5_w_9u.woff2",
+          "bytes": 58152
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/soleil-regular-webfont.24o-c-ixr_l-p.woff2",
+          "bytes": 63004
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/soleil-semibold-webfont.3wa1wtzfcmcus.woff2",
+          "bytes": 64176
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source-code-pro-bold.05unrvrd219vv.woff2",
+          "bytes": 13908
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source-code-pro-bolditalic.447_bjs8ef4vm.woff2",
+          "bytes": 14492
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source-code-pro-italic.2uutxim5qrm63.woff2",
+          "bytes": 14548
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source-code-pro-medium.0k2a2_pd11ndo.woff2",
+          "bytes": 11008
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source-code-pro-mediumitalic.15pt67uudl65v.woff2",
+          "bytes": 11636
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source-code-pro-regular.1nc1izk0q8l8t.woff2",
+          "bytes": 14172
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source_code_pro_bold.p.05unrvrd219vv.woff2",
+          "bytes": 13908
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source_code_pro_bolditalic.p.447_bjs8ef4vm.woff2",
+          "bytes": 14492
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source_code_pro_italic.p.2uutxim5qrm63.woff2",
+          "bytes": 14548
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source_code_pro_medium.p.0k2a2_pd11ndo.woff2",
+          "bytes": 11008
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source_code_pro_mediumitalic.p.15pt67uudl65v.woff2",
+          "bytes": 11636
+        },
+        {
+          "path": "docs/brilliant-api/courses/geometry-fundamentals/chapter-1-polygons/assets/media/source_code_pro_regular.p.1nc1izk0q8l8t.woff2",
+          "bytes": 14172
+        }
+      ]
+    },
+    "catalog_and_docs": {
+      "fileCount": 9,
+      "totalBytes": 1437099,
+      "files": [
+        {
+          "path": "docs/brilliant-api/data/catalog.json",
+          "bytes": 1317818
+        },
+        {
+          "path": "docs/brilliant-api/data/sample-course-detail.json",
+          "bytes": 66002
+        },
+        {
+          "path": "docs/brilliant-api/data/sample-topics-graphql.json",
+          "bytes": 6904
+        },
+        {
+          "path": "docs/brilliant-api/client/.env.example",
+          "bytes": 321
+        },
+        {
+          "path": "docs/brilliant-api/client/.gitignore",
+          "bytes": 19
+        },
+        {
+          "path": "docs/brilliant-api/client/api_client.ts",
+          "bytes": 22193
+        },
+        {
+          "path": "docs/brilliant-api/client/package-lock.json",
+          "bytes": 16880
+        },
+        {
+          "path": "docs/brilliant-api/client/package.json",
+          "bytes": 408
+        },
+        {
+          "path": "docs/brilliant-api/client/README.md",
+          "bytes": 6554
+        }
+      ]
+    }
+  }
+}
