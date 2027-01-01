@@ -1,7 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Sparkles, X, Zap } from 'lucide-react'
-import { Button } from '../../shared/components/ui/button'
-import { BrilliantEndstateRive } from '../../shared/components/BrilliantEndstateRive'
+import { X } from 'lucide-react'
+import {
+  BrilliantEndstateRive,
+  preloadBrilliantEndstateAssets,
+} from '../../shared/components/BrilliantEndstateRive'
+import {
+  BrilliantCopyContainer,
+  BrilliantEndstateShell,
+  BrilliantRiveContainer,
+} from '../../shared/components/BrilliantEndstateShell'
+import {
+  BrilliantChargeStage,
+  BrilliantSparkleStar,
+  BrilliantStreakCalendar,
+} from '../../shared/components/BrilliantCompletionContent'
+import {
+  BrilliantPracticeFeedbackDock,
+  BrilliantPracticeHeader,
+  type BrilliantPracticeDot,
+} from '../../shared/components/BrilliantPracticeChrome'
+import { BrilliantWhyModal } from '../../shared/components/BrilliantLessonChrome'
+import MathText from '../../shared/components/MathText'
+import { PathMascot } from '../lessons'
+import { OptionButton, formatImageSrc } from '../test'
+import { api, type Question } from '../../shared/api'
+import { useT } from '../../shared/i18n'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useSubjectStore } from '../../shared/store/useSubjectStore'
 import { useQuestionsStore } from '../../shared/store/useQuestionsStore'
@@ -10,7 +33,6 @@ import { useCountUp } from '../../shared/hooks/useCountUp'
 import { haptics } from '../../platform/haptics'
 import { playSound } from '../../shared/lib/sounds'
 import { questionKey } from '../../../shared/subjects'
-import type { Question } from '../../shared/api'
 import type { RuxAbsenceTier } from './rux-state'
 
 export interface ReturningUserFlowProps {
@@ -21,7 +43,7 @@ export interface ReturningUserFlowProps {
 }
 
 type RuxStage = 'welcome' | 'loading' | 'quiz' | 'score' | 'xp' | 'streak' | 'charge'
-type SlotResult = 'pending' | 'correct' | 'wrong' | 'skipped'
+type SlotResult = 'pending' | 'correct' | 'wrong'
 
 const REVIEW_COUNT = 3
 const LOADER_MIN_MS = 750
@@ -84,9 +106,8 @@ function pickQuickReviewQuestions(
 }
 
 /**
- * Brilliant Android 1:1 Returning User Experience (RUX):
- * Welcome (`rux_short` / `rux_long`) → Lesson Loader → 3-savollik Tezkor takrorlash
- * → Natija (1/3..3/3) → Jami XP → Streak Spark → Streak Charge → Bosh sahifa.
+ * Qaytgan foydalanuvchi oqimi (RUX) — tayyor Darslik/Test komponentlari asosida:
+ * `BrilliantEndstateShell` + `BrilliantPracticeHeader` + `OptionButton` + `BrilliantPracticeFeedbackDock` + `BrilliantWhyModal`.
  */
 export default function ReturningUserFlow({
   tier,
@@ -103,6 +124,7 @@ export default function ReturningUserFlow({
   const clearCelebration = useDailyStore((s) => s.clearCelebration)
 
   const ru = language === 'ru'
+  const tt = useT(language)
   const isDark = resolveDark(theme)
 
   const [stage, setStage] = useState<RuxStage>('welcome')
@@ -115,6 +137,8 @@ export default function ReturningUserFlow({
     correctAnswer: string | null
     xpDelta: number
   } | null>(null)
+  const [showWhy, setShowWhy] = useState(false)
+  const [explanations, setExplanations] = useState<Record<number, string>>({})
   const [slots, setSlots] = useState<SlotResult[]>(['pending', 'pending', 'pending'])
   const [earnedXp, setEarnedXp] = useState(0)
   const [streakInfo, setStreakInfo] = useState<{
@@ -133,22 +157,29 @@ export default function ReturningUserFlow({
 
   useEffect(() => {
     mountedRef.current = true
+    preloadBrilliantEndstateAssets([
+      tier === 'long' ? 'rux-long' : 'rux-short',
+      'lesson-loader',
+      'lesson',
+      'practice',
+      'streak',
+      'charge',
+    ])
     return () => {
       mountedRef.current = false
     }
-  }, [])
+  }, [tier])
 
   const totalCount = reviewQuestions.length || REVIEW_COUNT
   const correctCount = useMemo(() => slots.filter((s) => s === 'correct').length, [slots])
-  const hasMistakesOrSkips = useMemo(
-    () => slots.slice(0, totalCount).some((s) => s === 'wrong' || s === 'skipped'),
+  const hasMistakes = useMemo(
+    () => slots.slice(0, totalCount).some((s) => s === 'wrong'),
     [slots, totalCount],
   )
   const animatedXp = useCountUp(stage === 'xp' ? earnedXp : 0, 650)
 
   const finishFlow = useCallback(
     (dest: 'home' | 'mistakes' = 'home') => {
-      // RUX ichida streak/charge sahnalari allaqachon ko'rsatildi — dublikat modal chiqmasin
       clearCelebration()
       haptics.selection()
       onFinish(dest)
@@ -187,6 +218,7 @@ export default function ReturningUserFlow({
       setIndex(0)
       setSelectedOpt(null)
       setCheckedState(null)
+      setShowWhy(false)
       setStage('quiz')
     } catch {
       if (!mountedRef.current) return
@@ -198,9 +230,11 @@ export default function ReturningUserFlow({
   const currentQuestion = reviewQuestions[index] ?? null
 
   const advanceQuestion = useCallback(() => {
+    playSound('continue')
     haptics.selection()
     setSelectedOpt(null)
     setCheckedState(null)
+    setShowWhy(false)
     if (index + 1 < reviewQuestions.length) {
       setIndex((i) => i + 1)
     } else {
@@ -209,11 +243,18 @@ export default function ReturningUserFlow({
     }
   }, [index, reviewQuestions.length, clearCelebration])
 
-  const handleSkip = useCallback(() => {
-    if (submitting || checkedState) return
-    setSlots((prev) => prev.map((v, i) => (i === index ? 'skipped' : v)))
-    advanceQuestion()
-  }, [submitting, checkedState, index, advanceQuestion])
+  const handleOpenExplain = useCallback(() => {
+    setShowWhy(true)
+    if (!currentQuestion || explanations[currentQuestion.id] !== undefined) return
+    api.getExplanation(currentQuestion.id, language)
+      .then((res) => {
+        if (!mountedRef.current) return
+        if (res.text) {
+          setExplanations((prev) => ({ ...prev, [currentQuestion.id]: res.text! }))
+        }
+      })
+      .catch(() => {})
+  }, [currentQuestion, explanations, language])
 
   const handleCheck = useCallback(async () => {
     if (!currentQuestion || !selectedOpt || submitting || checkedState) return
@@ -222,7 +263,7 @@ export default function ReturningUserFlow({
       const outcome = await submitAnswer(currentQuestion.id, selectedOpt)
       if (!mountedRef.current) return
 
-      if (outcome && !('fatal' in outcome)) {
+      if (outcome && !('fatal' in outcome) && outcome.correct !== null) {
         const isCorrect = outcome.correct === true
         const xpDelta = outcome.xpEarned > 0 ? outcome.xpEarned : isCorrect ? 15 : 0
         setSlots((prev) => prev.map((v, i) => (i === index ? (isCorrect ? 'correct' : 'wrong') : v)))
@@ -235,7 +276,6 @@ export default function ReturningUserFlow({
           playSound('incorrect')
         }
 
-        // Server qaytargan streak / charge holatini saqlab qo'yamiz (yakuniy sahnalar uchun)
         const daily = useDailyStore.getState()
         if (daily.celebrationStreak !== null) {
           setStreakInfo({
@@ -253,50 +293,117 @@ export default function ReturningUserFlow({
           xpDelta,
         })
       } else {
-        // Offline/network xatoda ham user qotib qolmasin
-        setSlots((prev) => prev.map((v, i) => (i === index ? 'skipped' : v)))
-        advanceQuestion()
+        const localCorrectId =
+          (currentQuestion as { correctAnswer?: string }).correctAnswer?.trim() ||
+          ((preview || import.meta.env.DEV)
+            ? (currentQuestion.options[0]?.id ?? null)
+            : null)
+
+        if (localCorrectId) {
+          const isCorrect = selectedOpt.trim().toUpperCase() === localCorrectId.trim().toUpperCase()
+          const xpDelta = isCorrect ? 15 : 0
+          setSlots((prev) => prev.map((v, i) => (i === index ? (isCorrect ? 'correct' : 'wrong') : v)))
+          if (xpDelta > 0) setEarnedXp((x) => x + xpDelta)
+          if (isCorrect) {
+            haptics.success()
+            playSound('correct')
+          } else {
+            haptics.error()
+            playSound('incorrect')
+          }
+          setCheckedState({
+            correct: isCorrect,
+            correctAnswer: localCorrectId,
+            xpDelta,
+          })
+        } else {
+          setSlots((prev) => prev.map((v, i) => (i === index ? 'wrong' : v)))
+          advanceQuestion()
+        }
       }
     } finally {
       if (mountedRef.current) setSubmitting(false)
     }
   }, [currentQuestion, selectedOpt, submitting, checkedState, submitAnswer, index, preview, advanceQuestion])
 
-  const canvasBg = isDark ? 'bg-[#141414] text-white' : 'bg-white text-[#141414]'
-  const mutedText = isDark ? 'text-[#A1A1AA]' : 'text-[#52525B]'
+  const outcomesMap = useMemo(() => {
+    const out: Record<number, 'correct' | 'wrong'> = {}
+    slots.forEach((st, idx) => {
+      if (st === 'correct' || st === 'wrong') out[idx] = st
+    })
+    return out
+  }, [slots])
+
+  const practiceDots = useMemo<BrilliantPracticeDot[]>(
+    () =>
+      slots.slice(0, totalCount).map((st, idx) => ({
+        status: st === 'correct' || st === 'wrong' ? st : undefined,
+        current: idx === index,
+      })),
+    [slots, totalCount, index],
+  )
+
+  const getOptionState = useCallback(
+    (optId: string): 'correct' | 'wrong' | 'pending' | 'default' => {
+      if (submitting && selectedOpt === optId) return 'pending'
+      if (!checkedState) return 'default'
+      const normalizedCorrect = checkedState.correctAnswer?.trim().toUpperCase() ?? null
+      const isCorrectOpt =
+        (normalizedCorrect !== null && normalizedCorrect === optId.trim().toUpperCase()) ||
+        (checkedState.correct && selectedOpt === optId)
+      if (isCorrectOpt) return 'correct'
+      if (!checkedState.correct && selectedOpt === optId) return 'wrong'
+      return 'default'
+    },
+    [submitting, selectedOpt, checkedState],
+  )
+
+  const correctOptionText = useMemo(() => {
+    if (!currentQuestion || !checkedState) return ''
+    const normalizedCorrect = checkedState.correctAnswer?.trim().toUpperCase() ?? null
+    const foundIdx = currentQuestion.options.findIndex(
+      (o) =>
+        (normalizedCorrect !== null && o.id.trim().toUpperCase() === normalizedCorrect) ||
+        (checkedState.correct && o.id === selectedOpt),
+    )
+    if (foundIdx === -1) return checkedState.correctAnswer ?? ''
+    const letter = String.fromCharCode(65 + foundIdx)
+    return `${letter}. ${currentQuestion.options[foundIdx].text}`
+  }, [currentQuestion, checkedState, selectedOpt])
 
   return (
-    <main
-      data-theme={isDark ? 'dark' : 'light'}
-      className={`first-launch-screen fixed inset-0 z-50 flex flex-col overflow-hidden select-none ${canvasBg}`}
-    >
-      {/* 1. RUX WELCOME (`br_01.png` — Koji kitob/portfel bilan qaytish) */}
+    <main className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-pcanvas text-pfg select-none">
+      {/* 1. WELCOME */}
       {stage === 'welcome' && (
-        <div className="mx-auto flex h-full w-full max-w-[440px] flex-col justify-between px-5 pt-[calc(var(--safe-top,0px)+14px)] pb-[calc(1.25rem+var(--safe-bottom,0px))]">
-          <div className="flex items-center justify-end">
-            <button
-              type="button"
-              onClick={() => finishFlow('home')}
-              aria-label={ru ? 'Закрыть' : 'Yopish'}
-              className={`grid size-10 cursor-pointer place-items-center rounded-full transition-colors ${
-                isDark ? 'text-[#A1A1AA] hover:bg-white/10 hover:text-white' : 'text-[#71717A] hover:bg-black/5 hover:text-[#141414]'
-              }`}
-            >
-              <X size={22} />
-            </button>
-          </div>
-
-          <div className="flex flex-1 flex-col items-center justify-center text-center">
-            <div className="aspect-square w-full max-w-[300px]">
-              <BrilliantEndstateRive
-                kind={tier === 'long' ? 'rux-long' : 'rux-short'}
-                dark={isDark}
-                label={ru ? 'С возвращением' : 'Qaytganingiz bilan'}
-                className="size-full"
-              />
+        <BrilliantEndstateShell
+          topSlot={
+            <div className="mx-auto flex w-full max-w-[540px] items-center justify-end px-4 pt-2">
+              <button
+                type="button"
+                onClick={() => finishFlow('home')}
+                aria-label={ru ? 'Закрыть' : 'Yopish'}
+                className="grid size-11 cursor-pointer place-items-center rounded-full text-pmuted transition-colors hover:bg-psurface hover:text-pfg"
+              >
+                <X size={21} strokeWidth={2.35} />
+              </button>
             </div>
+          }
+          primaryLabel={ru ? 'Быстрое повторение' : 'Tezkor takrorlash'}
+          primaryVariant="secondary"
+          onPrimaryClick={() => void startQuickReview()}
+        >
+          <BrilliantRiveContainer className="aspect-square">
+            <BrilliantEndstateRive
+              kind={tier === 'long' ? 'rux-long' : 'rux-short'}
+              dark={isDark}
+              label={ru ? 'С возвращением' : 'Qaytganingiz bilan'}
+              className="size-full"
+              fallback={<PathMascot variant="avatar" animation="happy" />}
+            />
+          </BrilliantRiveContainer>
 
-            <h1 className="mt-4 max-w-[300px] whitespace-pre-line text-balance text-[28px] font-bold leading-[34px] tracking-tight">
+          <BrilliantCopyContainer className="justify-center px-5 pb-4 text-center">
+            <h1 className="max-w-[320px] whitespace-pre-line text-balance text-[28px] font-extrabold leading-[34px] tracking-tight text-pfg">
               {tier === 'long'
                 ? (ru ? 'Привет!\nВернёмся к занятиям?' : 'Salom!\nDarsga qaytamizmi?')
                 : (ru ? 'С возвращением!\nПродолжим обучение?' : 'Qaytganingiz bilan!\nDavom etamizmi?')}
@@ -307,28 +414,16 @@ export default function ReturningUserFlow({
                 {ru ? 'Не удалось загрузить вопросы — попробуйте снова' : 'Savollarni yuklab bo‘lmadi — qayta urinib ko‘ring'}
               </p>
             )}
-          </div>
-
-          <div className="flex w-full flex-col gap-2.5">
-            <Button
-              type="button"
-              variant="secondary"
-              size="lg"
-              block
-              onClick={() => void startQuickReview()}
-            >
-              {ru ? 'Быстрое повторение' : 'Tezkor takrorlash'}
-            </Button>
-          </div>
-        </div>
+          </BrilliantCopyContainer>
+        </BrilliantEndstateShell>
       )}
 
-      {/* 2. LESSON LOADER (`br_02.png` — Koji pastga sho‘ng‘ish animatsiyasi) */}
+      {/* 2. LESSON LOADER */}
       {stage === 'loading' && (
         <div
           role="status"
           aria-live="polite"
-          className="relative flex h-full w-full items-center justify-center"
+          className="relative flex h-full w-full items-center justify-center bg-pcanvas"
         >
           <BrilliantEndstateRive
             kind="lesson-loader"
@@ -343,372 +438,293 @@ export default function ReturningUserFlow({
         </div>
       )}
 
-      {/* 3. 3-SAVOLLIK QUICK REVIEW (`br_03.png` – `br_07.png`) */}
+      {/* 3. 3-SAVOLLIK QUICK REVIEW — tayyor Darslik / TestPage komponentlari */}
       {stage === 'quiz' && currentQuestion && (
-        <div className="mx-auto flex h-full w-full max-w-[520px] flex-col justify-between">
-          {/* Header: X + 3 nuqtali progress + ⚡ */}
-          <header className="flex shrink-0 items-center justify-between px-4 pt-[calc(var(--safe-top,0px)+14px)] pb-3">
-            <button
-              type="button"
-              onClick={() => finishFlow('home')}
-              aria-label={ru ? 'Закрыть' : 'Yopish'}
-              className={`grid size-10 cursor-pointer place-items-center rounded-full transition-colors ${
-                isDark ? 'text-[#A1A1AA] hover:bg-white/10 hover:text-white' : 'text-[#71717A] hover:bg-black/5 hover:text-[#141414]'
-              }`}
-            >
-              <X size={22} />
-            </button>
+        <div className="brilliant-practice-runner flex min-h-0 flex-1 flex-col bg-pcanvas">
+          <BrilliantPracticeHeader
+            currentIndex={index}
+            total={totalCount}
+            answeredCount={Object.keys(outcomesMap).length}
+            outcomes={outcomesMap}
+            onClose={() => finishFlow('home')}
+            closeLabel={ru ? 'Закрыть' : 'Yopish'}
+            language={language}
+            hideProgressBar
+            centeredDots
+            dots={practiceDots}
+            streakHot={dailyStreak > 0}
+            inFixedOverlay
+            srStatus={
+              <span
+                role="progressbar"
+                aria-label={ru ? 'Прогресс обзора' : 'Takrorlash progressi'}
+                aria-valuemin={1}
+                aria-valuemax={totalCount}
+                aria-valuenow={index + 1}
+                className="sr-only"
+              />
+            }
+          />
 
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-44">
             <div
-              role="progressbar"
-              aria-valuemin={1}
-              aria-valuemax={totalCount}
-              aria-valuenow={index + 1}
-              className="flex items-center gap-2.5"
+              key={currentQuestion.id}
+              className="brilliant-practice-question-enter mx-auto w-full max-w-[540px] pt-3 lg:pt-6"
             >
-              {slots.slice(0, totalCount).map((state, i) => {
-                const isCurrent = i === index
-                const dotCls =
-                  state === 'correct'
-                    ? 'bg-[#29CC57]'
-                    : state === 'wrong'
-                      ? 'bg-[#EF4444]'
-                      : state === 'skipped'
-                        ? isDark ? 'bg-white/70' : 'bg-[#71717A]'
-                        : isCurrent
-                          ? isDark ? 'bg-white/40 ring-4 ring-white/15' : 'bg-[#141414]/35 ring-4 ring-black/10'
-                          : isDark ? 'bg-white/15' : 'bg-black/15'
-                return (
-                  <span
-                    key={i}
-                    className={`block size-3 rounded-full transition-all duration-200 ${dotCls}`}
+              <MathText
+                as="p"
+                text={currentQuestion.text}
+                className="mb-6 text-left font-display text-[20px] font-bold leading-[1.35] tracking-[-0.015em] text-pfg"
+              />
+
+              {currentQuestion.image && (
+                <div className="mb-4 flex items-center justify-center overflow-hidden rounded-2xl bg-psurface shadow-xs">
+                  <img
+                    src={formatImageSrc(currentQuestion.image)}
+                    alt=""
+                    className="block h-auto max-h-[min(30svh,240px)] w-full object-contain"
                   />
-                )
-              })}
-            </div>
+                </div>
+              )}
 
-            <div className={`flex items-center gap-1 text-[14px] font-bold ${mutedText}`}>
-              <Zap size={18} strokeWidth={2.3} className={dailyStreak > 0 ? 'fill-[#F59E0B] text-[#F59E0B]' : ''} />
-              {dailyStreak > 0 && <span>{dailyStreak}</span>}
-            </div>
-          </header>
-
-          {/* Savol matni + variantlar */}
-          <div className="flex-1 overflow-y-auto px-5 py-3">
-            <h2 className="text-[19px] font-bold leading-[26px] tracking-tight">
-              {currentQuestion.text}
-            </h2>
-
-            {currentQuestion.image && (
-              <div className="mt-4 overflow-hidden rounded-2xl bg-black/10">
-                <img
-                  src={currentQuestion.image}
-                  alt=""
-                  className="max-h-[190px] w-full object-contain"
-                />
+              <div>
+                {currentQuestion.options.map((opt, optIdx) => (
+                  <OptionButton
+                    key={`${currentQuestion.id}_${opt.id}`}
+                    option={opt}
+                    indexLabel={String.fromCharCode(65 + optIdx)}
+                    variant="brilliant"
+                    phase2={false}
+                    selected={!checkedState && selectedOpt === opt.id}
+                    state={getOptionState(opt.id)}
+                    onSelect={() => setSelectedOpt(opt.id)}
+                    answered={Boolean(checkedState) || submitting}
+                  />
+                ))}
               </div>
-            )}
-
-            <div className="mt-5 flex flex-col gap-2.5" role="radiogroup">
-              {currentQuestion.options.map((opt) => {
-                const isPicked = selectedOpt === opt.id
-                const isCorrectOpt = checkedState?.correctAnswer === opt.id
-                const isWrongPick = Boolean(checkedState && !checkedState.correct && isPicked)
-
-                const optCls = isCorrectOpt
-                  ? 'border-[#29CC57] bg-[#29CC57]/15 text-[#29CC57]'
-                  : isWrongPick
-                    ? 'border-[#EF4444] bg-[#EF4444]/15 text-[#EF4444]'
-                    : isPicked
-                      ? isDark
-                        ? 'border-white bg-white/12 text-white'
-                        : 'border-[#141414] bg-black/[0.06] text-[#141414]'
-                      : isDark
-                        ? 'border-white/12 bg-[#1D1D20] text-white/90 hover:border-white/25'
-                        : 'border-[#E4E4E7] bg-[#F7F7F8] text-[#141414] hover:border-[#A1A1AA]'
-
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={isPicked}
-                    disabled={Boolean(checkedState) || submitting}
-                    onClick={() => {
-                      haptics.selection()
-                      setSelectedOpt(opt.id)
-                    }}
-                    className={`flex min-h-[54px] w-full cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[15px] font-medium leading-snug transition-colors disabled:cursor-default ${optCls}`}
-                  >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-current/10 text-[13px] font-bold">
-                      {isCorrectOpt ? <Check size={15} strokeWidth={2.8} /> : opt.id}
-                    </span>
-                    <span className="flex-1">{opt.text}</span>
-                  </button>
-                )
-              })}
             </div>
           </div>
 
-          {/* Pastki tugmalar yoki natija drawer'i (`br_06.png`) */}
-          {checkedState ? (
-            <div
-              role="status"
-              aria-live="polite"
-              className={`shrink-0 px-5 pt-4 pb-[calc(1.25rem+var(--safe-bottom,0px))] ${
-                checkedState.correct
-                  ? isDark ? 'bg-[#0D2E18]' : 'bg-[#ECFDF3]'
-                  : isDark ? 'bg-[#331416]' : 'bg-[#FEF2F2]'
-              }`}
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <span className={`text-[18px] font-bold ${checkedState.correct ? 'text-[#29CC57]' : 'text-[#EF4444]'}`}>
-                    {checkedState.correct
-                      ? (ru ? 'Верно!' : 'To‘g‘ri!')
-                      : (ru ? 'Не совсем' : 'Xato javob')}
-                  </span>
-                  {checkedState.xpDelta > 0 && (
-                    <span className="text-[15px] font-bold text-[#29CC57]">
-                      +{checkedState.xpDelta} XP
-                    </span>
-                  )}
-                </div>
-              </div>
-              <Button
-                type="button"
-                variant={checkedState.correct ? 'green' : 'secondary'}
-                size="lg"
-                block
-                onClick={advanceQuestion}
-              >
-                {ru ? 'Продолжить' : 'Davom etish'}
-              </Button>
-            </div>
-          ) : (
-            <footer className="flex shrink-0 items-center gap-3 px-5 pt-3 pb-[calc(1.25rem+var(--safe-bottom,0px))]">
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                disabled={submitting}
-                onClick={handleSkip}
-                className="px-5"
-              >
-                {ru ? 'Пропустить' : 'O‘tkazish'}
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                size="lg"
-                block
-                disabled={!selectedOpt || submitting}
-                loading={submitting}
-                onClick={() => void handleCheck()}
-              >
-                {ru ? 'Проверить' : 'Tekshirish'}
-              </Button>
-            </footer>
+          <BrilliantPracticeFeedbackDock
+            answeredStatus={
+              checkedState
+                ? (checkedState.correct ? 'correct' : 'wrong')
+                : submitting
+                  ? 'pending'
+                  : null
+            }
+            isPhase2={false}
+            xpEarned={checkedState?.xpDelta ?? 0}
+            language={language}
+            mascotSlot={
+              <PathMascot
+                variant="avatar"
+                animation={
+                  checkedState
+                    ? (checkedState.correct ? 'happy' : 'oops')
+                    : 'idle'
+                }
+              />
+            }
+            canCheck={Boolean(selectedOpt) && !checkedState && !submitting}
+            checking={submitting}
+            onCheck={() => void handleCheck()}
+            onExplain={() => {
+              playSound('hint')
+              handleOpenExplain()
+            }}
+            onContinue={advanceQuestion}
+            continueLabel={
+              index + 1 >= reviewQuestions.length
+                ? (ru ? 'Завершить' : 'Yakunlash')
+                : tt('rusDarslikLessonContinue')
+            }
+          />
+
+          {checkedState && (
+            <BrilliantWhyModal
+              open={showWhy}
+              title={tt('rusDarslikQuizExplanation')}
+              prompt={currentQuestion.text}
+              correctAnswerLabel={tt('rusDarslikQuizCorrectAnswer')}
+              correctAnswer={correctOptionText}
+              explanation={explanations[currentQuestion.id] ?? ''}
+              closeLabel={ru ? 'Закрыть' : 'Yopish'}
+              doneLabel={tt('rusDarslikLessonContinue')}
+              onClose={() => setShowWhy(false)}
+            />
           )}
         </div>
       )}
 
-      {/* 4. NATIJA (`br_08.png` — 1/3..3/3) */}
+      {/* 4. NATIJA (1/3..3/3) */}
       {stage === 'score' && (
-        <div className="mx-auto flex h-full w-full max-w-[440px] flex-col justify-between px-5 pt-[calc(var(--safe-top,0px)+24px)] pb-[calc(1.25rem+var(--safe-bottom,0px))] text-center">
-          <div className="flex flex-1 flex-col items-center justify-center">
-            <div className="size-[220px]">
-              <BrilliantEndstateRive
-                kind="lesson"
-                dark={isDark}
-                lessonTrigger={correctCount >= 2 ? 'kojiFlip' : 'kojiFail'}
-                label={ru ? 'Результат обзора' : 'Takrorlash natijasi'}
-                className="size-full"
-              />
+        <BrilliantEndstateShell
+          primaryLabel={tt('rusDarslikLessonContinue')}
+          primaryVariant="secondary"
+          onPrimaryClick={() => {
+            playSound('continue')
+            haptics.selection()
+            setStage('xp')
+          }}
+          secondaryLabel={hasMistakes ? (ru ? 'Разобрать ошибки' : 'Xatolarni ko‘rish') : undefined}
+          secondaryVariant="outline"
+          onSecondaryClick={hasMistakes ? () => finishFlow('mistakes') : undefined}
+        >
+          <BrilliantRiveContainer className="aspect-square">
+            <BrilliantEndstateRive
+              kind="lesson"
+              dark={isDark}
+              lessonTrigger={correctCount >= 2 ? 'kojiFlip' : 'kojiFail'}
+              label={ru ? 'Результат обзора' : 'Takrorlash natijasi'}
+              className="size-full"
+              fallback={<PathMascot variant="avatar" animation={correctCount >= 2 ? 'celebrate' : 'oops'} />}
+            />
+          </BrilliantRiveContainer>
+
+          <BrilliantCopyContainer className="items-center justify-center gap-3 px-5 pb-4 text-center">
+            <div className="flex items-baseline justify-center gap-1 font-extrabold tracking-tight tabular-nums">
+              <span className="text-[48px] leading-none text-pfg">{correctCount}</span>
+              <span className="text-[24px] text-pmuted">/{totalCount}</span>
             </div>
 
-            <div className="mt-2 flex items-baseline justify-center gap-1 font-bold tracking-tight">
-              <span className="text-[48px] leading-none">{correctCount}</span>
-              <span className={`text-[24px] ${mutedText}`}>/{totalCount}</span>
-            </div>
-
-            <h1 className="mt-5 text-[24px] font-bold leading-tight">
+            <h1 className="text-[24px] font-extrabold leading-tight text-pfg">
               {correctCount === totalCount
                 ? (ru ? 'Отличное возвращение!' : 'Ajoyib qaytish!')
                 : correctCount >= 2
                   ? (ru ? 'Хороший старт!' : 'Yaxshi boshlanish!')
                   : (ru ? 'Нужно ещё немного практики!' : 'Yana biroz mashq kerak!')}
             </h1>
-          </div>
-
-          <div className="flex w-full flex-col gap-3">
-            <Button
-              type="button"
-              variant="secondary"
-              size="lg"
-              block
-              onClick={() => {
-                haptics.selection()
-                setStage('xp')
-              }}
-            >
-              {ru ? 'Продолжить' : 'Davom etish'}
-            </Button>
-
-            {hasMistakesOrSkips && (
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                block
-                onClick={() => finishFlow('mistakes')}
-              >
-                {ru ? 'Разобрать ошибки' : 'Xatolarni ko‘rish'}
-              </Button>
-            )}
-          </div>
-        </div>
+          </BrilliantCopyContainer>
+        </BrilliantEndstateShell>
       )}
 
-      {/* 5. JAMI XP (`br_09.png` — Koji + 3D gantel + TOTAL XP) */}
+      {/* 5. JAMI XP */}
       {stage === 'xp' && (
-        <div className="mx-auto flex h-full w-full max-w-[440px] flex-col justify-between px-5 pt-[calc(var(--safe-top,0px)+24px)] pb-[calc(1.25rem+var(--safe-bottom,0px))] text-center">
-          <div className="flex flex-1 flex-col items-center justify-center">
-            <div className="size-[230px]">
-              <BrilliantEndstateRive
-                kind="practice"
-                dark={isDark}
-                practiceTrigger={
-                  correctCount === totalCount
-                    ? 'play100'
-                    : correctCount >= 1
-                      ? 'play50Plus'
-                      : 'playFailure'
-                }
-                label={ru ? 'Заработанный опыт' : 'Olingan XP'}
-                className="size-full"
-              />
-            </div>
+        <BrilliantEndstateShell
+          primaryLabel={tt('rusDarslikLessonContinue')}
+          primaryVariant="secondary"
+          onPrimaryClick={() => {
+            playSound('continue')
+            haptics.selection()
+            if (streakInfo.showStreak) {
+              setStage('streak')
+            } else {
+              finishFlow('home')
+            }
+          }}
+        >
+          <BrilliantRiveContainer className="aspect-square">
+            <BrilliantEndstateRive
+              kind="practice"
+              dark={isDark}
+              practiceTrigger={
+                correctCount === totalCount
+                  ? 'play100'
+                  : correctCount >= 1
+                    ? 'play50Plus'
+                    : 'playFailure'
+              }
+              label={ru ? 'Заработанный опыт' : 'Olingan XP'}
+              className="size-full"
+              fallback={<PathMascot variant="avatar" animation={earnedXp > 0 ? 'happy' : 'idle'} />}
+            />
+          </BrilliantRiveContainer>
 
-            <h1 className="mt-3 text-[26px] font-bold leading-tight">
+          <BrilliantCopyContainer className="items-center justify-center gap-2 px-5 pb-4 text-center">
+            <h1 className="text-[26px] font-extrabold leading-tight text-pfg">
               {correctCount === totalCount
                 ? (ru ? 'Безупречно!' : 'Zo‘r natija!')
-                : (ru ? 'Отличная разминка!' : 'Ajoyib mashq!')}
+                : earnedXp > 0
+                  ? (ru ? 'Отличная разминка!' : 'Ajoyib mashq!')
+                  : (ru ? 'Хорошая попытка!' : 'Yaxshi urinish!')}
             </h1>
-            <p className={`mt-1.5 text-[15px] ${mutedText}`}>
-              {ru
-                ? 'Продолжайте решать каждый день'
-                : 'Har kuni oz-ozdan davom eting'}
+            <p className="text-[15px] text-pmuted">
+              {earnedXp > 0
+                ? (ru ? 'Продолжайте решать каждый день' : 'Har kuni oz-ozdan davom eting')
+                : (ru ? 'Разберите ошибки и попробуйте снова' : 'Xatolarni ko‘rib, yana urinib ko‘ring')}
             </p>
 
-            <div className="mt-6 flex flex-col items-center">
-              <span className={`text-[12px] font-bold tracking-[0.08em] uppercase ${mutedText}`}>
+            <div className="mt-4 flex flex-col items-center">
+              <span className="text-[12px] font-bold tracking-[0.08em] uppercase text-pmuted">
                 {ru ? 'ВСЕГО XP' : 'JAMI XP'}
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-[42px] font-extrabold leading-none text-[#29CC57]">
+              <div
+                className={`mt-1 flex items-center gap-1.5 text-[42px] font-extrabold leading-none tabular-nums ${
+                  earnedXp > 0 ? 'text-[#29cc57]' : 'text-pmuted'
+                }`}
+              >
                 <span>{animatedXp}</span>
-                <Sparkles size={22} className="fill-[#29CC57]" />
+                <BrilliantSparkleStar
+                  size={22}
+                  className={earnedXp > 0 ? 'text-[#29cc57]' : 'text-pmuted'}
+                />
               </div>
             </div>
-          </div>
-
-          <Button
-            type="button"
-            variant="secondary"
-            size="lg"
-            block
-            onClick={() => {
-              haptics.selection()
-              if (streakInfo.showStreak) {
-                setStage('streak')
-              } else {
-                finishFlow('home')
-              }
-            }}
-          >
-            {ru ? 'Продолжить' : 'Davom etish'}
-          </Button>
-        </div>
+          </BrilliantCopyContainer>
+        </BrilliantEndstateShell>
       )}
 
-      {/* 6. STREAK SPARK (`br_10.png`) */}
+      {/* 6. STREAK SPARK */}
       {stage === 'streak' && (
-        <div className="mx-auto flex h-full w-full max-w-[440px] flex-col justify-between px-5 pt-[calc(var(--safe-top,0px)+24px)] pb-[calc(1.25rem+var(--safe-bottom,0px))] text-center">
-          <div className="flex flex-1 flex-col items-center justify-center">
-            <div className="size-[250px]">
-              <BrilliantEndstateRive
-                kind="streak"
-                variant={1}
-                dark={isDark}
-                label={ru ? 'Серия запущена' : 'Seriya boshlandi'}
-                className="size-full"
-              />
-            </div>
+        <BrilliantEndstateShell
+          primaryLabel={tt('rusDarslikLessonContinue')}
+          primaryVariant="secondary"
+          onPrimaryClick={() => {
+            playSound('continue')
+            haptics.selection()
+            if (streakInfo.showCharge) {
+              setStage('charge')
+            } else {
+              finishFlow('home')
+            }
+          }}
+        >
+          <BrilliantRiveContainer className="aspect-square">
+            <BrilliantEndstateRive
+              kind="streak"
+              variant={1}
+              dark={isDark}
+              label={ru ? 'Серия запущена' : 'Seriya boshlandi'}
+              className="size-full"
+            />
+          </BrilliantRiveContainer>
 
-            <div className="mt-2 text-[44px] font-extrabold leading-none">
+          <BrilliantCopyContainer className="items-center justify-center gap-3 px-5 pb-4 text-center">
+            <div className="text-[48px] font-black leading-none text-pfg tabular-nums">
               {streakInfo.streak}
             </div>
-            <p className={`mt-3 text-[20px] font-bold ${mutedText}`}>
+            <p className="text-[22px] font-extrabold text-pfg">
               {streakInfo.streak <= 1
                 ? (ru ? 'Вы запустили новую серию!' : 'Yangi seriyani boshladingiz!')
                 : (ru ? 'Серия продолжена!' : 'Seriyangiz davom etdi!')}
             </p>
-          </div>
-
-          <Button
-            type="button"
-            variant="secondary"
-            size="lg"
-            block
-            onClick={() => {
-              haptics.selection()
-              if (streakInfo.showCharge) {
-                setStage('charge')
-              } else {
-                finishFlow('home')
-              }
-            }}
-          >
-            {ru ? 'Продолжить' : 'Davom etish'}
-          </Button>
-        </div>
+            <BrilliantStreakCalendar streak={streakInfo.streak} lang={language} className="mt-2" />
+          </BrilliantCopyContainer>
+        </BrilliantEndstateShell>
       )}
 
-      {/* 7. STREAK CHARGE (`br_11.png`) */}
+      {/* 7. STREAK CHARGE */}
       {stage === 'charge' && (
-        <div className="mx-auto flex h-full w-full max-w-[440px] flex-col justify-between px-5 pt-[calc(var(--safe-top,0px)+24px)] pb-[calc(1.25rem+var(--safe-bottom,0px))] text-center">
-          <div className="flex flex-1 flex-col items-center justify-center">
-            <div className="size-[250px]">
-              <BrilliantEndstateRive
-                kind="charge"
-                dark={isDark}
-                label={ru ? 'Заряд серии' : 'Seriya zaryadi'}
-                className="size-full"
-              />
-            </div>
-
-            <h1 className="mt-3 text-[25px] font-bold leading-tight">
-              {streakInfo.chargeSaved
+        <BrilliantEndstateShell
+          primaryLabel={ru ? 'На главную' : 'Bosh sahifaga o‘tish'}
+          primaryVariant="secondary"
+          onPrimaryClick={() => finishFlow('home')}
+        >
+          <BrilliantChargeStage
+            heading={
+              streakInfo.chargeSaved
                 ? (ru ? 'Заряд спас вашу серию!' : 'Zaryad seriyangizni saqlab qoldi!')
-                : (ru ? 'Вы получили Заряд серии!' : 'Seriya zaryadi oldingiz!')}
-            </h1>
-            <p className={`mt-2 max-w-[290px] text-[15px] leading-snug ${mutedText}`}>
-              {ru
+                : (ru ? 'Вы получили Заряд серии!' : 'Seriya zaryadi oldingiz!')
+            }
+            description={
+              ru
                 ? 'Заряды сохраняют серию, если вы пропустите день'
-                : 'Bir kun o‘tkazib yuborsangiz ham zaryad seriyangizni saqlab qoladi'}
-            </p>
-          </div>
-
-          <Button
-            type="button"
-            variant="secondary"
-            size="lg"
-            block
-            onClick={() => finishFlow('home')}
-          >
-            {ru ? 'На главную' : 'Bosh sahifaga o‘tish'}
-          </Button>
-        </div>
+                : 'Bir kun o‘tkazib yuborsangiz ham zaryad seriyangizni saqlab qoladi'
+            }
+            dark={isDark}
+          />
+        </BrilliantEndstateShell>
       )}
     </main>
   )

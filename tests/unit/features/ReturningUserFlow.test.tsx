@@ -103,7 +103,7 @@ describe('rux-state — qaytgan foydalanuvchi tanaffus tekshiruvi', () => {
   })
 })
 
-describe('ReturningUserFlow — Brilliant RUX to‘liq oqimi', () => {
+describe('ReturningUserFlow — tayyor Darslik/Test komponentlari bilan RUX oqimi', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     localStorage.clear()
@@ -136,8 +136,8 @@ describe('ReturningUserFlow — Brilliant RUX to‘liq oqimi', () => {
           ticket: 1,
           text: '2-savol matni',
           options: [
-            { id: 'F1', text: 'A' },
-            { id: 'F2', text: 'B' },
+            { id: 'F1', text: 'Birinchi variant' },
+            { id: 'F2', text: 'Ikkinchi variant' },
           ],
           correctAnswer: '',
           explanation: '',
@@ -148,8 +148,8 @@ describe('ReturningUserFlow — Brilliant RUX to‘liq oqimi', () => {
           ticket: 1,
           text: '3-savol matni',
           options: [
-            { id: 'F1', text: 'C' },
-            { id: 'F2', text: 'D' },
+            { id: 'F1', text: 'Uchinchi to‘g‘ri' },
+            { id: 'F2', text: 'Uchinchi xato' },
           ],
           correctAnswer: '',
           explanation: '',
@@ -159,6 +159,7 @@ describe('ReturningUserFlow — Brilliant RUX to‘liq oqimi', () => {
     })
     useAppStore.setState((s) => ({
       ...s,
+      user: null,
       xp: 100,
       wrongByTicket: {},
       solvedQuestions: [],
@@ -184,7 +185,7 @@ describe('ReturningUserFlow — Brilliant RUX to‘liq oqimi', () => {
     vi.restoreAllMocks()
   })
 
-  it('Welcome → Loader → 3 savol → Score → XP → Streak → Charge → onFinish oqimini yakunlaydi', async () => {
+  it('Welcome → Loader → 3 savol (OptionButton + BrilliantPracticeFeedbackDock) → Score → XP → Streak → Charge → onFinish oqimini yakunlaydi', async () => {
     const onFinish = vi.fn()
     render(<ReturningUserFlow tier="long" preview onFinish={onFinish} />)
 
@@ -200,19 +201,33 @@ describe('ReturningUserFlow — Brilliant RUX to‘liq oqimi', () => {
       await vi.advanceTimersByTimeAsync(800)
     })
 
-    // 3. Quiz — 1-savol to‘g‘ri, 2 va 3-savol o‘tkazib yuboriladi
+    // 3. Quiz — 1-savol to‘g‘ri (yashil dock), 2 va 3-savol xato (sariq dock)
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
-    const radios = screen.getAllByRole('radio')
-    fireEvent.click(radios[0])
+    fireEvent.click(screen.getByRole('button', { name: /A\s*To‘g‘ri javob/i }))
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
     })
+    const correctDock = screen.getByTestId('practice-feedback-dock')
+    expect(correctDock).toHaveAttribute('data-state', 'correct')
     expect(screen.getByText(/To‘g‘ri!/i)).toBeInTheDocument()
     expect(screen.getByText(/\+15 XP/i)).toBeInTheDocument()
-
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /O‘tkazish/i }))
-    fireEvent.click(screen.getByRole('button', { name: /O‘tkazish/i }))
+
+    // 2-savol xato
+    fireEvent.click(screen.getByRole('button', { name: /B\s*Ikkinchi variant/i }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    })
+    expect(screen.getByTestId('practice-feedback-dock')).toHaveAttribute('data-state', 'wrong')
+    expect(screen.getByText(/Noto‘g‘ri/i)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
+    // 3-savol xato -> Yakunlash
+    fireEvent.click(screen.getByRole('button', { name: /B\s*Uchinchi xato/i }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Yakunlash/i }))
 
     // 4. Score (1/3)
     expect(screen.getByText('1')).toBeInTheDocument()
@@ -232,5 +247,79 @@ describe('ReturningUserFlow — Brilliant RUX to‘liq oqimi', () => {
     fireEvent.click(screen.getByRole('button', { name: /Bosh sahifaga o‘tish/i }))
 
     expect(onFinish).toHaveBeenCalledWith('home')
+  })
+
+  it('0/3 natijada OptionButton (border-pprimary) va BrilliantPracticeFeedbackDock ishlaydi', async () => {
+    const onFinish = vi.fn()
+    const { container } = render(<ReturningUserFlow tier="short" onFinish={onFinish} />)
+
+    const main = container.querySelector('main')
+    expect(main).toHaveClass('fixed', 'inset-0')
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tezkor takrorlash/i }))
+    })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(800)
+    })
+
+    const optB = screen.getByRole('button', { name: /B\s*Noto‘g‘ri javob/i })
+    fireEvent.click(optB)
+    expect(optB).toHaveClass('border-pprimary')
+
+    // 1..3-savollar xato -> 0/3 va 0 XP
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    })
+    expect(screen.getByTestId('practice-feedback-dock')).toHaveAttribute('data-state', 'wrong')
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
+    fireEvent.click(screen.getByRole('button', { name: /B\s*Ikkinchi variant/i }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+
+    fireEvent.click(screen.getByRole('button', { name: /B\s*Uchinchi xato/i }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Yakunlash/i }))
+
+    expect(screen.getByText('0')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+    expect(screen.getByText(/Yaxshi urinish!/i)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }))
+    expect(onFinish).toHaveBeenCalledWith('home')
+  })
+
+  it('user keshda bo‘lib submitAnswer xato qaytarsa ham preview (#/rux) da tayyor BrilliantPracticeFeedbackDock chiqadi', async () => {
+    useAppStore.setState((s) => ({
+      ...s,
+      user: { id: '998877', firstName: 'Test', username: 'test', tariff: 'free' } as never,
+      submitAnswer: vi.fn().mockResolvedValue({ fatal: true, code: 'unauthorized' }),
+    }))
+
+    const onFinish = vi.fn()
+    render(<ReturningUserFlow tier="long" preview onFinish={onFinish} />)
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tezkor takrorlash/i }))
+    })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(800)
+    })
+
+    const optA = screen.getByRole('button', { name: /A\s*To‘g‘ri javob/i })
+    const optB = screen.getByRole('button', { name: /B\s*Noto‘g‘ri javob/i })
+    fireEvent.click(optB)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Tekshirish/i }))
+    })
+
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
+    expect(screen.getByTestId('practice-feedback-dock')).toHaveAttribute('data-state', 'wrong')
+    expect(optA).toHaveClass('border-[#21c65b]')
+    expect(optB).toHaveClass('border-[#eab308]')
   })
 })
