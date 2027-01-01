@@ -25,6 +25,27 @@ Shuningdek ilova ichida ishlatiladigan asl audio/Rive: `public/brilliant/sounds/
 5. **1:1 ishlaydigan namuna:** `courses/geometry-fundamentals/chapter-1-polygons/index.html` (offline ochiladi)
 6. **O'z mahsulot uchun reja:** `docs/brilliant-api/WIDGET-ENGINE-AUDIT.md`, `OWN-ENGINE-PLAN.md`
 
+## To'liq crawl natijasi (2027-01-01, `full-crawl-summary.json`)
+
+`scripts/download-brilliant-widgets.py --all` bilan katalogdagi **barcha 74 kurs** qayta ishlandi:
+
+| Ko'rsatkich | Qiymat |
+| --- | --- |
+| Kurslar | **74 / 74** |
+| Darslar (muvaffaqiyatli) | **3 022 / 3 213 (94.1%)** |
+| Xatolar | 191 (165 ta paywall/level-check, 20 DNS, 6 network timeout) |
+| Dars kontenti JSON | **3 028 fayl, 98.7 MB** |
+| Widget bundle JSON | **3 022 fayl, 3 176 MB (~3.1 GB)** |
+| Noyob Elm widget modullari | **30 720** |
+| Toolkit | **1** (`ElmConfigElmToolkit`) |
+| Jami hajm | **6 050 fayl, ~3.27 GB** |
+
+Yo'l: `docs/brilliant-api/all-courses/<course-slug>/{lessons,widget-bundles}/`.
+Xatolar ro'yxati: `full-crawl-report.json` (`error` maydoni) va `full-crawl.err`.
+Qayta urinish: xuddi shu `--all` buyrug'i faqat yuklanmagan/xato bergan darslarni qayta oladi.
+
+> **Eslatma:** ~3.27 GB hajm GitHub'ga push qilinmadi (lokal tadqiqot arxivi sifatida qoldirildi). Faqat hisobot va qo'llanma push qilindi.
+
 ## Chegara (vijdonan)
 
 Bu **saytdagi 74 ta kursning barcha ~3 000 darsi va ularning barcha media fayllarini** o'z ichiga olmaydi — biz to'liq ko'chirgan 2 ta kontent to'plami («Polygons» bobi + «How AI Works» kursi) va butun umumiy frontend dvigateli + katalog. Qolgan kurslarning dars/widget bundle'larini o'zingiz qo'shish uchun:
