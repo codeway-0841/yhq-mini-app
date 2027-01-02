@@ -1,0 +1,226 @@
+/**
+ * Brilliant.org 74-kurslik arxiv API'si (read-only).
+ *
+ * `docs/brilliant-api/all-courses/` (~3.4 GB) `public/` ichiga qo'yilmaydi —
+ * aks holda Vercel/APK build'iga sig'maydi.
+ *
+ * Manba tanlash tartibi:
+ *  1) Lokal dev: diskda `docs/brilliant-api/all-courses/` mavjud bo'lsa to'g'ridan-to'g'ri uzatadi.
+ *  2) Production / server: Cloudflare R2 (`brilliant-v1/...json.gz`) dan on-demand o'qiydi;
+ *     `Accept-Encoding: gzip` bo'lsa tayyor gzip buffer'ni CPU sarflamasdan uzatadi,
+ *     bo'lmasa `gunzipSync` fallback qaytaradi.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import { gunzipSync } from 'node:zlib'
+import { Router, type Request, type Response } from 'express'
+import { z } from 'zod'
+import { config } from '../../config'
+import { AppError, wrap } from '../../middleware/error-handler'
+import { validate } from '../../middleware/validate'
+import { R2StorageProvider } from '../storage/r2-client'
+import {
+  BRILLIANT_R2_PREFIX,
+  DEFAULT_ARCHIVE_ROOT,
+  SLUG_RE,
+  buildLocalCatalogIndex,
+  type CatalogCourseFull,
+  type CatalogIndexPayload,
+} from './brilliant-catalog'
+
+export { BRILLIANT_R2_PREFIX, buildLocalCatalogIndex }
+export type { CatalogCourseFull, CatalogIndexPayload }
+
+const CourseParams = z.object({
+  courseSlug: z.string().min(1).max(160).regex(SLUG_RE),
+})
+
+const LessonParams = z.object({
+  courseSlug: z.string().min(1).max(160).regex(SLUG_RE),
+  lessonSlug: z.string().min(1).max(200).regex(SLUG_RE),
+})
+
+interface CatalogCache {
+  courses: CatalogCourseFull[]
+  bySlug: Map<string, CatalogCourseFull>
+  totalLessons: number
+  totalAvailableLessons: number
+}
+
+export interface BrilliantR2Reader {
+  getObject(key: string): Promise<Buffer | null>
+}
+
+export interface BrilliantRouterDeps {
+  /** Override R2 reader (e.g. unit tests) */
+  r2?: BrilliantR2Reader | null
+  /** Override local archive root (e.g. set to non-existent dir in tests to exercise R2 path) */
+  archiveRoot?: string
+}
+
+function toCache(payload: CatalogIndexPayload): CatalogCache {
+  const bySlug = new Map<string, CatalogCourseFull>()
+  for (const c of payload.courses) bySlug.set(c.slug, c)
+  return {
+    courses: payload.courses,
+    bySlug,
+    totalLessons: payload.totalLessons,
+    totalAvailableLessons: payload.totalAvailableLessons,
+  }
+}
+
+function getDefaultR2Reader(): BrilliantR2Reader | null {
+  if (!config.r2.isConfigured) return null
+  return new R2StorageProvider({
+    accountId: config.r2.accountId!,
+    accessKeyId: config.r2.accessKeyId!,
+    secretAccessKey: config.r2.secretAccessKey!,
+    bucket: config.r2.bucket!,
+    publicUrl: config.r2.publicUrl,
+  })
+}
+
+function sendGzippedJson(req: Request, res: Response, gzBuf: Buffer, cacheControl: string): void {
+  const acceptEncoding = String(req.headers['accept-encoding'] ?? '')
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  res.setHeader('Cache-Control', cacheControl)
+  res.setHeader('Vary', 'Accept-Encoding')
+
+  if (/\bgzip\b/i.test(acceptEncoding)) {
+    res.setHeader('Content-Encoding', 'gzip')
+    res.send(gzBuf)
+    return
+  }
+
+  res.send(gunzipSync(gzBuf))
+}
+
+export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
+  const router = Router()
+  const archiveRoot = deps.archiveRoot ?? DEFAULT_ARCHIVE_ROOT
+  const allCoursesDir = path.join(archiveRoot, 'all-courses')
+
+  let catalogCache: CatalogCache | null = null
+  let r2Client: BrilliantR2Reader | null | undefined = deps.r2
+
+  function getR2(): BrilliantR2Reader | null {
+    if (r2Client === undefined) r2Client = getDefaultR2Reader()
+    return r2Client
+  }
+
+  async function loadCatalog(): Promise<CatalogCache> {
+    if (catalogCache) return catalogCache
+
+    // 1. Lokal disk (dev / lokal arxiv)
+    const local = buildLocalCatalogIndex(archiveRoot)
+    if (local) {
+      catalogCache = toCache(local)
+      return catalogCache
+    }
+
+    // 2. Cloudflare R2 (production)
+    const r2 = getR2()
+    if (r2) {
+      const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/catalog-index.json.gz`)
+      if (gz) {
+        const parsed = JSON.parse(gunzipSync(gz).toString('utf8')) as CatalogIndexPayload
+        catalogCache = toCache(parsed)
+        return catalogCache
+      }
+    }
+
+    throw new AppError(404, 'brilliant_catalog_not_found')
+  }
+
+  function resolveSafeFile(courseSlug: string, subdir: 'lessons' | 'widget-bundles', filename: string): string {
+    const target = path.resolve(allCoursesDir, courseSlug, subdir, filename)
+    const rel = path.relative(allCoursesDir, target)
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
+      throw new AppError(400, 'invalid_path')
+    }
+    return target
+  }
+
+  router.get('/brilliant/catalog', wrap(async (_req, res) => {
+    const data = await loadCatalog()
+    res.setHeader('Cache-Control', 'public, max-age=300')
+    res.json({
+      totalCourses: data.courses.length,
+      totalLessons: data.totalLessons,
+      totalAvailableLessons: data.totalAvailableLessons,
+      courses: data.courses.map((c) => ({
+        slug: c.slug,
+        title: c.title,
+        description: c.description,
+        imageUrl: c.imageUrl,
+        section: c.section,
+        chaptersCount: c.chaptersCount,
+        lessonsCount: c.lessonsCount,
+        availableLessonsCount: c.availableLessonsCount,
+      })),
+    })
+  }))
+
+  router.get('/brilliant/courses/:courseSlug', validate({ params: CourseParams }), wrap(async (req, res) => {
+    const { courseSlug } = req.params as z.infer<typeof CourseParams>
+    const data = await loadCatalog()
+    const course = data.bySlug.get(courseSlug)
+    if (!course) throw new AppError(404, 'brilliant_course_not_found')
+    res.setHeader('Cache-Control', 'public, max-age=300')
+    res.json(course)
+  }))
+
+  router.get('/brilliant/courses/:courseSlug/lessons/:lessonSlug', validate({ params: LessonParams }), wrap(async (req, res) => {
+    const { courseSlug, lessonSlug } = req.params as z.infer<typeof LessonParams>
+    const filePath = resolveSafeFile(courseSlug, 'lessons', `${lessonSlug}.json`)
+    if (fs.existsSync(filePath)) {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=3600')
+      res.sendFile(filePath)
+      return
+    }
+
+    const r2 = getR2()
+    if (r2) {
+      const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/courses/${courseSlug}/lessons/${lessonSlug}.json.gz`)
+      if (gz) {
+        sendGzippedJson(req, res, gz, 'public, max-age=86400')
+        return
+      }
+    }
+
+    throw new AppError(404, 'brilliant_lesson_not_found')
+  }))
+
+  router.get('/brilliant/courses/:courseSlug/bundles/:lessonSlug', validate({ params: LessonParams }), wrap(async (req, res) => {
+    const { courseSlug, lessonSlug } = req.params as z.infer<typeof LessonParams>
+    const regularPath = resolveSafeFile(courseSlug, 'widget-bundles', `${lessonSlug}.json`)
+    const practicePath = resolveSafeFile(courseSlug, 'widget-bundles', `${lessonSlug}.practice.json`)
+    const filePath = fs.existsSync(regularPath)
+      ? regularPath
+      : fs.existsSync(practicePath)
+        ? practicePath
+        : null
+    if (filePath) {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=3600')
+      res.sendFile(filePath)
+      return
+    }
+
+    const r2 = getR2()
+    if (r2) {
+      const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/courses/${courseSlug}/bundles/${lessonSlug}.json.gz`)
+      if (gz) {
+        sendGzippedJson(req, res, gz, 'public, max-age=86400')
+        return
+      }
+    }
+
+    throw new AppError(404, 'brilliant_bundle_not_found')
+  }))
+
+  return router
+}
+
+export default createBrilliantRouter()

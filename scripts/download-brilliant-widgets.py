@@ -86,6 +86,9 @@ def lesson_props(nd):
     for pp in (outer, inner, outer.get("pageProps", {})):
         if isinstance(pp, dict) and pp.get("lesson") and pp.get("lessonContent"):
             return pp
+        # /practice/ assessment sahifalari: lesson o'rniga practiceSet bor
+        if isinstance(pp, dict) and isinstance(pp.get("practiceSet"), dict) and pp["practiceSet"].get("cdnUrl"):
+            return pp
     return None
 
 
@@ -107,65 +110,108 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", help="Bitta dars URLi")
     ap.add_argument("--slug", help="catalog.json dagi course slug")
+    ap.add_argument("--all", action="store_true", help="Katalogdagi BARCHA 74 kurs / 3 241 dars")
     ap.add_argument("--chapter", help="Faqat shu chapter slug (--slug bilan)")
     ap.add_argument("--out", default="docs/brilliant-api/courses/custom")
     ap.add_argument("--env-file", help="Cookie'lar joylashgan lokal .env fayl")
     ap.add_argument("--engine", action="store_true", help="JS chunk'larini ham yuklash")
     ap.add_argument("--delay", type=float, default=0.4)
     args = ap.parse_args()
-    if not args.url and not args.slug:
-        ap.error("--url yoki --slug kerak")
+    if not args.url and not args.slug and not args.all:
+        ap.error("--url, --slug yoki --all kerak")
 
     cookie = load_credentials(args.env_file)
     os.makedirs(args.out, exist_ok=True)
 
-    urls = []
+    tasks = []  # (course_slug, lesson_slug, url)
     if args.url:
-        urls.append(args.url.rstrip("/") + "/")
+        tasks.append(("custom", args.url.rstrip("/").split("/")[-1], args.url.rstrip("/") + "/"))
     else:
         catalog = json.load(open(CATALOG, encoding="utf-8"))
-        course = next((c for c in catalog["courses"] if c["slug"] == args.slug), None)
-        if not course:
+        courses = catalog["courses"] if args.all else [
+            next((c for c in catalog["courses"] if c["slug"] == args.slug), None)
+        ]
+        if None in courses:
             raise SystemExit(f"Kurs topilmadi: {args.slug}")
-        chapters = [ch for ch in course["chapters"] if not args.chapter or ch["slug"] == args.chapter]
-        for ch in chapters:
-            for node in ch["lessons"]:
-                if node.get("contentUrl"):
-                    urls.append(BASE + node["contentUrl"])
+        for course in courses:
+            chapters = [ch for ch in course["chapters"] if not args.chapter or ch["slug"] == args.chapter]
+            for ch in chapters:
+                for node in ch["lessons"]:
+                    if node.get("contentUrl"):
+                        tasks.append((course["slug"], node.get("slug") or node["contentUrl"].strip("/").split("/")[-1], BASE + node["contentUrl"]))
 
     engine_chunks = set()
-    manifest = []
-    for idx, url in enumerate(urls, 1):
+    full_crawl = bool(args.all)
+    report_path = "docs/brilliant-api/site-snapshot/full-crawl-report.json" if full_crawl else None
+    done = {}
+    if report_path and os.path.exists(report_path):
+        done = {r["url"]: r for r in json.load(open(report_path, encoding="utf-8")).get("lessons", [])}
+    manifest = list(done.values()) if full_crawl else []
+
+    for idx, (course_slug, lesson_slug, url) in enumerate(tasks, 1):
+        if full_crawl and done.get(url) and not done[url].get("error") and (
+            os.path.exists(os.path.join(args.out, course_slug, "widget-bundles", lesson_slug + ".json"))
+            or os.path.exists(os.path.join(args.out, course_slug, "widget-bundles", lesson_slug + ".practice.json"))
+        ):
+            continue
+        course_out = os.path.join(args.out, course_slug) if full_crawl else args.out
+        lessons_dir = os.path.join(course_out, "lessons")
+        bundles_dir = os.path.join(course_out, "widget-bundles")
+        os.makedirs(lessons_dir, exist_ok=True)
+        os.makedirs(bundles_dir, exist_ok=True)
         try:
             html = get(url, cookie, args.delay).decode("utf-8", "ignore")
             pp = lesson_props(next_data(html))
             if not pp:
                 raise RuntimeError("lesson payload yo'q (login/paywall?)")
-            lesson = pp["lesson"]
-            slug = lesson.get("slug") or url.rstrip("/").split("/")[-1]
+            if "lesson" in pp:
+                lesson = pp["lesson"]
+                slug = lesson.get("slug") or lesson_slug
+                content = {"slug": slug, "url": url, "lesson": lesson,
+                           "lessonContent": pp["lessonContent"],
+                           "checkPracticeSet": pp.get("checkPracticeSet")}
+                targets = [("lesson", lesson.get("assetBundleUrl")),
+                           ("practice", (pp.get("checkPracticeSet") or {}).get("cdnUrl"))]
+            else:
+                ps = pp["practiceSet"]
+                slug = ps.get("slug") or lesson_slug
+                content = {"slug": slug, "url": url, "practiceSet": ps,
+                           "assessmentTitle": pp.get("assessmentTitle")}
+                targets = [("practice", ps.get("cdnUrl"))]
+            with open(os.path.join(lessons_dir, slug + ".json"), "w", encoding="utf-8") as f:
+                json.dump(content, f, ensure_ascii=False, indent=2)
             bundles = []
-            for kind, burl in [("lesson", lesson.get("assetBundleUrl")),
-                               ("practice", (pp.get("checkPracticeSet") or {}).get("cdnUrl"))]:
+            for kind, burl in targets:
                 if not burl:
                     continue
                 fn = f"{slug}{'.practice' if kind == 'practice' else ''}.json"
-                info = download_bundle(burl, os.path.join(args.out, fn))
+                out_file = os.path.join(bundles_dir, fn)
+                info = download_bundle(burl, out_file) if not os.path.exists(out_file) else {"file": fn, "cached": True}
                 bundles.append({"kind": kind, "file": fn, **info})
                 time.sleep(args.delay)
             if args.engine:
                 for chunk in re.findall(r'src="(/_next/static/chunks/[^"]+\.js)"', html):
                     engine_chunks.add(chunk.split("/")[-1])
-            manifest.append({"slug": slug, "url": url, "bundles": bundles})
-            mods = sum(len(b["manifestKeys"]) for b in bundles)
-            print(f"[{idx}/{len(urls)}] {slug}: {len(bundles)} bundle, {mods} modul")
+            entry = {"course": course_slug, "slug": slug, "url": url, "bundles": bundles}
+            manifest = [m for m in manifest if m.get("url") != url] + [entry]
+            mods = sum(len(b.get("manifestKeys", [])) for b in bundles)
+            print(f"[{idx}/{len(tasks)}] {course_slug}/{slug}: {len(bundles)} bundle, {mods} modul", flush=True)
         except Exception as e:
-            manifest.append({"url": url, "error": str(e)})
-            print(f"[{idx}/{len(urls)}] XATO {url}: {e}", file=sys.stderr)
+            entry = {"course": course_slug, "slug": lesson_slug, "url": url, "error": str(e)}
+            manifest = [m for m in manifest if m.get("url") != url] + [entry]
+            print(f"[{idx}/{len(tasks)}] XATO {course_slug}/{lesson_slug}: {e}", file=sys.stderr, flush=True)
+        if report_path and idx % 5 == 0:
+            with open(report_path, "w", encoding="utf-8") as f:
+                json.dump({"totalTasks": len(tasks), "processed": idx,
+                           "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                           "lessons": manifest}, f, ensure_ascii=False)
         time.sleep(args.delay)
 
-    with open(os.path.join(args.out, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump({"downloadedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                   "lessons": manifest}, f, ensure_ascii=False, indent=2)
+    out_manifest = report_path or os.path.join(args.out, "manifest.json")
+    with open(out_manifest, "w", encoding="utf-8") as f:
+        json.dump({"totalTasks": len(tasks), "processed": len(manifest),
+                   "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                   "lessons": manifest}, f, ensure_ascii=False)
 
     if args.engine and engine_chunks:
         chunks_dir = "public/_next/static/chunks"

@@ -51,6 +51,7 @@ import { paymentRouter }  from './modules/payments/payment.router'
 import reviewsRouter      from './modules/reviews/reviews.router'
 import coursesRouter      from './modules/courses/courses.router'
 import adminCoursesRouter from './modules/courses/admin-courses.router'
+import brilliantRouter    from './modules/brilliant/brilliant.router'
 
 export function createApp() {
   const app = express()
@@ -205,6 +206,7 @@ export function createApp() {
   app.use('/api', reviewsRouter)
   app.use('/api', coursesRouter)
   app.use('/api', adminCoursesRouter)
+  app.use('/api', brilliantRouter)
 
   // 404 catch-all for unmatched /api routes
   app.use('/api', (_req, res) => {

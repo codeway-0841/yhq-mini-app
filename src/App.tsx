@@ -81,6 +81,7 @@ const liveListChunk        = () => import('./features/live/LivePages')
 const coursesCatalogChunk  = () => import('./features/courses/CoursesCatalogPage')
 const courseDetailChunk    = () => import('./features/courses/CourseDetailPage')
 const courseLessonChunk    = () => import('./features/courses/CourseLessonPage')
+const brilliantCatalogChunk = () => import('./features/courses/BrilliantCatalogPage')
 const brilliantChapterChunk = () => import('./features/courses/BrilliantChapterPage')
 const reviewsChunk         = () => import('./features/reviews/ReviewsPage')
 const mascotStudioChunk = () => import('./features/mascot-studio/MascotStudioPage')
@@ -129,6 +130,7 @@ const LiveRoomPage     = lazy(async () => ({ default: (await liveListChunk()).Li
 const CoursesCatalogPage = lazy(coursesCatalogChunk)
 const CourseDetailPage   = lazy(courseDetailChunk)
 const CourseLessonPage   = lazy(courseLessonChunk)
+const BrilliantCatalogPage = lazy(brilliantCatalogChunk)
 const BrilliantChapterPage = lazy(brilliantChapterChunk)
 const ReviewsPage      = lazy(reviewsChunk)
 const MascotStudioPage = lazy(mascotStudioChunk)
@@ -148,7 +150,7 @@ const routeChunkPrefetchers = [
   // 1-to'lqin (Core tab-root va birlamchi oqimlar — Data Saver / 2G da faqat shular tortiladi):
   testlarChunk, octagonChunk, modesChunk, testPageChunk, profilChunk, biletlarChunk,
   // 2-to'lqin (Asosiy ta'lim va iqtisodiyot sahifalari):
-  topicsChunk, darslikChunk, coursesCatalogChunk, courseDetailChunk, courseLessonChunk, brilliantChapterChunk, lessonTransitionHostChunk, xatolarChunk, belgilarChunk, shopChunk, premiumChunk, royaleChunk,
+  topicsChunk, darslikChunk, coursesCatalogChunk, courseDetailChunk, courseLessonChunk, brilliantCatalogChunk, brilliantChapterChunk, lessonTransitionHostChunk, xatolarChunk, belgilarChunk, shopChunk, premiumChunk, royaleChunk,
   streakChunk, leaderboardChunk, statistikaChunk, flashcardsChunk,
   searchChunk, signsGameChunk, courseMapChunk, literatureMapChunk, libraryChunk, libraryReaderChunk,
   reviewsChunk,
@@ -585,7 +587,9 @@ export default function App() {
             <Route path="/kurslar" element={<CoursesCatalogPage />} />
             <Route path="/kurslar/:slug" element={<CourseDetailPage />} />
             <Route path="/kurslar/:slug/dars/:lessonId" element={<CourseLessonPage />} />
+            <Route path="/brilliant" element={<BrilliantCatalogPage />} />
             <Route path="/brilliant/polygons" element={<BrilliantChapterPage />} />
+            <Route path="/brilliant/:courseSlug" element={<BrilliantChapterPage />} />
 
 
 

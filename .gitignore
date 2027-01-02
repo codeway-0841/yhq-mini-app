@@ -97,3 +97,7 @@ __pycache__/
 
 *.apk
 *.aab
+
+# Brilliant.org 74-kurslik lokal arxiv (~3.5 GB; prod'da Cloudflare R2 brilliant-v1/)
+docs/brilliant-api/all-courses/
+docs/brilliant-api/site-snapshot/full-crawl-report.json

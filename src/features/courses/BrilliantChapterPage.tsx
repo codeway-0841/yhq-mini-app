@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import katex from 'katex'
 import { RotateCcw, X } from 'lucide-react'
 import { BrilliantPracticeHeader, BrilliantPracticeFeedbackDock } from '../../shared/components/BrilliantPracticeChrome'
@@ -31,6 +31,10 @@ interface ChapterComponent {
   alt?: string
   width?: number
   caption?: string | null
+  poster?: string | null
+  behavior?: string
+  border?: boolean
+  rows?: string[][]
   content?: unknown[]
   choices?: Array<{ label: string; response: string }>
   asset?: { name?: string; forceLightMode?: boolean }
@@ -43,13 +47,53 @@ interface ChapterPage {
   components?: ChapterComponent[]
 }
 
+interface PracticeExplanationStep {
+  authoredName?: string
+  text?: string
+  componentAsset?: { slug?: string; forceLightMode?: boolean } | null
+}
+
+interface PracticeQuestion {
+  questionText?: string
+  questionSubtext?: string
+  prompt?: ChapterComponent[]
+  solvable?: {
+    authoredName?: string
+    componentAsset?: { slug?: string; forceLightMode?: boolean } | null
+  } | null
+  explanation?: {
+    steps?: PracticeExplanationStep[]
+  } | null
+}
+
 interface ChapterLesson {
   slug: string
-  lesson: {
+  assessmentTitle?: string
+  lesson?: {
     title: string
     content?: { glossary?: GlossaryEntry[] }
   }
-  lessonContent: { pages: ChapterPage[] }
+  lessonContent?: { pages: ChapterPage[] }
+  practiceSet?: {
+    slug?: string
+    questions?: PracticeQuestion[]
+  }
+}
+
+interface ApiCourseDetail {
+  slug: string
+  title: string
+  description: string
+  chapters: Array<{
+    slug: string
+    name: string
+    lessons: Array<{
+      slug: string
+      title: string
+      type: string
+      available: boolean
+    }>
+  }>
 }
 
 interface ChapterManifestLesson {
@@ -92,10 +136,14 @@ const POLYGONS_BLOCKS: readonly CourseBlockMeta[] = [
   },
 ]
 
-function readPassedSet(): Set<string> {
+function getPassedStorageKey(courseSlug?: string): string {
+  return courseSlug ? `kivvi-brilliant-${courseSlug}-passed` : PASSED_STORAGE_KEY
+}
+
+function readPassedSet(storageKey: string): Set<string> {
   if (typeof window === 'undefined') return new Set()
   try {
-    const raw = localStorage.getItem(PASSED_STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey)
     if (!raw) return new Set()
     const parsed = JSON.parse(raw)
     if (Array.isArray(parsed)) return new Set(parsed.filter((x): x is string => typeof x === 'string'))
@@ -105,12 +153,54 @@ function readPassedSet(): Set<string> {
   return new Set()
 }
 
-function savePassedSet(next: Set<string>): void {
+function savePassedSet(storageKey: string, next: Set<string>): void {
   if (typeof window === 'undefined') return
   try {
-    localStorage.setItem(PASSED_STORAGE_KEY, JSON.stringify([...next]))
+    localStorage.setItem(storageKey, JSON.stringify([...next]))
   } catch {
     // ignore storage errors
+  }
+}
+
+function normalizeLessonPayload(raw: ChapterLesson): ChapterLesson {
+  if (raw.lessonContent?.pages?.length) return raw
+  const questions = raw.practiceSet?.questions
+  if (!Array.isArray(questions) || questions.length === 0) return raw
+
+  const pages: ChapterPage[] = questions.map((q) => {
+    const prompt: ChapterComponent[] = []
+    if (q.questionText) prompt.push({ __typename: 'LessonText', text: q.questionText })
+    if (q.questionSubtext) prompt.push({ __typename: 'LessonText', text: q.questionSubtext })
+    if (Array.isArray(q.prompt)) prompt.push(...q.prompt)
+
+    const expSteps: ChapterComponent[] = []
+    for (const st of q.explanation?.steps ?? []) {
+      if (st.text) expSteps.push({ __typename: 'LessonText', text: st.text })
+      const assetSlug = st.componentAsset?.slug || st.authoredName
+      if (assetSlug) {
+        expSteps.push({
+          __typename: 'LessonInteractive',
+          asset: { name: assetSlug, forceLightMode: st.componentAsset?.forceLightMode },
+        })
+      }
+    }
+
+    const solvableName = q.solvable?.componentAsset?.slug || q.solvable?.authoredName
+    const problem: ChapterComponent = {
+      __typename: 'LessonProblem',
+      prompt,
+      solvable: solvableName
+        ? { name: solvableName, forceLightMode: q.solvable?.componentAsset?.forceLightMode }
+        : undefined,
+      explanation: expSteps.length > 0 ? { content: [expSteps] } : undefined,
+    }
+    return { components: [problem] }
+  })
+
+  return {
+    ...raw,
+    lesson: raw.lesson ?? { title: raw.assessmentTitle || raw.slug },
+    lessonContent: { pages },
   }
 }
 
@@ -183,24 +273,34 @@ function findWidgetEntry(
   return null
 }
 
-async function fetchLessonPair(slug: string): Promise<readonly [ChapterLesson, WidgetBundle]> {
-  const [lessonResp, bundleResp] = await Promise.all([
-    fetch(`${BASE}/lessons/${slug}.json`),
-    fetch(`${BASE}/widget-bundles/${slug}.json`),
-  ])
+async function fetchLessonPair(
+  slug: string,
+  courseSlug?: string,
+): Promise<readonly [ChapterLesson, WidgetBundle]> {
+  const lessonUrl = courseSlug
+    ? `/api/brilliant/courses/${encodeURIComponent(courseSlug)}/lessons/${encodeURIComponent(slug)}`
+    : `${BASE}/lessons/${slug}.json`
+  const bundleUrl = courseSlug
+    ? `/api/brilliant/courses/${encodeURIComponent(courseSlug)}/bundles/${encodeURIComponent(slug)}`
+    : `${BASE}/widget-bundles/${slug}.json`
+
+  const [lessonResp, bundleResp] = await Promise.all([fetch(lessonUrl), fetch(bundleUrl)])
   if (!lessonResp.ok || !bundleResp.ok) {
     throw new Error(`HTTP ${lessonResp.status}/${bundleResp.status} (${slug})`)
   }
-  return Promise.all([
+  const [rawLesson, bundle] = await Promise.all([
     lessonResp.json() as Promise<ChapterLesson>,
     bundleResp.json() as Promise<WidgetBundle>,
   ])
+  return [normalizeLessonPayload(rawLesson), bundle] as const
 }
 
 interface BrilliantLessonOverlayProps {
+  courseSlug?: string
   slug: string
   lesson: ChapterLesson | null
   bundle: WidgetBundle | null
+  lessonError?: string | null
   manager: BrilliantManagerExports | null
   managerReady: boolean
   managerError: string | null
@@ -219,9 +319,11 @@ interface BrilliantLessonOverlayProps {
  * - Pastda real Koji + Brilliant 1:1 Inverted 3D Continue / Check dock
  */
 function BrilliantLessonOverlay({
+  courseSlug,
   slug,
   lesson,
   bundle,
+  lessonError,
   manager,
   managerReady,
   managerError,
@@ -259,11 +361,13 @@ function BrilliantLessonOverlay({
     if (!lesson || !bundle) onRequestLesson(slug)
   }, [slug, lesson, bundle, onRequestLesson])
 
+  const bundleKey = courseSlug ? `${courseSlug}:${slug}` : slug
+
   useEffect(() => {
     if (!manager || !slug || !bundle?.compiledJs || !bundle.interactivesManifest) return
     try {
-      mountBrilliantWidgets(manager, slug, bundle.compiledJs, bundle.interactivesManifest)
-      setBundleReadyForSlug(slug)
+      mountBrilliantWidgets(manager, bundleKey, bundle.compiledJs, bundle.interactivesManifest)
+      setBundleReadyForSlug(bundleKey)
       setMountError(null)
     } catch (e) {
       console.error('[brilliant-chapter] mount failed', e)
@@ -273,7 +377,7 @@ function BrilliantLessonOverlay({
           : 'Interaktiv vidjetni ishga tushirib bo‘lmadi.',
       )
     }
-  }, [manager, slug, bundle, ru])
+  }, [manager, slug, bundleKey, bundle, ru])
 
   // Faqat forceLightMode=true (och #efefef fonli) vidjetlar ichida qora matn himoyasi;
   // forceLightMode=false (masalan, 2x2 variant kartalari) esa CSS light-dark() orqali Dark/Light temaga o'zi moslashadi
@@ -323,7 +427,7 @@ function BrilliantLessonOverlay({
     return map
   }, [lesson])
 
-  const pages = lesson?.lessonContent.pages ?? []
+  const pages = lesson?.lessonContent?.pages ?? []
   const page = pages[pageIdx]
   const totalPages = Math.max(1, pages.length)
 
@@ -464,9 +568,9 @@ function BrilliantLessonOverlay({
     }, 60)
   }, [hasExplanation, scrollMainTo])
 
-  const error = managerError || mountError
+  const error = managerError || mountError || lessonError || null
   const hasProblemOnPage = Boolean(problemComponent && solvableWidget)
-  const widgetsMounted = managerReady && bundleReadyForSlug === slug
+  const widgetsMounted = managerReady && bundleReadyForSlug === bundleKey
   const answeredStatus =
     widgetStatus === 'correct'
       ? 'correct'
@@ -541,6 +645,46 @@ function BrilliantLessonOverlay({
                       alt={c.alt ?? ''}
                       width={c.width ?? 540}
                     />
+                  </div>
+                )
+              }
+              if (c.__typename === 'LessonVideo' && c.url) {
+                const isGif = c.behavior === 'GIF'
+                return (
+                  <div key={idx} className="mx-auto w-full max-w-[540px] px-5">
+                    <video
+                      className="bch-video"
+                      src={c.url}
+                      poster={c.poster ?? undefined}
+                      autoPlay={isGif}
+                      loop={isGif}
+                      muted={isGif}
+                      controls={!isGif}
+                      playsInline
+                    />
+                  </div>
+                )
+              }
+              if (c.__typename === 'LessonTable' && Array.isArray(c.rows) && c.rows.length > 0) {
+                return (
+                  <div key={idx} className="mx-auto w-full max-w-[540px] overflow-x-auto px-5">
+                    <table className="bch-table">
+                      <tbody>
+                        {c.rows.map((row, rIdx) => (
+                          <tr key={rIdx}>
+                            {row.map((cell, cIdx) => {
+                              const Tag = rIdx === 0 ? 'th' : 'td'
+                              return (
+                                <Tag
+                                  key={cIdx}
+                                  dangerouslySetInnerHTML={{ __html: inlineMd(cell) }}
+                                />
+                              )
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 )
               }
@@ -821,31 +965,59 @@ function BrilliantLessonOverlay({
  */
 export default function BrilliantChapterPage() {
   const navigate = useNavigate()
+  const { courseSlug } = useParams<{ courseSlug?: string }>()
+  const isDynamicCourse = Boolean(courseSlug)
+  const storageKey = getPassedStorageKey(courseSlug)
   const lang = useAppStore((s) => s.settings.language)
   const ru = lang === 'ru'
 
   const [manifest, setManifest] = useState<ChapterManifest | null>(null)
+  const [courseDetail, setCourseDetail] = useState<ApiCourseDetail | null>(null)
+  const [courseLoading, setCourseLoading] = useState(isDynamicCourse)
+  const [courseError, setCourseError] = useState(false)
   const [lessons, setLessons] = useState<Record<string, ChapterLesson>>({})
   const [bundles, setBundles] = useState<Record<string, WidgetBundle>>({})
+  const [lessonErrors, setLessonErrors] = useState<Record<string, string>>({})
   const [manager, setManager] = useState<BrilliantManagerExports | null>(null)
   const [managerReady, setManagerReady] = useState(false)
   const [managerError, setManagerError] = useState<string | null>(null)
   const [reloadNonce, setReloadNonce] = useState(0)
-  const [passed, setPassed] = useState<Set<string>>(() => readPassedSet())
+  const [passed, setPassed] = useState<Set<string>>(() => readPassedSet(storageKey))
+
+  useEffect(() => {
+    setPassed(readPassedSet(storageKey))
+    setLessons({})
+    setBundles({})
+    setLessonErrors({})
+    setCourseDetail(null)
+    setCourseError(false)
+    setCourseLoading(isDynamicCourse)
+  }, [storageKey, isDynamicCourse])
 
   const ensureLessonLoaded = useCallback(
     (slug: string) => {
       if (!slug || (lessons[slug] && bundles[slug])) return
-      void fetchLessonPair(slug)
+      setLessonErrors((prev) => {
+        if (!prev[slug]) return prev
+        const nextErr = { ...prev }
+        delete nextErr[slug]
+        return nextErr
+      })
+      void fetchLessonPair(slug, courseSlug)
         .then(([lData, bData]) => {
           setLessons((prev) => (prev[slug] ? prev : { ...prev, [slug]: lData }))
           setBundles((prev) => (prev[slug] ? prev : { ...prev, [slug]: bData }))
         })
         .catch(() => {
-          // Overlay ichida qayta urinish imkoniyati bor
+          setLessonErrors((prev) => ({
+            ...prev,
+            [slug]: ru
+              ? 'Не удалось загрузить урок. Попробуйте снова.'
+              : 'Darsni yuklab bo‘lmadi. Qayta urinib ko‘ring.',
+          }))
         })
     },
-    [lessons, bundles],
+    [lessons, bundles, courseSlug, ru],
   )
 
   // Xarita ochilishi bilanoq manager va 1-darsni fonda yuklab tayyorlab qo'yish
@@ -877,6 +1049,27 @@ export default function BrilliantChapterPage() {
     let active = true
     void (async () => {
       try {
+        if (courseSlug) {
+          setCourseLoading(true)
+          setCourseError(false)
+          const resp = await fetch(`/api/brilliant/courses/${encodeURIComponent(courseSlug)}`)
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+          const detail = (await resp.json()) as ApiCourseDetail
+          if (!active) return
+          setCourseDetail(detail)
+          setCourseLoading(false)
+          const firstAvail = detail.chapters
+            .flatMap((ch) => ch.lessons)
+            .find((l) => l.available)
+          if (firstAvail) {
+            const [firstLesson, firstBundle] = await fetchLessonPair(firstAvail.slug, courseSlug)
+            if (!active) return
+            setLessons((prev) => ({ ...prev, [firstAvail.slug]: firstLesson }))
+            setBundles((prev) => ({ ...prev, [firstAvail.slug]: firstBundle }))
+          }
+          return
+        }
+
         const resp = await fetch(`${BASE}/manifest.json`)
         if (!resp.ok) return
         const m = (await resp.json()) as ChapterManifest
@@ -890,17 +1083,20 @@ export default function BrilliantChapterPage() {
           setBundles((prev) => ({ ...prev, [firstSlug]: firstBundle }))
         }
       } catch {
-        // ignore prefetch errors on map
+        if (active && courseSlug) {
+          setCourseLoading(false)
+          setCourseError(true)
+        }
       }
     })()
     return () => {
       active = false
     }
-  }, [reloadNonce])
+  }, [courseSlug, reloadNonce])
 
-  // 1-dars tayyor bo'lgach qolgan 2 ta darsni fonda keshlab qo'yish
+  // Polygons demo uchun qolgan 2 ta darsni fonda keshlab qo'yish (74 kurslik rejimda faqat bosilganda yuklanadi)
   useEffect(() => {
-    if (!manifest || !managerReady) return
+    if (courseSlug || !manifest || !managerReady) return
     let active = true
     const timer = window.setTimeout(() => {
       for (const item of manifest.lessons.slice(1)) {
@@ -918,9 +1114,27 @@ export default function BrilliantChapterPage() {
       active = false
       window.clearTimeout(timer)
     }
-  }, [manifest, managerReady, lessons, bundles])
+  }, [courseSlug, manifest, managerReady, lessons, bundles])
 
   const blocks = useMemo<readonly CourseBlockMeta[]>(() => {
+    if (courseSlug) {
+      if (!courseDetail?.chapters?.length) return []
+      return courseDetail.chapters
+        .map((ch, idx) => {
+          const availableLessons = ch.lessons.filter((l) => l.available)
+          return {
+            id: idx + 1,
+            titleUz: ch.name,
+            titleRu: ch.name,
+            sections: availableLessons.map((l) => ({
+              key: l.slug,
+              title: lessons[l.slug]?.lesson?.title ?? l.title,
+            })),
+          }
+        })
+        .filter((b) => b.sections.length > 0)
+    }
+
     if (!manifest?.lessons?.length) return POLYGONS_BLOCKS
     return [
       {
@@ -936,51 +1150,63 @@ export default function BrilliantChapterPage() {
         }),
       },
     ]
-  }, [manifest, lessons])
+  }, [courseSlug, courseDetail, manifest, lessons])
 
   const progress = useMemo(
     () => ({
       passed,
       lockSequential: false,
-      loading: false,
-      error: false,
+      loading: courseLoading,
+      error: courseError,
       refresh: () => setReloadNonce((n) => n + 1),
     }),
-    [passed],
+    [passed, courseLoading, courseError],
   )
+
+  const courseTitle = courseSlug
+    ? courseDetail?.title || courseSlug
+    : 'Geometry and Measurement'
+  const courseSubtitle = courseSlug
+    ? courseDetail?.description || ''
+    : 'Start exploring geometry with an intuitive introduction to the essentials.'
 
   return (
     <BrilliantCourseMap
       subjectId="matematika"
       blocks={blocks}
       progress={progress}
-      courseTitle="Geometry and Measurement"
-      courseSubtitle="Start exploring geometry with an intuitive introduction to the essentials."
+      courseTitle={courseTitle}
+      courseSubtitle={courseSubtitle}
       sectionCountLabel={ru ? 'уроков' : 'dars'}
       unitLabelUz="UNIT"
       unitLabelRu="UNIT"
       includeUnitCheck={false}
       onBackHome={() => goBack(navigate)}
-      trackEventPrefix="brilliant_polygons"
-      dataCourse="geometry"
+      trackEventPrefix={courseSlug ? `brilliant_${courseSlug}` : 'brilliant_polygons'}
+      dataCourse={courseSlug ?? 'geometry'}
       renderOverlay={(ctx) => {
         const activeSlug = String(ctx.section.key)
         return (
           <BrilliantLessonOverlay
+            courseSlug={courseSlug}
             slug={activeSlug}
             lesson={lessons[activeSlug] ?? null}
             bundle={bundles[activeSlug] ?? null}
+            lessonError={lessonErrors[activeSlug] ?? null}
             manager={manager}
             managerReady={managerReady}
             managerError={managerError}
             onRequestLesson={ensureLessonLoaded}
-            onRetryManager={() => setReloadNonce((n) => n + 1)}
+            onRetryManager={() => {
+              setReloadNonce((n) => n + 1)
+              ensureLessonLoaded(activeSlug)
+            }}
             onComplete={() => {
               const key = `${ctx.block.id}:${ctx.sectionIdx}`
               setPassed((prev) => {
                 const nextSet = new Set(prev)
                 nextSet.add(key)
-                savePassedSet(nextSet)
+                savePassedSet(storageKey, nextSet)
                 return nextSet
               })
               ctx.close()

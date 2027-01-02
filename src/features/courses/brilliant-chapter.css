@@ -192,3 +192,38 @@ body[data-theme='dark'] .bch-root .brilliant-practice-progress span,
   height: auto;
   color: #141414 !important;
 }
+
+.bch-video {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--p-surface);
+}
+
+.bch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--p-fg);
+  background: var(--p-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--p-border);
+}
+
+.bch-table th,
+.bch-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--p-border);
+}
+
+.bch-table th {
+  font-weight: 700;
+  background: var(--p-surface);
+}
+
+.bch-table tr:last-child td {
+  border-bottom: none;
+}

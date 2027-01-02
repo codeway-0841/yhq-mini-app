@@ -1,27 +1,19 @@
 {
-  "generatedAt": "2027-01-01T23:13:23",
+  "generatedAt": "2027-01-02T01:11:04",
   "courses": 74,
   "lessonsTotal": 3213,
-  "lessonsOk": 3022,
-  "lessonsError": 191,
-  "bundlesInReport": 3022,
-  "uniqueElmModulesInReport": 30720,
+  "lessonsOk": 3208,
+  "lessonsError": 5,
+  "bundlesInReport": 3208,
+  "uniqueElmModulesInReport": 16028,
   "errorTypes": {
-    "lesson payload yo'q (login/paywall?)": 165,
-    "The read operation timed out": 5,
-    "IncompleteRead(305124 bytes read, 339195 more expected)": 1,
-    "<urlopen error [Errno 11001] getaddrinfo failed>": 20
+    "The read operation timed out": 4,
+    "Remote end closed connection without response": 1
   },
   "topErrorCourses": {
-    "thinking-in-python": 14,
-    "search-fundamentals": 13,
-    "science-puzzles-long-set": 11,
-    "thinking-in-code": 9,
-    "functions-in-python": 8,
-    "basic-math": 6,
-    "digital-circuits": 6,
-    "logic-deduction": 6,
-    "pixel-pusher": 6,
-    "data-structures-in-python": 5
+    "puzzle-science": 2,
+    "math-competition-fundamentals": 1,
+    "matrices": 1,
+    "thinking-in-python": 1
   }
 }

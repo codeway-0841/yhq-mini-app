@@ -71,6 +71,7 @@ export default function ModesPage() {
     { icon: GraduationCap, label: tt('lessons'),       onClick: () => navigate(subject.id === 'rustili' ? '/darslik/rus-tili' : subject.id === 'rusadabiyot' ? '/darslik/rus-adabiyot' : '/darslik') },
     { icon: Clapperboard,  label: language === 'ru' ? 'Курсы' : 'Kurslar', onClick: () => navigate('/kurslar') },
     { icon: Puzzle,        label: language === 'ru' ? 'Геометрия 1:1' : 'Geometriya 1:1', onClick: () => navigate('/brilliant/polygons') },
+    { icon: BookOpen,      label: language === 'ru' ? 'Brilliant 1:1 (74)' : 'Brilliant 1:1 (74)', onClick: () => navigate('/brilliant') },
     { icon: Clapperboard,  label: tt('mascotStudioTitle'), onClick: () => navigate('/maskotlar') },
     { icon: Blocks,        label: tt('widgetsMvpTitle'), onClick: () => navigate('/widgets-mvp') },
     { icon: Sparkles,      label: language === 'ru' ? 'Онбординг' : 'Onboarding', onClick: openOnboardingPreview },
