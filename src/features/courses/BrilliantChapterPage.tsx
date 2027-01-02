@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import katex from 'katex'
-import { RotateCcw, X } from 'lucide-react'
+import { RotateCcw, Trophy, X } from 'lucide-react'
+import { BrilliantCompletionStage } from '../../shared/components/BrilliantCompletionContent'
+import { BrilliantEndstateRive } from '../../shared/components/BrilliantEndstateRive'
+import { BrilliantEndstateShell } from '../../shared/components/BrilliantEndstateShell'
 import { BrilliantPracticeHeader, BrilliantPracticeFeedbackDock } from '../../shared/components/BrilliantPracticeChrome'
 import { Button } from '../../shared/components/ui/button'
 import { config } from '../../shared/config'
 import { onAccountReset } from '../../shared/lib/account-events'
 import { goBack } from '../../shared/lib/navigation'
+import { playSound } from '../../shared/lib/sounds'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { BrilliantCourseMap, PathMascot, type CourseBlockMeta } from '../lessons'
 import {
@@ -390,7 +394,11 @@ function BrilliantLessonOverlay({
   onClose,
 }: BrilliantLessonOverlayProps) {
   const lang = useAppStore((s) => s.settings.language)
+  const theme = useAppStore((s) => s.settings.theme)
   const ru = lang === 'ru'
+  const isDark =
+    theme === 'dark' ||
+    (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark')
 
   const mainRef = useRef<HTMLElement | null>(null)
   const [pageIdx, setPageIdx] = useState(0)
@@ -401,6 +409,8 @@ function BrilliantLessonOverlay({
   const [activeGlossary, setActiveGlossary] = useState<GlossaryEntry | null>(null)
   const [bundleReadyForSlug, setBundleReadyForSlug] = useState<string | null>(null)
   const [mountError, setMountError] = useState<string | null>(null)
+  const [completedScreen, setCompletedScreen] = useState(false)
+  const [earnedXp, setEarnedXp] = useState(0)
 
   const onPortRef = useRef<(detail: HostEventDetail) => void>(() => {})
 
@@ -412,6 +422,8 @@ function BrilliantLessonOverlay({
     setSelectedChoiceIdx(null)
     setActiveGlossary(null)
     setMountError(null)
+    setCompletedScreen(false)
+    setEarnedXp(0)
   }, [slug])
 
   useEffect(() => {
@@ -561,9 +573,16 @@ function BrilliantLessonOverlay({
           return canNow ? 'canCheck' : 'none'
         })
       } else if (msg.tag === 'MarkCorrect') {
-        setWidgetStatus('correct')
+        playSound('correct')
+        setWidgetStatus((prev) => {
+          if (prev !== 'correct') {
+            setEarnedXp((xp) => xp + (problemComponent?.difficulty === 'HARD' ? 40 : 15))
+          }
+          return 'correct'
+        })
         setFeedbackText(null)
       } else if (msg.tag === 'MarkIncorrect' || msg.tag === 'MarkIncorrectLastTry') {
+        playSound('incorrect')
         setWidgetStatus('wrong')
         setFeedbackText(
           typeof msg.customMessage === 'string' && msg.customMessage.trim()
@@ -572,7 +591,7 @@ function BrilliantLessonOverlay({
         )
       }
     },
-    [solvableWidget, manager],
+    [solvableWidget, manager, problemComponent?.difficulty],
   )
   onPortRef.current = onPort
 
@@ -591,12 +610,14 @@ function BrilliantLessonOverlay({
 
   const next = useCallback(() => {
     if (pageIdx + 1 < pages.length) {
+      playSound('continue')
       setPageIdx((p) => p + 1)
       resetStage()
     } else {
-      onComplete()
+      playSound('endstate')
+      setCompletedScreen(true)
     }
-  }, [pageIdx, pages.length, resetStage, onComplete])
+  }, [pageIdx, pages.length, resetStage])
 
   const handleRetryProblem = useCallback(() => {
     if (solvableWidget) {
@@ -619,6 +640,7 @@ function BrilliantLessonOverlay({
 
   const handleExplain = useCallback(() => {
     if (!hasExplanation) return
+    playSound('hint')
     setShowExplanation(true)
     window.setTimeout(() => {
       if (mainRef.current) scrollMainTo(mainRef.current.scrollHeight)
@@ -640,6 +662,33 @@ function BrilliantLessonOverlay({
   const progressPct = Math.max(6, Math.round(((pageIdx + 1) / totalPages) * 100))
   const mascotAnim = widgetStatus === 'correct' ? 'happy' : widgetStatus === 'wrong' ? 'oops' : 'idle'
   const dockExpanded = widgetStatus === 'correct' || widgetStatus === 'wrong'
+
+  if (completedScreen) {
+    return (
+      <div className="bch-root fixed inset-0 z-[60] bg-pcanvas text-pfg">
+        <BrilliantEndstateShell
+          primaryLabel={ru ? 'Продолжить' : 'Davom etish'}
+          primaryVariant="secondary"
+          onPrimaryClick={onComplete}
+        >
+          <BrilliantCompletionStage
+            mode={lesson?.practiceSet ? 'practice' : 'lesson'}
+            heading={ru ? 'Урок завершён!' : 'Dars yakunlandi!'}
+            subtitle={lesson?.lesson?.title || slug}
+            xpLabel="XP"
+            dark={isDark}
+            earnedXp={Math.max(15, earnedXp)}
+            showXp
+            fallback={
+              <div className="grid size-24 place-items-center rounded-full bg-psurface text-psuccess">
+                <Trophy size={44} />
+              </div>
+            }
+          />
+        </BrilliantEndstateShell>
+      </div>
+    )
+  }
 
   return (
     <div className="bch-root fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
@@ -678,10 +727,21 @@ function BrilliantLessonOverlay({
         )}
 
         {!lesson && !error && (
-          <div className="mx-auto my-auto w-full max-w-[540px] space-y-4 px-5 py-6" role="status">
-            <div className="h-8 w-2/3 animate-pulse rounded-xl bg-psurface" />
-            <div className="h-64 w-full animate-pulse rounded-2xl bg-psurface" />
-            <div className="h-4 w-5/6 animate-pulse rounded-lg bg-psurface" />
+          <div className="mx-auto my-auto flex w-full max-w-[540px] flex-col items-center justify-center gap-4 px-5 py-10" role="status">
+            <div className="size-44">
+              <BrilliantEndstateRive
+                kind="lesson-loader"
+                label={ru ? 'Загрузка урока' : 'Dars yuklanmoqda'}
+                dark={isDark}
+                className="size-full"
+                fallback={
+                  <div className="mx-auto my-12 size-12 animate-spin rounded-full border-4 border-psurface border-t-pprimary" />
+                }
+              />
+            </div>
+            <p className="text-sm font-semibold text-pmuted">
+              {ru ? 'Загрузка интерактивного урока...' : 'Interaktiv dars yuklanmoqda...'}
+            </p>
           </div>
         )}
 
@@ -773,7 +833,10 @@ function BrilliantLessonOverlay({
                           key={ci}
                           type="button"
                           data-selected={selectedChoiceIdx === ci ? 'true' : 'false'}
-                          onClick={() => setSelectedChoiceIdx(ci)}
+                          onClick={() => {
+                            playSound('click')
+                            setSelectedChoiceIdx(ci)
+                          }}
                           dangerouslySetInnerHTML={{ __html: inlineMd(ch.label) }}
                         />
                       ))}

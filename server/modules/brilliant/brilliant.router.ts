@@ -41,6 +41,29 @@ const LessonParams = z.object({
   lessonSlug: z.string().min(1).max(200).regex(SLUG_RE),
 })
 
+const MEDIA_CATEGORIES = ['videos', 'showcase', 'images', 'narration'] as const
+type MediaCategory = (typeof MEDIA_CATEGORIES)[number]
+
+const MEDIA_MIME_BY_EXT: Record<string, string> = {
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.avif': 'image/avif',
+  '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.riv': 'application/octet-stream',
+}
+
+const LOCAL_DESKTOP_MEDIA_DIRS: Record<MediaCategory, string> = {
+  videos: 'C:\\Users\\PC\\Desktop\\Brilliant_Videos\\_next\\static\\media',
+  showcase: 'D:\\Desktop\\brilliant_videos',
+  images: 'C:\\Users\\PC\\Desktop\\Brilliant_All_Images',
+  narration: 'C:\\Users\\PC\\Desktop\\Brilliant_Audio\\sounds\\nux-narration',
+}
+
 interface CatalogCache {
   courses: CatalogCourseFull[]
   bySlug: Map<string, CatalogCourseFull>
@@ -248,6 +271,72 @@ export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
     }
 
     throw new AppError(404, 'brilliant_bundle_not_found')
+  }))
+
+  router.get('/brilliant/media-manifest', wrap(async (req, res) => {
+    const localManifest = path.resolve(process.cwd(), 'public', 'brilliant', 'media-manifest.json')
+    if (fs.existsSync(localManifest)) {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400')
+      res.sendFile(localManifest)
+      return
+    }
+    const r2 = getR2()
+    if (r2) {
+      const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/media-manifest.json.gz`)
+      if (gz) {
+        sendGzippedJson(req, res, gz, 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800')
+        return
+      }
+    }
+    throw new AppError(404, 'brilliant_media_manifest_not_found')
+  }))
+
+  router.get('/brilliant/media/:category/*relPath', wrap(async (req, res) => {
+    const category = req.params.category as MediaCategory
+    if (!MEDIA_CATEGORIES.includes(category)) {
+      throw new AppError(400, 'invalid_media_category')
+    }
+    const rawParam = (req.params as Record<string, unknown>).relPath
+    const segments = (Array.isArray(rawParam) ? rawParam.map(String) : String(rawParam ?? '').split('/')).filter(Boolean)
+    if (
+      segments.length === 0 ||
+      segments.length > 5 ||
+      segments.some((seg) => seg === '.' || seg === '..' || !/^[a-z0-9._-]+$/i.test(seg))
+    ) {
+      throw new AppError(400, 'invalid_media_path')
+    }
+    const ext = path.extname(segments[segments.length - 1]).toLowerCase()
+    const mime = MEDIA_MIME_BY_EXT[ext]
+    if (!mime) {
+      throw new AppError(400, 'unsupported_media_type')
+    }
+    const cleanRel = segments.join('/')
+
+    const localRoot = LOCAL_DESKTOP_MEDIA_DIRS[category]
+    if (localRoot && fs.existsSync(localRoot)) {
+      const localTarget = path.resolve(localRoot, ...segments)
+      const rel = path.relative(localRoot, localTarget)
+      if (!rel.startsWith('..') && !path.isAbsolute(rel) && fs.existsSync(localTarget)) {
+        res.setHeader('Content-Type', mime)
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+        res.sendFile(localTarget)
+        return
+      }
+    }
+
+    const r2 = getR2()
+    if (r2) {
+      const buf = await r2.getObject(`${BRILLIANT_R2_PREFIX}/media/${category}/${cleanRel}`)
+      if (buf) {
+        res.setHeader('Content-Type', mime)
+        res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable')
+        res.send(buf)
+        return
+      }
+    }
+
+    throw new AppError(404, 'brilliant_media_not_found')
   }))
 
   return router

@@ -152,5 +152,8 @@ describe('brilliant archive router (R2 gzip fallback & validation)', () => {
 
     const missing = await request(app).get('/api/brilliant/courses/non-existent-course-xyz')
     expect(missing.status).toBe(404)
+
+    const badMedia = await request(app).get('/api/brilliant/media/unknown/test.mp4')
+    expect(badMedia.status).toBe(400)
   })
 })
