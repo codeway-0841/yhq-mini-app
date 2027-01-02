@@ -31,7 +31,9 @@ export default function Toggle({ checked, onChange = () => {}, size = 'md', labe
       }`}
     >
       <span
-        className="absolute top-1/2 -translate-y-1/2 bg-white rounded-full transition-transform duration-200"
+        className={`absolute top-1/2 -translate-y-1/2 rounded-full transition-transform duration-200 ${
+          checked ? 'bg-ponprimary' : 'bg-white'
+        }`}
         style={{
           width: knobPx,
           height: knobPx,

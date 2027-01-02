@@ -25,8 +25,8 @@ export function ModalCloseButton({
       onClick={onClick}
       aria-label={label}
       className={cn(
-        'absolute left-3.5 top-3 z-30 flex items-center justify-center rounded-full text-pfg',
-        'transition-transform duration-150 ease-out hover:opacity-80 active:scale-90 cursor-pointer',
+        'absolute left-3.5 top-3 z-30 flex items-center justify-center rounded-full bg-[rgb(var(--p-fg-rgb)/0.08)] text-pfg',
+        'transition-transform duration-150 ease-out hover:bg-[rgb(var(--p-fg-rgb)/0.14)] active:scale-90 cursor-pointer',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pprimary',
         size === 'md' ? 'size-12' : 'size-9',
         className,

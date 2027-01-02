@@ -66,6 +66,16 @@ describe('useAppStore.updateSettings (Characterization)', () => {
     expect(useAppStore.getState().settings.profileGlow).toBe('blue')
   })
 
+  it('keeps client-only accentColor local without calling patchSettings or rolling back', async () => {
+    const patchSpy = vi.spyOn(api, 'patchSettings').mockRejectedValue(new Error('HTTP 400 Bad Request'))
+
+    useAppStore.getState().updateSettings({ accentColor: 'green' })
+    await Promise.resolve()
+
+    expect(patchSpy).not.toHaveBeenCalled()
+    expect(useAppStore.getState().settings.accentColor).toBe('green')
+  })
+
   it('preserves local profileGlow across hydrateFromProfile when server omits it', () => {
     useAppStore.getState().updateSettings({ profileGlow: 'emerald' })
 

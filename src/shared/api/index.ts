@@ -314,6 +314,7 @@ export interface ApiSettings {
   swipeToNavigate?: boolean
   shakeToClear?: boolean
   chartStyle?: 'line' | 'bars'
+  accentColor?: 'black' | 'blue' | 'green' | 'orange'
   appIcon?: 'default' | 'black' | 'navy' | 'lightBlue' | 'minimal'
   profileGlow?: 'crimson' | 'blue' | 'violet' | 'emerald' | 'gold' | 'amber'
   profileGlowAnim?: 'ripple' | 'breathe' | 'orbit' | 'stars' | 'spiral' | 'wave'

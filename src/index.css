@@ -1469,6 +1469,48 @@ body[data-theme='light'][data-accent='royal'] {
 }
 body[data-theme='light'][data-accent='arctic']   { /* Arctic light o'zi — shartsiz blok yetarli (sakura kabi) */ }
 
+/* ── Appearance → Accent (4 ta oddiy rang: black | blue | green | orange) ── */
+body[data-theme='dark'][data-accent-color='black'] {
+  --p-primary: #ffffff; --p-primary-rgb: 255 255 255; --p-primary-edge: #b3b3b3;
+  --p-on-primary: #111111; --p-on-primary-rgb: 17 17 17;
+  --theme-accent: #ffffff; --theme-accent-fg: #111111;
+}
+body[data-theme='light'][data-accent-color='black'] {
+  --p-primary: #141414; --p-primary-rgb: 20 20 20; --p-primary-edge: #000000;
+  --p-on-primary: #ffffff; --p-on-primary-rgb: 255 255 255;
+  --theme-accent: #141414; --theme-accent-fg: #ffffff;
+}
+body[data-theme='dark'][data-accent-color='blue'] {
+  --p-primary: #3557ff; --p-primary-rgb: 53 87 255; --p-primary-edge: #2f49ec;
+  --p-on-primary: #ffffff; --p-on-primary-rgb: 255 255 255;
+  --theme-accent: #3557ff; --theme-accent-fg: #ffffff;
+}
+body[data-theme='light'][data-accent-color='blue'] {
+  --p-primary: #3557ff; --p-primary-rgb: 53 87 255; --p-primary-edge: #2f49ec;
+  --p-on-primary: #ffffff; --p-on-primary-rgb: 255 255 255;
+  --theme-accent: #3557ff; --theme-accent-fg: #ffffff;
+}
+body[data-theme='dark'][data-accent-color='green'] {
+  --p-primary: #28c840; --p-primary-rgb: 40 200 64; --p-primary-edge: #1c9c30;
+  --p-on-primary: #ffffff; --p-on-primary-rgb: 255 255 255;
+  --theme-accent: #28c840; --theme-accent-fg: #ffffff;
+}
+body[data-theme='light'][data-accent-color='green'] {
+  --p-primary: #1f9d3a; --p-primary-rgb: 31 157 58; --p-primary-edge: #157a2b;
+  --p-on-primary: #ffffff; --p-on-primary-rgb: 255 255 255;
+  --theme-accent: #1f9d3a; --theme-accent-fg: #ffffff;
+}
+body[data-theme='dark'][data-accent-color='orange'] {
+  --p-primary: #ff9f0a; --p-primary-rgb: 255 159 10; --p-primary-edge: #cc7a00;
+  --p-on-primary: #ffffff; --p-on-primary-rgb: 255 255 255;
+  --theme-accent: #ff9f0a; --theme-accent-fg: #ffffff;
+}
+body[data-theme='light'][data-accent-color='orange'] {
+  --p-primary: #e07b00; --p-primary-rgb: 224 123 0; --p-primary-edge: #b86200;
+  --p-on-primary: #ffffff; --p-on-primary-rgb: 255 255 255;
+  --theme-accent: #e07b00; --theme-accent-fg: #ffffff;
+}
+
 
 /* ── Shrift uslublari (Settings -> Shrift uslubi) ───────────────────────────
    Standart Onest lotin va kirillni bir xil oilada ko'rsatadi; qolganlari

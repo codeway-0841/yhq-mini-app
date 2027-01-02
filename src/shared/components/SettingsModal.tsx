@@ -1,21 +1,18 @@
-import { useEffect, useRef, useState, useMemo, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
-  Zap, Shuffle, Type, Globe, Flag, ChevronRight, Palette, Check, Bell, Clock, Timer, MoveHorizontal, Smartphone, SlidersHorizontal,
+  Zap, Shuffle, Type, Globe, Flag, ChevronRight, Palette, Bell, Clock, MoveHorizontal, Smartphone, SlidersHorizontal,
 } from 'lucide-react'
-import AppearanceModal from './AppearanceModal'
-import { CoinIcon } from './CoinIcon'
+import AppearanceModal, { type AppearanceTab } from './AppearanceModal'
 import { PremiumIcon } from './PremiumIcon'
 import { useAppStore, type ApiSettings } from '../store/useAppStore'
 import { useQuestionsStore } from '../store/useQuestionsStore'
 import { openTelegramLink } from '../../platform/telegram'
 import { config } from '../config'
 import { requestNotificationPermission } from '../../platform/native'
-import { playSound } from '../lib/sounds'
 import { useT } from '../i18n'
-import { ACCENT_THEMES, getAccentTheme, resolveAccent, isAccentUnlocked } from '../config/themes'
-import { getShopItem } from '../../../shared/shop-items'
+import { getAccentTheme } from '../config/themes'
 import Toggle from './Toggle'
-import PickerSheet from './PickerSheet'
+import PickerSheet, { UzFlag, RuFlag } from './PickerSheet'
 import ModalShell from './ModalShell'
 import { SpecCard } from './ui/spec'
 import { Button } from './ui/button'
@@ -54,64 +51,34 @@ export default function SettingsModal({ onClose, initialPicker = null }: { onClo
   const settings = useAppStore((s) => s.settings)
   const updateSettings = useAppStore((s) => s.updateSettings)
   const accent     = useAppStore((s) => s.accent)
-  const setAccent  = useAppStore((s) => s.setAccent)
   const isPremium  = useAppStore((s) => s.tariff === 'premium')
-  const ownedItems = useAppStore((s) => s.ownedItems)
-  const ownedSet   = useMemo(() => new Set(ownedItems), [ownedItems])
   const [local, setLocal] = useState<ApiSettings>({ ...settings })
-  const [picker, setPicker] = useState<PickerKey>(initialPicker)
-  const [showAppearance, setShowAppearance] = useState(false)
+  const [picker, setPicker] = useState<PickerKey>(initialPicker === 'accent' ? null : initialPicker)
+  const [appearanceTab, setAppearanceTab] = useState<AppearanceTab | null>(initialPicker === 'accent' ? 'accent' : null)
   const tt = useT(local.language)
 
   useEffect(() => {
     setLocal((prev) => ({
       ...prev,
       theme: settings.theme,
+      accentColor: settings.accentColor,
       chartStyle: settings.chartStyle,
       appIcon: settings.appIcon,
     }))
-  }, [settings.theme, settings.chartStyle, settings.appIcon])
-
-  // 3 soniyalik SINOV (preview) — lock'langan temani sotib olmasdan ko'rish
-  const [preview, setPreview] = useState<string | null>(null)
-  const previewTimer = useRef<number | undefined>(undefined)
-
-  const restoreAccent = () => {
-    const s = useAppStore.getState()
-    document.body.dataset.accent = resolveAccent(s.accent, s.tariff === 'premium', new Set(s.ownedItems))
-  }
-
-  const stopPreview = () => {
-    window.clearTimeout(previewTimer.current)
-    restoreAccent()
-    setPreview(null)
-  }
-
-  const startPreview = (themeId: string) => {
-    window.clearTimeout(previewTimer.current)
-    document.body.dataset.accent = themeId
-    setPreview(themeId)
-    previewTimer.current = window.setTimeout(stopPreview, 3000)
-  }
-
-  // Modal yopilganda yarim preview qolib ketmasligi uchun
-  useEffect(() => () => {
-    window.clearTimeout(previewTimer.current)
-    const s = useAppStore.getState()
-    document.body.dataset.accent = resolveAccent(s.accent, s.tariff === 'premium', new Set(s.ownedItems))
-  }, [])
+  }, [settings.theme, settings.accentColor, settings.chartStyle, settings.appIcon])
 
   // Escape tugmasi bilan yopish
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (picker) setPicker(null)
+        if (appearanceTab) setAppearanceTab(null)
+        else if (picker) setPicker(null)
         else onClose()
       }
     }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [picker, onClose])
+  }, [appearanceTab, picker, onClose])
 
   const set = <K extends keyof ApiSettings>(key: K, val: ApiSettings[K]) =>
     setLocal((s) => ({ ...s, [key]: val }))
@@ -182,18 +149,18 @@ export default function SettingsModal({ onClose, initialPicker = null }: { onClo
               </Row>
             </button>
 
-            {/* Tashqi ko'rinish (Appearance) — Apple 3-tab sheet */}
-            <button className="w-full text-left" onClick={() => setShowAppearance(true)} aria-label={tt('appearanceTitle')}>
+            {/* Tashqi ko'rinish (Appearance) — Apple 4-tab sheet */}
+            <button className="w-full text-left" onClick={() => setAppearanceTab('theme')} aria-label={tt('appearanceTitle')}>
               <Row icon={SlidersHorizontal} label={tt('appearanceTitle')}>
                 <span className={valueBtn}>
-                  {local.theme === 'dark' ? (local.language === 'ru' ? 'Тёмная' : 'Dark') : (local.language === 'ru' ? 'Светлая' : 'Light')}
+                  {local.theme === 'system' ? tt('themeSystem') : local.theme === 'dark' ? tt('darkTheme') : tt('lightTheme')}
                   <ChevronRight size={14} />
                 </span>
               </Row>
             </button>
 
-            {/* Tema rangi (aksent) — Premium temalar faqat obunachilarga */}
-            <button className="w-full text-left" onClick={() => setPicker('accent')} aria-label={`${tt('accentThemeLabel')}: ${getAccentTheme(accent).label[local.language]}`}>
+            {/* Tema rangi (aksent) — Appearance > Accent tabiga o'tadi */}
+            <button className="w-full text-left" onClick={() => setAppearanceTab('accent')} aria-label={`${tt('accentThemeLabel')}: ${getAccentTheme(accent).label[local.language]}`}>
               <Row icon={Palette} label={tt('accentThemeLabel')}>
                 <span className={valueBtn}>
                   <span className="w-4 h-4 rounded-full shadow-2xs"
@@ -259,103 +226,14 @@ export default function SettingsModal({ onClose, initialPicker = null }: { onClo
           title={tt('langLabel')}
           titleIcon={<Globe size={18} />}
           value={local.language}
+          footnote={tt('languageFootnote')}
           onClose={() => setPicker(null)}
           onSelect={(v) => set('language', v as ApiSettings['language'])}
           options={[
-            { value: 'uz', label: tt('uzLang') },
-            { value: 'ru', label: tt('ruLang') },
+            { value: 'uz', label: tt('uzLang'), leading: <UzFlag /> },
+            { value: 'ru', label: tt('ruLang'), leading: <RuFlag /> },
           ]}
         />
-      )}
-
-      {/* Aksent temasi sheet'i — premium temalar 🔒 (nested overlay: Escape faqat shuni yopadi) */}
-      {picker === 'accent' && (
-        <ModalShell
-          title={tt('accentThemeLabel')}
-          subtitle={tt('accentThemeDesc')}
-          onClose={() => setPicker(null)}
-          labelId="accent-title"
-          closeLabel={tt('close')}
-          zIndex={60}
-          backdropClassName="bg-black/60"
-        >
-            {/* SINOV rejimi banneri + Premium upsell */}
-            {preview && (
-              <div className="flex-none flex items-center justify-between gap-2 mb-3 rounded-2xl px-3.5 py-2.5 motion-safe:animate-fadeIn bg-[rgb(var(--p-warning-rgb)/0.12)] shadow-xs">
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold text-pwarning">
-                  <Timer size={12} strokeWidth={1.75} />
-                  {tt('themePreviewing')}
-                </span>
-                <button
-                  onClick={() => { stopPreview(); setPicker(null); onClose(); openTelegramLink(`https://t.me/${config.botUsername}?start=premium`) }}
-                  className="text-[11px] font-semibold text-pwarning underline underline-offset-2 active:opacity-70">
-                  {tt('themeGetPremium')}
-                </button>
-              </div>
-            )}
-            {/* Scrollable ro'yxat — 10+ tema sig'adi, tepasi kesilmaydi */}
-            <div className="flex flex-col gap-2.5 overflow-y-auto -mx-1 px-1 pb-1">
-              {ACCENT_THEMES.map((theme) => {
-                const selected = theme.id === accent
-                const unlocked = isAccentUnlocked(theme.id, isPremium, ownedSet)
-                const locked   = !unlocked
-                const coinItem = locked ? getShopItem(theme.id) : null   // coin yo'li (#40)
-                const premiumOnly = locked && theme.premium
-                return (
-                  <button
-                    key={theme.id}
-                    onClick={() => {
-                      if (locked) {
-                        // 3 soniyalik SINOV — temani ko'rsatamiz, keyin avtomatik qaytadi
-                        startPreview(theme.id)
-                        return
-                      }
-                      stopPreview()
-                      setAccent(theme.id)
-                      playSound('chime') // tema unlock — tema-mos chime
-                      setPicker(null)
-                    }}
-                    className={`flex items-center gap-3 w-full rounded-2xl p-3.5 text-left transition-[transform,background-color,box-shadow] duration-150 ease-out active:scale-[0.98] ${
-                      selected ? 'ring-2 ring-pprimary bg-pcard shadow-md' :
-                      preview === theme.id ? 'ring-2 ring-pwarning bg-pcard shadow-md' : 'bg-pcard shadow-2xs hover:bg-psurface'
-                    }`}
-                  >
-                    {/* Mini atmosfera preview: fon + karta + aksent */}
-                    <div className="relative w-14 h-11 rounded-xl overflow-hidden flex-none shadow-xs"
-                      style={{ background: theme.bg }}>
-                      <div className="absolute left-1.5 right-1.5 top-1.5 h-4 rounded-md"
-                        style={{ background: theme.card, border: `1px solid ${theme.color}40` }} />
-                      <span className="absolute bottom-1.5 left-1.5 w-6 h-1.5 rounded-full"
-                        style={{ background: theme.color, boxShadow: theme.glow ? `0 0 6px ${theme.color}` : undefined }} />
-                      {theme.glow && (
-                        <span className="absolute bottom-1.5 right-1.5 w-2 h-2 rounded-full"
-                          style={{ background: theme.color, boxShadow: `0 0 6px ${theme.color}` }} />
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-pfg">
-                        {theme.label[local.language]}
-                      </p>
-                      {premiumOnly && (
-                        <p className="text-[11px] text-pwarning font-semibold mt-0.5 flex items-center gap-1">
-                          <PremiumIcon size={12} />
-                          {preview === theme.id ? tt('themePreviewing') : tt('premiumThemesHint')}
-                        </p>
-                      )}
-                      {/* Coin-eksklyuziv / premium temaning coin yo'li — narx tegi */}
-                      {!premiumOnly && coinItem && (
-                        <p className="text-[11px] text-pgold font-semibold mt-0.5 flex items-center gap-1">
-                          <CoinIcon size={12} />
-                          {preview === theme.id ? tt('themePreviewing') : `${coinItem.price} ${tt('shopCoinThemeBadge')}`}
-                        </p>
-                      )}
-                    </div>
-                    {selected && <Check size={18} className="text-pprimary flex-none" />}
-                  </button>
-                )
-              })}
-            </div>
-        </ModalShell>
       )}
 
       {picker === 'reminderTime' && (
@@ -375,8 +253,13 @@ export default function SettingsModal({ onClose, initialPicker = null }: { onClo
         />
       )}
 
-      {/* Tashqi ko'rinish modal */}
-      {showAppearance && <AppearanceModal onClose={() => setShowAppearance(false)} />}
+      {/* Tashqi ko'rinish modal (Theme / Accent / Icons / Chart) */}
+      {appearanceTab && (
+        <AppearanceModal
+          initialTab={appearanceTab}
+          onClose={() => setAppearanceTab(null)}
+        />
+      )}
     </>
   )
 }

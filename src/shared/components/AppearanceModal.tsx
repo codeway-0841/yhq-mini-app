@@ -5,13 +5,42 @@ import { useT } from '../i18n'
 import ModalShell from './ModalShell'
 import { cn } from '../lib/cn'
 import { haptics } from '../../platform/haptics'
+import {
+  APP_ICON_OPTIONS,
+  applyAppIcon,
+  getNativeAppIcon,
+  normalizeAppIcon,
+  type AppIconId,
+} from '../../platform/app-icon'
 import { playSound } from '../lib/sounds'
 
-type TabKey = 'theme' | 'charts' | 'icons'
+export type AppearanceTab = 'theme' | 'accent' | 'icons' | 'charts'
+export type AccentColorId = 'black' | 'blue' | 'green' | 'orange'
 
 interface AppearanceModalProps {
   onClose: () => void
-  initialTab?: TabKey
+  initialTab?: AppearanceTab
+}
+
+const ACCENT_OPTIONS: readonly {
+  id: AccentColorId
+  labelKey: 'accentColorBlack' | 'accentColorBlue' | 'accentColorGreen' | 'accentColorOrange'
+  pillBg: string
+  barBg: string
+  knobBg: string
+}[] = [
+  { id: 'black',  labelKey: 'accentColorBlack',  pillBg: '#ffffff', barBg: '#090a0d', knobBg: '#090a0d' },
+  { id: 'blue',   labelKey: 'accentColorBlue',   pillBg: '#1a7bf7', barBg: 'rgba(255,255,255,0.9)', knobBg: '#ffffff' },
+  { id: 'green',  labelKey: 'accentColorGreen',  pillBg: '#28c840', barBg: 'rgba(255,255,255,0.9)', knobBg: '#ffffff' },
+  { id: 'orange', labelKey: 'accentColorOrange', pillBg: '#ff9f0a', barBg: 'rgba(255,255,255,0.9)', knobBg: '#ffffff' },
+] as const
+
+function SelectedCheck() {
+  return (
+    <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-pprimary text-ponprimary">
+      <Check size={12} strokeWidth={3} />
+    </span>
+  )
 }
 
 export default function AppearanceModal({ onClose, initialTab = 'theme' }: AppearanceModalProps) {
@@ -19,26 +48,42 @@ export default function AppearanceModal({ onClose, initialTab = 'theme' }: Appea
   const updateSettings = useAppStore((s) => s.updateSettings)
   const tt = useT(settings.language)
 
-  const [activeTab, setActiveTab] = useState<TabKey>(initialTab)
+  const [activeTab, setActiveTab] = useState<AppearanceTab>(initialTab)
 
-  const currentTheme = settings.theme === 'light' ? 'light' : 'dark'
+  const currentTheme: 'system' | 'light' | 'dark' =
+    settings.theme === 'system' ? 'system' : settings.theme === 'light' ? 'light' : 'dark'
+  const currentAccent: AccentColorId =
+    settings.accentColor === 'black' || settings.accentColor === 'green' || settings.accentColor === 'orange'
+      ? settings.accentColor
+      : 'blue'
   const currentChart = settings.chartStyle === 'bars' ? 'bars' : 'line'
-  const currentIcon = settings.appIcon || 'default'
+  const currentIcon = normalizeAppIcon(settings.appIcon)
 
-  // Escape to close
+  // Native APK'da real faol launcher aliasini UI bilan sinxronlash
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+    if (activeTab !== 'icons') return
+    let cancelled = false
+    void getNativeAppIcon().then((nativeIcon) => {
+      if (cancelled || !nativeIcon || nativeIcon === currentIcon) return
+      updateSettings({ appIcon: nativeIcon })
+    })
+    return () => {
+      cancelled = true
     }
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [onClose])
+  }, [activeTab, currentIcon, updateSettings])
 
-  const selectTheme = (theme: 'light' | 'dark') => {
-    if (settings.theme === theme) return
+  const selectTheme = (theme: 'system' | 'light' | 'dark') => {
+    if (currentTheme === theme) return
     haptics.selection()
     playSound('click')
     updateSettings({ theme })
+  }
+
+  const selectAccent = (accentColor: AccentColorId) => {
+    if (currentAccent === accentColor) return
+    haptics.selection()
+    playSound('click')
+    updateSettings({ accentColor })
   }
 
   const selectChart = (chartStyle: 'line' | 'bars') => {
@@ -48,12 +93,28 @@ export default function AppearanceModal({ onClose, initialTab = 'theme' }: Appea
     updateSettings({ chartStyle })
   }
 
-  const selectIcon = (appIcon: 'default' | 'red' | 'green' | 'pro') => {
-    if (settings.appIcon === appIcon) return
+  const selectIcon = (appIcon: AppIconId) => {
+    if (currentIcon === appIcon) return
     haptics.selection()
     playSound('click')
     updateSettings({ appIcon })
+    void applyAppIcon(appIcon)
   }
+
+  const tabs: readonly { key: AppearanceTab; label: string }[] = [
+    { key: 'theme', label: tt('appearanceTabTheme') },
+    { key: 'accent', label: tt('appearanceTabAccent') },
+    { key: 'icons', label: tt('appearanceTabIcons') },
+    { key: 'charts', label: tt('appearanceTabCharts') },
+  ]
+
+  const cardClass = (selected: boolean) =>
+    cn(
+      'rounded-2xl border-2 bg-pcard p-2.5 text-left flex flex-col justify-between transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.98]',
+      selected
+        ? 'border-pprimary'
+        : 'border-[rgb(var(--p-fg-rgb)/0.14)] hover:border-[rgb(var(--p-fg-rgb)/0.28)]',
+    )
 
   return (
     <ModalShell
@@ -61,32 +122,32 @@ export default function AppearanceModal({ onClose, initialTab = 'theme' }: Appea
       onClose={onClose}
       labelId="appearance-modal-title"
       closeLabel={tt('close')}
+      showHeader
       zIndex={65}
-      backdropClassName="bg-black/60"
+      backdropClassName="bg-black/55 backdrop-blur-md"
       headerExtra={
-        /* 3-Pill Segmented Control: Theme | Charts | Icons */
-        <div className="relative z-10 mx-5 mb-4 mt-1 p-1 rounded-full bg-pcard flex items-center shadow-2xs">
-          {(
-            [
-              { key: 'theme', label: tt('appearanceTabTheme') },
-              { key: 'charts', label: tt('appearanceTabCharts') },
-              { key: 'icons', label: tt('appearanceTabIcons') },
-            ] as const
-          ).map((tab) => {
+        <div
+          role="tablist"
+          aria-label={tt('appearanceTitle')}
+          className="relative z-10 mx-5 mb-4 mt-0.5 flex items-center rounded-full bg-[rgb(var(--p-fg-rgb)/0.07)] p-1"
+        >
+          {tabs.map((tab) => {
             const isActive = activeTab === tab.key
             return (
               <button
                 key={tab.key}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => {
                   haptics.selection()
                   setActiveTab(tab.key)
                 }}
                 className={cn(
-                  'flex-1 py-1.5 text-center text-[13px] rounded-full transition-[background-color,color,box-shadow] duration-150 ease-out',
+                  'flex-1 rounded-full py-1.5 text-center text-[13px] transition-[background-color,color,box-shadow] duration-150 ease-out',
                   isActive
-                    ? 'bg-[#383838] text-white shadow-[0_2px_0_0_#000000] dark:bg-[#f2f2f2] dark:text-[#141414] dark:shadow-[0_2px_0_0_#b3b3b3] font-bold'
-                    : 'text-pmuted font-semibold hover:text-pfg'
+                    ? 'bg-pprimary text-ponprimary font-semibold shadow-xs'
+                    : 'text-pmuted font-medium hover:text-pfg',
                 )}
               >
                 {tab.label}
@@ -96,352 +157,276 @@ export default function AppearanceModal({ onClose, initialTab = 'theme' }: Appea
         </div>
       }
     >
-        {/* Tab kontenti */}
-        <div className="relative z-10">
-          {/* ══════════════ TAB 1: THEME ══════════════ */}
-          {activeTab === 'theme' && (
-            <div>
-              <div className="grid grid-cols-2 gap-3.5">
-                {/* Light Card */}
-                <button
-                  type="button"
-                  onClick={() => selectTheme('light')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col justify-between shadow-2xs group active:scale-[0.98]',
-                    currentTheme === 'light'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="w-full h-[88px] rounded-xl bg-[#E8EBF1] p-2 flex flex-col justify-between">
-                    <div className="w-full h-full rounded-lg bg-white p-2.5 shadow-2xs flex flex-col justify-between">
-                      <div>
-                        <div className="w-12 h-2 rounded-full bg-[#0F172A]" />
-                        <div className="w-16 h-1 rounded-full bg-[#94A3B8] mt-1.5" />
-                      </div>
-                      <div className="w-8 h-1 rounded-full bg-[#CBD5E1] mt-auto" />
+      <div className="relative z-10">
+        {/* ══════════════ TAB 1: THEME (System / Light / Dark) ══════════════ */}
+        {activeTab === 'theme' && (
+          <div>
+            <div className="grid grid-cols-3 gap-2.5">
+              {/* System */}
+              <button
+                type="button"
+                onClick={() => selectTheme('system')}
+                aria-pressed={currentTheme === 'system'}
+                className={cardClass(currentTheme === 'system')}
+              >
+                <div className="relative flex h-[76px] w-full overflow-hidden rounded-xl ring-1 ring-[rgb(var(--p-fg-rgb)/0.1)]">
+                  {/* Left half: Light */}
+                  <div className="flex w-1/2 flex-col justify-between bg-[#ffffff] p-2">
+                    <div className="space-y-1.5">
+                      <div className="h-2 w-7 rounded-full bg-[#111827]" />
+                      <div className="h-1 w-8 rounded-full bg-[#cbd5e1]" />
                     </div>
+                    <div className="h-1 w-5 rounded-full bg-[#cbd5e1]" />
                   </div>
-                  <div className="flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">
-                      {settings.language === 'ru' ? 'Светлая' : 'Light'}
-                    </span>
-                    {currentTheme === 'light' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
-
-                {/* Dark Card */}
-                <button
-                  type="button"
-                  onClick={() => selectTheme('dark')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col justify-between shadow-2xs group active:scale-[0.98]',
-                    currentTheme === 'dark'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="w-full h-[88px] rounded-xl bg-[#0E131D] p-2 flex flex-col justify-between">
-                    <div className="w-full h-full rounded-lg bg-[#000000] p-2.5 shadow-2xs flex flex-col justify-between">
-                      <div>
-                        <div className="w-12 h-2 rounded-full bg-white" />
-                        <div className="w-16 h-1 rounded-full bg-gray-600 mt-1.5" />
-                      </div>
-                      <div className="w-8 h-1 rounded-full bg-gray-700 mt-auto" />
+                  {/* Right half: Dark */}
+                  <div className="flex w-1/2 flex-col justify-between bg-[#0b0c10] p-2">
+                    <div className="space-y-1.5">
+                      <div className="h-2 w-4 rounded-full bg-[#f8fafc]" />
+                      <div className="h-1 w-6 rounded-full bg-[#334155]" />
                     </div>
+                    <div className="h-1 w-4 rounded-full bg-[#334155]" />
                   </div>
-                  <div className="flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">
-                      {settings.language === 'ru' ? 'Тёмная' : 'Dark'}
-                    </span>
-                    {currentTheme === 'dark' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
-              </div>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between gap-1 px-0.5">
+                  <span className="truncate text-[13px] font-medium text-pfg">
+                    {tt('themeSystem')}
+                  </span>
+                  {currentTheme === 'system' && <SelectedCheck />}
+                </div>
+              </button>
 
-              {/* Footnote */}
-              <p className="mt-4 text-[13px] text-pmuted leading-relaxed font-normal">
-                {tt('themeFootnote')}
-              </p>
+              {/* Light */}
+              <button
+                type="button"
+                onClick={() => selectTheme('light')}
+                aria-pressed={currentTheme === 'light'}
+                className={cardClass(currentTheme === 'light')}
+              >
+                <div className="flex h-[76px] w-full flex-col justify-between rounded-xl bg-[#ffffff] p-2.5 ring-1 ring-black/10">
+                  <div className="space-y-1.5">
+                    <div className="h-2 w-8 rounded-full bg-[#111827]" />
+                    <div className="h-1 w-11 rounded-full bg-[#cbd5e1]" />
+                  </div>
+                  <div className="h-1 w-6 rounded-full bg-[#cbd5e1]" />
+                </div>
+                <div className="mt-2.5 flex items-center justify-between gap-1 px-0.5">
+                  <span className="truncate text-[13px] font-medium text-pfg">
+                    {tt('lightTheme')}
+                  </span>
+                  {currentTheme === 'light' && <SelectedCheck />}
+                </div>
+              </button>
+
+              {/* Dark */}
+              <button
+                type="button"
+                onClick={() => selectTheme('dark')}
+                aria-pressed={currentTheme === 'dark'}
+                className={cardClass(currentTheme === 'dark')}
+              >
+                <div className="flex h-[76px] w-full flex-col justify-between rounded-xl bg-[#0b0c10] p-2.5 ring-1 ring-white/10">
+                  <div className="space-y-1.5">
+                    <div className="h-2 w-8 rounded-full bg-[#f8fafc]" />
+                    <div className="h-1 w-11 rounded-full bg-[#334155]" />
+                  </div>
+                  <div className="h-1 w-6 rounded-full bg-[#334155]" />
+                </div>
+                <div className="mt-2.5 flex items-center justify-between gap-1 px-0.5">
+                  <span className="truncate text-[13px] font-medium text-pfg">
+                    {tt('darkTheme')}
+                  </span>
+                  {currentTheme === 'dark' && <SelectedCheck />}
+                </div>
+              </button>
             </div>
-          )}
 
-          {/* ══════════════ TAB 2: CHARTS ══════════════ */}
-          {activeTab === 'charts' && (
-            <div>
-              <div className="grid grid-cols-2 gap-3.5">
-                {/* Line Card */}
-                <button
-                  type="button"
-                  onClick={() => selectChart('line')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col justify-between shadow-2xs group active:scale-[0.98]',
-                    currentChart === 'line'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="w-full h-[88px] rounded-xl bg-psurface p-2 flex flex-col justify-between">
-                    <div className="w-full h-full rounded-lg bg-pcard p-1.5 shadow-2xs flex items-center justify-center relative overflow-hidden">
-                      <svg viewBox="0 0 100 48" className="w-full h-full overflow-hidden" preserveAspectRatio="none">
-                        <defs>
-                          <linearGradient id="chartLineGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="var(--p-primary)" stopOpacity="0.35" />
-                            <stop offset="100%" stopColor="var(--p-primary)" stopOpacity="0.0" />
-                          </linearGradient>
-                        </defs>
-                        <path
-                          d="M 6 34 C 14 34, 18 28, 28 30 C 38 32, 44 24, 54 26 C 64 28, 70 18, 80 20 C 88 22, 92 12, 96 14 L 96 48 L 6 48 Z"
-                          fill="url(#chartLineGrad)"
-                        />
-                        <path
-                          d="M 6 34 C 14 34, 18 28, 28 30 C 38 32, 44 24, 54 26 C 64 28, 70 18, 80 20 C 88 22, 92 12, 96 14"
-                          fill="none"
-                          stroke="var(--p-primary)"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">
-                      {settings.language === 'ru' ? 'Линия' : 'Line'}
-                    </span>
-                    {currentChart === 'line' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
+            <p className="mt-3.5 text-[13px] leading-relaxed text-pmuted">
+              {tt('themeFootnote')}
+            </p>
+          </div>
+        )}
 
-                {/* Bars Card */}
-                <button
-                  type="button"
-                  onClick={() => selectChart('bars')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col justify-between shadow-2xs group active:scale-[0.98]',
-                    currentChart === 'bars'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="w-full h-[88px] rounded-xl bg-psurface p-2 flex flex-col justify-between">
-                    <div className="w-full h-full rounded-lg bg-pcard p-2 shadow-2xs flex flex-col justify-end relative overflow-hidden">
-                      {/* Dashed baseline guide */}
-                      <div className="absolute top-2.5 left-2 right-2 border-b border-dashed border-pline" />
-                      {/* 9 vertical bars */}
-                      <div className="flex items-end justify-between gap-1 w-full h-[38px] px-1 relative z-10">
-                        {[24, 38, 18, 56, 32, 78, 46, 92, 64].map((h, idx) => (
-                          <div
-                            key={idx}
-                            style={{ height: `${h}%` }}
-                            className="flex-1 rounded-t-[3px] rounded-b-[1px] bg-pprimary"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">
-                      {settings.language === 'ru' ? 'Столбцы' : 'Bars'}
-                    </span>
-                    {currentChart === 'bars' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
-              </div>
-
-              {/* Footnote */}
-              <p className="mt-4 text-[13px] text-pmuted leading-relaxed font-normal">
-                {tt('chartFootnote')}
-              </p>
-            </div>
-          )}
-
-          {/* ══════════════ TAB 3: ICONS ══════════════ */}
-          {activeTab === 'icons' && (
-            <div>
-              <div className="grid grid-cols-2 gap-3.5">
-                {/* 1. Default (Blue) */}
-                <button
-                  type="button"
-                  onClick={() => selectIcon('default')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3.5 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col items-center shadow-2xs group active:scale-[0.98]',
-                    currentIcon === 'default'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="size-16 rounded-2xl bg-gradient-to-br from-[#0066FF] to-[#00C0FF] shadow-md flex items-center justify-center relative overflow-hidden">
-                    {/* Concentric grid lines overlay */}
-                    <svg className="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 64 64">
-                      <circle cx="32" cy="32" r="26" fill="none" stroke="white" strokeWidth="0.75" />
-                      <line x1="0" y1="32" x2="64" y2="32" stroke="white" strokeWidth="0.5" />
-                      <line x1="32" y1="0" x2="32" y2="64" stroke="white" strokeWidth="0.5" />
-                    </svg>
-                    {/* White wave glyph */}
-                    <svg viewBox="0 0 32 32" className="size-8 text-white fill-white drop-shadow-xs relative z-10">
-                      <path d="M 8 21 C 9.5 15, 12 18, 15 14 C 18 10, 20.5 9, 24 11 C 23.5 18, 18.5 24, 13 24 C 9 24, 8 21, 8 21 Z" />
-                    </svg>
-                  </div>
-                  <div className="w-full flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">Default</span>
-                    {currentIcon === 'default' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
-
-                {/* 2. Red */}
-                <button
-                  type="button"
-                  onClick={() => selectIcon('red')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3.5 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col items-center shadow-2xs group active:scale-[0.98]',
-                    currentIcon === 'red'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="size-16 rounded-2xl bg-gradient-to-br from-[#FF2D55] to-[#FF6B8B] shadow-md flex items-center justify-center relative overflow-hidden">
-                    <svg className="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 64 64">
-                      <circle cx="32" cy="32" r="26" fill="none" stroke="white" strokeWidth="0.75" />
-                      <line x1="0" y1="32" x2="64" y2="32" stroke="white" strokeWidth="0.5" />
-                      <line x1="32" y1="0" x2="32" y2="64" stroke="white" strokeWidth="0.5" />
-                    </svg>
-                    <svg viewBox="0 0 32 32" className="size-8 text-white fill-white drop-shadow-xs relative z-10">
-                      <path d="M 8 21 C 9.5 15, 12 18, 15 14 C 18 10, 20.5 9, 24 11 C 23.5 18, 18.5 24, 13 24 C 9 24, 8 21, 8 21 Z" />
-                    </svg>
-                  </div>
-                  <div className="w-full flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">Red</span>
-                    {currentIcon === 'red' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
-
-                {/* 3. Green */}
-                <button
-                  type="button"
-                  onClick={() => selectIcon('green')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3.5 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col items-center shadow-2xs group active:scale-[0.98]',
-                    currentIcon === 'green'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="size-16 rounded-2xl bg-gradient-to-br from-[#10B981] to-[#34D399] shadow-md flex items-center justify-center relative overflow-hidden">
-                    <svg className="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 64 64">
-                      <circle cx="32" cy="32" r="26" fill="none" stroke="white" strokeWidth="0.75" />
-                      <line x1="0" y1="32" x2="64" y2="32" stroke="white" strokeWidth="0.5" />
-                      <line x1="32" y1="0" x2="32" y2="64" stroke="white" strokeWidth="0.5" />
-                    </svg>
-                    <svg viewBox="0 0 32 32" className="size-8 text-white fill-white drop-shadow-xs relative z-10">
-                      <path d="M 8 21 C 9.5 15, 12 18, 15 14 C 18 10, 20.5 9, 24 11 C 23.5 18, 18.5 24, 13 24 C 9 24, 8 21, 8 21 Z" />
-                    </svg>
-                  </div>
-                  <div className="w-full flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">Green</span>
-                    {currentIcon === 'green' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
-
-                {/* 4. Pro (Dark Checkerboard + Royal Crown) */}
-                <button
-                  type="button"
-                  onClick={() => selectIcon('pro')}
-                  className={cn(
-                    'bg-pcard rounded-2xl p-3.5 transition-[transform,box-shadow,background-color] duration-150 ease-out text-left flex flex-col items-center shadow-2xs group active:scale-[0.98]',
-                    currentIcon === 'pro'
-                      ? 'ring-2 ring-pprimary shadow-md'
-                      : 'hover:shadow-xs'
-                  )}
-                >
-                  <div className="size-16 rounded-2xl bg-[#141416] shadow-md flex items-center justify-center relative overflow-hidden">
-                    {/* Checkerboard texture */}
+        {/* ══════════════ TAB 2: ACCENT (Black / Blue / Green / Orange) ══════════════ */}
+        {activeTab === 'accent' && (
+          <div>
+            <div className="grid grid-cols-2 gap-3">
+              {ACCENT_OPTIONS.map((opt) => {
+                const selected = currentAccent === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => selectAccent(opt.id)}
+                    className={cardClass(selected)}
+                  >
+                    {/* Pill CTA + Toggle preview */}
                     <div
-                      className="absolute inset-0 opacity-20 pointer-events-none"
-                      style={{
-                        backgroundImage:
-                          'linear-gradient(45deg, #333 25%, transparent 25%), linear-gradient(-45deg, #333 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #333 75%), linear-gradient(-45deg, transparent 75%, #333 75%)',
-                        backgroundSize: '16px 16px',
-                        backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px',
-                      }}
-                    />
-                    {/* Royal Golden Crown */}
-                    <svg viewBox="0 0 36 36" className="size-9 drop-shadow-md relative z-10">
+                      className="flex h-[84px] w-full flex-col items-center justify-center gap-2.5 rounded-xl ring-1 ring-white/10"
+                      style={{ background: '#090a0d' }}
+                    >
+                      <span
+                        className="flex h-5 w-14 items-center justify-center rounded-full"
+                        style={{ background: opt.pillBg }}
+                      >
+                        <span
+                          className="h-[2.5px] w-4 rounded-full"
+                          style={{ background: opt.barBg }}
+                        />
+                      </span>
+                      <span
+                        className="flex h-6 w-10 items-center justify-end rounded-full p-[3px]"
+                        style={{ background: opt.pillBg }}
+                      >
+                        <span
+                          className="size-[18px] rounded-full shadow-xs"
+                          style={{ background: opt.knobBg }}
+                        />
+                      </span>
+                    </div>
+
+                    <div className="mt-2.5 flex items-center justify-between gap-1.5 px-1">
+                      <span className="truncate text-[13px] font-medium text-pfg">
+                        {tt(opt.labelKey)}
+                      </span>
+                      {selected && <SelectedCheck />}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            <p className="mt-3.5 text-[13px] leading-relaxed text-pmuted">
+              {tt('accentFootnote')}
+            </p>
+          </div>
+        )}
+
+        {/* ══════════════ TAB 3: ICONS ══════════════ */}
+        {activeTab === 'icons' && (
+          <div>
+            <div className="grid grid-cols-3 gap-2.5">
+              {APP_ICON_OPTIONS.map((opt) => {
+                const isSelected = currentIcon === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => selectIcon(opt.id)}
+                    aria-pressed={isSelected}
+                    className={cardClass(isSelected)}
+                  >
+                    <div
+                      className={cn(
+                        'mx-auto my-2 size-14 overflow-hidden rounded-2xl shadow-sm flex items-center justify-center',
+                        opt.isLightSurface && 'ring-1 ring-black/10 dark:ring-white/15',
+                      )}
+                    >
+                      <img
+                        src={opt.previewSrc}
+                        alt={tt(opt.labelKey)}
+                        width={56}
+                        height={56}
+                        draggable={false}
+                        className="size-full object-cover"
+                      />
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between gap-1 px-0.5">
+                      <span className="truncate text-[13px] font-medium text-pfg">
+                        {tt(opt.labelKey)}
+                      </span>
+                      {isSelected && <SelectedCheck />}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            <p className="mt-3.5 text-[13px] leading-relaxed text-pmuted">
+              {tt('iconFootnote')}
+            </p>
+          </div>
+        )}
+
+        {/* ══════════════ TAB 4: CHART ══════════════ */}
+        {activeTab === 'charts' && (
+          <div>
+            <div className="grid grid-cols-2 gap-3">
+              {/* Line Card */}
+              <button
+                type="button"
+                onClick={() => selectChart('line')}
+                aria-pressed={currentChart === 'line'}
+                className={cardClass(currentChart === 'line')}
+              >
+                <div className="flex h-[84px] w-full items-center justify-center rounded-xl bg-[rgb(var(--p-fg-rgb)/0.04)] p-2">
+                  <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg bg-pcanvas p-1.5 ring-1 ring-[rgb(var(--p-fg-rgb)/0.1)]">
+                    <svg viewBox="0 0 100 48" className="h-full w-full overflow-hidden text-pprimary" preserveAspectRatio="none">
                       <defs>
-                        <linearGradient id="crownGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#FFE066" />
-                          <stop offset="40%" stopColor="#F59E0B" />
-                          <stop offset="100%" stopColor="#D97706" />
+                        <linearGradient id="appearanceLineGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="currentColor" stopOpacity="0.28" />
+                          <stop offset="100%" stopColor="currentColor" stopOpacity="0.0" />
                         </linearGradient>
                       </defs>
-                      {/* Crown base and spikes */}
                       <path
-                        d="M 5 26 L 7 14 L 13 21 L 18 10 L 23 21 L 29 14 L 31 26 Z"
-                        fill="url(#crownGold)"
-                        stroke="#B45309"
-                        strokeWidth="1"
+                        d="M 6 34 C 14 34, 18 28, 28 30 C 38 32, 44 24, 54 26 C 64 28, 70 18, 80 20 C 88 22, 92 12, 96 14 L 96 48 L 6 48 Z"
+                        fill="url(#appearanceLineGrad)"
+                      />
+                      <path
+                        d="M 6 34 C 14 34, 18 28, 28 30 C 38 32, 44 24, 54 26 C 64 28, 70 18, 80 20 C 88 22, 92 12, 96 14"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
                         strokeLinejoin="round"
                       />
-                      {/* Bottom band */}
-                      <path
-                        d="M 5 26 Q 18 28 31 26 L 31 28 Q 18 30 5 28 Z"
-                        fill="#D97706"
-                      />
-                      {/* Jewels */}
-                      <circle cx="7" cy="13" r="2" fill="#EF4444" />
-                      <circle cx="18" cy="9" r="2.2" fill="#3B82F6" />
-                      <circle cx="29" cy="13" r="2" fill="#10B981" />
-                      <circle cx="13" cy="25" r="1.4" fill="#EF4444" />
-                      <circle cx="18" cy="25" r="1.6" fill="#3B82F6" />
-                      <circle cx="23" cy="25" r="1.4" fill="#10B981" />
                     </svg>
                   </div>
-                  <div className="w-full flex items-center justify-between mt-3 px-1">
-                    <span className="text-[14px] font-semibold text-pfg">Pro</span>
-                    {currentIcon === 'pro' && (
-                      <span className="size-5 rounded-full bg-pprimary text-ponprimary flex items-center justify-center shadow-xs">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </div>
-                </button>
-              </div>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between px-1">
+                  <span className="text-[13px] font-medium text-pfg">
+                    {tt('chartLine')}
+                  </span>
+                  {currentChart === 'line' && <SelectedCheck />}
+                </div>
+              </button>
 
-              {/* Footnote */}
-              <p className="mt-4 text-[13px] text-pmuted leading-relaxed font-normal">
-                {tt('iconFootnote')}
-              </p>
+              {/* Bars Card */}
+              <button
+                type="button"
+                onClick={() => selectChart('bars')}
+                aria-pressed={currentChart === 'bars'}
+                className={cardClass(currentChart === 'bars')}
+              >
+                <div className="flex h-[84px] w-full items-center justify-center rounded-xl bg-[rgb(var(--p-fg-rgb)/0.04)] p-2">
+                  <div className="relative flex h-full w-full flex-col justify-end overflow-hidden rounded-lg bg-pcanvas p-2 ring-1 ring-[rgb(var(--p-fg-rgb)/0.1)]">
+                    <div className="absolute left-2 right-2 top-2.5 border-b border-dashed border-pline" />
+                    <div className="relative z-10 flex h-[38px] w-full items-end justify-between gap-1 px-0.5">
+                      {[24, 38, 18, 56, 32, 78, 46, 92, 64].map((h, idx) => (
+                        <div
+                          key={idx}
+                          style={{ height: `${h}%` }}
+                          className="flex-1 rounded-t-[3px] rounded-b-[1px] bg-pprimary"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between px-1">
+                  <span className="text-[13px] font-medium text-pfg">
+                    {tt('chartBars')}
+                  </span>
+                  {currentChart === 'bars' && <SelectedCheck />}
+                </div>
+              </button>
             </div>
-          )}
-        </div>
+
+            <p className="mt-3.5 text-[13px] leading-relaxed text-pmuted">
+              {tt('chartFootnote')}
+            </p>
+          </div>
+        )}
+      </div>
     </ModalShell>
   )
 }

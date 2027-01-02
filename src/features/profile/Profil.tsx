@@ -27,7 +27,7 @@ import { openExternalLink } from '../../platform/open-link'
 import { clearSessionToken } from '../../shared/lib/session'
 import { resetAccountToLoggedOut } from '../../shared/store/account'
 import ModalShell from '../../shared/components/ModalShell'
-import PickerSheet from '../../shared/components/PickerSheet'
+import PickerSheet, { UzFlag, RuFlag } from '../../shared/components/PickerSheet'
 import { Button } from '../../shared/components/ui/button'
 import { useToast } from '../../shared/components/ToastContainer'
 import { Section, Item } from './components/Section'
@@ -655,9 +655,10 @@ export default function Profil() {
           title={tt('langLabel')}
           titleIcon={<Globe size={18} />}
           value={settings.language}
+          footnote={tt('languageFootnote')}
           options={[
-            { value: 'uz', label: "O'zbekcha" },
-            { value: 'ru', label: 'Русский' },
+            { value: 'uz', label: tt('uzLang'), leading: <UzFlag /> },
+            { value: 'ru', label: tt('ruLang'), leading: <RuFlag /> },
           ]}
           onSelect={(v) => setLanguage(v as 'uz' | 'ru')}
           onClose={() => setShowLangPicker(false)}

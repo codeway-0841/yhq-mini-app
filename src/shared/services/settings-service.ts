@@ -16,6 +16,7 @@ const CLIENT_ONLY_SETTINGS_KEYS = new Set<keyof ApiSettings>([
   'profileGlow',
   'profileGlowAnim',
   'chartStyle',
+  'accentColor',
   'appIcon',
   'dailyReminder',
   'dailyReminderTime',

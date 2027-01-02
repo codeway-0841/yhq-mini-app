@@ -25,8 +25,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:     'bg-[#3557ff] text-white shadow-[0_4px_0_0_#2f49ec] active:shadow-none hover:brightness-[1.06]',
-        primary:     'bg-[#3557ff] text-white shadow-[0_4px_0_0_#2f49ec] active:shadow-none hover:brightness-[1.06]',
+        default:     'bg-pprimary text-ponprimary shadow-[0_4px_0_0_var(--p-primary-edge,#2f49ec)] active:shadow-none hover:brightness-[1.06]',
+        primary:     'bg-pprimary text-ponprimary shadow-[0_4px_0_0_var(--p-primary-edge,#2f49ec)] active:shadow-none hover:brightness-[1.06]',
         theme:       'bg-[var(--btn-bg)] text-[var(--btn-text,#ffffff)] shadow-[0_4px_0_0_var(--btn-shadow)] active:shadow-none hover:brightness-[1.06]',
         green:       'bg-[#29cc57] text-white shadow-[0_4px_0_0_#15b441] active:shadow-none hover:brightness-[1.06] [text-shadow:0_0_3px_rgba(0,0,0,0.25)]',
         blue:        'bg-[#3557ff] text-white shadow-[0_4px_0_0_#2f49ec] active:shadow-none hover:brightness-[1.06] [text-shadow:0_0_3px_rgba(0,0,0,0.25)]',
