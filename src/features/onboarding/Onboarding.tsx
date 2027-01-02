@@ -929,7 +929,7 @@ export default function Onboarding({ onDone, authed = false, onExitPreview }: On
         {/* Top Navigation Bar — Exact Brilliant Android ChevronLeft alignment (`b_parent_2.png`, `cs_level.png`) */}
         {showProgressHeader ? (
           <header
-            className={`mx-auto flex w-full max-w-[780px] shrink-0 items-center gap-2.5 pl-3 pt-[calc(var(--safe-top,0px)+14px)] pb-1.5 ${
+            className={`mx-auto flex w-full max-w-[780px] shrink-0 items-center gap-2.5 pl-3 pt-3 pb-1.5 ${
               showMuteBtn ? 'pr-3' : 'pr-5'
             }`}
           >
@@ -966,7 +966,7 @@ export default function Onboarding({ onDone, authed = false, onExitPreview }: On
             {muteButton}
           </header>
         ) : showBackOnlyHeader ? (
-          <header className="mx-auto flex w-full max-w-[780px] shrink-0 items-center justify-between px-3 pt-[calc(var(--safe-top,0px)+14px)] pb-1.5">
+          <header className="mx-auto flex w-full max-w-[780px] shrink-0 items-center justify-between px-3 pt-3 pb-1.5">
             <button
               type="button"
               onClick={handleBack}
@@ -978,7 +978,7 @@ export default function Onboarding({ onDone, authed = false, onExitPreview }: On
             {muteButton}
           </header>
         ) : currentStep === 'hero' && onExitPreview ? (
-          <header className="mx-auto flex w-full max-w-[780px] shrink-0 items-center justify-between px-3 pt-[calc(var(--safe-top,0px)+14px)] pb-1.5">
+          <header className="mx-auto flex w-full max-w-[780px] shrink-0 items-center justify-between px-3 pt-3 pb-1.5">
             <button
               type="button"
               onClick={() => {
@@ -993,7 +993,7 @@ export default function Onboarding({ onDone, authed = false, onExitPreview }: On
             </button>
           </header>
         ) : (
-          <div className="pt-[calc(var(--safe-top,0px)+14px)]" />
+          <div className="pt-3" />
         )}
 
         {/* Main Screen Body — Brilliant Android top-anchored airy rhythm (age & signup also top-anchored for Android keyboard!) */}

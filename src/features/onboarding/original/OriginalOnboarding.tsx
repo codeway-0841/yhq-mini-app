@@ -505,7 +505,7 @@ export function OriginalOnboarding({ onDone }: Props) {
   return (
     <main className="first-launch-screen flex min-h-dvh flex-col bg-[#121212] text-white">
       {showHeader ? (
-        <header className="mx-auto flex w-full max-w-[780px] items-center gap-2.5 px-3 pt-[calc(var(--safe-top,0px)+14px)] pb-1.5">
+        <header className="mx-auto flex w-full max-w-[780px] items-center gap-2.5 px-3 pt-3 pb-1.5">
           <button type="button" onClick={back} aria-label={ORIGINAL_COPY.common.goBack} className="grid size-9 place-items-center">
             <ChevronLeft size={24} />
           </button>
@@ -532,7 +532,7 @@ export function OriginalOnboarding({ onDone }: Props) {
             {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
           </button>
         </header>
-      ) : <div className="pt-[calc(var(--safe-top,0px)+14px)]" />}
+      ) : <div className="pt-3" />}
 
       <div className="flex flex-1 flex-col items-center px-5 pt-5 sm:justify-center sm:pt-0">{renderBody()}</div>
 

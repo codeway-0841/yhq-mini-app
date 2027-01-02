@@ -149,4 +149,11 @@ describe('safe-area qoidalari (APK edge-to-edge + TG fullscreen)', () => {
     expect(fullscreenMatch).toContain('bg-pcanvas')
     expect(fullscreenMatch).not.toMatch(/(?:^|[\s"'])h-screen(?:[\s"']|$)/)
   })
+
+  it('Onboarding first-launch-screen ichida --safe-top ikki marta qo‘llanmaydi (body padding-top allaqachon bor)', () => {
+    const ob = fs.readFileSync(path.join(SRC, 'features/onboarding/Onboarding.tsx'), 'utf8')
+    const orig = fs.readFileSync(path.join(SRC, 'features/onboarding/original/OriginalOnboarding.tsx'), 'utf8')
+    expect(ob).not.toContain('var(--safe-top')
+    expect(orig).not.toContain('var(--safe-top')
+  })
 })
