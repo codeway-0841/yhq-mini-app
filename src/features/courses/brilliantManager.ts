@@ -67,6 +67,22 @@ function ensureStylesheet(href: string): void {
   document.head.appendChild(link)
 }
 
+function preloadScript(href: string): void {
+  if (typeof document === 'undefined') return
+  if (
+    document.querySelector(`link[data-bch-preload="${href}"]`) ||
+    document.querySelector(`script[data-bch-src="${href}"]`)
+  ) {
+    return
+  }
+  const link = document.createElement('link')
+  link.rel = 'preload'
+  link.as = 'script'
+  link.href = href
+  link.dataset.bchPreload = href
+  document.head.appendChild(link)
+}
+
 function loadScriptOnce(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[data-bch-src="${src}"]`) as HTMLScriptElement | null
@@ -109,6 +125,7 @@ export function loadBrilliantManager(): Promise<ManagerExports> {
   if (readyPromise) return readyPromise
   readyPromise = (async () => {
     for (const href of FONT_STYLESHEETS) ensureStylesheet(href)
+    for (const href of [RUNTIME_SCRIPT, ...REQUIRED_CHUNKS, MANAGER_SCRIPT]) preloadScript(href)
 
     if (!document.getElementById('__NEXT_DATA__')) {
       const nextData = document.createElement('script')

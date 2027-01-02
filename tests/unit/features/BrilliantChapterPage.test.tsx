@@ -89,7 +89,9 @@ vi.mock('../../../src/features/lessons', async (importOriginal) => {
 })
 
 import React from 'react'
-import BrilliantChapterPage from '../../../src/features/courses/BrilliantChapterPage'
+import BrilliantChapterPage, {
+  renderBrilliantMarkdown,
+} from '../../../src/features/courses/BrilliantChapterPage'
 import { useAppStore } from '../../../src/shared/store/useAppStore'
 
 const MOCK_MANIFEST = {
@@ -320,5 +322,29 @@ describe('BrilliantChapterPage — Geometriya 1:1 (xarita + full-bleed dars)', (
     })
     expect(document.querySelector('.bch-widget-adaptive[data-force-light="false"]')).not.toBeNull()
     expect(screen.queryByRole('button', { name: /Start over/i })).not.toBeInTheDocument()
+  })
+
+  it('preserves KaTeX sqrt SVG paths, raw < & operators, and display blocks in markdown', () => {
+    const sample = [
+      "Let's review: $$A$$'s first **singular value** is $$\\sigma_{1} = \\sqrt{\\max \\|A\\hat{v}_{1}\\|^2},$$ where $$0 < r.$$",
+      '',
+      '$$',
+      '\\sigma_{k} = \\sqrt{\\max\\limits_{\\hat{v}_{k} \\in S} \\|A \\hat{v}_{k}\\|^2}:',
+      '$$',
+      '',
+      '$$',
+      '\\begin{align}',
+      '\\vec{u}_1 &= \\hat{e}_3 \\\\',
+      '\\vec{u}_2 &= \\hat{e}_2',
+      '\\end{align}',
+      '$$',
+    ].join('\n')
+
+    const html = renderBrilliantMarkdown(sample)
+    expect(html).toContain('<svg')
+    expect(html).not.toMatch(/<svg[^>]*><br\/>/)
+    expect(html).toContain('bch-math-block')
+    expect(html).toContain('katex-display')
+    expect(html).not.toContain('katex-error')
   })
 })

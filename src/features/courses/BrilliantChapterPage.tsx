@@ -5,9 +5,15 @@ import { RotateCcw, X } from 'lucide-react'
 import { BrilliantPracticeHeader, BrilliantPracticeFeedbackDock } from '../../shared/components/BrilliantPracticeChrome'
 import { Button } from '../../shared/components/ui/button'
 import { config } from '../../shared/config'
+import { onAccountReset } from '../../shared/lib/account-events'
 import { goBack } from '../../shared/lib/navigation'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { BrilliantCourseMap, PathMascot, type CourseBlockMeta } from '../lessons'
+import {
+  fetchBrilliantCourseDetail,
+  peekBrilliantCourseDetail,
+  type BrilliantCatalogCourseFull,
+} from './brilliantCatalogClient'
 import {
   loadBrilliantManager,
   mountBrilliantWidgets,
@@ -81,21 +87,7 @@ interface ChapterLesson {
   }
 }
 
-interface ApiCourseDetail {
-  slug: string
-  title: string
-  description: string
-  chapters: Array<{
-    slug: string
-    name: string
-    lessons: Array<{
-      slug: string
-      title: string
-      type: string
-      available: boolean
-    }>
-  }>
-}
+type ApiCourseDetail = BrilliantCatalogCourseFull
 
 interface ChapterManifestLesson {
   slug: string
@@ -209,43 +201,75 @@ function esc(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] ?? c))
 }
 
-function renderMath(expr: string): string {
+function renderMath(expr: string, displayMode = false): string {
   const normalized = expr.replace(/\\degree/g, '^\\circ').trim()
   try {
-    return katex.renderToString(normalized, { throwOnError: false, displayMode: false })
+    return katex.renderToString(normalized, { throwOnError: false, displayMode })
   } catch {
-    return expr.replace(/\\degree/g, '°').trim()
+    return esc(expr.replace(/\\degree/g, '°').trim())
   }
 }
 
-function inlineMd(s: string): string {
-  const parts = esc(s).split(/(\$\$[^$]+\$\$)/g)
-  return parts
-    .map((part) =>
-      part.startsWith('$$') && part.endsWith('$$')
-        ? renderMath(part.slice(2, -2))
-        : part
-            .replace(
-              /\[\^([^\]]+)\]/g,
-              (_, term: string) =>
-                `<button type="button" class="bch-glossary-btn" data-glossary="${term}">${term}</button>`,
-            )
-            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'),
+function formatPlainTextInline(raw: string): string {
+  return esc(raw)
+    .replace(
+      /\[\^([^\]]+)\]/g,
+      (_, term: string) =>
+        `<button type="button" class="bch-glossary-btn" data-glossary="${term}">${term}</button>`,
     )
-    .join('')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 }
 
-function md(s: string): string {
-  const t = inlineMd(s)
-  return t
+function inlineMd(s: string): string {
+  const mathHtml: string[] = []
+  const tokenized = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr: string) => {
+    const idx = mathHtml.length
+    const isDisplay = /\\begin\{/.test(expr)
+    mathHtml.push(renderMath(expr, isDisplay))
+    return `@@BCHMATH_${idx}@@`
+  })
+  const formatted = formatPlainTextInline(tokenized)
+  return formatted.replace(/@@BCHMATH_(\d+)@@/g, (_, idx: string) => mathHtml[Number(idx)] ?? '')
+}
+
+export function renderBrilliantMarkdown(s: string): string {
+  const mathTokens: Array<{ expr: string; html?: string }> = []
+  const tokenized = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr: string) => {
+    const idx = mathTokens.length
+    mathTokens.push({ expr })
+    return `@@BCHMATH_${idx}@@`
+  })
+
+  const blocksHtml = tokenized
     .split(/\n{2,}/)
-    .map((block) => {
-      if (block.startsWith('# ')) return `<h1>${block.slice(2)}</h1>`
-      if (block.startsWith('## ')) return `<h2>${block.slice(3)}</h2>`
-      return `<p>${block.replace(/\n/g, '<br/>')}</p>`
+    .map((rawBlock) => {
+      const soloMatch = rawBlock.trim().match(/^@@BCHMATH_(\d+)@@([.,:;!?])?$/)
+      if (soloMatch) {
+        const idx = Number(soloMatch[1])
+        const trailing = soloMatch[2] ?? ''
+        const token = mathTokens[idx]
+        if (token) {
+          const exprWithPunct = trailing ? `${token.expr.trim()} ${trailing}` : token.expr
+          token.html = renderMath(exprWithPunct, true)
+          return `<div class="bch-math-block">@@BCHMATH_${idx}@@</div>`
+        }
+      }
+
+      const formatted = formatPlainTextInline(rawBlock)
+      if (formatted.startsWith('# ')) return `<h1>${formatted.slice(2)}</h1>`
+      if (formatted.startsWith('## ')) return `<h2>${formatted.slice(3)}</h2>`
+      return `<p>${formatted.replace(/\n/g, '<br/>')}</p>`
     })
     .join('')
+
+  return blocksHtml.replace(/@@BCHMATH_(\d+)@@/g, (_, idxStr: string) => {
+    const token = mathTokens[Number(idxStr)]
+    if (!token) return ''
+    return token.html ?? renderMath(token.expr, /\\begin\{/.test(token.expr))
+  })
 }
+
+const md = renderBrilliantMarkdown
 
 function compText(parts: unknown[] | undefined): string {
   if (!Array.isArray(parts)) return ''
@@ -274,9 +298,16 @@ function findWidgetEntry(
   return null
 }
 
-const courseDetailCache = new Map<string, ApiCourseDetail>()
 const lessonPairCache = new Map<string, readonly [ChapterLesson, WidgetBundle]>()
 const inFlightLessonPairs = new Map<string, Promise<readonly [ChapterLesson, WidgetBundle]>>()
+
+function peekLessonPair(
+  slug: string,
+  courseSlug?: string,
+): readonly [ChapterLesson, WidgetBundle] | null {
+  const cacheKey = courseSlug ? `${courseSlug}:${slug}` : `polygons:${slug}`
+  return lessonPairCache.get(cacheKey) ?? null
+}
 
 async function fetchLessonPair(
   slug: string,
@@ -608,6 +639,7 @@ function BrilliantLessonOverlay({
   const hasNext = pageIdx + 1 < pages.length
   const progressPct = Math.max(6, Math.round(((pageIdx + 1) / totalPages) * 100))
   const mascotAnim = widgetStatus === 'correct' ? 'happy' : widgetStatus === 'wrong' ? 'oops' : 'idle'
+  const dockExpanded = widgetStatus === 'correct' || widgetStatus === 'wrong'
 
   return (
     <div className="bch-root fixed inset-0 z-[60] flex flex-col bg-pcanvas text-pfg">
@@ -628,7 +660,11 @@ function BrilliantLessonOverlay({
       <main
         ref={mainRef}
         onClick={handleTextClick}
-        className="flex w-full flex-1 flex-col overflow-y-auto pb-36"
+        className={
+          dockExpanded
+            ? 'flex min-h-0 w-full flex-1 flex-col overflow-y-auto overscroll-contain pb-[calc(16.5rem+var(--safe-bottom,0px))]'
+            : 'flex min-h-0 w-full flex-1 flex-col overflow-y-auto overscroll-contain pb-[calc(10.5rem+var(--safe-bottom,0px))]'
+        }
       >
         {error && (
           <div className="mx-auto my-4 w-full max-w-[540px] px-5">
@@ -650,7 +686,7 @@ function BrilliantLessonOverlay({
         )}
 
         {page && (
-          <div className="brilliant-practice-run my-auto flex w-full flex-col gap-5 py-4">
+          <div className="brilliant-practice-run flex w-full flex-col gap-5 py-5">
             {(page.components ?? []).map((c, idx) => {
               if (c.__typename === 'LessonText') {
                 return (
@@ -998,8 +1034,12 @@ export default function BrilliantChapterPage() {
   const ru = lang === 'ru'
 
   const [manifest, setManifest] = useState<ChapterManifest | null>(null)
-  const [courseDetail, setCourseDetail] = useState<ApiCourseDetail | null>(null)
-  const [courseLoading, setCourseLoading] = useState(isDynamicCourse)
+  const [courseDetail, setCourseDetail] = useState<ApiCourseDetail | null>(() =>
+    courseSlug ? peekBrilliantCourseDetail(courseSlug) : null,
+  )
+  const [courseLoading, setCourseLoading] = useState(() =>
+    courseSlug ? peekBrilliantCourseDetail(courseSlug) === null : false,
+  )
   const [courseError, setCourseError] = useState(false)
   const [lessons, setLessons] = useState<Record<string, ChapterLesson>>({})
   const [bundles, setBundles] = useState<Record<string, WidgetBundle>>({})
@@ -1011,14 +1051,21 @@ export default function BrilliantChapterPage() {
   const [passed, setPassed] = useState<Set<string>>(() => readPassedSet(storageKey))
 
   useEffect(() => {
+    const cached = courseSlug ? peekBrilliantCourseDetail(courseSlug) : null
     setPassed(readPassedSet(storageKey))
     setLessons({})
     setBundles({})
     setLessonErrors({})
-    setCourseDetail(null)
+    setCourseDetail(cached)
     setCourseError(false)
-    setCourseLoading(isDynamicCourse)
-  }, [storageKey, isDynamicCourse])
+    setCourseLoading(isDynamicCourse && cached === null)
+  }, [courseSlug, storageKey, isDynamicCourse])
+
+  useEffect(() => {
+    return onAccountReset(() => {
+      setPassed(new Set())
+    })
+  }, [])
 
   const ensureLessonLoaded = useCallback(
     (slug: string) => {
@@ -1076,7 +1123,7 @@ export default function BrilliantChapterPage() {
     void (async () => {
       try {
         if (courseSlug) {
-          const cachedDetail = courseDetailCache.get(courseSlug)
+          const cachedDetail = peekBrilliantCourseDetail(courseSlug)
           let detail: ApiCourseDetail
           if (cachedDetail && reloadNonce === 0) {
             detail = cachedDetail
@@ -1086,15 +1133,12 @@ export default function BrilliantChapterPage() {
           } else {
             setCourseLoading(true)
             setCourseError(false)
-            const resp = await fetch(`${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}`)
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
-            detail = (await resp.json()) as ApiCourseDetail
-            courseDetailCache.set(courseSlug, detail)
+            detail = await fetchBrilliantCourseDetail(courseSlug)
             if (!active) return
             setCourseDetail(detail)
             setCourseLoading(false)
           }
-          const firstAvail = detail.chapters
+          const firstAvail = (detail.chapters ?? [])
             .flatMap((ch) => ch.lessons)
             .find((l) => l.available)
           if (firstAvail) {
@@ -1230,12 +1274,13 @@ export default function BrilliantChapterPage() {
       dataCourse={courseSlug ?? 'geometry'}
       renderOverlay={(ctx) => {
         const activeSlug = String(ctx.section.key)
+        const cachedPair = peekLessonPair(activeSlug, courseSlug)
         return (
           <BrilliantLessonOverlay
             courseSlug={courseSlug}
             slug={activeSlug}
-            lesson={lessons[activeSlug] ?? null}
-            bundle={bundles[activeSlug] ?? null}
+            lesson={lessons[activeSlug] ?? cachedPair?.[0] ?? null}
+            bundle={bundles[activeSlug] ?? cachedPair?.[1] ?? null}
             lessonError={lessonErrors[activeSlug] ?? null}
             manager={manager}
             managerReady={managerReady}

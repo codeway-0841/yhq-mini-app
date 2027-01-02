@@ -17,6 +17,7 @@ import { Router, type Request, type Response } from 'express'
 import { z } from 'zod'
 import { config } from '../../config'
 import { AppError, wrap } from '../../middleware/error-handler'
+import { identityKey, rateLimit } from '../../middleware/rate-limiter'
 import { validate } from '../../middleware/validate'
 import { R2StorageProvider } from '../storage/r2-client'
 import {
@@ -219,7 +220,9 @@ export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
     throw new AppError(404, 'brilliant_lesson_not_found')
   }))
 
-  router.get('/brilliant/courses/:courseSlug/bundles/:lessonSlug', validate({ params: LessonParams }), wrap(async (req, res) => {
+  const bundleLimit = rateLimit({ maxPerMinute: 30, keyFn: identityKey })
+
+  router.get('/brilliant/courses/:courseSlug/bundles/:lessonSlug', bundleLimit, validate({ params: LessonParams }), wrap(async (req, res) => {
     const { courseSlug, lessonSlug } = req.params as z.infer<typeof LessonParams>
     const regularPath = resolveSafeFile(courseSlug, 'widget-bundles', `${lessonSlug}.json`)
     const practicePath = resolveSafeFile(courseSlug, 'widget-bundles', `${lessonSlug}.practice.json`)

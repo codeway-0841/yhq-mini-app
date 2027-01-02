@@ -3,27 +3,14 @@ import { useNavigate } from 'react-router-dom'
 import { BookOpen, ChevronRight, Layers, Search } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
-import { config } from '../../shared/config'
 import { goBack } from '../../shared/lib/navigation'
 import { useAppStore } from '../../shared/store/useAppStore'
-
-interface BrilliantCatalogCourse {
-  slug: string
-  title: string
-  description: string
-  imageUrl: string | null
-  section: string
-  chaptersCount: number
-  lessonsCount: number
-  availableLessonsCount: number
-}
-
-interface BrilliantCatalogResponse {
-  totalCourses: number
-  totalLessons: number
-  totalAvailableLessons: number
-  courses: BrilliantCatalogCourse[]
-}
+import {
+  fetchBrilliantCatalog,
+  peekBrilliantCatalog,
+  type BrilliantCatalogIndex,
+} from './brilliantCatalogClient'
+import { loadBrilliantManager } from './brilliantManager'
 
 const SECTION_LABELS: Record<string, { uz: string; ru: string }> = {
   ALL: { uz: 'Barchasi', ru: 'Все' },
@@ -35,61 +22,37 @@ const SECTION_LABELS: Record<string, { uz: string; ru: string }> = {
 }
 
 const SECTION_ORDER = ['ALL', 'MATH', 'PROGRAMMING_CS', 'DATA_SCIENCE', 'YOUNGEST_LEARNERS', 'OTHER'] as const
-const CATALOG_CACHE_KEY = 'kivvi-brilliant-catalog-v1'
-let memoryCatalogCache: BrilliantCatalogResponse | null = null
-
-function readInitialCatalog(): BrilliantCatalogResponse | null {
-  if (memoryCatalogCache) return memoryCatalogCache
-  if (typeof window === 'undefined') return null
-  try {
-    const raw = sessionStorage.getItem(CATALOG_CACHE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as BrilliantCatalogResponse
-    if (parsed && Array.isArray(parsed.courses) && parsed.courses.length > 0) {
-      memoryCatalogCache = parsed
-      return parsed
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return null
-}
-
-function saveCatalogCache(payload: BrilliantCatalogResponse): void {
-  memoryCatalogCache = payload
-  if (typeof window === 'undefined') return
-  try {
-    sessionStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(payload))
-  } catch {
-    // ignore storage quota errors
-  }
-}
 
 export default function BrilliantCatalogPage() {
   const navigate = useNavigate()
   const lang = useAppStore((s) => s.settings.language)
   const ru = lang === 'ru'
 
-  const [data, setData] = useState<BrilliantCatalogResponse | null>(() => readInitialCatalog())
-  const [loading, setLoading] = useState(() => readInitialCatalog() === null)
+  const [data, setData] = useState<BrilliantCatalogIndex | null>(() => peekBrilliantCatalog())
+  const [loading, setLoading] = useState(() => peekBrilliantCatalog() === null)
   const [error, setError] = useState(false)
   const [query, setQuery] = useState('')
   const [section, setSection] = useState<string>('ALL')
   const [retryNonce, setRetryNonce] = useState(0)
 
+  // Katalogga kirgan zahoti Elm widget dvigatelini fonda qizdirib qo'yamiz
   useEffect(() => {
-    if (memoryCatalogCache && retryNonce === 0) return
+    void loadBrilliantManager().catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    const cached = peekBrilliantCatalog()
+    if (cached && retryNonce === 0) {
+      setData(cached)
+      setLoading(false)
+      return
+    }
     let active = true
     setLoading(true)
     setError(false)
-    void fetch(`${config.apiBaseUrl}/brilliant/catalog`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.json() as Promise<BrilliantCatalogResponse>
-      })
+    void fetchBrilliantCatalog()
       .then((payload) => {
         if (!active) return
-        saveCatalogCache(payload)
         setData(payload)
         setLoading(false)
       })
@@ -149,7 +112,7 @@ export default function BrilliantCatalogPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={ru ? 'Поиск по 74 курсам...' : '74 ta kurs ichidan qidirish...'}
-            className="h-11 w-full rounded-2xl border border-pborder bg-pcard pl-10 pr-4 text-[15px] text-pfg placeholder:text-pmuted focus:border-pprimary focus:outline-none"
+            className="h-11 w-full rounded-2xl border border-pline bg-psurface pl-10 pr-4 text-[15px] text-pfg placeholder:text-pmuted focus:border-pprimary focus:outline-none"
           />
         </div>
 
@@ -165,7 +128,7 @@ export default function BrilliantCatalogPage() {
                 className={
                   active
                     ? 'shrink-0 cursor-pointer rounded-full bg-pfg px-3.5 py-1.5 text-[13px] font-bold text-pcanvas transition-opacity'
-                    : 'shrink-0 cursor-pointer rounded-full border border-pborder bg-pcard px-3.5 py-1.5 text-[13px] font-semibold text-pfg transition-opacity hover:opacity-80'
+                    : 'shrink-0 cursor-pointer rounded-full bg-psurface px-3.5 py-1.5 text-[13px] font-semibold text-pfg transition-opacity hover:opacity-80'
                 }
               >
                 {label}
@@ -183,11 +146,11 @@ export default function BrilliantCatalogPage() {
         )}
 
         {error && !loading && (
-          <div className="space-y-3 rounded-2xl border border-pborder bg-pcard p-5 text-center">
+          <div className="space-y-3 rounded-2xl bg-pcard p-5 text-center shadow-sm">
             <p className="text-sm font-semibold text-pdanger">
               {ru
-                ? 'Не удалось загрузить каталог Brilliant 1:1. Убедитесь, что локальный сервер запущен.'
-                : 'Brilliant 1:1 katalogini yuklab bo‘lmadi. Lokal server ishlab turganini tekshiring.'}
+                ? 'Не удалось загрузить каталог Brilliant 1:1.'
+                : 'Brilliant 1:1 katalogini yuklab bo‘lmadi.'}
             </p>
             <Button variant="secondary" size="sm" onClick={() => setRetryNonce((n) => n + 1)}>
               {ru ? 'Повторить' : 'Qayta urinish'}
@@ -196,7 +159,7 @@ export default function BrilliantCatalogPage() {
         )}
 
         {!loading && !error && filtered.length === 0 && (
-          <div className="rounded-2xl border border-pborder bg-pcard p-6 text-center text-sm text-pmuted">
+          <div className="rounded-2xl bg-pcard p-6 text-center text-sm text-pmuted shadow-sm">
             {ru ? 'Курсы не найдены.' : 'Hech qanday kurs topilmadi.'}
           </div>
         )}
@@ -208,7 +171,7 @@ export default function BrilliantCatalogPage() {
                 key={course.slug}
                 type="button"
                 onClick={() => navigate(`/brilliant/${course.slug}`)}
-                className="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-pborder bg-pcard p-4 text-left transition-transform active:scale-[0.99]"
+                className="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl bg-pcard p-4 text-left shadow-sm transition-transform active:scale-[0.99]"
               >
                 {course.imageUrl ? (
                   <img

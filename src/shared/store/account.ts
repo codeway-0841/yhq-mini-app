@@ -71,6 +71,8 @@ export const ACCOUNT_STORAGE_PREFIXES = [
   'yhq-test-drawing-v2:',
   // Fan yo'nalishlaridagi qadalgan bo'lim (TopicsPage) boshqa akkauntga o'tmasin.
   'kivvi-pinned-path:',
+  // Brilliant 1:1 kurs progressi (kivvi-brilliant-polygons-passed / kivvi-brilliant-<slug>-passed)
+  'kivvi-brilliant-',
 ] as const
 
 /**

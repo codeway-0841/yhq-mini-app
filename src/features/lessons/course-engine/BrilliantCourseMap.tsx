@@ -235,12 +235,19 @@ export function BrilliantCourseMap({
   const selectedMeta = initialBlockId ? blocks.find((b) => b.id === initialBlockId) : undefined
 
   const activeSections = activeBlock.sections
-  const activeSection = activeSections[active.idx]
+  // Prefetch FAQAT joriy tugun yoki foydalanuvchi aniq bosgan (`picked`) tugun uchun —
+  // scroll `focus` o'zgarishlarida yuzlab MB bundle yuklab tarmoqni to'ldirmaslik uchun.
+  const prefetchTarget = useMemo(() => {
+    const target = picked ?? { blockId: initialBlockId ?? currentBlock.id, idx: fallbackIdx }
+    const targetBlock = blocks.find((b) => b.id === target.blockId) ?? currentBlock
+    return targetBlock.sections[target.idx] ?? null
+  }, [picked, initialBlockId, currentBlock, fallbackIdx, blocks])
+
   useEffect(() => {
-    if (activeSection && onActiveSectionChange) {
-      onActiveSectionChange(activeSection)
+    if (prefetchTarget && onActiveSectionChange) {
+      onActiveSectionChange(prefetchTarget)
     }
-  }, [activeSection, onActiveSectionChange])
+  }, [prefetchTarget, onActiveSectionChange])
   const activeCheck = includeUnitCheck && active.idx === activeSections.length
   const activeTitle = activeCheck
     ? tt('rusDarslikUnitCheck')
