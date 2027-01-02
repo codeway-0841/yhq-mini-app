@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { Home, BookOpen, Swords, LayoutGrid } from 'lucide-react'
 import { useModalCount } from '../lib/navigation'
+import { scrollPageTo } from '../lib/page-scroll'
 import { useAppStore } from '../store/useAppStore'
 import { useT } from '../i18n'
 import { playSound } from '../lib/sounds'
@@ -73,8 +74,12 @@ export default function IosDock() {
   const handleNav = useCallback((item: NavItem) => {
     playSound('click')
     haptics.selection()
-    navigate(item.path)
-  }, [navigate])
+    if (location.pathname === item.path && !location.search) {
+      scrollPageTo(0, 'smooth')
+      return
+    }
+    navigate(item.path, { replace: true })
+  }, [navigate, location.pathname, location.search])
 
   if (!isTabRoot) return null
 

@@ -6,6 +6,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
 const {
   addListenerMock,
+  minimizeAppMock,
+  exitAppMock,
   splashHideMock,
   isNativeMock,
   setOverlaysMock,
@@ -17,6 +19,8 @@ const {
   pipAddListenerMock,
 } = vi.hoisted(() => ({
   addListenerMock: vi.fn(),
+  minimizeAppMock: vi.fn(),
+  exitAppMock: vi.fn(),
   splashHideMock: vi.fn(),
   isNativeMock: vi.fn(),
   setOverlaysMock: vi.fn(),
@@ -32,7 +36,13 @@ vi.mock('@capacitor/core', () => ({
   Capacitor: { isNativePlatform: isNativeMock },
   registerPlugin: registerPluginMock,
 }))
-vi.mock('@capacitor/app', () => ({ App: { addListener: addListenerMock } }))
+vi.mock('@capacitor/app', () => ({
+  App: {
+    addListener: addListenerMock,
+    minimizeApp: minimizeAppMock,
+    exitApp: exitAppMock,
+  },
+}))
 vi.mock('@capacitor/splash-screen', () => ({ SplashScreen: { hide: splashHideMock } }))
 vi.mock('@capacitor/status-bar', () => ({
   StatusBar: { setOverlaysWebView: setOverlaysMock, setStyle: setStyleMock },
@@ -63,6 +73,8 @@ beforeEach(() => {
   for (const k of Object.keys(win)) delete win[k]
   vi.stubGlobal('window', win)
   addListenerMock.mockReset()
+  minimizeAppMock.mockReset().mockResolvedValue(undefined)
+  exitAppMock.mockReset().mockResolvedValue(undefined)
   splashHideMock.mockReset()
   setOverlaysMock.mockReset().mockResolvedValue(undefined)
   setStyleMock.mockReset().mockResolvedValue(undefined)
@@ -166,10 +178,22 @@ describe('bindAppBackButton — native APK (hatto telegram-web-app.js yuklangan 
     cleanup!() // ikki marta chaqirish xavfsiz bo'lishi kerak
   })
 
-  it('visible=false → listener yo\'q (bosh sahifada tizim default\'i qoladi)', () => {
+  it('visible=false → Bosh sahifada listener faol qoladi va App.minimizeApp() chaqiradi (WebView goBack bloklanadi)', async () => {
     isNativeMock.mockReturnValue(true)
-    expect(bindAppBackButton(false, () => {})).toBeUndefined()
-    expect(addListenerMock).not.toHaveBeenCalled()
+    const onBack = vi.fn()
+    const cleanup = bindAppBackButton(false, onBack)
+    expect(addListenerMock).toHaveBeenCalledWith('backButton', expect.any(Function))
+    expect(cleanup).toBeTypeOf('function')
+
+    const handler = addListenerMock.mock.calls[0]![1] as () => void
+    handler()
+    expect(onBack).not.toHaveBeenCalled()
+    expect(minimizeAppMock).toHaveBeenCalledOnce()
+
+    const { remove } = await addListenerMock.mock.results[0]!.value as { remove: ReturnType<typeof vi.fn> }
+    cleanup!()
+    await Promise.resolve()
+    expect(remove).toHaveBeenCalledOnce()
   })
 })
 

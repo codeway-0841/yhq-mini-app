@@ -60,11 +60,11 @@ describe('IosDock component', () => {
     const duelBtn = screen.getByRole('button', { name: /Duel/i })
     fireEvent.click(duelBtn)
 
-    expect(mockNavigate).toHaveBeenCalledWith('/octagon')
+    expect(mockNavigate).toHaveBeenCalledWith('/octagon', { replace: true })
     expect(haptics.selection).toHaveBeenCalledTimes(1)
   })
 
-  it('clicking Menyu tab navigates to /rejimlar and triggers haptic selection', () => {
+  it('clicking Menyu tab navigates to /rejimlar with replace and triggers haptic selection', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <IosDock />
@@ -74,7 +74,21 @@ describe('IosDock component', () => {
     const menuBtn = screen.getByRole('button', { name: /Menyu/i })
     fireEvent.click(menuBtn)
 
-    expect(mockNavigate).toHaveBeenCalledWith('/rejimlar')
+    expect(mockNavigate).toHaveBeenCalledWith('/rejimlar', { replace: true })
+    expect(haptics.selection).toHaveBeenCalledTimes(1)
+  })
+
+  it('clicking already-active tab does not push history entry', () => {
+    render(
+      <MemoryRouter initialEntries={['/testlar']}>
+        <IosDock />
+      </MemoryRouter>,
+    )
+
+    const testlarBtn = screen.getByRole('button', { name: /Testlar/i })
+    fireEvent.click(testlarBtn)
+
+    expect(mockNavigate).not.toHaveBeenCalled()
     expect(haptics.selection).toHaveBeenCalledTimes(1)
   })
 

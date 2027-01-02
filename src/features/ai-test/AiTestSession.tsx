@@ -254,7 +254,7 @@ export default function AiTestSession() {
         <PageHeader
           title={`${tt('aiTestResultTitle')} — ${test.title}`}
           size="lg"
-          onBack={() => navigate('/ai-test')}
+          onBack={() => goBack(navigate, { fallback: '/ai-test' })}
           backLabel={tt('backWord')}
           className="-mx-4 mb-4"
         />

@@ -1,7 +1,24 @@
 import { useSyncExternalStore } from 'react'
 import type { Location, NavigateFunction } from 'react-router-dom'
+import { TAB_ROOT_PATHS } from '../config/route-chrome'
 
 export const COURSE_HOME_BACK_STATE = { fromCourseHome: true } as const
+
+const NON_HOME_TAB_ROOTS = new Set<string>(TAB_ROOT_PATHS.filter((p) => p !== '/'))
+
+function normalizeRoutePath(pathname?: string | null): string | null {
+  if (!pathname) return null
+  const clean = pathname.split(/[?#]/)[0]
+  if (!clean || clean === '/') return '/'
+  return clean.replace(/\/+$/, '') || '/'
+}
+
+function getHashRoutePathname(): string | null {
+  if (typeof window === 'undefined') return null
+  const hash = window.location.hash
+  if (!hash || !hash.startsWith('#/')) return null
+  return normalizeRoutePath(hash.slice(1))
+}
 
 /**
  * Kurs xaritasidan kurs bosh sahifasiga xavfsiz qaytish:
@@ -115,21 +132,36 @@ export function closeTopModal(): boolean {
   return false
 }
 
+export interface GoBackOptions {
+  /** Joriy marshrut (useLocation().pathname). Berilmasa HashRouter hash'dan olinadi. */
+  pathname?: string
+  /** History stack bo'sh (idx <= 0) bo'lganda qaytadigan xavfsiz manzil. Default: '/' */
+  fallback?: string
+}
+
 /**
- * Xavfsiz "Orqaga":
- *  1) Agar biror modal/sheet ochiq bo'lsa — eng oxirgisini yopadi (sahifa o'zgarmaydi).
- *  2) Modal bo'lmasa — router tarixi bo'yicha ketma-ket bitta sahifa orqaga qaytaradi (`navigate(-1)`).
+ * Xavfsiz "Orqaga" (Material 3 / Instagram / YouTube navigatsiya standarti):
+ *  1) Ochiq modal/sheet bo'lsa — eng oxirgisini yopadi (sahifa o'zgarmaydi).
+ *  2) Non-home tab root (/testlar, /octagon, /rejimlar) bo'lsa — eski tablar orasida
+ *     aylanmasdan to'g'ridan-to'g'ri Bosh sahifaga (/) replace qilib qaytadi.
+ *  3) Ichki sahifa bo'lsa — router tarixi bo'yicha bitta qadam orqaga (`navigate(-1)`),
+ *     tarix bo'sh (deep-link/reload) bo'lsa `fallback` ('/') ga replace qiladi.
  */
-export function goBack(navigate?: NavigateFunction): void {
+export function goBack(navigate?: NavigateFunction, options?: GoBackOptions): void {
   if (closeTopModal()) {
     return
   }
   if (navigate) {
+    const pathname = normalizeRoutePath(options?.pathname ?? getHashRoutePathname())
+    if (pathname && NON_HOME_TAB_ROOTS.has(pathname)) {
+      navigate('/', { replace: true })
+      return
+    }
     const stateIdx = typeof window !== 'undefined'
       ? (window.history.state as { idx?: number } | null)?.idx
       : undefined
     if (typeof stateIdx === 'number' && stateIdx <= 0) {
-      navigate('/', { replace: true })
+      navigate(options?.fallback ?? '/', { replace: true })
     } else {
       navigate(-1)
     }

@@ -91,4 +91,36 @@ describe('navigation — modal stack & safe back handling', () => {
       window.history.replaceState(prevState, '')
     }
   })
+
+  it('goBack non-home tab root (/testlar, /octagon, /rejimlar) dan har doim Bosh sahifaga replace qiladi', () => {
+    for (const tabPath of ['/testlar', '/octagon', '/rejimlar']) {
+      const navigate = vi.fn()
+      goBack(navigate, { pathname: tabPath })
+      expect(navigate).toHaveBeenCalledWith('/', { replace: true })
+    }
+  })
+
+  it('goBack pathname berilmasa HashRouter hash manzilidan non-home tab rootni aniqlaydi', () => {
+    const prevHash = window.location.hash
+    window.location.hash = '#/rejimlar'
+    try {
+      const navigate = vi.fn()
+      goBack(navigate)
+      expect(navigate).toHaveBeenCalledWith('/', { replace: true })
+    } finally {
+      window.location.hash = prevHash
+    }
+  })
+
+  it('goBack history.state.idx === 0 boʻlganda maxsus fallback manzilga replace qiladi', () => {
+    const prevState = window.history.state
+    window.history.replaceState({ idx: 0 }, '')
+    try {
+      const navigate = vi.fn()
+      goBack(navigate, { pathname: '/kurslar/rustili/dars-1', fallback: '/kurslar/rustili' })
+      expect(navigate).toHaveBeenCalledWith('/kurslar/rustili', { replace: true })
+    } finally {
+      window.history.replaceState(prevState, '')
+    }
+  })
 })

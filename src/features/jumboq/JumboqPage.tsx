@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
+import { goBack } from '../../shared/lib/navigation'
 import { playSound } from '../../shared/lib/sounds'
 import { haptics } from '../../platform/haptics'
 import { cn } from '../../shared/lib/cn'
@@ -394,7 +395,7 @@ export default function JumboqPage() {
       <PageHeader
         title={copy.pageTitle}
         subtitle={copy.pageSub}
-        onBack={() => navigate('/')}
+        onBack={() => goBack(navigate)}
         actions={
           <button
             type="button"

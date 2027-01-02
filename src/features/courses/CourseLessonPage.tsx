@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
+import { goBack } from '../../shared/lib/navigation'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { useDailyStore, todayStr } from '../../shared/store/useDailyStore'
 import { DEFAULT_SUBJECT_ID } from '../../../shared/subjects'
@@ -357,7 +358,7 @@ export default function CourseLessonPage() {
         title={courseTitle}
         subtitle={headerSubtitle}
         size="md"
-        onBack={() => navigate(`/kurslar/${slug}`)}
+        onBack={() => goBack(navigate, { fallback: `/kurslar/${slug}` })}
       />
 
       {loading && (

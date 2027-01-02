@@ -120,16 +120,28 @@ export function syncStatusBarStyle(isDark: boolean): void {
 /**
  * Yagona "orqaga" adapteri — telegram.ts bindBackButton bilan birlashtirilgan:
  *  - Telegram'da → Telegram BackButton (telegram.ts delegatsiyasi, o'zgarmas)
- *  - Native APK'da, visible=true → hardware/gesture back tugmasi onBack'ga bog'lanadi
- *    (visible=false → listener yo'q: bosh sahifada tizim default'i — app minimizatsiyasi)
+ *  - Native APK'da → hardware/gesture back listener DOIM faol:
+ *    - visible=true  → onBack (modal yopish / sahifa orqaga / tabdan Bosh sahifaga)
+ *    - visible=false → Bosh sahifa: onRootBack yoki App.minimizeApp() (WebView eski
+ *      tarixga qaytib aylanib qolmasligi uchun default webView.goBack() bloklanadi)
  *  - Brauzerda → no-op (undefined)
  *
  * Qaytarilgan cleanup useEffect'dan CHIQARILISHI shart.
  */
-export function bindAppBackButton(visible: boolean, onBack: () => void): (() => void) | undefined {
+export function bindAppBackButton(
+  visible: boolean,
+  onBack: () => void,
+  onRootBack?: () => void,
+): (() => void) | undefined {
   if (isNativeApp()) {
-    if (!visible) return undefined
-    const promise = App.addListener('backButton', onBack)
+    const handler = visible
+      ? onBack
+      : (onRootBack ?? (() => {
+          App.minimizeApp().catch(() => {
+            App.exitApp().catch(() => {})
+          })
+        }))
+    const promise = App.addListener('backButton', handler)
     let removed = false
     return () => {
       if (removed) return

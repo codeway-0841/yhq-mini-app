@@ -28,6 +28,8 @@ export function usePlatformNavigation() {
   const modalCount = useModalCount()
   const activeKeyRef = useRef(location.key)
   activeKeyRef.current = location.key
+  const pathnameRef = useRef(location.pathname)
+  pathnameRef.current = location.pathname
 
   // Joriy sahifa scroll pozitsiyasini kuzatib borish (orqaga qaytganda tiklash uchun)
   useEffect(() => {
@@ -80,11 +82,14 @@ export function usePlatformNavigation() {
     syncTelegramTheme(isDark)
   }, [location.pathname, location.search, location.hash, location.key, navigationType])
 
-  // Platforma "orqaga" tugmasi — Telegram'da TG BackButton, APK'da hardware back.
-  // visible: sub-sahifada bo'lsa YOKI biror modal/sheet ochiq bo'lsa (bosh sahifada ham).
+  // Platforma "orqaga" tugmasi — Telegram'da TG BackButton, APK'da hardware/gesture back.
+  // visible: sub-sahifa / non-home tabda bo'lsa YOKI biror modal/sheet ochiq bo'lsa.
+  // Bosh sahifada (/) modal yo'q bo'lsa APK'da ilova minimizatsiya qilinadi (eski tarixga qaytmaydi).
   const shouldShowBack = !atHome || modalCount > 0
   useEffect(() => {
-    return bindAppBackButton(shouldShowBack, () => goBack(navigate))
+    return bindAppBackButton(shouldShowBack, () => {
+      goBack(navigate, { pathname: pathnameRef.current })
+    })
   }, [shouldShowBack, navigate])
 
   return {
