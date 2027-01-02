@@ -4,6 +4,7 @@ import katex from 'katex'
 import { RotateCcw, X } from 'lucide-react'
 import { BrilliantPracticeHeader, BrilliantPracticeFeedbackDock } from '../../shared/components/BrilliantPracticeChrome'
 import { Button } from '../../shared/components/ui/button'
+import { config } from '../../shared/config'
 import { goBack } from '../../shared/lib/navigation'
 import { useAppStore } from '../../shared/store/useAppStore'
 import { BrilliantCourseMap, PathMascot, type CourseBlockMeta } from '../lessons'
@@ -278,10 +279,10 @@ async function fetchLessonPair(
   courseSlug?: string,
 ): Promise<readonly [ChapterLesson, WidgetBundle]> {
   const lessonUrl = courseSlug
-    ? `/api/brilliant/courses/${encodeURIComponent(courseSlug)}/lessons/${encodeURIComponent(slug)}`
+    ? `${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}/lessons/${encodeURIComponent(slug)}`
     : `${BASE}/lessons/${slug}.json`
   const bundleUrl = courseSlug
-    ? `/api/brilliant/courses/${encodeURIComponent(courseSlug)}/bundles/${encodeURIComponent(slug)}`
+    ? `${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}/bundles/${encodeURIComponent(slug)}`
     : `${BASE}/widget-bundles/${slug}.json`
 
   const [lessonResp, bundleResp] = await Promise.all([fetch(lessonUrl), fetch(bundleUrl)])
@@ -1052,7 +1053,7 @@ export default function BrilliantChapterPage() {
         if (courseSlug) {
           setCourseLoading(true)
           setCourseError(false)
-          const resp = await fetch(`/api/brilliant/courses/${encodeURIComponent(courseSlug)}`)
+          const resp = await fetch(`${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}`)
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
           const detail = (await resp.json()) as ApiCourseDetail
           if (!active) return

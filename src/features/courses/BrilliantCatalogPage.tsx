@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { BookOpen, ChevronRight, Layers, Search } from 'lucide-react'
 import { PageHeader } from '../../shared/components/ui/page-header'
 import { Button } from '../../shared/components/ui/button'
+import { config } from '../../shared/config'
 import { goBack } from '../../shared/lib/navigation'
 import { useAppStore } from '../../shared/store/useAppStore'
 
@@ -51,7 +52,7 @@ export default function BrilliantCatalogPage() {
     let active = true
     setLoading(true)
     setError(false)
-    void fetch('/api/brilliant/catalog')
+    void fetch(`${config.apiBaseUrl}/brilliant/catalog`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json() as Promise<BrilliantCatalogResponse>

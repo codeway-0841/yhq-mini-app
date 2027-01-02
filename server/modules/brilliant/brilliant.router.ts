@@ -69,15 +69,41 @@ function toCache(payload: CatalogIndexPayload): CatalogCache {
   }
 }
 
-function getDefaultR2Reader(): BrilliantR2Reader | null {
-  if (!config.r2.isConfigured) return null
+function makeR2Provider(bucket: string): BrilliantR2Reader {
   return new R2StorageProvider({
     accountId: config.r2.accountId!,
     accessKeyId: config.r2.accessKeyId!,
     secretAccessKey: config.r2.secretAccessKey!,
-    bucket: config.r2.bucket!,
+    bucket,
     publicUrl: config.r2.publicUrl,
   })
+}
+
+function getDefaultR2Reader(): BrilliantR2Reader | null {
+  if (!config.brilliant.isConfigured) return null
+  const primary = makeR2Provider(config.brilliant.bucket)
+  if (config.brilliant.bucket === config.brilliant.fallbackBucket) return primary
+
+  // Agar Vercel'dagi CLOUDFLARE_R2_BUCKET boshqa bucket'ga qaragan bo'lsa,
+  // 404 bo'lganda avtomatik 'kivvi-library' bucket'idan ham tekshiramiz.
+  const fallback = makeR2Provider(config.brilliant.fallbackBucket)
+  let preferred: BrilliantR2Reader | null = null
+  return {
+    async getObject(key: string): Promise<Buffer | null> {
+      if (preferred) return preferred.getObject(key)
+      const hitPrimary = await primary.getObject(key)
+      if (hitPrimary) {
+        preferred = primary
+        return hitPrimary
+      }
+      const hitFallback = await fallback.getObject(key)
+      if (hitFallback) {
+        preferred = fallback
+        return hitFallback
+      }
+      return null
+    },
+  }
 }
 
 function sendGzippedJson(req: Request, res: Response, gzBuf: Buffer, cacheControl: string): void {
@@ -120,13 +146,14 @@ export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
 
     // 2. Cloudflare R2 (production)
     const r2 = getR2()
-    if (r2) {
-      const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/catalog-index.json.gz`)
-      if (gz) {
-        const parsed = JSON.parse(gunzipSync(gz).toString('utf8')) as CatalogIndexPayload
-        catalogCache = toCache(parsed)
-        return catalogCache
-      }
+    if (!r2) {
+      throw new AppError(503, 'brilliant_r2_not_configured')
+    }
+    const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/catalog-index.json.gz`)
+    if (gz) {
+      const parsed = JSON.parse(gunzipSync(gz).toString('utf8')) as CatalogIndexPayload
+      catalogCache = toCache(parsed)
+      return catalogCache
     }
 
     throw new AppError(404, 'brilliant_catalog_not_found')

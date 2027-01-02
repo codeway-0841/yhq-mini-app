@@ -97,6 +97,7 @@ const envSchema = z.object({
   CLOUDFLARE_R2_ACCESS_KEY_ID:     z.string().optional(),
   CLOUDFLARE_R2_SECRET_ACCESS_KEY: z.string().optional(),
   CLOUDFLARE_R2_BUCKET:            z.string().optional(),
+  CLOUDFLARE_R2_BRILLIANT_BUCKET:  z.string().optional(),
   CLOUDFLARE_PUBLIC_URL:           z.string().optional(),
 
   /** Question Bank → PRIVATE R2 + Worker delivery (AUDIT-NEON-EGRESS phase 2,
@@ -385,6 +386,17 @@ export const config = {
 
   /** Question Bank → PRIVATE R2 + Worker (phase 2 egress, fizika pilot).
    *  Account/credential'lar umumiy (config.r2), bucket ALOHIDA va PRIVATE. */
+  /** Brilliant 1:1 74-kurslik arxiv (R2 brilliant-v1/ gzip). */
+  brilliant: {
+    bucket: env.CLOUDFLARE_R2_BRILLIANT_BUCKET || env.CLOUDFLARE_R2_BUCKET || 'kivvi-library',
+    fallbackBucket: 'kivvi-library',
+    isConfigured: Boolean(
+      env.CLOUDFLARE_ACCOUNT_ID &&
+      env.CLOUDFLARE_R2_ACCESS_KEY_ID &&
+      env.CLOUDFLARE_R2_SECRET_ACCESS_KEY
+    ),
+  },
+
   qbank: {
     enabled: env.QBANK_R2_ENABLED === 'true',
     bucket: env.CLOUDFLARE_R2_QBANK_BUCKET,
