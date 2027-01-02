@@ -80,6 +80,7 @@ export function BrilliantCourseMap({
   supportsPractice = false,
   renderOverlay,
   onOpenSection,
+  onActiveSectionChange,
   trackEventPrefix = 'darslik_map',
   dataCourse,
 }: BrilliantCourseMapProps) {
@@ -234,6 +235,12 @@ export function BrilliantCourseMap({
   const selectedMeta = initialBlockId ? blocks.find((b) => b.id === initialBlockId) : undefined
 
   const activeSections = activeBlock.sections
+  const activeSection = activeSections[active.idx]
+  useEffect(() => {
+    if (activeSection && onActiveSectionChange) {
+      onActiveSectionChange(activeSection)
+    }
+  }, [activeSection, onActiveSectionChange])
   const activeCheck = includeUnitCheck && active.idx === activeSections.length
   const activeTitle = activeCheck
     ? tt('rusDarslikUnitCheck')

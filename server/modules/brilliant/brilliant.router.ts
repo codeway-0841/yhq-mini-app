@@ -170,7 +170,7 @@ export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
 
   router.get('/brilliant/catalog', wrap(async (_req, res) => {
     const data = await loadCatalog()
-    res.setHeader('Cache-Control', 'public, max-age=300')
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800')
     res.json({
       totalCourses: data.courses.length,
       totalLessons: data.totalLessons,
@@ -193,7 +193,7 @@ export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
     const data = await loadCatalog()
     const course = data.bySlug.get(courseSlug)
     if (!course) throw new AppError(404, 'brilliant_course_not_found')
-    res.setHeader('Cache-Control', 'public, max-age=300')
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800')
     res.json(course)
   }))
 
@@ -211,7 +211,7 @@ export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
     if (r2) {
       const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/courses/${courseSlug}/lessons/${lessonSlug}.json.gz`)
       if (gz) {
-        sendGzippedJson(req, res, gz, 'public, max-age=86400')
+        sendGzippedJson(req, res, gz, 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000, immutable')
         return
       }
     }
@@ -239,7 +239,7 @@ export function createBrilliantRouter(deps: BrilliantRouterDeps = {}) {
     if (r2) {
       const gz = await r2.getObject(`${BRILLIANT_R2_PREFIX}/courses/${courseSlug}/bundles/${lessonSlug}.json.gz`)
       if (gz) {
-        sendGzippedJson(req, res, gz, 'public, max-age=86400')
+        sendGzippedJson(req, res, gz, 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000, immutable')
         return
       }
     }

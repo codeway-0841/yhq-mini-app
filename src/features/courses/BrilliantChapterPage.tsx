@@ -274,10 +274,21 @@ function findWidgetEntry(
   return null
 }
 
+const courseDetailCache = new Map<string, ApiCourseDetail>()
+const lessonPairCache = new Map<string, readonly [ChapterLesson, WidgetBundle]>()
+const inFlightLessonPairs = new Map<string, Promise<readonly [ChapterLesson, WidgetBundle]>>()
+
 async function fetchLessonPair(
   slug: string,
   courseSlug?: string,
 ): Promise<readonly [ChapterLesson, WidgetBundle]> {
+  const cacheKey = courseSlug ? `${courseSlug}:${slug}` : `polygons:${slug}`
+  const cached = lessonPairCache.get(cacheKey)
+  if (cached) return cached
+
+  const existing = inFlightLessonPairs.get(cacheKey)
+  if (existing) return existing
+
   const lessonUrl = courseSlug
     ? `${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}/lessons/${encodeURIComponent(slug)}`
     : `${BASE}/lessons/${slug}.json`
@@ -285,15 +296,29 @@ async function fetchLessonPair(
     ? `${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}/bundles/${encodeURIComponent(slug)}`
     : `${BASE}/widget-bundles/${slug}.json`
 
-  const [lessonResp, bundleResp] = await Promise.all([fetch(lessonUrl), fetch(bundleUrl)])
-  if (!lessonResp.ok || !bundleResp.ok) {
-    throw new Error(`HTTP ${lessonResp.status}/${bundleResp.status} (${slug})`)
-  }
-  const [rawLesson, bundle] = await Promise.all([
-    lessonResp.json() as Promise<ChapterLesson>,
-    bundleResp.json() as Promise<WidgetBundle>,
-  ])
-  return [normalizeLessonPayload(rawLesson), bundle] as const
+  const promise = (async () => {
+    const [lessonResp, bundleResp] = await Promise.all([fetch(lessonUrl), fetch(bundleUrl)])
+    if (!lessonResp.ok || !bundleResp.ok) {
+      throw new Error(`HTTP ${lessonResp.status}/${bundleResp.status} (${slug})`)
+    }
+    const [rawLesson, bundle] = await Promise.all([
+      lessonResp.json() as Promise<ChapterLesson>,
+      bundleResp.json() as Promise<WidgetBundle>,
+    ])
+    const pair = [normalizeLessonPayload(rawLesson), bundle] as const
+    // Xotira chegarasi: maksimal 30 ta dars bundle'ini keshda saqlaymiz
+    if (lessonPairCache.size >= 30) {
+      const oldestKey = lessonPairCache.keys().next().value
+      if (oldestKey) lessonPairCache.delete(oldestKey)
+    }
+    lessonPairCache.set(cacheKey, pair)
+    return pair
+  })().finally(() => {
+    inFlightLessonPairs.delete(cacheKey)
+  })
+
+  inFlightLessonPairs.set(cacheKey, promise)
+  return promise
 }
 
 interface BrilliantLessonOverlayProps {
@@ -915,7 +940,7 @@ function BrilliantLessonOverlay({
         )}
       </main>
 
-      {!hasProblemOnPage ? (
+      {!lesson ? null : !hasProblemOnPage ? (
         <div className="shrink-0 bg-pcanvas px-4 pb-[calc(0.875rem+var(--safe-bottom,0px))] pt-2.5">
           <div className="mx-auto flex w-full max-w-[540px] items-center gap-3">
             <div aria-hidden="true" className="relative block size-12 shrink-0">
@@ -1051,14 +1076,24 @@ export default function BrilliantChapterPage() {
     void (async () => {
       try {
         if (courseSlug) {
-          setCourseLoading(true)
-          setCourseError(false)
-          const resp = await fetch(`${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}`)
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
-          const detail = (await resp.json()) as ApiCourseDetail
-          if (!active) return
-          setCourseDetail(detail)
-          setCourseLoading(false)
+          const cachedDetail = courseDetailCache.get(courseSlug)
+          let detail: ApiCourseDetail
+          if (cachedDetail && reloadNonce === 0) {
+            detail = cachedDetail
+            setCourseDetail(detail)
+            setCourseLoading(false)
+            setCourseError(false)
+          } else {
+            setCourseLoading(true)
+            setCourseError(false)
+            const resp = await fetch(`${config.apiBaseUrl}/brilliant/courses/${encodeURIComponent(courseSlug)}`)
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+            detail = (await resp.json()) as ApiCourseDetail
+            courseDetailCache.set(courseSlug, detail)
+            if (!active) return
+            setCourseDetail(detail)
+            setCourseLoading(false)
+          }
           const firstAvail = detail.chapters
             .flatMap((ch) => ch.lessons)
             .find((l) => l.available)
@@ -1171,6 +1206,13 @@ export default function BrilliantChapterPage() {
     ? courseDetail?.description || ''
     : 'Start exploring geometry with an intuitive introduction to the essentials.'
 
+  const handleActiveSectionChange = useCallback(
+    (section: { key: string | number }) => {
+      ensureLessonLoaded(String(section.key))
+    },
+    [ensureLessonLoaded],
+  )
+
   return (
     <BrilliantCourseMap
       subjectId="matematika"
@@ -1183,6 +1225,7 @@ export default function BrilliantChapterPage() {
       unitLabelRu="UNIT"
       includeUnitCheck={false}
       onBackHome={() => goBack(navigate)}
+      onActiveSectionChange={handleActiveSectionChange}
       trackEventPrefix={courseSlug ? `brilliant_${courseSlug}` : 'brilliant_polygons'}
       dataCourse={courseSlug ?? 'geometry'}
       renderOverlay={(ctx) => {

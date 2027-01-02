@@ -35,20 +35,50 @@ const SECTION_LABELS: Record<string, { uz: string; ru: string }> = {
 }
 
 const SECTION_ORDER = ['ALL', 'MATH', 'PROGRAMMING_CS', 'DATA_SCIENCE', 'YOUNGEST_LEARNERS', 'OTHER'] as const
+const CATALOG_CACHE_KEY = 'kivvi-brilliant-catalog-v1'
+let memoryCatalogCache: BrilliantCatalogResponse | null = null
+
+function readInitialCatalog(): BrilliantCatalogResponse | null {
+  if (memoryCatalogCache) return memoryCatalogCache
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = sessionStorage.getItem(CATALOG_CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as BrilliantCatalogResponse
+    if (parsed && Array.isArray(parsed.courses) && parsed.courses.length > 0) {
+      memoryCatalogCache = parsed
+      return parsed
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null
+}
+
+function saveCatalogCache(payload: BrilliantCatalogResponse): void {
+  memoryCatalogCache = payload
+  if (typeof window === 'undefined') return
+  try {
+    sessionStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(payload))
+  } catch {
+    // ignore storage quota errors
+  }
+}
 
 export default function BrilliantCatalogPage() {
   const navigate = useNavigate()
   const lang = useAppStore((s) => s.settings.language)
   const ru = lang === 'ru'
 
-  const [data, setData] = useState<BrilliantCatalogResponse | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [data, setData] = useState<BrilliantCatalogResponse | null>(() => readInitialCatalog())
+  const [loading, setLoading] = useState(() => readInitialCatalog() === null)
   const [error, setError] = useState(false)
   const [query, setQuery] = useState('')
   const [section, setSection] = useState<string>('ALL')
   const [retryNonce, setRetryNonce] = useState(0)
 
   useEffect(() => {
+    if (memoryCatalogCache && retryNonce === 0) return
     let active = true
     setLoading(true)
     setError(false)
@@ -59,6 +89,7 @@ export default function BrilliantCatalogPage() {
       })
       .then((payload) => {
         if (!active) return
+        saveCatalogCache(payload)
         setData(payload)
         setLoading(false)
       })

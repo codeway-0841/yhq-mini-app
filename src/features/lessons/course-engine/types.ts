@@ -70,6 +70,8 @@ export interface BrilliantCourseMapProps {
   renderOverlay?: (ctx: CourseSectionLaunchContext) => ReactNode
   /** Direct callback for quiz-only / direct-route sections (e.g. fizika/matematika launching /test/1) */
   onOpenSection?: (ctx: { block: CourseBlockMeta; sectionIdx: number; section: CourseSectionItem; quiz: boolean; practiceMode: boolean }) => void
+  /** Optional prefetch hook invoked when the highlighted/selected section changes on the map */
+  onActiveSectionChange?: (section: CourseSectionItem) => void
   /** Analytics prefix for node picks & launches */
   trackEventPrefix?: string
   /** `data-course` attribute on `.cmap` root */
