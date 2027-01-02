@@ -105,6 +105,7 @@ const NAMED_COURSE_ICONS: Record<string, string> = {
   'quadratics': '/brilliant/courses/topic-quadratics.png',
   'polynomials': '/brilliant/courses/topic-quadratics.png',
   'physics-of-the-everyday': '/brilliant/courses/topic-science.png',
+  'dynamics-bootcamp': '/brilliant/courses/topic-science.png',
   'special-relativity': '/brilliant/courses/topic-science.png',
   'puzzle-science': '/brilliant/courses/topic-science.png',
   'trigonometric-functions': '/brilliant/courses/topic-trig.png',
@@ -142,6 +143,7 @@ function inferCourseSection(slug: string, explicit?: string): string {
   }
   if (
     s.includes('physics') ||
+    s.includes('dynamics') ||
     s.includes('circuit') ||
     s.includes('relativity') ||
     s.includes('puzzle') ||

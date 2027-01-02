@@ -21,7 +21,7 @@ const SECTION_LABELS: Record<SectionTab, { uz: string; ru: string }> = {
   MATH: { uz: 'Matematika', ru: 'Математика' },
   PROGRAMMING_CS: { uz: 'Dasturlash va CS', ru: 'Программирование и CS' },
   DATA_SCIENCE: { uz: 'Data & AI', ru: 'Data и AI' },
-  OTHER: { uz: 'Fan va mantiq', ru: 'Наука и логика' },
+  OTHER: { uz: 'Fizika va fan', ru: 'Физика и наука' },
   MEDIA: { uz: 'Media va Video', ru: 'Медиа и Видео' },
 }
 
